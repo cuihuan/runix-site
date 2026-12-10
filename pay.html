@@ -342,9 +342,8 @@
                they picked above quietly becomes a different charge.
                Methods read off the live checkout at 4x zoom: UnionPay, Visa,
                Mastercard, Diners Club, plus Cash App Pay, Apple Pay and Link.
-               UnionPay is the one that matters most here — Runix sells to
-               Chinese companies going global and Airwallex does NOT carry it,
-               so this tile is not interchangeable with the other one. -->
+               UnionPay coverage differs per provider, so this tile is not
+               interchangeable with the other one. -->
           <a class="payopt" href="https://buy.stripe.com/7sY5kw7QkdET1cNguv5J609"
              aria-label="Pay with Stripe — accepts UnionPay; you set the amount on their page">
             <span class="payopt-name">UnionPay, Visa, Mastercard, Apple Pay</span>
@@ -359,10 +358,8 @@
                worse than one that says it is unavailable. Stripe stays a link
                precisely so one of the two always works.
                Methods listed are the ones the account actually has — checked
-               against the live payment_method_types API, not assumed. Alipay
-               and WeChat Pay are NOT enabled on this account despite being
-               Airwallex's usual selling point; do not put them back here
-               without re-checking that API. -->
+               against the live payment_method_types API, not assumed. Do not
+               add a method here without re-checking that API. -->
           <button type="button" class="payopt" id="pay-airwallex" disabled
                   aria-label="Pay with Airwallex — opens with your chosen amount"
                   data-endpoint="/api/airwallex/intent">

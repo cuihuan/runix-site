@@ -2596,11 +2596,10 @@ p, li, dd, figcaption, .excerpt, .section-head p { text-wrap: pretty; }
 .rm-sum .wlist li + li::before { content: " · "; color: var(--ink-3); }
 .rm-sum .wlist { margin-top: 8px; }
 
-/* ---------- Two editions (2026-11-27, DESIGN.md section 8) ----------
-   runixcloud.com is the same pages in Chinese (tools/build_cn.py). Archivo
-   keeps setting Latin words and numbers; CJK falls through to the platform's
-   own face. Negative tracking collides CJK glyphs, so headings set at 0; body
-   text gets more leading; lines break between words, not inside them. */
+/* ---------- Language-specific typography (DESIGN.md section 8) ----------
+   Latin words and numbers keep Archivo; scripts without word spaces fall
+   through to the platform face. Negative tracking collides such glyphs, so
+   headings set at 0; body text gets more leading. */
 .nav-links .nav-lang { font-size: var(--text-sm); color: var(--ink-3); }
 .nav-links .nav-lang:hover { color: var(--ink); }
 :lang(zh) body, body:lang(zh) { font-family: "Archivo", var(--cjk); }
@@ -2617,9 +2616,9 @@ p, li, dd, figcaption, .excerpt, .section-head p { text-wrap: pretty; }
    column, and its read-more sits on the bottom edge however long the copy. */
 .grid > .card-clickable { display: flex; flex-direction: column; }
 .grid > .card-clickable > .read-more { margin-top: auto; padding-top: 14px; align-self: flex-start; }
-/* A Chinese headline has no word spaces to wrap at evenly; each phrase keeps its own line on a phone too. */
+/* Headlines in scripts without word spaces keep each phrase on its own line on a phone. */
 :lang(zh) .hero-flagship h1 .line, :lang(zh) .split-hero h1 .line, :lang(zh) .page-hero h1 .line { display: block; }
-/* The last characters of a Chinese paragraph stay together (build_cn.py keep_tail). */
+/* Keep the last characters of a paragraph from breaking onto their own line. */
 .nw-tail { white-space: nowrap; }
 
 /* Labels are one component (DESIGN.md section 6). A computed-style audit of
@@ -2645,5 +2644,5 @@ p, li, dd, figcaption, .excerpt, .section-head p { text-wrap: pretty; }
   .pmap-st { grid-column: 1; grid-row: auto; }
   .pmap-q { display: inline; margin: 0 0 0 8px; text-align: left; }
 }
-/* The ICP filing number on the mainland edition's footer (build_cn.py icp_footer). */
+/* Legal-line link in the footer. */
 .footer-icp a { color: var(--ink-3); }

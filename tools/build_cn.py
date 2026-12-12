@@ -207,7 +207,8 @@ def units(src):
     for kind, el, name in out:
         if kind == "inner":
             s, e = el["se"], el["es"]
-            spans.append((s, e, norm(src[s:e]), "inner"))
+            # A document title is plain text, not a place for a nonbreaking span.
+            spans.append((s, e, norm(src[s:e]), "title" if el["tag"] == "title" else "inner"))
         elif kind == "text":
             s, e = el
             raw = src[s:e]
@@ -306,8 +307,8 @@ def localise(page, src, cat, missing, allow_stale):
         out.append(src[pos:s])
         if zh is None:
             out.append(src[s:e])
-        elif kind == "attr":
-            out.append(_html.escape(_html.unescape(zh), quote=True))
+        elif kind in ("attr", "title"):
+            out.append(_html.escape(_html.unescape(zh), quote=kind == "attr"))
         else:
             out.append(keep_tail(zh))
         pos = e

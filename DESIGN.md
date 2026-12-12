@@ -1,6 +1,6 @@
 # Runix Lab design standard
 
-Version 6, 2026-11-27. This file is the standard; `assets/style.css` is its
+Version 7, 2026-12-12. This file is the standard; `assets/style.css` is its
 implementation and `tools/design_lint.py` is its enforcement. `deploy.sh`
 refuses to ship a stylesheet that breaks a rule the lint can check, so a rule
 written here without a check is a wish, and the rules below say which is which.
@@ -15,7 +15,7 @@ borrowing below ends in a rule that can be checked.
 | Source | Idea | Rule on this site |
 |---|---|---|
 | Dieter Rams, *Ten principles for good design* (no. 10: "as little design as possible") | Less, but better | Every element does one job. A page states a product's layer and status once (the product bar), not in a bar, a chip and a badge. No decorative badges, no gradients on text, no icons that repeat their label. |
-| Josef Müller-Brockmann, *Grid Systems in Graphic Design* (Swiss / International Typographic Style) | The grid carries the page; hierarchy comes from size and position, not ornament | One 1200px container, 24px gutters, flush-left text. Centred text is allowed in exactly two places: the home hero and the closing call-to-action band. |
+| Josef Müller-Brockmann, *Grid Systems in Graphic Design* (Swiss / International Typographic Style) | The grid carries the page; hierarchy comes from size and position, not ornament | 1200px of content with 24px gutters. Flush-left text, except for the narrow home hero and closing call to action. |
 | Robert Bringhurst, *The Elements of Typographic Style* (modular scale) | Sizes come from a scale, like notes from a key | Twelve font sizes (section 3). No other size may appear in the stylesheet. **Checked.** |
 | Gestalt psychology (proximity, common region) | Things close together read as one group | Spacing comes from a 4px scale, and the gap inside a group is always smaller than the gap between groups: label to title 12, title to lede 16, block to block 48, section to section 96 (64 under 920px). |
 | Edward Tufte, *The Visual Display of Quantitative Information* (data-ink ratio) | Every drop of ink should carry data | Tables use hairlines only: no zebra stripes, no filled headers, no vertical rules. Numbers are tabular. Diagrams have no shadows. |
@@ -29,15 +29,15 @@ Colour is a signal, not decoration. There are three signals and a neutral ramp.
 
 | Token | Value | Use, and only this use |
 |---|---|---|
-| `--ink` | #0d1117 | Headings, primary text, the primary button |
-| `--ink-2` | #48505e | Body copy, ledes |
-| `--ink-3` | #676f7b | Meta text, structural labels, table row heads |
-| `--ink-meta` | #5b636f | Meta text on a tinted surface, where `--ink-3` measures under 4.5:1 |
+| `--ink` | #141517 | Headings, primary text, the primary button |
+| `--ink-2` | #494d55 | Body copy, ledes |
+| `--ink-3` | #5e6470 | Meta text, structural labels, table row heads |
+| `--ink-meta` | #505762 | Meta text on a tinted surface |
 | `--ink-4` | #8a919c | Disabled and decorative strokes only, never text |
 | `--bg`, `--surface` | #ffffff | Page and card background |
-| `--bg-alt` | #f5f5f7 | Alternate section band |
+| `--bg-alt` | #f6f7f9 | Alternate section band |
 | `--line`, `--line-2` | 7% and 11% ink | Hairlines; `--line-2` for card borders |
-| `--indigo` / `--indigo-ink` | #4a5bd6 / #3c49ad | **Accent:** links, section numbers, eyebrows, the "New" tag. `--indigo-ink` on tinted surfaces |
+| `--indigo` / `--indigo-ink` | #1255d4 / #1648af | **Accent:** cobalt for the orbit mark, links, section numbers and the "New" tag. `--indigo-ink` on tinted surfaces |
 | `--cyan-text` | #08748d | **State: live.** The "available" status and its dot, a "yes" in a table. Never a label |
 | `--danger`, `--warn` | #b3261e, #c2410c | **State: error, warning.** Form errors, a failed node in a diagram |
 | `--panel` and `--on-panel-*` | #0b0e14 and four greys | The dark surfaces: code samples, the compute plinth, the closing band |
@@ -72,15 +72,13 @@ The scale, roughly a major third from 12 to 60, rounded to whole pixels:
 | `--text-4xl` | 38px | Page h1 under 920px, product h1 on a phone |
 | `--text-5xl` | 48px | h2, page h1 |
 | `--text-6xl` | 60px | Product h1 |
-| `--text-display` | clamp(42px, 5.8vw, 80px) | The home h1 only |
+| `--text-display` | 96 / 80 / 68 / 56px | The home name, stepping down at 1200 / 920 / 560px |
 
 Rules:
 - Only these sizes. **Checked**, including inside `font:` shorthands and inline styles.
-- One display weight (`--display-weight`, 640) for every headline; 600 to 650
-  for titles inside components; 400 body.
-- Tracking from six values: `--track-display` (-0.035em), `--track-heading`
-  (-0.025em), `--track-title` (-0.015em), `0`, `--track-caps` (0.04em, small
-  mono), `--track-label` (0.08em, mono caps labels). **Checked.**
+- Display weight 600, supporting home headline 540, component titles 600 to 650, body 400.
+- All tracking tokens resolve to zero. Use the type scale and line length to
+  fit the content rather than tightening the font or sizing it in viewport units.
 - Sentence case for every heading and button. Caps only on mono labels of
   one to three words.
 - Headings balance (`text-wrap: balance`), paragraphs avoid a one-word last line
@@ -90,11 +88,10 @@ Rules:
 ## 4. Space, shape, depth
 
 - Spacing steps: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128. Section padding
-  is 128px, 88px under 920px, 64px under 560px.
+  is 96px, 88px under 920px, 64px under 560px.
 - Radius: `--radius-xs` 6px (inline chips inside text, code), `--radius-sm`
-  10px (buttons inside cards, small panels, code windows), `--radius` 14px
-  (cards, menus, tables), `--radius-lg` 20px (the one large framed figure per
-  page: the stack board, a hero panel), `--radius-pill` (buttons, chips, tags),
+  8px (small panels), `--radius` 8px (cards, menus, tables), `--radius-lg`
+  12px (large figures), `--radius-pill` (buttons, chips, tags),
   `50%` (dots). **Checked.**
 - Depth: hairlines carry structure. A shadow is allowed only on something that
   floats over the page (the Products menu, the at-a-glance panel, a code
@@ -104,9 +101,16 @@ Rules:
 
 ## 5. Layout
 
-- Three hero shapes and no others: **centred** (home), **split** (product and
-  layer pages: copy left, at-a-glance panel right), **left** (every other page:
-  eyebrow, h1, lede, optional actions).
+- The home hero pairs the product name with an unframed illustration of the five
+  software layers. The text is first and centres below 921px. The same layers
+  appear individually beside the product descriptions. Both WebPs are local,
+  decorative offline renders, not new hardware offerings or runtime canvases.
+  Change the versioned filenames and CSS references together when replacing them.
+- Product and layer heroes put the introduction beside an open specification
+  table. Other pages use a left-aligned eyebrow, h1, lede and optional actions.
+- Use open rows and hairlines in the product, blog and document indexes. In the
+  home product grid, align status and link rows across products with subgrid.
+  Respect reduced motion for hover effects and anchor navigation.
 - Section head: optional numbered label, h2, optional lede. Two columns on a
   wide screen (h2 left, lede right), **both aligned to the top**; one column
   under 920px. A lede longer than about 60 words goes under the h2 instead.

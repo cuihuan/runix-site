@@ -251,19 +251,25 @@
   });
 })();
 
-/* Mobile navigation.
-   This lived in an onclick attribute on every page — 48 copies of the same
-   three statements, and the single thing standing between this site and a
-   Content-Security-Policy without 'unsafe-inline'. Delegated from the document
-   so it does not depend on when this file loads relative to the markup. */
-document.addEventListener("click", function (event) {
-  var toggle = event.target.closest && event.target.closest(".nav-toggle");
-  if (!toggle) return;
+/* A hash link can move the page without unloading the mobile menu. */
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
   var links = document.querySelector(".nav-links");
-  if (!links) return;
-  var open = links.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open ? "true" : "false");
-});
+  if (!toggle || !links) return;
+  var nav = toggle.closest("nav");
+  function setOpen(open) {
+    links.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.addEventListener("click", function () { setOpen(!links.classList.contains("open")); });
+  function dismiss(event) {
+    if (!links.classList.contains("open")) return;
+    if (!nav.contains(event.target) || (event.type === "click" && event.target.closest("a"))) setOpen(false);
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  window.matchMedia("(min-width: 921px)").addEventListener("change", function () { setOpen(false); });
+})();
 
 /* Products menu: Escape closes it.
    The panel opens on hover and on keyboard focus with CSS alone. Content that
@@ -274,6 +280,12 @@ document.addEventListener("click", function (event) {
 (function () {
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
+    var mobile = document.querySelector('.nav-toggle[aria-expanded="true"]');
+    if (mobile) {
+      mobile.click();
+      mobile.focus();
+      return;
+    }
     var active = document.activeElement;
     var menu = active && active.closest ? active.closest(".nav-menu") : null;
     if (!menu) {
@@ -290,7 +302,8 @@ document.addEventListener("click", function (event) {
     menu.classList.remove("is-closed");
   }
   document.querySelectorAll(".nav-menu").forEach(function (menu) {
-    menu.addEventListener("mouseleave", reopen);
+    // Hiding a hovered panel fires mouseleave even when the pointer is still.
+    menu.addEventListener("mouseenter", reopen);
     menu.addEventListener("focusout", reopen);
   });
 })();

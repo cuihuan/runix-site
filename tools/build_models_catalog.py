@@ -176,7 +176,7 @@ def main():
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(TITLE, quote=False)}</title>", s, count=1)
     for attr, prop in (("name", "description"), ("property", "og:description"), ("name", "twitter:description")):
         s = re.sub(rf'<meta {attr}="{prop}" content="[^"]*">', f'<meta {attr}="{prop}" content="{html.escape(DESC)}">', s, count=1)
-    for attr, prop in (("property", "og:title"), ("name", "twitter:title")):
+    for attr, prop in (("property", "og:title"), ("name", "twitter:title"), ("property", "og:image:alt"), ("name", "twitter:image:alt")):
         s = re.sub(rf'<meta {attr}="{prop}" content="[^"]*">', f'<meta {attr}="{prop}" content="{html.escape(TITLE)}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}/router-models">', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{SITE}/router-models">', s, count=1)

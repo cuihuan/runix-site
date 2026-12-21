@@ -3141,7 +3141,9 @@ main .doc-toc a:not(.btn):is(:hover, :focus-visible) { color: var(--indigo-ink);
 .article :is(th, td) {
   padding: 12px 20px 12px 0; border: 0; border-bottom: 1px solid var(--line);
   background: none; vertical-align: top; font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
 }
+.article table th:first-child { min-width: 140px; }
 .article > .doc-toc[aria-labelledby="lookup-toc"] { padding: 0; max-width: 100%; }
 .article > .doc-toc[aria-labelledby="lookup-toc"] ~ h2 {
   padding-top: 24px; margin-top: 32px; border-top: 1px solid var(--line-2); font-size: var(--text-xl);

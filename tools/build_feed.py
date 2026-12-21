@@ -35,10 +35,12 @@ for path in glob.glob("blog/*.html"):
         when = datetime.fromisoformat(published).replace(tzinfo=timezone.utc)
     except ValueError:
         continue
+    tag_m = re.search(r'<meta property="article:tag" content="([^"]*)"', html)
     items.append({
         "title": article.get("headline", ""),
         "url": f"{SITE}/{path[:-5]}",
         "description": article.get("description", ""),
+        "category": tag_m.group(1) if tag_m else "",
         "when": when,
     })
 
@@ -50,7 +52,7 @@ entries = "\n".join(
       <title>{escape(i['title'])}</title>
       <link>{i['url']}</link>
       <guid isPermaLink="true">{i['url']}</guid>
-      <description>{escape(i['description'])}</description>
+      <description>{escape(i['description'])}</description>{chr(10) + '      <category>' + escape(i['category']) + '</category>' if i['category'] else ''}
       <pubDate>{format_datetime(i['when'])}</pubDate>
     </item>"""
     for i in items
@@ -59,10 +61,10 @@ entries = "\n".join(
 open("feed.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Runix Blog</title>
+    <title>Runix Lab Blog</title>
     <link>{SITE}/blog/</link>
     <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Engineering notes on LLM gateways, reliability, cost control and data pipelines, from the team building Runix.</description>
+    <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(newest)}</lastBuildDate>
 {entries}

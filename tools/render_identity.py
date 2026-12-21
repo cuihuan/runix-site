@@ -57,6 +57,12 @@ def read_config():
     which the renderer already handles by omitting it.
     """
     src = open(CONFIG, encoding="utf-8").read()
+    # Read top-level US fields from the section before hkEntity so nested keys
+    # with the same names never shadow the primary entity.
+    hk_match = re.search(r"^\s*hkEntity:\s*\{(.*?)\n\s*\}", src, re.M | re.S)
+    top_src = (src[: hk_match.start()] + src[hk_match.end() :]) if hk_match else src
+    hk_src = hk_match.group(1) if hk_match else ""
+
     out = {}
     for key in (
         "legalCompanyName",
@@ -67,8 +73,20 @@ def read_config():
         "supportEmail",
         "industry",
     ):
-        m = re.search(r'^\s*%s:\s*(null|"((?:[^"\\]|\\.)*)")' % key, src, re.M)
+        m = re.search(r'^\s*%s:\s*(null|"((?:[^"\\]|\\.)*)")' % key, top_src, re.M)
         out[key] = None if not m or m.group(1) == "null" else m.group(2)
+
+    hk = {}
+    for key in (
+        "legalCompanyName",
+        "registrationJurisdiction",
+        "registrationNumber",
+        "businessAddress",
+        "contactEmail",
+    ):
+        m = re.search(r'^\s*%s:\s*(null|"((?:[^"\\]|\\.)*)")' % key, hk_src, re.M)
+        hk[key] = None if not m or m.group(1) == "null" else m.group(2)
+    out["hk"] = hk
     return out
 
 
@@ -86,24 +104,44 @@ def mail_link(addr):
 
 
 def render_footer(cfg):
-    """One line, in the order a reviewer scans for it: who, registered where,
-    registered as what number, reachable at which address, phone and email."""
-    parts = []
+    """One line per operating entity, in the order a reviewer scans for it:
+    who, registered where, registered as what number, reachable at which
+    address, phone and email."""
+    us_parts = []
     if cfg["legalCompanyName"]:
-        parts.append("<strong>%s</strong>" % esc(cfg["legalCompanyName"]))
+        us_parts.append("<strong>%s</strong>" % esc(cfg["legalCompanyName"]))
     if cfg["registrationJurisdiction"]:
-        parts.append("Registered in %s" % esc(cfg["registrationJurisdiction"]))
+        us_parts.append("Registered in %s" % esc(cfg["registrationJurisdiction"]))
     if cfg["registrationNumber"]:
-        parts.append("Company No. %s" % esc(cfg["registrationNumber"]))
+        us_parts.append("Company No. %s" % esc(cfg["registrationNumber"]))
     if cfg["businessAddress"]:
-        parts.append(esc(cfg["businessAddress"]))
+        us_parts.append(esc(cfg["businessAddress"]))
     if cfg["businessPhone"]:
-        parts.append(tel_link(cfg["businessPhone"]))
+        us_parts.append(tel_link(cfg["businessPhone"]))
     if cfg["supportEmail"]:
-        parts.append(mail_link(cfg["supportEmail"]))
-    if not parts:
+        us_parts.append(mail_link(cfg["supportEmail"]))
+
+    hk = cfg.get("hk") or {}
+    hk_parts = []
+    if hk.get("legalCompanyName"):
+        hk_parts.append("<strong>%s</strong>" % esc(hk["legalCompanyName"]))
+    if hk.get("registrationJurisdiction"):
+        hk_parts.append("Registered in %s" % esc(hk["registrationJurisdiction"]))
+    if hk.get("registrationNumber"):
+        hk_parts.append("BRN %s" % esc(hk["registrationNumber"]))
+    if hk.get("businessAddress"):
+        hk_parts.append(esc(hk["businessAddress"]))
+    if hk.get("contactEmail"):
+        hk_parts.append(mail_link(hk["contactEmail"]))
+
+    lines = []
+    if us_parts:
+        lines.append("      <p>%s</p>" % " &middot; ".join(us_parts))
+    if hk_parts:
+        lines.append("      <p>%s</p>" % " &middot; ".join(hk_parts))
+    if not lines:
         return ""
-    return '    <address class="footer-identity">%s</address>\n' % " &middot; ".join(parts)
+    return '    <address class="footer-identity">\n%s\n    </address>\n' % "\n".join(lines)
 
 
 def render_contact(cfg):
@@ -113,8 +151,14 @@ def render_contact(cfg):
     rows = []
     if cfg["businessAddress"]:
         rows.append(
-            '        <div class="row"><span class="k">Address</span><span>%s</span></div>'
+            '        <div class="row"><span class="k">US office</span><span>%s</span></div>'
             % esc(cfg["businessAddress"])
+        )
+    hk = cfg.get("hk") or {}
+    if hk.get("businessAddress"):
+        rows.append(
+            '        <div class="row"><span class="k">Hong Kong office</span><span>%s</span></div>'
+            % esc(hk["businessAddress"])
         )
     if cfg["businessPhone"]:
         rows.append(
@@ -127,7 +171,7 @@ def render_contact(cfg):
 def render_terms(cfg):
     """Who the counterparty on the contract actually is, in the Terms themselves.
     A reader who has got as far as the governing-law clause is the reader most
-    likely to want the registration number next to it."""
+    likely to want the registration numbers next to it."""
     bits = []
     who = cfg["legalCompanyName"] or "The company"
     where = cfg["registrationJurisdiction"]
@@ -144,22 +188,50 @@ def render_terms(cfg):
         reach.append(tel_link(cfg["businessPhone"]))
     if reach:
         bits.append("You can reach us at %s." % " or ".join(reach))
-    return "  <p>%s</p>\n" % " ".join(bits)
+    out = ["  <p>%s</p>" % " ".join(bits)]
+
+    hk = cfg.get("hk") or {}
+    if hk.get("legalCompanyName"):
+        hk_sent = "For engagements contracted in Hong Kong or Asia-Pacific, %s is an independent private company limited by shares incorporated in %s" % (
+            esc(hk["legalCompanyName"]),
+            esc(hk.get("registrationJurisdiction") or "Hong Kong"),
+        )
+        if hk.get("registrationNumber"):
+            hk_sent += " under Business Registration Number %s" % esc(hk["registrationNumber"])
+        if hk.get("businessAddress"):
+            hk_sent += ", with its registered office at %s" % esc(hk["businessAddress"])
+        hk_sent += ". The applicable contracting entity is stated on your order form or agreement."
+        if hk.get("contactEmail"):
+            hk_sent += " Inquiries: %s." % mail_link(hk["contactEmail"])
+        out.append("  <p>%s</p>" % hk_sent)
+
+    return "\n".join(out) + "\n"
 
 
 def render_facts(cfg):
-    """The "Company facts" rows: the registration number, and the industry the
-    business declares — the latter so a payment provider can match the site
-    against the industry on an application without inferring it from prose."""
+    """The "Company facts" rows: the registration numbers for both operating
+    entities, and the industry the business declares — the latter so a payment
+    provider can match the site against the industry on an application without
+    inferring it from prose."""
     rows = []
     if cfg["registrationNumber"]:
         rows.append(
-            '        <div class="frow"><span class="k">Registration</span>'
+            '        <div class="frow"><span class="k">US registration</span>'
             '<span class="v">%s<small>%s</small></span></div>'
             % (
                 esc(cfg["registrationNumber"]),
                 esc(cfg["registrationJurisdiction"] or "Company registration number"),
             )
+        )
+    hk = cfg.get("hk") or {}
+    if hk.get("legalCompanyName"):
+        hk_sub = esc(hk.get("registrationJurisdiction") or "Hong Kong")
+        if hk.get("registrationNumber"):
+            hk_sub += " &middot; BRN %s" % esc(hk["registrationNumber"])
+        rows.append(
+            '        <div class="frow"><span class="k">Hong Kong entity</span>'
+            '<span class="v">%s<small>%s</small></span></div>'
+            % (esc(hk["legalCompanyName"]), hk_sub)
         )
     if cfg["industry"]:
         rows.append(
@@ -259,7 +331,70 @@ def patch_org_schema(src, cfg):
         for cp in org.get("contactPoint", []):
             cp.setdefault("telephone", cfg["businessPhone"])
 
-    return src[: m.start(1)] + json.dumps(org, indent=2, ensure_ascii=False) + src[m.end(1) :]
+    src = src[: m.start(1)] + json.dumps(org, indent=2, ensure_ascii=False) + src[m.end(1) :]
+
+    # Keep the Hong Kong operating entity node (#org-hk) on the home page in
+    # step with assets/site-config.js, right after the primary Organization.
+    hk = cfg.get("hk") or {}
+    if hk.get("legalCompanyName"):
+        hk_org = {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://runixcloud.io/#org-hk",
+            "name": hk["legalCompanyName"],
+            "legalName": hk["legalCompanyName"],
+            "alternateName": "Runix Lab",
+            "url": "https://runixcloud.io/about",
+            "logo": "https://runixcloud.io/assets/logo.svg",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road",
+                "addressLocality": "Causeway Bay",
+                "addressRegion": "Hong Kong",
+                "addressCountry": "HK",
+            },
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "email": hk.get("contactEmail") or "contact@runixcloud.io",
+                    "contactType": "customer support",
+                }
+            ],
+        }
+        if hk.get("registrationNumber"):
+            hk_org["identifier"] = {
+                "@type": "PropertyValue",
+                "name": "Hong Kong Business Registration Number",
+                "value": hk["registrationNumber"],
+            }
+        hk_block = '<script type="application/ld+json">\n' + json.dumps(hk_org, indent=2, ensure_ascii=False) + "\n</script>\n"
+        existing_hk = None
+        for cand in re.finditer(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>\n?', src, re.S
+        ):
+            try:
+                parsed = json.loads(cand.group(1))
+            except ValueError:
+                continue
+            if parsed.get("@type") == "Organization" and parsed.get("@id", "").endswith("/#org-hk"):
+                existing_hk = cand
+                break
+        if existing_hk is not None:
+            src = src[: existing_hk.start()] + hk_block + src[existing_hk.end() :]
+        else:
+            # Insert immediately after the primary Organization script block.
+            for cand in re.finditer(
+                r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>\n?', src, re.S
+            ):
+                try:
+                    parsed = json.loads(cand.group(1))
+                except ValueError:
+                    continue
+                if parsed.get("@type") == "Organization" and parsed.get("@id", "").endswith("/#org"):
+                    src = src[: cand.end()] + hk_block + src[cand.end() :]
+                    break
+
+    return src
 
 
 def apply_to(path, blocks, cfg):

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool Calling and Structured Outputs Across LLMs | Runix</title>
+<meta name="description" content="Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.">
+<link rel="canonical" href="https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers">
+<meta property="og:title" content="Tool Calling and Structured Outputs Across LLMs | Runix">
+<meta property="og:description" content="Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-tool-calling-and-structured-outputs-across-providers.png?v=b93434da">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tool Calling and Structured Outputs Across LLMs | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-tool-calling-and-structured-outputs-across-providers.png?v=b93434da">
+<meta name="twitter:image:alt" content="Tool Calling and Structured Outputs Across LLMs | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tool calling and structured outputs across LLM providers: where compatibility breaks",
+  "description": "Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-tool-calling-and-structured-outputs-across-providers.png?v=b93434da",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers",
+  "inLanguage": "en",
+  "articleSection": "Gateway",
+  "wordCount": 942
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tool calling and structured outputs across LLM providers: where compatibility breaks",
+      "item": "https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does a valid OpenAI tool schema fail on another OpenAI-compatible provider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Different providers support different subsets of JSON Schema, enforce different limits on tool call ID length and characters, and handle strict mode or parallel tool calls differently. A gateway can translate the request envelope, but the underlying model and validator still enforce provider-specific rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should we parse tool call JSON arguments while streaming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you use a streaming partial-JSON parser for UI previews. Never execute a tool until the stream completes with the tool_calls finish reason and the full concatenated argument string passes strict schema validation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we fail over mid-conversation between two different model families when using tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is risky unless your gateway or harness normalises tool call IDs and strips provider-specific reasoning metadata. For stateful tool loops, prefer failing over between endpoints serving the same model or pin the model per session."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Tool Calling and Structured Outputs Across LLMs | Runix">
+<meta name="twitter:description" content="Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="Gateway">
+<meta property="article:section" content="Engineering">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Engineering</span>
+    <span class="pbar-status">December 21, 2026</span>
+    <ul class="pbar-links"><li><a href="#why-structured-output-fails-silently-across-endpoints">Why structured output fails silently across endpoints</a></li><li><a href="#tool-calling-edge-cases-that-break-agent-harnesses">Tool-calling edge cases that break agent harnesses</a></li><li><a href="#cross-provider-failover-with-tool-history">Cross-provider failover with tool history</a></li><li><a href="#how-to-test-tool-fidelity-before-cutting-over">How to test tool fidelity before cutting over</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Engineering</span><span><time datetime="2026-12-21">December 21, 2026</time></span><span>·</span><span>4 min read</span></div>
+    <h1 style="margin-top: 14px;">Tool calling and structured outputs across LLM providers: where compatibility breaks</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Basic chat completions are easy to port across LLM providers. The moment an application depends on tool calling or JSON Schema structured outputs, however, "OpenAI-compatible" stops guaranteeing identical behaviour. Subtle differences in schema enforcement, parallel tool calls, argument escaping, and streaming deltas regularly break agent loops when traffic moves from one model family to another.</p>
+
+<h2 id="why-structured-output-fails-silently-across-endpoints">Why structured output fails silently across endpoints</h2>
+
+<p>Every major model family exposes a way to request JSON or invoke functions, yet the underlying decoding mechanisms differ. Some providers compile your JSON Schema into a grammar mask inside the sampler (constrained decoding), guaranteeing syntactically valid output that matches the schema. Others treat the schema as a hint injected into the system prompt and validate nothing before streaming tokens back.</p>
+
+<p>When a gateway translates requests between protocols without warning the caller, three failure patterns appear in production:</p>
+
+<ul>
+<li><strong>Unsupported JSON Schema keywords:</strong> Features like <code>oneOf</code>, <code>anyOf</code>, recursive <code>$ref</code> definitions, numeric bounds (<code>minimum</code>, <code>maximum</code>), or <code>additionalProperties: false</code> are accepted by one provider, silently stripped by another, and rejected with HTTP 400 by a third.</li>
+<li><strong>Strict mode drift:</strong> Setting <code>strict: true</code> on a tool definition enforces the full supported <a href="https://json-schema.org/" rel="noopener">JSON Schema</a> subset (types, required keys, and <code>additionalProperties: false</code>) on endpoints that support grammar-constrained decoding, while fallback providers may ignore the flag and omit required keys under long context.</li>
+<li><strong>Markdown fences inside JSON mode:</strong> Endpoints that only emulate <code>response_format: json_object</code> frequently wrap valid JSON inside triple-backtick code fences, crashing strict <code>JSON.parse</code> calls downstream.</li>
+</ul>
+
+<h2 id="tool-calling-edge-cases-that-break-agent-harnesses">Tool-calling edge cases that break agent harnesses</h2>
+
+<p>Production agents call tools over dozens of turns, which amplifies minor protocol discrepancies. Differences also appear across API surfaces themselves: OpenAI's newer <code>/v1/responses</code> interface uses top-level function call items rather than the nested <code>tool_calls</code> array used by <code>/v1/chat/completions</code>, so a gateway supporting both must keep schema translation consistent. As discussed in <a href="/blog/the-harness-what-runs-an-ai-agent">the harness: what actually runs an AI agent</a>, the runtime around the model assumes a consistent tool-call lifecycle. Across providers, four details diverge most often:</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Tool-calling edge cases that break agent harnesses">
+<thead>
+<tr><th scope="col">Surface</th><th scope="col">Common divergence across providers</th><th scope="col">Defensive engineering pattern</th></tr>
+</thead>
+<tbody>
+<tr><td>Tool call IDs</td><td>Format, max length and character set vary by vendor; replaying one vendor's ID to another triggers HTTP 400.</td><td>Normalise or remap tool call IDs cleanly when failing over across model families.</td></tr>
+<tr><td>Parallel tool calls</td><td>Some models emit multiple tool calls in one turn by default; others serialize one per turn or ignore <code>parallel_tool_calls: false</code>.</td><td>Ensure your harness handles both single and batched tool responses per assistant turn.</td></tr>
+<tr><td>Streaming deltas</td><td>Tool name and JSON arguments may arrive chunk-by-chunk or in a single final frame; index fields occasionally reset.</td><td>Accumulate arguments strictly by tool call index and parse only after <code>finish_reason</code> arrives.</td></tr>
+<tr><td>Empty or forced calls</td><td><code>tool_choice: required</code> or named tool forcing is ignored or rejected on certain reasoning models.</td><td>Validate tool presence in application code and keep a bounded retry budget for malformed calls.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="cross-provider-failover-with-tool-history">Cross-provider failover with tool history</h2>
+
+<p>Routing mid-conversation traffic from one provider to another is far harder than routing a stateless prompt. Conversation history containing assistant tool calls, tool result messages, and provider-specific reasoning or thinking blocks often triggers validation errors if replayed verbatim to a different upstream backend.</p>
+
+<p>That is why <a href="/blog/auto-routing-versus-a-pinned-model-id">auto routing versus a pinned model id</a> recommends pinning a model family for stateful tool-heavy sessions, or restricting failover to identical upstream models hosted on different endpoints. If your failover pool crosses model families, test multi-turn tool replay explicitly rather than assuming single-turn chat failover generalizes.</p>
+
+<h2 id="how-to-test-tool-fidelity-before-cutting-over">How to test tool fidelity before cutting over</h2>
+
+<p>Never trust a gateway's compatibility table without running a concrete probe. Build a compact 15-to-25 case verification suite drawn from your real tool schemas and run it whenever you onboard a new provider, model snapshot, or relay:</p>
+
+<ol>
+<li><strong>Nested schema compliance:</strong> Include nested objects, enums, arrays of objects, and optional nullable fields. Assert strict schema validation, not just valid JSON syntax.</li>
+<li><strong>Abstention and argument fidelity:</strong> Include prompts where the model should decline to call a tool, and prompts with tricky strings (quotes, newlines, Unicode, code diffs) inside tool arguments.</li>
+<li><strong>Streaming assembly:</strong> Run every case with <code>stream: true</code> and verify that assembled chunks match non-streaming output and finish with the expected <code>tool_calls</code> stop reason.</li>
+<li><strong>Multi-turn replay:</strong> Feed tool outputs back for at least three turns and confirm token accounting stays accurate.</li>
+</ol>
+
+<p>This is also why <a href="/bench">Runix Bench</a> includes behavioural tool-calling checks alongside latency and price, and why <a href="/blog/what-openai-compatible-actually-means">what OpenAI-compatible actually means</a> treats compatibility as a test suite rather than a checkbox. On <a href="/router">Runix Router</a>, teams can inspect exact per-request logs and error envelopes through the <a href="/docs/router">Router integration guide</a>, catching schema rejections immediately instead of hunting silent agent failures.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Why does a valid OpenAI tool schema fail on another OpenAI-compatible provider?</h3>
+<p>Different providers support different subsets of JSON Schema, enforce different limits on tool call ID length and characters, and handle strict mode or parallel tool calls differently. A gateway can translate the request envelope, but the underlying model and validator still enforce provider-specific rules.</p>
+<h3>Should we parse tool call JSON arguments while streaming?</h3>
+<p>Only if you use a streaming partial-JSON parser for UI previews. Never execute a tool until the stream completes with the tool_calls finish reason and the full concatenated argument string passes strict schema validation.</p>
+<h3>Can we fail over mid-conversation between two different model families when using tools?</h3>
+<p>It is risky unless your gateway or harness normalises tool call IDs and strips provider-specific reasoning metadata. For stateful tool loops, prefer failing over between endpoints serving the same model or pin the model per session.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/router">Runix Router</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/what-openai-compatible-actually-means">"OpenAI-compatible" is a surface, not a contract</a></li>
+    <li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></li>
+    <li><a href="/blog/auto-routing-versus-a-pinned-model-id">Auto routing versus a pinned model id: choosing an LLM routing policy</a></li>
+    <li><a href="/router">Runix Router: one OpenAI-compatible endpoint across providers</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

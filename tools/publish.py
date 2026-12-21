@@ -30,8 +30,8 @@ def main(slug):
     human = f"{now:%B} {now.day}, {now.year}"
 
     s = src.read_text()
-    s = re.sub(r'(<div class="post-meta"><span class="cat">[^<]*</span><span>)[^<]*(</span>)',
-               rf"\g<1>{human}\g<2>", s, count=1)
+    s = re.sub(r'(<div class="post-meta"><span class="cat">[^<]*</span><span>)(?:<time[^>]*>)?[^<]*(?:</time>)?(</span>)',
+               rf'\g<1><time datetime="{iso}">{human}</time>\g<2>', s, count=1)
     s = re.sub(r'"datePublished": "[^"]*"', f'"datePublished": "{iso}"', s)
     s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{iso}"', s)
     # The Open Graph article dates carry the same two values; a draft rendered
@@ -52,7 +52,7 @@ def main(slug):
     # These two also list every post. Keeping them hand-maintained is how
     # llms.txt ended up advertising four posts out of nineteen.
     import subprocess
-    for tool in ("build_feed.py", "refresh_llms_txt.py"):
+    for tool in ("build_feed.py", "refresh_llms_txt.py", "build_llms_full.py"):
         subprocess.run(["python3", str(ROOT / "tools" / tool)], check=True)
     print("next: ./deploy.sh")
 

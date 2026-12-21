@@ -26,12 +26,31 @@ GRAPH = {
     "@graph": [
         {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Runix AI Inc",
          "alternateName": "Runix Lab", "url": f"{SITE}/", "logo": f"{SITE}/assets/logo.svg"},
+        {"@type": "Organization", "@id": f"{SITE}/#org-hk", "name": "Runix Cloud Limited",
+         "alternateName": "Runix Lab", "url": f"{SITE}/about", "logo": f"{SITE}/assets/logo.svg"},
         {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Runix Lab", "url": f"{SITE}/",
          "publisher": {"@id": f"{SITE}/#org"}},
     ],
 }
 PRECONNECT = '<link rel="preconnect" href="https://www.googletagmanager.com">'
 MARK = '"@id": "https://runixcloud.io/#org"'
+
+
+def strip_old_graph(s):
+    """Remove any existing @graph block carrying #org so updates are idempotent."""
+    head_end = s.index("</head>")
+    head = s[:head_end]
+    for m in list(re.finditer(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>\n?', head, re.S)):
+        try:
+            d = json.loads(m.group(1))
+        except Exception:
+            continue
+        if isinstance(d, dict) and "@graph" in d:
+            ids = {n.get("@id") for n in d["@graph"] if isinstance(n, dict)}
+            if f"{SITE}/#org" in ids:
+                s = s[: m.start()] + s[m.end() :]
+                break
+    return s
 
 
 def defines_org(head):
@@ -54,18 +73,13 @@ for page in pages:
     s = open(page, encoding="utf-8").read()
     if "</head>" not in s:
         continue
-    head = s[: s.index("</head>")]
     orig = s
     block = '<script type="application/ld+json">\n' + json.dumps(GRAPH, ensure_ascii=False, indent=2) + "\n</script>\n"
-    # The graph goes directly after the page's own blocks, so every builder
-    # that replaces "the JSON-LD blocks" as one span (first to last) sees a
-    # contiguous run and never swallows the meta tags between. A graph that
-    # sits anywhere else (the first version appended it before </head>, and
-    # three builders then cut everything from their first block to it) is
-    # moved. The builders themselves skip the graph block when they render.
-    if '"@graph"' in head:
-        s = s.replace(block, "", 1)
-        head = s[: s.index("</head>")]
+    # Replace any older @graph carrying #org, leaving index.html's standalone
+    # Organization/WebSite blocks intact.
+    if '"@graph"' in s[: s.index("</head>")]:
+        s = strip_old_graph(s)
+    head = s[: s.index("</head>")]
     # Every page gets the graph, referenced or not: the catalogue page copies
     # the Router page's head and would otherwise carry it on one run and not
     # the next (found by check_idempotent.sh).

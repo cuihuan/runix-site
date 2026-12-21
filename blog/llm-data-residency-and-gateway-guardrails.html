@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Data Residency and Gateway Guardrails | Runix</title>
+<meta name="description" content="How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.">
+<link rel="canonical" href="https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails">
+<meta property="og:title" content="LLM Data Residency and Gateway Guardrails | Runix">
+<meta property="og:description" content="How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-llm-data-residency-and-gateway-guardrails.png?v=c04dca11">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LLM Data Residency and Gateway Guardrails | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-llm-data-residency-and-gateway-guardrails.png?v=c04dca11">
+<meta name="twitter:image:alt" content="LLM Data Residency and Gateway Guardrails | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM data residency and gateway guardrails: what belongs at the control plane",
+  "description": "How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-llm-data-residency-and-gateway-guardrails.png?v=c04dca11",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails",
+  "inLanguage": "en",
+  "articleSection": "Gateway",
+  "wordCount": 820
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM data residency and gateway guardrails: what belongs at the control plane",
+      "item": "https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does hosting our application in the EU guarantee LLM data residency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unless the gateway and upstream model provider are both pinned to EU-resident endpoints under contract, global API endpoints can route inference requests across regions based on capacity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a gateway log full prompt and response text for auditing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually no. Operational metadata such as request ID, API key, model, token counts, cost, status code and latency covers billing and incident audit without creating a new sensitive data store containing raw customer prompts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gateway guardrails and application guardrails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gateway guardrails enforce deterministic cross-cutting controls like model allowlists, regional routing, spend caps and secret blocking. Application guardrails handle domain-specific logic that requires user context and business rules."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="LLM Data Residency and Gateway Guardrails | Runix">
+<meta name="twitter:description" content="How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="Gateway">
+<meta property="article:section" content="Security">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Security</span>
+    <span class="pbar-status">December 21, 2026</span>
+    <ul class="pbar-links"><li><a href="#what-data-residency-actually-requires-in-practice">What data residency actually requires in practice</a></li><li><a href="#gateway-guardrails-that-earn-their-keep">Gateway guardrails that earn their keep</a></li><li><a href="#fail-closed-versus-fail-open-on-sensitive-data">Fail-closed versus fail-open on sensitive data</a></li><li><a href="#auditability-without-hoarding-prompt-bodies">Auditability without hoarding prompt bodies</a></li><li><a href="#documenting-the-boundary-for-procurement">Documenting the boundary for procurement</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Security</span><span><time datetime="2026-12-21">December 21, 2026</time></span><span>·</span><span>3 min read</span></div>
+    <h1 style="margin-top: 14px;">LLM data residency and gateway guardrails: what belongs at the control plane</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Security and legal teams rarely block an AI feature because of the model's benchmark score. They block it because nobody can state, in writing, how data residency is enforced, which gateway guardrails scrub sensitive fields before egress, and what stays in logs after a request finishes. Putting those controls into every product repository guarantees drift. Putting them at the LLM gateway creates one enforceable boundary.</p>
+
+<h2 id="what-data-residency-actually-requires-in-practice">What data residency actually requires in practice</h2>
+
+<p>Data residency for LLM traffic is not solved by hosting your application server in Europe or the United States. Every outbound inference call passes through at least three hops: your application, any gateway or proxy in the middle, and the upstream model provider's inference region. As traced in <a href="/blog/where-your-prompts-actually-go">where your prompts actually go</a>, a default global API endpoint may route requests to whichever regional GPU cluster has spare capacity.</p>
+
+<p>Enforcing residency at the gateway means binding each API key or workspace to an explicit allowlist of upstream regions and providers. If an EU-scoped workspace can only route to endpoints contracted for EU processing, a developer cannot accidentally point a feature at a global preview model and violate customer terms. The control lives in key policy rather than in code review comments.</p>
+
+<h2 id="gateway-guardrails-that-earn-their-keep">Gateway guardrails that earn their keep</h2>
+
+<p>"Guardrails" is an overloaded term that mixes high-value deterministic controls with slow, flaky secondary classifiers. In production, separate fast structural controls at the gateway from domain-specific business checks inside the application:</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Gateway guardrails that earn their keep">
+<thead>
+<tr><th scope="col">Control</th><th scope="col">Where it belongs</th><th scope="col">Why</th></tr>
+</thead>
+<tbody>
+<tr><td>Model &amp; region allowlists</td><td>Gateway (per API key)</td><td>Deterministic, negligible latency (no extra model call), prevents unapproved model or cross-region egress.</td></tr>
+<tr><td>Spend &amp; token ceilings</td><td>Gateway (per API key)</td><td>Stops runaway loops and compromised keys before a billing incident escalates.</td></tr>
+<tr><td>Secret &amp; PII detection</td><td>Gateway or pre-egress filter</td><td>Blocks credentials, payment numbers, and regulated identifiers before they leave your boundary.</td></tr>
+<tr><td>Domain policy &amp; factuality checks</td><td>Application layer</td><td>Requires product context, user permissions, and retrieval sources the gateway does not hold.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="fail-closed-versus-fail-open-on-sensitive-data">Fail-closed versus fail-open on sensitive data</h2>
+
+<p>When a gateway inspects outbound prompts for secrets or personal data, decide upfront what happens when the detector times out or sees an ambiguous match. Logging a warning and forwarding the prompt anyway (fail-open) gives the appearance of compliance while leaking the exact records you meant to stop.</p>
+
+<p>For regulated workloads, fail-closed policies reject or hold back requests that trigger high-confidence secret or PII rules, returning a clear client error with a request ID so the calling service can redact and retry. The same fail-closed principle applies offline to training pipelines, as explained in <a href="/blog/pii-masking-that-fails-closed">PII masking for training data that fails closed</a>. Keep deterministic pattern checks (API keys, private keys, card numbers, government IDs) ahead of slower neural classifiers so latency stays predictable.</p>
+
+<h2 id="auditability-without-hoarding-prompt-bodies">Auditability without hoarding prompt bodies</h2>
+
+<p>A common mistake in enterprise gateway deployments is turning on full prompt-and-response body logging by default in the name of observability. Storing raw customer prompts inside an analytics database creates a second regulated data store that now needs its own access controls, deletion workflows, and breach-notification scope.</p>
+
+<p>Instead, separate operational metadata from payload content. Retain request ID, key ID, model ID, upstream provider, status code, input and output token counts, cached token counts, latency, and cost for billing and incident triage, while keeping prompt content ephemeral or strictly opt-in under a defined retention window. See <a href="/blog/llm-observability">what to log for LLM traffic, and what not to</a> and <a href="/blog/llm-gateway-security-review">the security review an LLM gateway should survive</a>.</p>
+
+<h2 id="documenting-the-boundary-for-procurement">Documenting the boundary for procurement</h2>
+
+<p>Technical guardrails only accelerate enterprise deals when they match written contract terms. Procurement reviewers check three things together: key-level technical enforcement, written no-training commitments on customer content, and clear contracting entities with a Data Processing Addendum on request. Runix documents per-key quotas and model allowlists in the <a href="/docs/router">Router docs</a>, data handling and compliance posture on the <a href="/security">Security page</a>, and regulated-industry contracting on our <a href="/for-regulated-industries">regulated industries overview</a>, with contracting available through Runix AI Inc (United States) or Runix Cloud Limited (Hong Kong) and no unverified certification badges.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Does hosting our application in the EU guarantee LLM data residency?</h3>
+<p>No. Unless the gateway and upstream model provider are both pinned to EU-resident endpoints under contract, global API endpoints can route inference requests across regions based on capacity.</p>
+<h3>Should a gateway log full prompt and response text for auditing?</h3>
+<p>Usually no. Operational metadata such as request ID, API key, model, token counts, cost, status code and latency covers billing and incident audit without creating a new sensitive data store containing raw customer prompts.</p>
+<h3>What is the difference between gateway guardrails and application guardrails?</h3>
+<p>Gateway guardrails enforce deterministic cross-cutting controls like model allowlists, regional routing, spend caps and secret blocking. Application guardrails handle domain-specific logic that requires user context and business rules.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/security">How Runix handles data, in plain language</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/llm-gateway-security-review">The security review an LLM gateway should survive</a></li>
+    <li><a href="/blog/where-your-prompts-actually-go">Where your prompts actually go</a></li>
+    <li><a href="/blog/pii-masking-that-fails-closed">PII masking for training data that fails closed: detect, mask, measure, hold back</a></li>
+    <li><a href="/security">How Runix handles data, in plain language</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

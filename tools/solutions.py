@@ -55,7 +55,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                'Content sent through Runix Router is processed to serve the request and never used for '
                'training. Operational metadata is kept for billing and support.'],
               ['Contracting and billing',
-               'You contract with Runix AI Inc; an MSA and a DPA are available on request. Billing is '
+               'You contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); an MSA and a DPA are available on request. Billing is '
                'usage-based in USD, itemised, on a prepaid balance or by invoice.'],
               ['Statuses, literally',
                'Runix Router is available, with service levels agreed in the order form and no public uptime '
@@ -201,7 +201,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                'training; operational metadata is kept for billing and support. Put Router in front of the '
                'agent and its model calls are covered by the same terms.'],
               ['Contracting and billing',
-               'You contract with Runix AI Inc; an MSA and a DPA are available on request. Router billing is '
+               'You contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); an MSA and a DPA are available on request. Router billing is '
                'usage-based in USD, itemised, on a prepaid balance or by invoice; Code has team plans, set '
                'out on the Code plans page.'],
               ['Statuses, literally',
@@ -265,7 +265,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                'the request and never used for training, and operational metadata is kept for billing and '
                'support.'],
               ['Contracting',
-               'You contract with Runix AI Inc; an MSA and a DPA are available on request. There is no '
+               'You contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); an MSA and a DPA are available on request. There is no '
                'self-serve signup; accounts are set up after a short intake, and we reply within one '
                'business day.'],
               ['Statuses, literally',
@@ -340,7 +340,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                'training, and operational metadata is kept for billing and support. The data you give Runix '
                'Models trains and evaluates the model you commission, and nothing else.'],
               ['Contracting and billing',
-               'The contracting entity is Runix AI Inc; an MSA and a DPA are available on request. Billing '
+               'The contracting entity is Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), as specified on your order form; an MSA and a DPA are available on request. Billing '
                'is usage-based in USD, itemised, on a prepaid balance or by invoice.'],
               ['What is not claimed',
                'No uptime figure is published; service levels are agreed per account in the order form, and '
@@ -348,7 +348,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                 'requires a guarantee, say so in the first message and we will say plainly what we can commit to.']],
   'reading': ['where-your-prompts-actually-go', 'ai-vendor-data-questions', 'llm-gateway-security-review'],
   'faq': [['Can we sign an MSA and a DPA?',
-           'Yes, on request. The contracting entity is Runix AI Inc, and the documents are reviewed per '
+           'Yes, on request. Contracting is available with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), and the documents are reviewed per '
            'engagement.'],
           ['Is there a service level agreement?',
            'Per account, in the order form. No uptime figure is published, because a number on a page has '
@@ -412,7 +412,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                'sources whose licences permit your use.'],
               ['Where it runs',
                'Runix FS runs in your AWS, Google Cloud or Azure account, supported under contract with '
-               'Runix AI Inc. Model serving is single-tenant, in your cloud account or on capacity arranged '
+               'Runix AI Inc (US) or Runix Cloud Limited (Hong Kong). Model serving is single-tenant, in your cloud account or on capacity arranged '
                'per engagement; an MSA and a DPA are available on request.'],
               ['Statuses, literally',
                'Runix FS is in early access, per deployment; Runix Data and Runix Models are in early '
@@ -499,8 +499,8 @@ AGENTS_HUB = {'title': 'Domain Agents: Software Engineering and Media | Runix',
                  'set up with you, not left to the honour system.'],
                 ['Data terms in writing',
                  "Where Runix Router sits in front of an agent's model calls, its written data terms apply: "
-                 'content processed to serve the request, never used for training. The contracting entity is '
-                 'Runix AI Inc, with an MSA and a DPA on request.']],
+                 'content processed to serve the request, never used for training. Contracting is available through '
+                 'Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), with an MSA and a DPA on request.']],
  'faq': [['How many agents exist today?',
           'Two: Runix Code for software engineering and Runix Comic for comic dramas. Both are in '
           'development and not generally available; their waitlists are open.'],

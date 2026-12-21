@@ -1,6 +1,6 @@
 {
  "slug": "juicefs-alluxio-mountpoint-and-runix-fs",
- "title": "JuiceFS vs Alluxio vs Mountpoint vs Runix FS for AI data | Runix",
+ "title": "JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix",
  "h1": "JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data",
  "description": "Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.",
  "category": "Engineering",

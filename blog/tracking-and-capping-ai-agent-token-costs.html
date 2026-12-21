@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking &amp; Capping AI Agent Token Costs | Runix</title>
+<meta name="description" content="Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.">
+<link rel="canonical" href="https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs">
+<meta property="og:title" content="Tracking &amp; Capping AI Agent Token Costs | Runix">
+<meta property="og:description" content="Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-tracking-and-capping-ai-agent-token-costs.png?v=c3cb002c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tracking &amp; Capping AI Agent Token Costs | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-tracking-and-capping-ai-agent-token-costs.png?v=c3cb002c">
+<meta name="twitter:image:alt" content="Tracking &amp; Capping AI Agent Token Costs | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tracking and capping AI agent token costs in production",
+  "description": "Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-tracking-and-capping-ai-agent-token-costs.png?v=c3cb002c",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs",
+  "inLanguage": "en",
+  "articleSection": "Agents",
+  "wordCount": 840
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tracking and capping AI agent token costs in production",
+      "item": "https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do AI agents cost so much more in tokens than single-turn chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agents run multi-step loops that append tool outputs to the conversation and resend the growing history on every turn. Without prompt caching and tool output truncation, token volume grows quadratically with step count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What breaks prompt caching inside an AI agent loop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Changing anything near the start of the prompt, such as inserting live timestamps, rotating tool schemas mid-session, or mutating earlier messages, invalidates the cached prefix and forces full-price input billing on every turn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the right cost metric for evaluating a production coding agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track median and p95 USD per verified passing task (alongside pass rate), rather than raw price per million tokens, because a cheaper model that loops longer often costs more per solved issue."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Tracking &amp; Capping AI Agent Token Costs | Runix">
+<meta name="twitter:description" content="Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="Agents">
+<meta property="article:section" content="Engineering">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Engineering</span>
+    <span class="pbar-status">December 21, 2026</span>
+    <ul class="pbar-links"><li><a href="#why-agent-token-bills-grow-faster-than-teams-expect">Why agent token bills grow faster than teams expect</a></li><li><a href="#designing-the-harness-to-bound-every-run">Designing the harness to bound every run</a></li><li><a href="#enforcing-hard-ceilings-at-the-llm-gateway">Enforcing hard ceilings at the LLM gateway</a></li><li><a href="#measure-cost-per-verified-outcome-not-cost-per-token">Measure cost per verified outcome, not cost per token</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Engineering</span><span><time datetime="2026-12-21">December 21, 2026</time></span><span>·</span><span>3 min read</span></div>
+    <h1 style="margin-top: 14px;">Tracking and capping AI agent token costs in production</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>A single-turn chat feature has predictable unit economics: one user message in, one reply out. An AI agent operating in a loop has quadratic token economics. Every tool call appends files, test logs, or search results to the conversation history, and every subsequent turn resends the entire growing transcript. Without deliberate harness limits and gateway-level spend caps, one stuck retry loop can consume a week's budget before anyone notices.</p>
+
+<h2 id="why-agent-token-bills-grow-faster-than-teams-expect">Why agent token bills grow faster than teams expect</h2>
+
+<p>Three compounding mechanics drive agent spend far above chat baselines:</p>
+
+<ul>
+<li><strong>Context replay on every step:</strong> A twenty-step coding or research run does not bill twenty small calls; it bills the cumulative transcript twenty times. If turn three reads a 40,000-token log file, turns four through twenty each pay to re-read those 40,000 tokens unless prompt caching hits reliably.</li>
+<li><strong>Unbounded tool output:</strong> One careless shell command or database query returning megabytes of stdout can fill the context window in a single turn and poison both cost and reasoning quality for the rest of the session.</li>
+<li><strong>Silent failure loops:</strong> An agent hitting a flaky test, a permission error, or a malformed tool schema will happily retry twenty times unless the harness enforces a step ceiling and loop detector.</li>
+</ul>
+
+<h2 id="designing-the-harness-to-bound-every-run">Designing the harness to bound every run</h2>
+
+<p>Cost control for agents starts inside <a href="/blog/the-harness-what-runs-an-ai-agent">the agent harness</a>, before requests even reach the model provider. Four deterministic controls eliminate the worst tail spend:</p>
+
+<ol>
+<li><strong>Hard per-task ceilings:</strong> Cap maximum turns, maximum wall-clock duration, and maximum cumulative tokens or USD per task run. When an agent spawns sub-agents, enforce a shared parent budget so parallel fan-out cannot multiply spend beyond the task cap. Fail cleanly with a partial diff or diagnostic summary rather than looping indefinitely.</li>
+<li><strong>Truncate and summarise tool outputs:</strong> Bound every tool response (for example, keeping the head and tail of test output and writing full logs to a file the agent can inspect selectively).</li>
+<li><strong>Keep the prompt prefix immutable for caching:</strong> Prompt caching slashes repeated input token cost only when the leading prefix (system prompt, tool definitions, stable repo context) stays byte-identical across turns. Never inject changing timestamps or volatile counters at the top of the system prompt; see <a href="/blog/prompt-caching-explained">prompt caching: when it pays and when it bites</a>.</li>
+<li><strong>Route sub-tasks by difficulty:</strong> Use frontier reasoning models for planning and complex edits, and route narrow classification, log summarisation, or formatting steps to smaller, faster models.</li>
+</ol>
+
+<h2 id="enforcing-hard-ceilings-at-the-llm-gateway">Enforcing hard ceilings at the LLM gateway</h2>
+
+<p>Harness limits protect against normal bugs, but an application bug or leaked credential can still spawn thousands of parallel agent runs. That is why spend ceilings must also be enforced outside the agent process at the gateway layer. As detailed in <a href="/blog/llm-budgets-per-team-and-per-feature">turning an LLM bill into a policy</a>, issue scoped API keys per environment, team, or workflow with hard quota caps and model allowlists so one runaway job cannot drain a shared pool.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Enforcing hard ceilings at the LLM gateway">
+<thead>
+<tr><th scope="col">Control layer</th><th scope="col">What it stops</th><th scope="col">Metric to attach</th></tr>
+</thead>
+<tbody>
+<tr><td>Agent harness</td><td>Single-session retry loops, oversized tool stdout, broken cache prefixes.</td><td>Task ID, repository, step count, cache-read ratio.</td></tr>
+<tr><td>LLM gateway (<a href="/router">Runix Router</a>)</td><td>Runaway fan-out across sessions, unauthorised expensive models, leaked keys.</td><td>Per-key spend, model ID, input/cached/output tokens, request ID.</td></tr>
+<tr><td>Evaluation loop</td><td>Prompt or model changes that double cost per solved task.</td><td>Cost per verified solved task (not just cost per token).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="measure-cost-per-verified-outcome-not-cost-per-token">Measure cost per verified outcome, not cost per token</h2>
+
+<p>A cheaper model that takes eighteen turns and still fails the test suite costs more than a stronger model that solves the issue in four turns. When evaluating coding agents (<a href="/blog/evaluate-a-coding-agent-on-your-own-repository">evaluate coding agents on your own repository</a>) or comparing domain agents (<a href="/blog/ai-agents-by-domain">domain-specific AI agents</a>), always report median and p95 USD per verified passing task alongside pass rate. Reconcile those figures directly against actual billed tokens using <a href="/blog/how-to-read-an-llm-price-list">how to read an LLM price list</a> so cache write surcharges and reasoning tokens never hide in averages.</p>
+
+<p>On <a href="/code">Runix Code</a> (currently in development with a waitlist), team controls pair reviewable diffs with per-developer usage attribution and model policies, and any agent fleet can enforce key-level quotas and request logs today through <a href="/router">Runix Router</a>.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Why do AI agents cost so much more in tokens than single-turn chat?</h3>
+<p>Agents run multi-step loops that append tool outputs to the conversation and resend the growing history on every turn. Without prompt caching and tool output truncation, token volume grows quadratically with step count.</p>
+<h3>What breaks prompt caching inside an AI agent loop?</h3>
+<p>Changing anything near the start of the prompt, such as inserting live timestamps, rotating tool schemas mid-session, or mutating earlier messages, invalidates the cached prefix and forces full-price input billing on every turn.</p>
+<h3>What is the right cost metric for evaluating a production coding agent?</h3>
+<p>Track median and p95 USD per verified passing task (alongside pass rate), rather than raw price per million tokens, because a cheaper model that loops longer often costs more per solved issue.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/code">Runix Code</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/llm-budgets-per-team-and-per-feature">Turning an LLM bill into a policy: budgets per team and per feature</a></li>
+    <li><a href="/blog/the-harness-what-runs-an-ai-agent">The harness: what actually runs an AI agent</a></li>
+    <li><a href="/blog/evaluate-a-coding-agent-on-your-own-repository">Evaluate coding agents on your own repository, not on a leaderboard</a></li>
+    <li><a href="/code">Runix Code: an independent coding agent, reviewable in your repository</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

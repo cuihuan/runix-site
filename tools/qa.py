@@ -622,7 +622,7 @@ for page in PAGES:
     _dp, _dm = (_art.get("datePublished") or "")[:10], (_art.get("dateModified") or "")[:10]
     if not _dm:
         fail(page, "Article has no dateModified")
-    _vis = re.search(r"<span>((?:" + "|".join(_MONTHS) + r") \d+, \d{4})</span>", doc)
+    _vis = re.search(r"<span>(?:<time[^>]*>)?((?:" + "|".join(_MONTHS) + r") \d+, \d{4})(?:</time>)?</span>", doc)
     if _vis:
         _visd = _dt.datetime.strptime(_vis.group(1), "%B %d, %Y").strftime("%Y-%m-%d")
         if _dp and _dp != _visd:

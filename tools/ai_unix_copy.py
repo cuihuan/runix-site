@@ -202,7 +202,7 @@ def main():
         <p><strong>Self-test guide</strong>: run the open benchmark against any OpenAI-compatible gateway with your own key, read the report, and see how each figure on the live table is measured.</p>
         <p class="card-meta"><span>Status: available</span> · <span>Self-test guide</span></p>
         <a class="read-more" href="/bench#early-access" aria-hidden="true" tabindex="-1">Read the Bench guide&nbsp;→</a>
-      </div>""", '<h3><a href="/bench#early-access">Runix Bench</a></h3>'),
+      </div>""", 'Runix Bench</a></h3>'),
         ("Honest about status: Router is available and FS is in early access, and both have quick starts;",
          "Honest about status: Router and Bench are available and FS is in early access, and all three have quick starts;"),
     ])

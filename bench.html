@@ -15,8 +15,8 @@
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82">
-<script src="assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=83">
+<script src="assets/site-config.js?v=18" defer></script>
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 <title>Runix Bench — Open Benchmark for LLM Gateways and APIs</title>
 <meta name="description" content="Runix Bench measures any OpenAI-compatible LLM gateway from the outside: price against list, latency, 30-day uptime and whether the model is real.">
@@ -29,8 +29,10 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/bench.png?v=345562ba">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Bench — Open Benchmark for LLM Gateways and APIs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/bench.png?v=345562ba">
+<meta name="twitter:image:alt" content="Runix Bench — Open Benchmark for LLM Gateways and APIs">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Runix Bench — Open Benchmark for LLM Gateways and APIs">
 <meta name="twitter:description" content="Runix Bench measures any OpenAI-compatible LLM gateway from the outside: price against list, latency, 30-day uptime and whether the model is real.">
@@ -132,6 +134,38 @@
       "position": 2,
       "name": "Runix Bench",
       "item": "https://runixcloud.io/bench"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
     }
   ]
 }
@@ -381,7 +415,7 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
           <tr><th scope="row">Ratings</th><td>Channel origin: verified, claimed but unverified, or unverified; nothing without an evidence link is verified</td><td><a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">Methodology</a></td></tr>
           <tr><th scope="row">Probe</th><td>Public script and prompts; a random request id defeats caching; concurrency at most four</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
           <tr><th scope="row">Cadence</th><td>Scheduled every six hours, about two runs a day delivered; raw results committed</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
-          <tr><th scope="row">Speed</th><td>Time to first token p50, p95 only with five or more samples; throughput as decode speed after the first token</td><td>This page</td></tr>
+          <tr><th scope="row">Speed</th><td>Time to first token p50, p95 only with five or more samples; throughput as decode speed after the first token</td><td><a href="/docs/bench">Self-test guide</a></td></tr>
           <tr><th scope="row">Stability</th><td>Success rate over 30 days; probe-caused 401, 403 and other 4xx excluded, 429 counted</td><td>This page</td></tr>
           <tr><th scope="row">Agent runs</th><td>Terminal-Bench tasks through Harbor on a fixed pair of test routers; Claude Code for Claude models, Codex for others; A/A and A/B statistics</td><td>This page</td></tr>
           <tr><th scope="row">Related parties</th><td>Marked on their row and rated by the same rules</td><td>This page</td></tr>
@@ -547,7 +581,10 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

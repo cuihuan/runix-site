@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runix Data Docs — Specifications, Provenance and Delivery</title>
+<meta name="description" content="How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.">
+<link rel="canonical" href="https://runixcloud.io/docs/data">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<meta property="og:title" content="Runix Data Docs — Specifications, Provenance and Delivery">
+<meta property="og:description" content="How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/docs/data">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/docs-data.png?v=63411e8f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Data Docs — Specifications, Provenance and Delivery">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-data.png?v=63411e8f">
+<meta name="twitter:image:alt" content="Runix Data Docs — Specifications, Provenance and Delivery">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Runix Data: engagement guide",
+  "description": "How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.",
+  "url": "https://runixcloud.io/docs/data",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/docs/data"
+  },
+  "image": "https://runixcloud.io/assets/og/docs-data.png?v=63411e8f",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "wordCount": 675
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Docs",
+      "item": "https://runixcloud.io/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Runix Data",
+      "item": "https://runixcloud.io/docs/data"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Runix Data Docs — Specifications, Provenance and Delivery">
+<meta name="twitter:description" content="How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="page-hero">
+  <div class="container">
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 02 Data <span aria-hidden="true">/</span> Runix Data <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <h1 style="margin-top: 14px;">Runix Data: engagement guide</h1>
+  </div>
+</div>
+
+<div class="doc-wrap has-side">
+<!--ds:side-->
+<nav class="doc-side" aria-label="All guides">
+  <p class="doc-side-h">05 &middot; Agents</p>
+  <ul>
+    <li><a href="/docs/code"><b>Runix Code</b><span>Rollout guide</span></a></li>
+    <li><a href="/docs/comic"><b>Runix Comic</b><span>Workflow guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">04 &middot; Gateway</p>
+  <ul>
+    <li><a href="/docs/router"><b>Runix Router</b><span>Integration guide</span></a></li>
+    <li><a href="/docs/bench"><b>Runix Bench</b><span>Self-test guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">03 &middot; Models</p>
+  <ul>
+    <li><a href="/docs/models"><b>Runix Models</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">02 &middot; Data</p>
+  <ul>
+    <li><a href="/docs/data" aria-current="page"><b>Runix Data</b><span>Engagement guide</span></a></li>
+    <li><a href="/docs/pipeline"><b>Runix Pipeline</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">01 &middot; Infrastructure</p>
+  <ul>
+    <li><a href="/docs/fs"><b>Runix FS</b><span>Quick start</span></a></li>
+  </ul>
+  <p class="doc-side-h">Company</p>
+  <ul>
+    <li><a href="/glossary"><b>Glossary</b></a></li>
+    <li><a href="/faq"><b>FAQ</b></a></li>
+    <li><a href="/access"><b>How access works</b></a></li>
+  </ul>
+</nav>
+<!--/ds:side-->
+<nav class="doc-toc" aria-labelledby="toc-heading">
+  <p id="toc-heading" class="toc-title">On this page</p>
+  <ul>
+    <li><a href="#six-domains">1. The six supported domains</a></li>
+    <li><a href="#scoping-and-sample">2. Scoping and sample intake</a></li>
+    <li><a href="#provenance-and-licence">3. Per-record provenance and licence</a></li>
+    <li><a href="#verification-and-splits">4. Verification, PII masking and splits</a></li>
+    <li><a href="#delivery-and-quality-report">5. Delivery formats and quality report</a></li>
+    <li><a href="#starting-an-engagement">6. Starting an engagement</a></li>
+  </ul>
+</nav>
+
+<article class="article">
+
+<p><a href="/data">Runix Data</a> delivers training and evaluation datasets in six domains, built on top of <a href="/pipeline">Runix Pipeline</a>. It is currently in early access by engagement: every dataset is scoped in writing before work begins, and every delivery ships with per-record provenance, licence tags and a quantitative quality report.</p>
+
+<h2 id="six-domains">1. The six supported domains</h2>
+<p>Generic web crawls fail domain evaluations because each field has its own validity rules, citation structures and privacy boundaries. Runix Data maintains domain-specific cleaning and verification rules across six areas, with code as the primary focus:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Runix Data supported domains and primary checks">
+  <thead>
+    <tr><th scope="col">Domain</th><th scope="col">Focus and key verification rules</th><th scope="col">Specification</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Code (focus)</th><td>Repository and task datasets verified by running fail-to-pass and pass-to-pass tests inside clean containers.</td><td><a href="/code-data">Code data rules</a></td></tr>
+    <tr><th scope="row">Finance</th><td>Filings, disclosures and financial tables checked for numeric consistency, period alignment and source provenance.</td><td><a href="/finance-data">Finance data rules</a></td></tr>
+    <tr><th scope="row">Cybersecurity</th><td>Advisories, vulnerability records and telemetry normalised with sensitive indicators and credentials scrubbed.</td><td><a href="/cybersecurity-data">Cybersecurity data rules</a></td></tr>
+    <tr><th scope="row">Legal</th><td>Statutes, case law and contract structures preserving jurisdiction, citation integrity and effective dates.</td><td><a href="/legal-data">Legal data rules</a></td></tr>
+    <tr><th scope="row">Embodied AI</th><td>Multimodal trajectories and sensor records checked for timestamp sync, schema validity and episode boundaries.</td><td><a href="/embodied-ai-data">Embodied AI data rules</a></td></tr>
+    <tr><th scope="row">AI for Science</th><td>Biological datasets focused on antibody and protein records, with sequence validation and database attribution.</td><td><a href="/ai-for-science-data">AI for Science rules</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="scoping-and-sample">2. Scoping and sample intake</h2>
+<p>An engagement starts with a representative slice of your raw sources (or target task specification) and the downstream schema your training or evaluation harness expects. Our engineers return a written scope covering:</p>
+<ul>
+  <li>Target schema, record structure and required metadata fields;</li>
+  <li>Deduplication tiers (exact hashing, MinHash near-duplicate removal, and semantic similarity thresholds; see <a href="/blog/deduplication-exact-near-semantic">Exact, near and semantic deduplication</a>);</li>
+  <li>PII masking policy and categories treated as fail-closed drops;</li>
+  <li>Licence allowlist and excluded repositories or sources;</li>
+  <li>Delivery schedule, storage destination and fixed or volume-based price.</li>
+</ul>
+
+<h2 id="provenance-and-licence">3. Per-record provenance and licence</h2>
+<p>A dataset README cannot survive a legal or procurement audit when records come from hundreds of sources. Every record delivered by Runix Data carries structured provenance metadata so downstream teams can filter, audit or revoke records by source or licence at any time. See <a href="/blog/training-data-provenance-and-licence">Training data provenance: what every record should carry</a>. An illustrative per-record provenance entry:</p>
+<pre><code>{
+  "record_id": "rec_01j8f4a2",
+  "domain": "code",
+  "source_uri": "https://example.org/org/repo",
+  "commit_sha": "a1b2c3d4e5f6",
+  "retrieved_at": "2026-12-21T00:00:00Z",
+  "licence_spdx": "Apache-2.0",
+  "split": "train",
+  "pii_status": "cleared"
+}</code></pre>
+
+<h2 id="verification-and-splits">4. Verification, PII masking and splits</h2>
+<ul>
+  <li><strong>Executable verification for code tasks:</strong> Coding tasks are only admitted when the repository builds in a clean container, the target test fails before the patch, passes after the patch, and existing regression tests stay green. See <a href="/blog/verified-coding-tasks-fail-to-pass">Fail-to-pass and pass-to-pass tests in clean containers</a> and <a href="/blog/synthetic-data-for-llm-training-verification-and-collapse">synthetic data verification and model collapse risks</a>.</li>
+  <li><strong>Fail-closed PII masking:</strong> Pattern matching, NER and context rules detect personal identifiers before training. Any record that cannot be cleanly cleared or masked is held back and logged rather than passed silently. See <a href="/blog/pii-masking-that-fails-closed">PII masking for training data that fails closed</a>.</li>
+  <li><strong>Source-level train/eval splitting:</strong> Evaluation sets are split from training sets by repository, document or entity rather than by random row sampling, preventing near-duplicates from leaking across splits. See <a href="/blog/split-by-source-not-by-row">Split by source, not by row</a>.</li>
+</ul>
+
+<h2 id="delivery-and-quality-report">5. Delivery formats and quality report</h2>
+<p>Datasets are delivered in standard formats such as Parquet or JSONL directly to your S3-compatible object storage (or mounted through <a href="/fs">Runix FS</a> for training clusters). Every delivery includes a quality report covering total input volume, drop counts by reason, deduplication rates, extraction confidence, licence breakdown and split overlap checks. For what to inspect when reviewing a delivery, see <a href="/blog/what-a-data-quality-report-should-contain">What a data quality report should contain</a>.</p>
+<p>Customer-supplied source data is processed solely for your engagement and is never resold or used to train unrelated models, as set out in our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</p>
+
+<h2 id="starting-an-engagement">6. Starting an engagement</h2>
+<p>Contracting is available through Runix AI Inc (United States) or Runix Cloud Limited (Hong Kong), with an MSA and DPA on request. <a href="/about#contact">Send us your domain, target task and expected volume</a>, and we reply within one business day.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Want to run the cleaning stages yourself inside your own workflow? See the <a href="/docs/pipeline">Runix Pipeline engagement guide</a>.</span>
+</div>
+
+<nav class="doc-next" aria-labelledby="more-docs">
+  <p id="more-docs" class="toc-title">More documentation</p>
+  <ul>
+    <li><a href="/docs/pipeline">Pipeline documentation</a></li>
+    <li><a href="/docs/models">Models documentation</a></li>
+    <li><a href="/docs/fs">Runix FS documentation</a></li>
+    <li><a href="/docs/">All documentation</a></li>
+  </ul>
+</nav>
+</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

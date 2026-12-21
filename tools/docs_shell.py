@@ -22,9 +22,9 @@ GUIDES = {
     "code": ("/docs/code", "Rollout guide"),
     "comic": ("/docs/comic", "Workflow guide"),
     "router": ("/docs/router", "Integration guide"),
-    "bench": ("/bench#early-access", "Self-test guide"),
-    "models": ("/models#early-access", "Engagement guide"),
-    "data": ("/data#early-access", "Engagement guide"),
+    "bench": ("/docs/bench", "Self-test guide"),
+    "models": ("/docs/models", "Engagement guide"),
+    "data": ("/docs/data", "Engagement guide"),
     "pipeline": ("/docs/pipeline", "Engagement guide"),
     "fs": ("/docs/fs", "Quick start"),
 }

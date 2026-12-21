@@ -137,7 +137,7 @@ def legal_status(doc):
 
 
 def post_meta(doc):
-    m = re.search(r'<div class="post-meta"><span class="cat">([^<]*)</span><span>([^<]*)</span>', doc)
+    m = re.search(r'<div class="post-meta"><span class="cat">([^<]*)</span><span>(?:<time[^>]*>)?([^<]*)(?:</time>)?</span>', doc)
     return (m.group(1), m.group(2)) if m else None
 
 

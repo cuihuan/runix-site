@@ -13,23 +13,25 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JuiceFS vs Alluxio vs Mountpoint vs Runix FS for AI data | Runix</title>
+<title>JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix</title>
 <meta name="description" content="Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.">
 <link rel="canonical" href="https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs">
-<meta property="og:title" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS for AI data | Runix">
+<meta property="og:title" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix">
 <meta property="og:description" content="Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs">
 <meta property="og:site_name" content="Runix Lab">
-<meta property="og:image" content="https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=bc145611">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=cd378b91">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=bc145611">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=cd378b91">
+<meta name="twitter:image:alt" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82">
-<script src="../assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +42,7 @@
     "@type": "WebPage",
     "@id": "https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs"
   },
-  "image": "https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=bc145611",
+  "image": "https://runixcloud.io/assets/og/blog-juicefs-alluxio-mountpoint-and-runix-fs.png?v=cd378b91",
   "author": {
     "@id": "https://runixcloud.io/#org"
   },
@@ -48,7 +50,11 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27"
+  "dateModified": "2026-11-27",
+  "url": "https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs",
+  "inLanguage": "en",
+  "articleSection": "Infrastructure",
+  "wordCount": 1213
 }
 </script>
 <script type="application/ld+json">
@@ -73,30 +79,6 @@
       "position": 3,
       "name": "JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data",
       "item": "https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://runixcloud.io/#org",
-      "name": "Runix AI Inc",
-      "alternateName": "Runix Lab",
-      "url": "https://runixcloud.io/",
-      "logo": "https://runixcloud.io/assets/logo.svg"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://runixcloud.io/#website",
-      "name": "Runix Lab",
-      "url": "https://runixcloud.io/",
-      "publisher": {
-        "@id": "https://runixcloud.io/#org"
-      }
     }
   ]
 }
@@ -133,8 +115,40 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS for AI data | Runix">
+<meta name="twitter:title" content="JuiceFS vs Alluxio vs Mountpoint vs Runix FS | Runix">
 <meta name="twitter:description" content="Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.">
 <meta property="article:published_time" content="2026-11-27">
 <meta property="article:modified_time" content="2026-11-27">
@@ -205,7 +219,7 @@
 
 <div class="page-hero" id="overview">
   <div class="container">
-    <div class="post-meta"><span class="cat">Engineering</span><span>November 27, 2026</span><span>·</span><span>5 min read</span></div>
+    <div class="post-meta"><span class="cat">Engineering</span><span><time datetime="2026-11-27">November 27, 2026</time></span><span>·</span><span>5 min read</span></div>
     <h1 style="margin-top: 14px;">JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data</h1>
   </div>
 </div>
@@ -330,7 +344,10 @@
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

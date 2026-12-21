@@ -19,17 +19,19 @@
 <meta property="og:description" content="Engineering notes on running LLMs in production: gateways, failover, retry budgets, token cost attribution, and AI data pipelines.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Runix Lab">
-<meta property="og:image" content="https://runixcloud.io/assets/og/blog-index.png?v=312cb3d7">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-index.png?v=54982043">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Blog — LLM Gateway and AI Infrastructure Engineering">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-index.png?v=312cb3d7">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-index.png?v=54982043">
+<meta name="twitter:image:alt" content="Runix Blog — LLM Gateway and AI Infrastructure Engineering">
 <meta property="og:url" content="https://runixcloud.io/blog/">
 <link rel="canonical" href="https://runixcloud.io/blog/">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82">
-<script src="../assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +43,54 @@
     "@id": "https://runixcloud.io/#org"
   },
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Tracking and capping AI agent token costs in production",
+      "url": "https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Tool calling and structured outputs across LLM providers: where compatibility breaks",
+      "url": "https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Synthetic data for LLM training: where verification works and where collapse starts",
+      "url": "https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Self-hosted versus managed LLM gateways: the operating trade-offs",
+      "url": "https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Model weight loading: why LLM inference cold starts stall and how to cut them",
+      "url": "https://runixcloud.io/blog/fast-model-weight-loading-for-llm-inference-cold-starts",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "LLM data residency and gateway guardrails: what belongs at the control plane",
+      "url": "https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic",
+      "url": "https://runixcloud.io/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving",
+      "datePublished": "2026-12-21"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Checkpointing and KV cache offloading on object storage: avoiding GPU stalls",
+      "url": "https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage",
+      "datePublished": "2026-12-21"
+    },
     {
       "@type": "BlogPosting",
       "headline": "JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data",
@@ -437,6 +487,14 @@
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
@@ -517,8 +575,8 @@
   <div class="container">
     <!--ps:eyebrow--><p class="page-eyebrow">Blog</p><!--/ps:eyebrow-->
     <h1>Engineering notes, by layer of the stack</h1>
-    <p>What we learn running AI infrastructure, written for the engineers who run it too. <!--count-->60 posts<!--/count-->, grouped by the layer of the stack each one is about, newest first within each.</p>
-    <!--chips--><ul class="topic-chips" aria-label="Posts by layer"><li><a class="pd-chip" href="#agents">Agents <i>7</i></a></li><li><a class="pd-chip" href="#gateway">Gateway <i>28</i></a></li><li><a class="pd-chip" href="#models">Models <i>6</i></a></li><li><a class="pd-chip" href="#data">Data <i>8</i></a></li><li><a class="pd-chip" href="#infrastructure">Infrastructure <i>8</i></a></li><li><a class="pd-chip" href="#company">Company <i>3</i></a></li></ul><!--/chips-->
+    <p>What we learn running AI infrastructure, written for the engineers who run it too. <!--count-->68 posts<!--/count-->, grouped by the layer of the stack each one is about, newest first within each.</p>
+    <!--chips--><ul class="topic-chips" aria-label="Posts by layer"><li><a class="pd-chip" href="#agents">Agents <i>8</i></a></li><li><a class="pd-chip" href="#gateway">Gateway <i>31</i></a></li><li><a class="pd-chip" href="#models">Models <i>7</i></a></li><li><a class="pd-chip" href="#data">Data <i>9</i></a></li><li><a class="pd-chip" href="#infrastructure">Infrastructure <i>10</i></a></li><li><a class="pd-chip" href="#company">Company <i>3</i></a></li></ul><!--/chips-->
   </div>
 </div>
 
@@ -528,9 +586,15 @@
     <div class="section-head center">
       <p class="sec-no">02 &middot; Agents</p>
       <h2 id="agents">Agents</h2>
-      <p>Layer 05 &middot; domain agents and the harnesses that run them. 7 posts, newest first. <a href="/agents">Agents on the stack</a>.</p>
+      <p>Layer 05 &middot; domain agents and the harnesses that run them. 8 posts, newest first. <a href="/agents">Agents on the stack</a>.</p>
     </div>
     <div class="blog-list">
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>3 min read</span></div>
+        <h3><a href="/blog/tracking-and-capping-ai-agent-token-costs">Tracking and capping AI agent token costs in production</a></h3>
+        <p class="excerpt">Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.</p>
+        <a class="read-more" href="/blog/tracking-and-capping-ai-agent-token-costs" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
       <div class="card">
         <div class="post-meta"><span class="cat">Concepts</span><span>October 7, 2026</span><span>·</span><span>6 min read</span></div>
         <h3><a href="/blog/what-is-a-coding-agent">What is a coding agent? From autocomplete to pull requests</a></h3>
@@ -582,9 +646,27 @@
     <div class="section-head center">
       <p class="sec-no">03 &middot; Gateway</p>
       <h2 id="gateway">Gateway</h2>
-      <p>Layer 04 &middot; one way in to every model. 28 posts, newest first. <a href="/router">Gateway on the stack</a>.</p>
+      <p>Layer 04 &middot; one way in to every model. 31 posts, newest first. <a href="/router">Gateway on the stack</a>.</p>
     </div>
     <div class="blog-list">
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>4 min read</span></div>
+        <h3><a href="/blog/tool-calling-and-structured-outputs-across-providers">Tool calling and structured outputs across LLM providers: where compatibility breaks</a></h3>
+        <p class="excerpt">Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.</p>
+        <a class="read-more" href="/blog/tool-calling-and-structured-outputs-across-providers" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
+      <div class="card">
+        <div class="post-meta"><span class="cat">Buyer's guide</span><span>December 21, 2026</span><span>·</span><span>4 min read</span></div>
+        <h3><a href="/blog/self-hosted-vs-managed-llm-gateway">Self-hosted versus managed LLM gateways: the operating trade-offs</a></h3>
+        <p class="excerpt">When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.</p>
+        <a class="read-more" href="/blog/self-hosted-vs-managed-llm-gateway" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
+      <div class="card">
+        <div class="post-meta"><span class="cat">Security</span><span>December 21, 2026</span><span>·</span><span>3 min read</span></div>
+        <h3><a href="/blog/llm-data-residency-and-gateway-guardrails">LLM data residency and gateway guardrails: what belongs at the control plane</a></h3>
+        <p class="excerpt">How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.</p>
+        <a class="read-more" href="/blog/llm-data-residency-and-gateway-guardrails" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
       <div class="card">
         <div class="post-meta"><span class="cat">Buyer's guide</span><span>November 27, 2026</span><span>·</span><span>5 min read</span></div>
         <h3><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></h3>
@@ -762,9 +844,15 @@
     <div class="section-head center">
       <p class="sec-no">04 &middot; Models</p>
       <h2 id="models">Models</h2>
-      <p>Layer 03 &middot; open-weight models, tuned and served. 6 posts, newest first. <a href="/models">Models on the stack</a>.</p>
+      <p>Layer 03 &middot; open-weight models, tuned and served. 7 posts, newest first. <a href="/models">Models on the stack</a>.</p>
     </div>
     <div class="blog-list">
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>4 min read</span></div>
+        <h3><a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic</a></h3>
+        <p class="excerpt">How to calculate VRAM for LLM fine-tuning and inference serving: weights, optimizer states, gradients, LoRA vs QLoRA, and KV cache memory per concurrent user.</p>
+        <a class="read-more" href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
       <div class="card">
         <div class="post-meta"><span class="cat">Concepts</span><span>October 7, 2026</span><span>·</span><span>5 min read</span></div>
         <h3><a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained: what a dedicated LLM inference endpoint changes</a></h3>
@@ -810,9 +898,15 @@
     <div class="section-head center">
       <p class="sec-no">05 &middot; Data</p>
       <h2 id="data">Data</h2>
-      <p>Layer 02 &middot; domain data, cleaned for training and evaluation. 8 posts, newest first. <a href="/data">Data on the stack</a>.</p>
+      <p>Layer 02 &middot; domain data, cleaned for training and evaluation. 9 posts, newest first. <a href="/data">Data on the stack</a>.</p>
     </div>
     <div class="blog-list">
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>3 min read</span></div>
+        <h3><a href="/blog/synthetic-data-for-llm-training-verification-and-collapse">Synthetic data for LLM training: where verification works and where collapse starts</a></h3>
+        <p class="excerpt">When synthetic data improves fine-tuning and when unverified generation causes model collapse, benchmark leakage, and licensing risk in production AI.</p>
+        <a class="read-more" href="/blog/synthetic-data-for-llm-training-verification-and-collapse" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
       <div class="card">
         <div class="post-meta"><span class="cat">Buyer's guide</span><span>October 7, 2026</span><span>·</span><span>5 min read</span></div>
         <h3><a href="/blog/what-a-data-quality-report-should-contain">What a data quality report should contain, and how to read one sceptically</a></h3>
@@ -870,9 +964,21 @@
     <div class="section-head center">
       <p class="sec-no">06 &middot; Infrastructure</p>
       <h2 id="infrastructure">Infrastructure</h2>
-      <p>Layer 01 &middot; storage that keeps GPUs fed. 8 posts, newest first. <a href="/fs">Infrastructure on the stack</a>.</p>
+      <p>Layer 01 &middot; storage that keeps GPUs fed. 10 posts, newest first. <a href="/fs">Infrastructure on the stack</a>.</p>
     </div>
     <div class="blog-list">
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>4 min read</span></div>
+        <h3><a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">Model weight loading: why LLM inference cold starts stall and how to cut them</a></h3>
+        <p class="excerpt">Why fetching multi-gigabyte safetensors from object storage slows GPU autoscaling, and how distributed caches, POSIX mounts, and warming cut cold starts.</p>
+        <a class="read-more" href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
+      <div class="card">
+        <div class="post-meta"><span class="cat">Engineering</span><span>December 21, 2026</span><span>·</span><span>4 min read</span></div>
+        <h3><a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">Checkpointing and KV cache offloading on object storage: avoiding GPU stalls</a></h3>
+        <p class="excerpt">Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.</p>
+        <a class="read-more" href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
+      </div>
       <div class="card">
         <div class="post-meta"><span class="cat">Engineering</span><span>November 27, 2026</span><span>·</span><span>5 min read</span></div>
         <h3><a href="/blog/juicefs-alluxio-mountpoint-and-runix-fs">JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data</a></h3>
@@ -1008,7 +1114,10 @@
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

@@ -1,17 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Runix Blog</title>
+    <title>Runix Lab Blog</title>
     <link>https://runixcloud.io/blog/</link>
     <atom:link href="https://runixcloud.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Engineering notes on LLM gateways, reliability, cost control and data pipelines, from the team building Runix.</description>
+    <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Self-hosted versus managed LLM gateways: the operating trade-offs</title>
+      <link>https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway</guid>
+      <description>When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.</description>
+      <category>Gateway</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Model weight loading: why LLM inference cold starts stall and how to cut them</title>
+      <link>https://runixcloud.io/blog/fast-model-weight-loading-for-llm-inference-cold-starts</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/fast-model-weight-loading-for-llm-inference-cold-starts</guid>
+      <description>Why fetching multi-gigabyte safetensors from object storage slows GPU autoscaling, and how distributed caches, POSIX mounts, and warming cut cold starts.</description>
+      <category>Infrastructure</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic</title>
+      <link>https://runixcloud.io/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving</guid>
+      <description>How to calculate VRAM for LLM fine-tuning and inference serving: weights, optimizer states, gradients, LoRA vs QLoRA, and KV cache memory per concurrent user.</description>
+      <category>Models</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>LLM data residency and gateway guardrails: what belongs at the control plane</title>
+      <link>https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails</guid>
+      <description>How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.</description>
+      <category>Gateway</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Synthetic data for LLM training: where verification works and where collapse starts</title>
+      <link>https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse</guid>
+      <description>When synthetic data improves fine-tuning and when unverified generation causes model collapse, benchmark leakage, and licensing risk in production AI.</description>
+      <category>Data</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Tool calling and structured outputs across LLM providers: where compatibility breaks</title>
+      <link>https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers</guid>
+      <description>Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.</description>
+      <category>Gateway</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Tracking and capping AI agent token costs in production</title>
+      <link>https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs</guid>
+      <description>Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.</description>
+      <category>Agents</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Checkpointing and KV cache offloading on object storage: avoiding GPU stalls</title>
+      <link>https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage</guid>
+      <description>Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.</description>
+      <category>Infrastructure</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>How to benchmark an LLM gateway before it carries production traffic</title>
       <link>https://runixcloud.io/blog/how-to-benchmark-an-llm-gateway</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-to-benchmark-an-llm-gateway</guid>
       <description>Five checks to run on any LLM gateway or relay API from the outside: is the model real, price against list, 30-day uptime, speed, and whether caching works.</description>
+      <category>Gateway</category>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -19,6 +84,7 @@
       <link>https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs</guid>
       <description>Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.</description>
+      <category>Infrastructure</category>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -26,6 +92,7 @@
       <link>https://runixcloud.io/blog/preference-tuning-with-dpo-explained</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/preference-tuning-with-dpo-explained</guid>
       <description>How DPO fine-tuning learns from chosen and rejected pairs without a reward model, where preference tuning helps and where it cannot, and the data pitfalls.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -33,6 +100,7 @@
       <link>https://runixcloud.io/blog/the-harness-what-runs-an-ai-agent</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/the-harness-what-runs-an-ai-agent</guid>
       <description>An agent harness is the runtime around a model: tools, permissions, context, budgets and logs. Why it, not the model, decides if an agent is safe to run.</description>
+      <category>Agents</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -40,6 +108,7 @@
       <link>https://runixcloud.io/blog/single-tenant-model-serving-explained</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/single-tenant-model-serving-explained</guid>
       <description>What single-tenant serving means beside a shared endpoint: isolation, latency under your own load, capacity planning, quantised variants and operations.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -47,6 +116,7 @@
       <link>https://runixcloud.io/blog/fine-tune-prompt-or-retrieve</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/fine-tune-prompt-or-retrieve</guid>
       <description>When a prompt is enough, when retrieval fixes a knowledge or freshness gap, when fine-tuning is the right tool, and how the failure mode tells you which one.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -54,6 +124,7 @@
       <link>https://runixcloud.io/blog/keeping-gpus-fed-data-loading-bottleneck</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/keeping-gpus-fed-data-loading-bottleneck</guid>
       <description>How input pipelines starve accelerators: dataloader workers, random reads, IOPS versus throughput, object storage latency, and honest utilisation metrics.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -61,6 +132,7 @@
       <link>https://runixcloud.io/blog/split-by-source-not-by-row</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/split-by-source-not-by-row</guid>
       <description>Row splits put near-duplicates on both sides of an evaluation. Why to split by repository, document or entity, and how to decontaminate and report overlap.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -68,6 +140,7 @@
       <link>https://runixcloud.io/blog/lora-qlora-and-full-fine-tuning</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/lora-qlora-and-full-fine-tuning</guid>
       <description>What LoRA and QLoRA change in the weights, the memory and quality trade-offs, merging versus adapter serving, and when full fine-tuning is still warranted.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -75,6 +148,7 @@
       <link>https://runixcloud.io/blog/reviewable-by-default-agent-changes-as-diffs</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/reviewable-by-default-agent-changes-as-diffs</guid>
       <description>Agent output should land as a diff a person can review, not a silent write. Blast radius, attribution, tests as the gate, and how reviewing an agent differs.</description>
+      <category>Agents</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -82,6 +156,7 @@
       <link>https://runixcloud.io/blog/multi-tier-cache-for-ai-training-data</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/multi-tier-cache-for-ai-training-data</guid>
       <description>Memory, SSD and HDD tiers for training data: what goes where, how eviction and warming work, page cache or distributed cache, and when caching is pointless.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -89,6 +164,7 @@
       <link>https://runixcloud.io/blog/verified-coding-tasks-fail-to-pass</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/verified-coding-tasks-fail-to-pass</guid>
       <description>Fail-to-pass and pass-to-pass tests, clean containers, why a task whose tests pass without the patch is invalid, and what SWE-bench Verified screened for.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -96,6 +172,7 @@
       <link>https://runixcloud.io/blog/fuse-csi-or-sdk-mounting-object-storage-for-ml</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/fuse-csi-or-sdk-mounting-object-storage-for-ml</guid>
       <description>FUSE mount, CSI driver or SDK: three ways to get a bucket into ML pods on Kubernetes, what each changes in your code, how each fails, and when to pick which.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -103,6 +180,7 @@
       <link>https://runixcloud.io/blog/how-to-read-an-open-weight-model-licence</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-to-read-an-open-weight-model-licence</guid>
       <description>The clauses that decide whether you can fine-tune and ship an open-weight model: use restrictions, attribution, user thresholds, redistribution and patents.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -110,6 +188,7 @@
       <link>https://runixcloud.io/blog/how-to-read-an-llm-price-list</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-to-read-an-llm-price-list</guid>
       <description>Units, cached input, batch and tiered rates, context bands and media pricing: how to read a vendor's LLM price list and record a dated baseline to compare on.</description>
+      <category>Gateway</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -117,6 +196,7 @@
       <link>https://runixcloud.io/blog/evaluate-the-tuned-model-against-your-baseline</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/evaluate-the-tuned-model-against-your-baseline</guid>
       <description>Held-out sets, task metrics versus generic benchmarks, regression checks on what you did not tune, contamination, and when a tuned model is ready to ship.</description>
+      <category>Models</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -124,6 +204,7 @@
       <link>https://runixcloud.io/blog/what-is-a-coding-agent</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/what-is-a-coding-agent</guid>
       <description>A coding agent reads a repository, plans, edits files, runs tests and revises until they pass. What separates it from an assistant, and what it is not.</description>
+      <category>Agents</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -131,6 +212,7 @@
       <link>https://runixcloud.io/blog/why-five-layers</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/why-five-layers</guid>
       <description>How Runix drew five layers over the customer's own compute, which Unix idea each layer rebuilds, why each must work alone, and what the layered view omits.</description>
+      <category>Company</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -138,6 +220,7 @@
       <link>https://runixcloud.io/blog/pii-masking-that-fails-closed</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/pii-masking-that-fails-closed</guid>
       <description>Pattern, NER and context detection, masking versus pseudonymisation versus dropping, why uncleared records are held back, and how to measure recall honestly.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -145,6 +228,7 @@
       <link>https://runixcloud.io/blog/small-files-problem-in-ml-training</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/small-files-problem-in-ml-training</guid>
       <description>Why millions of small samples cost more than their bytes: per-object overhead, listing, metadata pressure, and packing formats versus a metadata service.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -152,6 +236,7 @@
       <link>https://runixcloud.io/blog/deduplication-exact-near-semantic</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/deduplication-exact-near-semantic</guid>
       <description>Exact hashing, MinHash and embeddings each catch a different kind of duplicate. What each misses and costs, and how duplicates inflate evaluation scores.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -159,6 +244,7 @@
       <link>https://runixcloud.io/blog/auto-routing-versus-a-pinned-model-id</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/auto-routing-versus-a-pinned-model-id</guid>
       <description>Two routing policies behind one endpoint: auto, chosen by cost and health, or a pinned model id. When each is right, and what to log to keep both honest.</description>
+      <category>Gateway</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -166,6 +252,7 @@
       <link>https://runixcloud.io/blog/when-the-bucket-is-the-truth-two-mount-modes</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/when-the-bucket-is-the-truth-two-mount-modes</guid>
       <description>Cache mode and fs mode: what each guarantees about the bucket behind an AI file system, which workloads fit which, and what to ask a vendor about truth.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -173,6 +260,7 @@
       <link>https://runixcloud.io/blog/llm-budgets-per-team-and-per-feature</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-budgets-per-team-and-per-feature</guid>
       <description>Turning an LLM bill into enforceable policy: per-key quotas, allowed models, hard stops versus alerts, what happens at the limit, and how retries draw on it.</description>
+      <category>Gateway</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -180,6 +268,7 @@
       <link>https://runixcloud.io/blog/training-data-provenance-and-licence</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/training-data-provenance-and-licence</guid>
       <description>What a provenance entry should carry per record, from source and retrieval date to an SPDX licence identifier, and why a detected licence beats a README.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -187,6 +276,7 @@
       <link>https://runixcloud.io/blog/ai-agents-by-domain</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/ai-agents-by-domain</guid>
       <description>Why AI agents are built per profession: the domain supplies the tools, the data rules, the evaluation and the review gate, and a generic agent lacks all four.</description>
+      <category>Agents</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -194,6 +284,7 @@
       <link>https://runixcloud.io/blog/evaluate-a-coding-agent-on-your-own-repository</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/evaluate-a-coding-agent-on-your-own-repository</guid>
       <description>Leaderboard scores do not transfer to your codebase. How to build a task set from closed issues with fail-to-pass tests, and what to measure beyond pass rate.</description>
+      <category>Agents</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -201,6 +292,7 @@
       <link>https://runixcloud.io/blog/object-storage-is-not-a-file-system</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/object-storage-is-not-a-file-system</guid>
       <description>Object storage has no rename, no partial writes and no directories. What a POSIX layer over a bucket has to add, and what it still cannot promise.</description>
+      <category>Infrastructure</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -208,6 +300,7 @@
       <link>https://runixcloud.io/blog/what-a-data-quality-report-should-contain</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/what-a-data-quality-report-should-contain</guid>
       <description>What a data quality report should state about coverage, duplication, extraction confidence, drops and licences, and how a buyer reads one sceptically.</description>
+      <category>Data</category>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -215,6 +308,7 @@
       <link>https://runixcloud.io/blog/rebuild-ai-unix</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/rebuild-ai-unix</guid>
       <description>Unix lasted on a few ideas: files, pipes, a kernel, one call interface. Runix Lab is rebuilding them for enterprise AI, in five layers.</description>
+      <category>Company</category>
       <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -222,6 +316,7 @@
       <link>https://runixcloud.io/blog/introducing-runix-fs</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/introducing-runix-fs</guid>
       <description>Runix FS puts a POSIX file system and a multi-tier cache in front of object storage. Why the layer is missing, what it is built on, and how early access works.</description>
+      <category>Infrastructure</category>
       <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -229,6 +324,7 @@
       <link>https://runixcloud.io/blog/per-key-llm-quotas</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/per-key-llm-quotas</guid>
       <description>A shared quota pool with no per-key ceiling is first-come-first-served — one client's batch job empties it. Why runway beats balance as an alert threshold.</description>
+      <category>Gateway</category>
       <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -236,6 +332,7 @@
       <link>https://runixcloud.io/blog/why-your-llm-bill-doesnt-match-the-price-list</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/why-your-llm-bill-doesnt-match-the-price-list</guid>
       <description>Cache multipliers, injected prompts, tokenizer changes, tiered rates: the mechanics behind a surprising token bill, and how to reconcile one request by hand.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -243,6 +340,7 @@
       <link>https://runixcloud.io/blog/llm-gateway-security-review</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-gateway-security-review</guid>
       <description>Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -250,6 +348,7 @@
       <link>https://runixcloud.io/blog/llm-retry-budget</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-retry-budget</guid>
       <description>Retries multiply cost and load exactly when a provider is struggling. What a retry budget is, which errors deserve one, and how failover changes the arithmetic.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -257,6 +356,7 @@
       <link>https://runixcloud.io/blog/where-your-prompts-actually-go</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/where-your-prompts-actually-go</guid>
       <description>Every security review opens with this and most teams cannot answer it. How to trace the path text takes through an LLM integration, hop by hop.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -264,6 +364,7 @@
       <link>https://runixcloud.io/blog/how-long-should-an-llm-request-wait</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-long-should-an-llm-request-wait</guid>
       <description>Standard HTTP timeout advice is wrong for model traffic. Which timeout to set, where each one belongs, and why stacked timeouts cause the outage.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -271,6 +372,7 @@
       <link>https://runixcloud.io/blog/llm-feature-pre-launch-checklist</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-feature-pre-launch-checklist</guid>
       <description>Twelve decisions that are cheap before launch and expensive after: cost ceilings, timeouts, failover, what you log, and how you roll back.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -278,6 +380,7 @@
       <link>https://runixcloud.io/blog/model-deprecation-without-a-redeploy</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/model-deprecation-without-a-redeploy</guid>
       <description>Providers retire model versions on a published schedule. If the id is a string literal in your code, their calendar is your deploy calendar.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -285,6 +388,7 @@
       <link>https://runixcloud.io/blog/what-openai-compatible-actually-means</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/what-openai-compatible-actually-means</guid>
       <description>Compatibility claims cover the endpoint shape, rarely the details that break you: ignored parameters, missing usage, streaming that ends wrong. How to test one.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -292,6 +396,7 @@
       <link>https://runixcloud.io/blog/did-the-model-change-make-it-worse</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/did-the-model-change-make-it-worse</guid>
       <description>Output varies run to run, so a quality regression does not announce itself. Four signals that move before anyone files a ticket.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -299,6 +404,7 @@
       <link>https://runixcloud.io/blog/migrating-to-an-llm-gateway-without-downtime</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/migrating-to-an-llm-gateway-without-downtime</guid>
       <description>Shadow, then a percentage, then a cutover you can reverse in one config change — and the three things about LLM traffic the usual playbook does not cover.</description>
+      <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -306,6 +412,7 @@
       <link>https://runixcloud.io/blog/comic-drama-vs-webtoon-vs-motion-comic</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/comic-drama-vs-webtoon-vs-motion-comic</guid>
       <description>Three overlapping formats for drawn stories: how webtoons, motion comics and comic dramas differ in production, distribution and audience — and which to make.</description>
+      <category>Agents</category>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -313,6 +420,7 @@
       <link>https://runixcloud.io/blog/how-to-make-a-comic-drama-with-ai</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-to-make-a-comic-drama-with-ai</guid>
       <description>The full AI comic drama production line: script and characters, storyboards, styled panels, motion, voice and publishing — and where tools still fall short.</description>
+      <category>Agents</category>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -320,6 +428,7 @@
       <link>https://runixcloud.io/blog/llm-router-vs-llm-gateway</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-router-vs-llm-gateway</guid>
       <description>The two names describe overlapping tools. What routing and gateway features actually do, when the difference matters, and how to choose on capabilities.</description>
+      <category>Gateway</category>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -327,6 +436,7 @@
       <link>https://runixcloud.io/blog/openrouter-alternatives</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/openrouter-alternatives</guid>
       <description>Evaluating LLM gateways beyond routing: the contract, data, failover and cost-attribution questions that decide whether a gateway survives procurement.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -334,6 +444,7 @@
       <link>https://runixcloud.io/blog/what-is-an-llm-gateway</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/what-is-an-llm-gateway</guid>
       <description>An LLM gateway is a control plane between your application and model providers. What it does, what it does not do, and when a team actually needs one.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -341,6 +452,7 @@
       <link>https://runixcloud.io/blog/llm-rate-limits</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-rate-limits</guid>
       <description>Why provider rate limits bite in bursts, how RPM, TPM and concurrency interact, and the queueing and backoff patterns that keep throughput stable under 429s.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -348,6 +460,7 @@
       <link>https://runixcloud.io/blog/streaming-llm-failover</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/streaming-llm-failover</guid>
       <description>Once tokens have reached the user, failover stops being free. Mid-stream failure modes, what a proxy must preserve, and how to degrade without duplicating text.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -355,6 +468,7 @@
       <link>https://runixcloud.io/blog/llm-observability</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-observability</guid>
       <description>Status codes and latency miss the failures that matter for LLM traffic. The signals worth recording, the fields to redact, and the alerts worth waking up for.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -362,6 +476,7 @@
       <link>https://runixcloud.io/blog/llm-api-key-management</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-api-key-management</guid>
       <description>Provider keys spread through repos, CI and notebooks. How to scope and rotate them, and why a compromised LLM key is a billing incident as well as a data one.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -369,6 +484,7 @@
       <link>https://runixcloud.io/blog/llm-cost-attribution</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-cost-attribution</guid>
       <description>Provider invoices arrive as one number. How to attach cost to a team, feature and request at call time, and why reconstructing it later never works.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -376,6 +492,7 @@
       <link>https://runixcloud.io/blog/prompt-caching-explained</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/prompt-caching-explained</guid>
       <description>How provider-side prompt caching works, the prefix rule that decides whether you get hits, and the cases where caching quietly changes behaviour.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -383,6 +500,7 @@
       <link>https://runixcloud.io/blog/ai-vendor-data-questions</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/ai-vendor-data-questions</guid>
       <description>The data-handling questions that decide an AI procurement review, what a good answer sounds like, and which vague replies should stop the process.</description>
+      <category>Data</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -390,6 +508,7 @@
       <link>https://runixcloud.io/blog/build-vs-buy-llm-gateway</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/build-vs-buy-llm-gateway</guid>
       <description>The first version of a gateway is a weekend. The parts that take a year are retry budgets, streaming failover, cost accounting and being on call for all of it.</description>
+      <category>Gateway</category>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -397,6 +516,7 @@
       <link>https://runixcloud.io/blog/llm-cost-control</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-cost-control</guid>
       <description>Token pricing asymmetry, prompt caching, model routing, budgets and kill switches — and the waste patterns that quietly inflate an LLM bill.</description>
+      <category>Gateway</category>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -404,6 +524,7 @@
       <link>https://runixcloud.io/blog/ai-data-pipelines</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/ai-data-pipelines</guid>
       <description>A stage-by-stage guide to AI data pipelines: ingestion, cleaning, deduplication, LLM-powered extraction, PII masking and quality scoring.</description>
+      <category>Data</category>
       <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -411,6 +532,7 @@
       <link>https://runixcloud.io/blog/model-failover</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/model-failover</guid>
       <description>Keeping LLM-backed products up when providers degrade: failure taxonomy, retry budgets, circuit breakers, failover trade-offs and degradation tiers.</description>
+      <category>Gateway</category>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -418,6 +540,7 @@
       <link>https://runixcloud.io/blog/llm-gateway-guide</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-gateway-guide</guid>
       <description>How to evaluate an LLM gateway: API compatibility, failover behaviour, rate limits, cost tracking, observability, security and operational burden.</description>
+      <category>Gateway</category>
       <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -425,6 +548,7 @@
       <link>https://runixcloud.io/blog/introducing-runix</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/introducing-runix</guid>
       <description>Why we started Runix and what we set out to build: the gateway now called Runix Router, the pipelines now Runix Pipeline and Runix Data, and what came next.</description>
+      <category>Company</category>
       <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>

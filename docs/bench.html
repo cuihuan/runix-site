@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runix Bench Docs — Self-Test CLI and Methodology</title>
+<meta name="description" content="Run Runix Bench against any OpenAI-compatible LLM gateway with your own key, read the five benchmark dimensions, and verify how every metric is collected.">
+<link rel="canonical" href="https://runixcloud.io/docs/bench">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<meta property="og:title" content="Runix Bench Docs — Self-Test CLI and Methodology">
+<meta property="og:description" content="Run Runix Bench against any OpenAI-compatible LLM gateway with your own key, read the five benchmark dimensions, and verify how every metric is collected.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/docs/bench">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/docs-bench.png?v=95de8949">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Bench Docs — Self-Test CLI and Methodology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-bench.png?v=95de8949">
+<meta name="twitter:image:alt" content="Runix Bench Docs — Self-Test CLI and Methodology">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Runix Bench: self-test guide",
+  "description": "Run Runix Bench against any OpenAI-compatible LLM gateway with your own key, read the five benchmark dimensions, and verify how every metric is collected.",
+  "url": "https://runixcloud.io/docs/bench",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/docs/bench"
+  },
+  "image": "https://runixcloud.io/assets/og/docs-bench.png?v=95de8949",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "wordCount": 816
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Docs",
+      "item": "https://runixcloud.io/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Runix Bench",
+      "item": "https://runixcloud.io/docs/bench"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Runix Bench Docs — Self-Test CLI and Methodology">
+<meta name="twitter:description" content="Run Runix Bench against any OpenAI-compatible LLM gateway with your own key, read the five benchmark dimensions, and verify how every metric is collected.">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="page-hero">
+  <div class="container">
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Bench <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <h1 style="margin-top: 14px;">Runix Bench: self-test guide</h1>
+  </div>
+</div>
+
+<div class="doc-wrap has-side">
+<!--ds:side-->
+<nav class="doc-side" aria-label="All guides">
+  <p class="doc-side-h">05 &middot; Agents</p>
+  <ul>
+    <li><a href="/docs/code"><b>Runix Code</b><span>Rollout guide</span></a></li>
+    <li><a href="/docs/comic"><b>Runix Comic</b><span>Workflow guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">04 &middot; Gateway</p>
+  <ul>
+    <li><a href="/docs/router"><b>Runix Router</b><span>Integration guide</span></a></li>
+    <li><a href="/docs/bench" aria-current="page"><b>Runix Bench</b><span>Self-test guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">03 &middot; Models</p>
+  <ul>
+    <li><a href="/docs/models"><b>Runix Models</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">02 &middot; Data</p>
+  <ul>
+    <li><a href="/docs/data"><b>Runix Data</b><span>Engagement guide</span></a></li>
+    <li><a href="/docs/pipeline"><b>Runix Pipeline</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">01 &middot; Infrastructure</p>
+  <ul>
+    <li><a href="/docs/fs"><b>Runix FS</b><span>Quick start</span></a></li>
+  </ul>
+  <p class="doc-side-h">Company</p>
+  <ul>
+    <li><a href="/glossary"><b>Glossary</b></a></li>
+    <li><a href="/faq"><b>FAQ</b></a></li>
+    <li><a href="/access"><b>How access works</b></a></li>
+  </ul>
+</nav>
+<!--/ds:side-->
+<nav class="doc-toc" aria-labelledby="toc-heading">
+  <p id="toc-heading" class="toc-title">On this page</p>
+  <ul>
+    <li><a href="#what-bench-tests">1. What Bench tests</a></li>
+    <li><a href="#install-and-run">2. Install and run locally</a></li>
+    <li><a href="#reading-the-five-dimensions">3. Reading the five dimensions</a></li>
+    <li><a href="#scheduled-probes-and-windows">4. Scheduled probes and windows</a></li>
+    <li><a href="#agent-evaluations">5. Agent evaluations on Terminal-Bench</a></li>
+    <li><a href="#contributing-gateways">6. Adding a gateway or correction</a></li>
+  </ul>
+</nav>
+
+<article class="article">
+
+<p><a href="/bench">Runix Bench</a> is the open-source benchmark for OpenAI-compatible LLM gateways and relay APIs, published under the MIT licence at <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">llm-gateway-bench</a> with a live table at <a href="https://benchmark.runixcloud.io/" rel="noopener">benchmark.runixcloud.io</a>. You can run the exact same probe locally against any gateway you are evaluating, with your own API key kept on your own machine.</p>
+
+<h2 id="what-bench-tests">1. What Bench tests</h2>
+<p>Every probe stands outside the gateway and calls its public endpoint the way your application does. No special access or operator cooperation is required. The suite evaluates five areas in order of operational risk: trust and behavioural integrity, price relative to official vendor list prices, rolling 30-day stability, streaming latency and decode throughput, and whether repeated prefixes actually trigger prompt caching.</p>
+<p>For the reasoning behind each check and the failure modes it catches in real relay endpoints, see <a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a>, <a href="/blog/what-openai-compatible-actually-means">"OpenAI-compatible" is a surface, not a contract</a>, <a href="/blog/tool-calling-and-structured-outputs-across-providers">tool calling and structured outputs across LLM providers</a>, and <a href="/blog/self-hosted-vs-managed-llm-gateway">self-hosted versus managed LLM gateways</a>.</p>
+
+<h2 id="install-and-run">2. Install and run locally</h2>
+<p>Clone the repository and install dependencies with Node.js:</p>
+<pre><code>git clone https://github.com/cuihuan/llm-gateway-bench
+cd llm-gateway-bench
+npm install</code></pre>
+<p>Point the comparison command at the OpenAI-compatible base URL you want to evaluate. Pass your API key through the <code>PROBE_KEY</code> environment variable so it never appears in shell history or in the generated report:</p>
+<pre><code>export PROBE_KEY="$YOUR_GATEWAY_KEY"
+npm run compare -- \
+  --model your-model-id \
+  --url https://your-gateway.example \
+  --name "Candidate Gateway" \
+  --price-in 0.2 \
+  --price-out 1.0</code></pre>
+<p>The self-test calls the target endpoint directly from your host, compares the output and timings against the public baseline and the official vendor list price, and writes a self-contained report you can share internally during vendor selection. Your key never leaves your machine and is never written into the report.</p>
+
+<h2 id="reading-the-five-dimensions">3. Reading the five dimensions</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Runix Bench evaluation dimensions and what each checks">
+  <thead>
+    <tr><th scope="col">Dimension</th><th scope="col">What is measured</th><th scope="col">How to interpret it</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Trust &amp; integrity</th><td>Model self-identification, tool-calling fidelity, multilingual handling, real SSE streaming vs buffered dumps, and usage token recounting.</td><td>Always read price next to trust. A relay priced far below official list price warrants extra scrutiny on model substitution or channel origin.</td></tr>
+    <tr><th scope="row">Price against list</th><td>Gateway input and output rates divided by the official vendor list price, alongside cache read/write multipliers.</td><td>Compare against your own baseline from <a href="/blog/how-to-read-an-llm-price-list">how to read an LLM price list</a> and check for hidden multipliers.</td></tr>
+    <tr><th scope="row">30-day stability</th><td>Success rate from scheduled runs over a rolling 30-day window, with 7-day figures alongside.</td><td>HTTP 429 rate limits, 5xx errors and timeouts are counted separately; probe-caused 401, 403 and other non-429 4xx errors are excluded and shown apart.</td></tr>
+    <tr><th scope="row">Speed</th><td>Time to first token (p50, plus p95 when at least five samples exist) and post-first-token decode throughput.</td><td>Decode throughput excludes first-token wait, so figures read higher than whole-request tools. Fake buffered streaming is flagged explicitly.</td></tr>
+    <tr><th scope="row">Prompt cache</th><td>Whether the second of two identical long prompts reports cached input tokens in the usage block.</td><td>Measured directly rather than copied from a pricing page. See <a href="/blog/prompt-caching-explained">Prompt caching: when it pays and when it bites</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Measurements that cannot be collected remain explicitly blank rather than being reported as zero. Every figure records the probe region, and runs from different regions are never blended into one average.</p>
+
+<h2 id="scheduled-probes-and-windows">4. Scheduled probes and windows</h2>
+<p>The public leaderboard runs a scheduled probe job configured every six hours (currently delivered about twice a day by GitHub Actions). Each request embeds a random identifier to defeat accidental caching on non-cache probes, caps output length, and keeps concurrency at four or lower so scheduled monitoring never acts as a load test. Every raw JSON result is committed to the repository so any reader can recompute the 7-day and 30-day windows independently.</p>
+<p>Facts a black-box probe cannot observe, such as legal entity, retention terms, and channel provenance, are annotated manually with source URLs and read dates. Channel origin is rated <em>verified</em>, <em>claimed but unverified</em>, or <em>unverified</em>, and no entry is marked verified without a public evidence link. Related-party endpoints are marked explicitly on their rows and graded under the exact same rules.</p>
+
+<h2 id="agent-evaluations">5. Agent evaluations on Terminal-Bench</h2>
+<p>Single-turn chat probes catch transport and pricing issues, but production agents stress multi-turn tool loops, long context stability and mid-stream reliability. Alongside the scheduled probes, our team runs Terminal-Bench tasks through Harbor on a fixed pair of test routers (using Claude Code for Claude models and Codex for other models) with A/A and A/B statistics. Reports retain verifier scores, cost and integrity checks without copying prompt contents.</p>
+
+<h2 id="contributing-gateways">6. Adding a gateway or correction</h2>
+<p>Because the methodology and annotations are open source under MIT, anyone can propose a gateway or correct an annotation via pull request on <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">the repository</a>. A gateway enters live scheduled probing once a key is available to probe it. If you want managed probing or private report hosting, <a href="/about#contact">contact our team</a>.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>The full metric formulas and exclusion rules are published in <a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">docs/methodology.md</a>.</span>
+</div>
+
+<nav class="doc-next" aria-labelledby="more-docs">
+  <p id="more-docs" class="toc-title">More documentation</p>
+  <ul>
+    <li><a href="/docs/router">Router documentation</a></li>
+    <li><a href="/docs/fs">Runix FS documentation</a></li>
+    <li><a href="/docs/models">Models documentation</a></li>
+    <li><a href="/docs/">All documentation</a></li>
+  </ul>
+</nav>
+</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

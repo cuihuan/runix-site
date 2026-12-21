@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runix Models Docs — Fine-Tuning, Eval and Serving</title>
+<meta name="description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<link rel="canonical" href="https://runixcloud.io/docs/models">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<meta property="og:title" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<meta property="og:description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/docs/models">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/docs-models.png?v=13ea399f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-models.png?v=13ea399f">
+<meta name="twitter:image:alt" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Runix Models: engagement guide",
+  "description": "How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.",
+  "url": "https://runixcloud.io/docs/models",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/docs/models"
+  },
+  "image": "https://runixcloud.io/assets/og/docs-models.png?v=13ea399f",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "wordCount": 630
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Docs",
+      "item": "https://runixcloud.io/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Runix Models",
+      "item": "https://runixcloud.io/docs/models"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<meta name="twitter:description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="page-hero">
+  <div class="container">
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 03 Models <span aria-hidden="true">/</span> Runix Models <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <h1 style="margin-top: 14px;">Runix Models: engagement guide</h1>
+  </div>
+</div>
+
+<div class="doc-wrap has-side">
+<!--ds:side-->
+<nav class="doc-side" aria-label="All guides">
+  <p class="doc-side-h">05 &middot; Agents</p>
+  <ul>
+    <li><a href="/docs/code"><b>Runix Code</b><span>Rollout guide</span></a></li>
+    <li><a href="/docs/comic"><b>Runix Comic</b><span>Workflow guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">04 &middot; Gateway</p>
+  <ul>
+    <li><a href="/docs/router"><b>Runix Router</b><span>Integration guide</span></a></li>
+    <li><a href="/docs/bench"><b>Runix Bench</b><span>Self-test guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">03 &middot; Models</p>
+  <ul>
+    <li><a href="/docs/models" aria-current="page"><b>Runix Models</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">02 &middot; Data</p>
+  <ul>
+    <li><a href="/docs/data"><b>Runix Data</b><span>Engagement guide</span></a></li>
+    <li><a href="/docs/pipeline"><b>Runix Pipeline</b><span>Engagement guide</span></a></li>
+  </ul>
+  <p class="doc-side-h">01 &middot; Infrastructure</p>
+  <ul>
+    <li><a href="/docs/fs"><b>Runix FS</b><span>Quick start</span></a></li>
+  </ul>
+  <p class="doc-side-h">Company</p>
+  <ul>
+    <li><a href="/glossary"><b>Glossary</b></a></li>
+    <li><a href="/faq"><b>FAQ</b></a></li>
+    <li><a href="/access"><b>How access works</b></a></li>
+  </ul>
+</nav>
+<!--/ds:side-->
+<nav class="doc-toc" aria-labelledby="toc-heading">
+  <p id="toc-heading" class="toc-title">On this page</p>
+  <ul>
+    <li><a href="#when-to-fine-tune">1. Decide whether fine-tuning fits</a></li>
+    <li><a href="#base-model-and-licence">2. Base model selection and licence review</a></li>
+    <li><a href="#tuning-methods">3. Choosing a tuning method</a></li>
+    <li><a href="#baseline-evaluation">4. Evaluation against your baseline</a></li>
+    <li><a href="#single-tenant-serving">5. Single-tenant serving and Router</a></li>
+    <li><a href="#weights-data-and-contracting">6. Weights, data rights and contracting</a></li>
+  </ul>
+</nav>
+
+<article class="article">
+
+<p><a href="/models">Runix Models</a> covers fine-tuning and dedicated serving of small and open-weight models. It is in early access by engagement: before any GPU hour is spent, we confirm that fine-tuning beats prompting or retrieval on your actual task, verify the base model licence, and define the held-out evaluation bar in writing.</p>
+
+<h2 id="when-to-fine-tune">1. Decide whether fine-tuning fits</h2>
+<p>Fine-tuning is worth the engineering cost when you have a repeatable task with clear success criteria and a real gap in latency, unit cost, format adherence or domain behaviour. When the failure is stale knowledge or missing documents, retrieval fixes it faster. See <a href="/blog/fine-tune-prompt-or-retrieve">Fine-tuning vs RAG vs prompting: a decision guide by failure mode</a>.</p>
+
+<h2 id="base-model-and-licence">2. Base model selection and licence review</h2>
+<p>We work with open-weight families whose licences permit your commercial deployment, including Qwen, Llama, Mistral, Gemma and DeepSeek. Before selecting a base checkpoint, we review active-user caps, redistribution terms, attribution requirements and acceptable-use clauses against your product. See <a href="/blog/how-to-read-an-open-weight-model-licence">How to read an open-weight model licence before you fine-tune it</a>.</p>
+
+<h2 id="tuning-methods">3. Choosing a tuning method</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Fine-tuning methods supported by Runix Models">
+  <thead>
+    <tr><th scope="col">Method</th><th scope="col">Best suited for</th><th scope="col">Trade-off</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">LoRA / QLoRA</th><td>Task specialisation, strict JSON or tool schemas, domain tone, and fast iteration across adapter versions.</td><td>Lower GPU memory footprint and clean multi-adapter management; see <a href="/blog/lora-qlora-and-full-fine-tuning">LoRA vs QLoRA vs full fine-tuning</a>.</td></tr>
+    <tr><th scope="row">Full supervised fine-tuning</th><td>Deep domain shift where adapter capacity saturates and you have sufficient clean, deduplicated training examples.</td><td>Higher compute and memory cost; requires stronger regression monitoring on general capabilities.</td></tr>
+    <tr><th scope="row">Preference tuning (DPO)</th><td>Ranking preferred over rejected outputs for style, refusal boundaries, conciseness or reasoning format.</td><td>Depends on paired preference data quality; see <a href="/blog/preference-tuning-with-dpo-explained">DPO fine-tuning explained</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Training datasets can come from your own cleaned logs or from <a href="/data">Runix Data</a>, mounted directly over your object storage with <a href="/fs">Runix FS</a>. Before reserving compute, calculate exact training and serving VRAM with <a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving</a>, and plan weight distribution with <a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">model weight loading for LLM inference cold starts</a>.</p>
+
+<h2 id="baseline-evaluation">4. Evaluation against your baseline</h2>
+<p>No tuned checkpoint ships on leaderboard numbers alone. Every engagement starts by freezing a held-out evaluation set split by source (never overlapping with training records) and scoring the model you run today on that exact set. The tuned candidate must clear your target metrics on the task and pass regression checks on capabilities you did not want to alter. Quantised serving variants are only adopted when the same evaluation confirms quality holds. See <a href="/blog/evaluate-the-tuned-model-against-your-baseline">How to evaluate a fine-tuned LLM against the model you run today</a>.</p>
+
+<h2 id="single-tenant-serving">5. Single-tenant serving and Router</h2>
+<p>Approved checkpoints deploy onto dedicated, single-tenant capacity in your own cloud account or on isolated capacity arranged per engagement, behind an OpenAI-compatible API. See <a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained</a>. Because the interface matches standard chat completions, the dedicated model can sit behind <a href="/router">Runix Router</a> alongside hosted frontier models so your application switches traffic with a model id change rather than a code rewrite. An illustrative engagement summary (not a live API payload) agreed before training starts:</p>
+<pre><code>{
+  "engagement": "support-classifier-v1",
+  "base_model": "open-weight-candidate",
+  "method": "lora-sft-then-dpo",
+  "eval_split": "held-out-by-source",
+  "serving": "single-tenant-openai-compatible",
+  "gateway": "behind-runix-router"
+}</code></pre>
+
+<h2 id="weights-data-and-contracting">6. Weights, data rights and contracting</h2>
+<p>Ownership of trained weights, adapter delivery and ongoing operations are agreed in the statement of work before training begins. As stated in Section 5 of our <a href="/terms">Terms of Service</a>, data you supply for a Runix Models engagement is used exclusively to train and evaluate the model you commissioned, and never for any other model or customer.</p>
+<p>Contracting is available through Runix AI Inc (United States) or Runix Cloud Limited (Hong Kong), with an MSA and DPA on request. <a href="/about#contact">Share your task, current model and latency or cost target</a>, and we reply within one business day.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Need clean domain training and held-out evaluation sets first? See the <a href="/docs/data">Runix Data engagement guide</a>.</span>
+</div>
+
+<nav class="doc-next" aria-labelledby="more-docs">
+  <p id="more-docs" class="toc-title">More documentation</p>
+  <ul>
+    <li><a href="/docs/data">Runix Data documentation</a></li>
+    <li><a href="/docs/router">Router documentation</a></li>
+    <li><a href="/docs/fs">Runix FS documentation</a></li>
+    <li><a href="/docs/">All documentation</a></li>
+  </ul>
+</nav>
+</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

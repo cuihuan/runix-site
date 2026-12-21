@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkpointing &amp; KV Cache Offloading on S3 | Runix</title>
+<meta name="description" content="Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.">
+<link rel="canonical" href="https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">
+<meta property="og:title" content="Checkpointing &amp; KV Cache Offloading on S3 | Runix">
+<meta property="og:description" content="Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-checkpoint-saving-and-kv-cache-offloading-on-object-storage.png?v=c8bf7827">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Checkpointing &amp; KV Cache Offloading on S3 | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-checkpoint-saving-and-kv-cache-offloading-on-object-storage.png?v=c8bf7827">
+<meta name="twitter:image:alt" content="Checkpointing &amp; KV Cache Offloading on S3 | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Checkpointing and KV cache offloading on object storage: avoiding GPU stalls",
+  "description": "Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-checkpoint-saving-and-kv-cache-offloading-on-object-storage.png?v=c8bf7827",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage",
+  "inLanguage": "en",
+  "articleSection": "Infrastructure",
+  "wordCount": 878
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Checkpointing and KV cache offloading on object storage: avoiding GPU stalls",
+      "item": "https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does asynchronous checkpoint flushing risk losing a checkpoint if a node dies before S3 sync finishes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, until the background sync completes to object storage. That is why teams replicate cached data blocks and metadata, monitor sync lag, and keep at least one prior synced checkpoint in the bucket before pruning older snapshots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does KV cache offloading to NVMe or distributed storage beat recomputing prefill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It wins on long shared prefixes (such as multi-turn coding agents or large shared system documents) where loading cached blocks over NVMe or high-bandwidth cluster networking is faster and cheaper than running GPU prefill again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can checkpoints and training datasets share the same mount mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is safer to separate them: read-heavy training datasets fit cache mode where the bucket stays the single source of truth, while bursty checkpoint writes fit file-system mode with asynchronous sync to S3."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Checkpointing &amp; KV Cache Offloading on S3 | Runix">
+<meta name="twitter:description" content="Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="Infrastructure">
+<meta property="article:section" content="Engineering">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Engineering</span>
+    <span class="pbar-status">December 21, 2026</span>
+    <ul class="pbar-links"><li><a href="#why-training-checkpoints-stall-gpu-clusters">Why training checkpoints stall GPU clusters</a></li><li><a href="#how-write-back-file-system-mode-absorbs-checkpoint-bursts">How write-back file-system mode absorbs checkpoint bursts</a></li><li><a href="#kv-cache-offloading-for-long-context-inference">KV cache offloading for long-context inference</a></li><li><a href="#operational-rules-to-keep-both-workloads-reliable">Operational rules to keep both workloads reliable</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Engineering</span><span><time datetime="2026-12-21">December 21, 2026</time></span><span>·</span><span>4 min read</span></div>
+    <h1 style="margin-top: 14px;">Checkpointing and KV cache offloading on object storage: avoiding GPU stalls</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Object storage is the cheapest durable place to keep training checkpoints and long-context KV caches, yet both workloads punish direct S3 I/O. Checkpointing produces synchronised write bursts across dozens or hundreds of GPU ranks at once; KV cache offloading produces latency-sensitive random reads and writes between inference turns. Without a local and distributed file cache in front of the bucket, GPUs spend measurable fractions of every run waiting on storage.</p>
+
+<h2 id="why-training-checkpoints-stall-gpu-clusters">Why training checkpoints stall GPU clusters</h2>
+
+<p>During distributed training, every worker periodically flushes model parameters, optimizer states, and dataloader offsets so a node failure does not erase hours of compute. When a cluster writes checkpoints directly to object storage in a blocking step, every GPU sits idle until the slowest rank finishes its multipart upload and metadata commit.</p>
+
+<p>Even with asynchronous Python upload threads, direct-to-S3 checkpointing runs into three limits:</p>
+
+<ul>
+<li><strong>Burst bandwidth saturation:</strong> Hundreds of ranks opening simultaneous PUT streams contend on host NICs and object-store prefix rate limits, producing long tail latencies.</li>
+<li><strong>Partial write and rename semantics:</strong> Object storage has no atomic directory rename. Publishing a consistent checkpoint barrier requires manifest files and careful cleanup of interrupted uploads, as explained in <a href="/blog/object-storage-is-not-a-file-system">object storage is not a file system</a>.</li>
+<li><strong>Recovery read amplification:</strong> When a single node restarts and the job resumes from the latest checkpoint, every rank fetches gigabytes of shard files from the bucket simultaneously.</li>
+</ul>
+
+<h2 id="how-write-back-file-system-mode-absorbs-checkpoint-bursts">How write-back file-system mode absorbs checkpoint bursts</h2>
+
+<p>Putting a distributed POSIX cache between training nodes and S3 decouples the GPU step barrier from object-store throughput. In write-back file-system mode (such as <code>fs_mode</code> on <a href="/fs">Runix FS</a>), workers write checkpoint shards into local memory or NVMe SSD tiers at cluster speed. As soon as the write lands in the distributed cache, training resumes immediately while background workers flush the checkpoint asynchronously to S3.</p>
+
+<p>The bucket remains the durable long-term store with one-to-one path mapping, while the cache absorbs both the write burst and any immediate resume read if a node fails ten minutes later. See <a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">cache mode versus file-system mode</a> for the exact durability trade-offs and when to wait for bucket sync before tearing down a cluster.</p>
+
+<h2 id="kv-cache-offloading-for-long-context-inference">KV cache offloading for long-context inference</h2>
+
+<p>Multi-turn agents, repository-scale coding assistants, and document analysis pipelines repeatedly send long shared prefixes across turns. Recomputing the prefill attention states (the KV cache) on every turn wastes GPU compute and inflates time to first token. Keeping every session's KV cache inside GPU HBM, however, caps concurrency quickly because HBM is the scarcest memory tier in the cluster.</p>
+
+<p>Modern inference engines therefore offload inactive KV cache blocks down a storage hierarchy: GPU HBM to host DRAM, host DRAM to local NVMe SSD, and across nodes through a distributed cache backed by object storage. The tiering rules mirror training caches described in <a href="/blog/multi-tier-cache-for-ai-training-data">a multi-tier cache for AI training data</a>:</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="KV cache offloading for long-context inference">
+<thead>
+<tr><th scope="col">Tier</th><th scope="col">Best role for checkpoints</th><th scope="col">Best role for KV cache</th></tr>
+</thead>
+<tbody>
+<tr><td>Memory (RAM)</td><td>Staging active rank writes to clear the training barrier fast.</td><td>Hot prefix blocks reused across consecutive agent turns.</td></tr>
+<tr><td>Local / distributed NVMe SSD</td><td>Holding recent full checkpoints for rapid cluster restart.</td><td>Warm session caches shared across multiple inference replicas.</td></tr>
+<tr><td>Object storage (S3)</td><td>Durable archive of milestone checkpoints across runs.</td><td>Cold shared prefixes (large docs or repo snapshots) reused infrequently.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="operational-rules-to-keep-both-workloads-reliable">Operational rules to keep both workloads reliable</h2>
+
+<ol>
+<li><strong>Separate checkpoint and dataset mounts:</strong> Mount immutable training datasets in read-only <code>cache_mode</code> (with read-only bucket credentials, since deletes through a writable <code>cache_mode</code> mount pass straight through to S3), and mount checkpoint directories in write-heavy <code>fs_mode</code> with explicit retention pruning.</li>
+<li><strong>Monitor background sync lag:</strong> Asynchronous flushing only protects you from cluster loss once the checkpoint reaches the bucket. Alert on sync queue depth and verify bucket completion before terminating spot or ephemeral nodes.</li>
+<li><strong>Measure GPU utilisation honestly:</strong> Track step time broken down by compute, communication, dataloader wait (<a href="/blog/keeping-gpus-fed-data-loading-bottleneck">keeping GPUs fed</a>), and checkpoint stall rather than relying on coarse GPU power metrics.</li>
+<li><strong>Evict deliberately:</strong> Set TTL or LRU policies on KV cache prefixes so stale session blocks never evict hot training shards sharing the same NVMe tier.</li>
+</ol>
+
+<p>If your training or inference pods run on Kubernetes, <a href="/docs/fs">the Runix FS quick start</a> shows how to expose these tiered mounts through POSIX FUSE or the ReadWriteMany CSI driver without changing your PyTorch or inference server storage code.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Does asynchronous checkpoint flushing risk losing a checkpoint if a node dies before S3 sync finishes?</h3>
+<p>Yes, until the background sync completes to object storage. That is why teams replicate cached data blocks and metadata, monitor sync lag, and keep at least one prior synced checkpoint in the bucket before pruning older snapshots.</p>
+<h3>When does KV cache offloading to NVMe or distributed storage beat recomputing prefill?</h3>
+<p>It wins on long shared prefixes (such as multi-turn coding agents or large shared system documents) where loading cached blocks over NVMe or high-bandwidth cluster networking is faster and cheaper than running GPU prefill again.</p>
+<h3>Can checkpoints and training datasets share the same mount mode?</h3>
+<p>It is safer to separate them: read-heavy training datasets fit cache mode where the bucket stays the single source of truth, while bursty checkpoint writes fit file-system mode with asynchronous sync to S3.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/fs">Runix FS</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/multi-tier-cache-for-ai-training-data">A multi-tier cache for AI training data: what goes where</a></li>
+    <li><a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">When the bucket is the truth: AI file system cache mode versus file-system mode</a></li>
+    <li><a href="/blog/keeping-gpus-fed-data-loading-bottleneck">Keeping GPUs fed: where the GPU data loading bottleneck comes from</a></li>
+    <li><a href="/fs">Runix FS: an AI-native file system on your object storage</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -26,12 +26,14 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/pay.png?v=efe758ee">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payments for Agreed Plans and Top-ups — Runix Lab">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/pay.png?v=efe758ee">
+<meta name="twitter:image:alt" content="Payments for Agreed Plans and Top-ups — Runix Lab">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82">
-<script src="assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=83">
+<script src="assets/site-config.js?v=18" defer></script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Payments for Agreed Plans and Top-ups — Runix Lab">
 <meta name="twitter:description" content="For customers who have agreed a plan or a top-up with the Runix team: pay by card through Stripe or Airwallex. New to Runix? Talk to sales first.">
@@ -136,6 +138,14 @@
       "name": "Runix AI Inc",
       "alternateName": "Runix Lab",
       "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
@@ -511,7 +521,10 @@
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
@@ -538,7 +551,7 @@
   /* Credits are worth 2x what is charged. MIN/MAX are a display hint only — the
      enforcement that matters lives in functions/api/airwallex/intent.js for the
      Airwallex path, and in the Stripe dashboard for the Stripe one. The same
-     three numbers also appear in RUNIX.stripe.minUnits (assets/site-config.js?v=17);
+     three numbers also appear in RUNIX.stripe.minUnits (assets/site-config.js?v=18);
      moving one means moving all of them. */
   var MIN = 10, MAX = 10000, MULTIPLE = 2;
 

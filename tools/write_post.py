@@ -80,8 +80,8 @@ def check(spec, known_slugs):
         return p
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", spec["slug"]):
         p.append("slug must be lower-case words joined by hyphens")
-    if len(spec["title"]) > 70:
-        p.append(f"title is {len(spec['title'])} chars (max 70)")
+    if len(spec["title"]) > 60:
+        p.append(f"title is {len(spec['title'])} chars (max 60)")
     if not (110 <= len(spec["description"]) <= 160):
         p.append(f"description is {len(spec['description'])} chars (110-160)")
     if '"' in spec["description"]:
@@ -218,14 +218,20 @@ def render(spec, batch):
         page = page.replace('<meta property="article:section"',
                             f'<meta property="article:tag" content="{layer_label}">\n<meta property="article:section"', 1)
 
+    words = len(text_of(spec["body"]).split())
+    minutes = max(1, round(words / 200))
     # Structured data: Article and BreadcrumbList re-pointed; FAQPage added
     # from the spec's own questions, which are also rendered visibly below.
     def fix(block):
         d = json.loads(block)
         if d.get("@type") == "Article":
             d["headline"], d["description"] = spec["h1"], spec["description"]
+            d["url"] = url
             d["mainEntityOfPage"] = {"@type": "WebPage", "@id": url}
             d["image"] = card
+            d["inLanguage"] = "en"
+            d["articleSection"] = layer_label
+            d["wordCount"] = words
             d["datePublished"] = d["dateModified"] = "PENDING"
         elif d.get("@type") == "BreadcrumbList":
             leaf = max(d["itemListElement"], key=lambda i: i["position"])
@@ -243,10 +249,8 @@ def render(spec, batch):
                             '<script type="application/ld+json">\n' + json.dumps(block, ensure_ascii=False, indent=2)
                             + '\n</script>\n<meta property="og:locale"', 1)
 
-    words = len(text_of(spec["body"]).split())
-    minutes = max(1, round(words / 200))
-    page = re.sub(r'(<div class="post-meta"><span class="cat">)[^<]*(</span><span>)[^<]*(</span><span>·</span><span>)[^<]*(</span></div>)',
-                  lambda m: m.group(1) + _html.escape(spec["category"], quote=False) + m.group(2) + "PENDING"
+    page = re.sub(r'(<div class="post-meta"><span class="cat">)[^<]*(</span><span>)(?:<time[^>]*>)?[^<]*(?:</time>)?(</span><span>·</span><span>)[^<]*(</span></div>)',
+                  lambda m: m.group(1) + _html.escape(spec["category"], quote=False) + m.group(2) + '<time datetime="PENDING">PENDING</time>'
                   + m.group(3) + f"{minutes} min read" + m.group(4), page, count=1)
     page = re.sub(r'(<h1 style="margin-top: 14px;">).*?(</h1>)', lambda m: m.group(1) + h1 + m.group(2), page, count=1, flags=re.S)
 

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Hosted vs Managed LLM Gateway: Trade-Offs | Runix</title>
+<meta name="description" content="When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.">
+<link rel="canonical" href="https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway">
+<meta property="og:title" content="Self-Hosted vs Managed LLM Gateway: Trade-Offs | Runix">
+<meta property="og:description" content="When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-self-hosted-vs-managed-llm-gateway.png?v=a95e2e87">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Self-Hosted vs Managed LLM Gateway: Trade-Offs | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-self-hosted-vs-managed-llm-gateway.png?v=a95e2e87">
+<meta name="twitter:image:alt" content="Self-Hosted vs Managed LLM Gateway: Trade-Offs | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Self-hosted versus managed LLM gateways: the operating trade-offs",
+  "description": "When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-self-hosted-vs-managed-llm-gateway.png?v=a95e2e87",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway",
+  "inLanguage": "en",
+  "articleSection": "Gateway",
+  "wordCount": 932
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Self-hosted versus managed LLM gateways: the operating trade-offs",
+      "item": "https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is a self-hosted LLM proxy always cheaper than a managed gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you ignore engineering and infrastructure costs. Hosting HA proxy nodes, Redis, logging storage, and spending platform-engineering hours on provider API drift and upgrades often exceeds the cost of a managed gateway billed at vendor list prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is self-hosting clearly the better choice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Self-hosting fits best when regulatory or customer contracts prohibit routing prompts through any third-party proxy hop, or when you already have a dedicated platform team maintaining internal inference infrastructure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we switch between a self-hosted proxy and a managed gateway later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided your application uses standard OpenAI-compatible client libraries, avoids gateway-specific SDK wrappers, and stores the base URL and API key in environment configuration."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Self-Hosted vs Managed LLM Gateway: Trade-Offs | Runix">
+<meta name="twitter:description" content="When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="Gateway">
+<meta property="article:section" content="Buyer&#x27;s guide">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Software engineering, media, and what comes next</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/about">Company</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Buyer's guide</span>
+    <span class="pbar-status">December 21, 2026</span>
+    <ul class="pbar-links"><li><a href="#what-self-hosting-gives-you-on-day-one">What self-hosting gives you on day one</a></li><li><a href="#where-the-hidden-operating-bill-starts">Where the hidden operating bill starts</a></li><li><a href="#what-a-managed-llm-gateway-changes">What a managed LLM gateway changes</a></li><li><a href="#side-by-side-decision-matrix">Side-by-side decision matrix</a></li><li><a href="#how-to-pick-without-locking-yourself-in">How to pick without locking yourself in</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Buyer's guide</span><span><time datetime="2026-12-21">December 21, 2026</time></span><span>·</span><span>4 min read</span></div>
+    <h1 style="margin-top: 14px;">Self-hosted versus managed LLM gateways: the operating trade-offs</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Teams moving past a single provider key usually face one fork first: self-host an open-source proxy inside their own VPC, or send traffic through a managed LLM gateway. Both put an OpenAI-compatible control plane between application code and upstream model providers. The difference is not the initial YAML file; it is who carries the pager, the provider drift, the billing ledger, and the compliance paperwork twelve months later.</p>
+
+<h2 id="what-self-hosting-gives-you-on-day-one">What self-hosting gives you on day one</h2>
+
+<p>Running an open-source proxy in your own cluster gives immediate network control. Prompts travel directly from your VPC to your contracted model providers without crossing a third-party multi-tenant hop. If your security team already requires every egress call to terminate on infrastructure you own, self-hosting removes one vendor review from the critical path.</p>
+
+<p>Self-hosting also avoids any per-token markup on top of provider invoices. You bring your own provider keys, configure model aliases in a repository, and ship an internal endpoint in an afternoon. For a small engineering team with two models and modest traffic, that simplicity is hard to beat.</p>
+
+<h2 id="where-the-hidden-operating-bill-starts">Where the hidden operating bill starts</h2>
+
+<p>The first month of a self-hosted proxy is cheap; the fourth month is where engineering time starts leaking. Model providers ship new parameters, change streaming event shapes, alter prompt-caching headers, and retire model snapshots on independent calendars. Every upstream quirk becomes a proxy upgrade you have to test, canary, and roll out without breaking live streaming responses.</p>
+
+<p>Four operational surfaces absorb the most unplanned work:</p>
+
+<ul>
+<li><strong>Streaming reliability and failover:</strong> Retrying a failed request before the first token is straightforward; handling mid-stream stalls, provider 429 bursts, and circuit breakers without multiplying token spend takes continuous tuning. See <a href="/blog/streaming-llm-failover">streaming LLM responses without breaking failover</a> and <a href="/blog/llm-retry-budget">retry budgets</a>.</li>
+<li><strong>Accurate cost accounting:</strong> Reconciling provider usage blocks across cached input tokens, reasoning tokens, and tiered context windows requires keeping an internal price table synchronised with every vendor change. As <a href="/blog/why-your-llm-bill-doesnt-match-the-price-list">why your LLM bill does not match the price list</a> documents, silent drift between proxy estimates and vendor invoices breaks team budgets.</li>
+<li><strong>High availability and state:</strong> Per-key rate limits and spend ceilings need shared low-latency state such as Redis and a durable database. Once the proxy sits in front of production traffic, its own database, secret store, and autoscaling become tier-one infrastructure.</li>
+<li><strong>Multi-provider procurement:</strong> Self-hosting a proxy still leaves your finance team managing separate contracts, credit limits, and invoices across every upstream vendor.</li>
+</ul>
+
+<h2 id="what-a-managed-llm-gateway-changes">What a managed LLM gateway changes</h2>
+
+<p>A managed gateway moves the control-plane maintenance, provider compatibility layer, and unified billing ledger to an external operator. Instead of maintaining vendor adapters and price tables yourself, your team integrates one OpenAI-compatible endpoint, enforces <a href="/blog/llm-budgets-per-team-and-per-feature">per-key budgets and allowlists</a>, and receives one itemised bill. On <a href="/router">Runix Router</a>, for example, models on the <a href="/router-models">public catalogue</a> are billed at each vendor's published list price under one contract, with written data terms and an MSA and DPA available on request.</p>
+
+<p>The trade-off is trust and dependency. You add a network hop and a new data processor to your architecture. Before relying on any managed gateway, verify it from the outside: check whether the legal entity is real, read the formal retention policy, and run an independent probe as described in <a href="/blog/how-to-benchmark-an-llm-gateway">how to benchmark an LLM gateway</a> and our <a href="/blog/openrouter-alternatives">OpenRouter alternatives checklist</a>.</p>
+
+<h2 id="side-by-side-decision-matrix">Side-by-side decision matrix</h2>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Side-by-side decision matrix">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Self-hosted open-source proxy</th><th scope="col">Managed LLM gateway</th></tr>
+</thead>
+<tbody>
+<tr><td>Network boundary</td><td>Runs inside your own VPC; zero third-party hop.</td><td>Traffic passes through operator edge; requires vendor DPA review.</td></tr>
+<tr><td>Provider adapters &amp; upgrades</td><td>Your team tracks API drift, security patches and rolling upgrades.</td><td>Operator maintains protocol adapters, streaming fixes and failover.</td></tr>
+<tr><td>Billing &amp; contracts</td><td>Separate vendor accounts, credit lines and invoices per provider.</td><td>Single contract, unified USD billing and itemised request logs.</td></tr>
+<tr><td>Cost structure</td><td>Zero markup, plus cluster hosting and ongoing engineering hours.</td><td>Usage-based pricing (list price or markup depending on vendor).</td></tr>
+<tr><td>Verification</td><td>Full source visibility in your own deployment.</td><td>Requires external probing (<a href="/bench">Runix Bench</a>) and written data terms.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="how-to-pick-without-locking-yourself-in">How to pick without locking yourself in</h2>
+
+<p>Choose self-hosting when strict network isolation forbids any external proxy hop and you already have platform engineers staffed to own an always-on tier-one service. Choose a managed gateway when your priority is shipping product features with unified governance, predictable failover, and one procurement contract rather than running another distributed service.</p>
+
+<p>Whichever side you start on, keep your application code speaking plain OpenAI-compatible HTTP with model routing kept in configuration rather than hardcoded across repositories. If you also need to decide whether to write a thin internal wrapper from scratch, read <a href="/blog/build-vs-buy-llm-gateway">build or buy an LLM gateway</a> and <a href="/blog/auto-routing-versus-a-pinned-model-id">auto routing versus a pinned model id</a> before committing. Teams that keep the interface clean can move between self-hosted and managed gateways with a single base-URL change.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Is a self-hosted LLM proxy always cheaper than a managed gateway?</h3>
+<p>Only if you ignore engineering and infrastructure costs. Hosting HA proxy nodes, Redis, logging storage, and spending platform-engineering hours on provider API drift and upgrades often exceeds the cost of a managed gateway billed at vendor list prices.</p>
+<h3>When is self-hosting clearly the better choice?</h3>
+<p>Self-hosting fits best when regulatory or customer contracts prohibit routing prompts through any third-party proxy hop, or when you already have a dedicated platform team maintaining internal inference infrastructure.</p>
+<h3>Can we switch between a self-hosted proxy and a managed gateway later?</h3>
+<p>Yes, provided your application uses standard OpenAI-compatible client libraries, avoids gateway-specific SDK wrappers, and stores the base URL and API key in environment configuration.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/router">Runix Router</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/build-vs-buy-llm-gateway">Build or Buy an LLM Gateway: An Honest Comparison</a></li>
+    <li><a href="/blog/openrouter-alternatives">OpenRouter Alternatives: A Buyer's Checklist</a></li>
+    <li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></li>
+    <li><a href="/router">Runix Router: one OpenAI-compatible endpoint across providers</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -17,7 +17,7 @@
 <meta name="description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
 <link rel="canonical" href="https://runixcloud.io/docs/router">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Router Docs — Quickstart &amp; Integration Guide">
+<meta property="og:title" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
 <meta property="og:description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://runixcloud.io/docs/router">
@@ -25,12 +25,14 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/docs-router.png?v=e09c88f1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-router.png?v=e09c88f1">
+<meta name="twitter:image:alt" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82">
-<script src="../assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=83">
+<script src="../assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,7 +51,10 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-08-02",
-  "dateModified": "2026-10-07"
+  "dateModified": "2026-10-07",
+  "url": "https://runixcloud.io/docs/router",
+  "inLanguage": "en",
+  "wordCount": 1226
 }
 </script>
 <script type="application/ld+json">
@@ -91,6 +96,14 @@
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
@@ -103,7 +116,7 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Router Docs — Quickstart &amp; Integration Guide">
+<meta name="twitter:title" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
 <meta name="twitter:description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
@@ -174,15 +187,15 @@
   <p class="doc-side-h">04 &middot; Gateway</p>
   <ul>
     <li><a href="/docs/router" aria-current="page"><b>Runix Router</b><span>Integration guide</span></a></li>
-    <li><a href="/bench#early-access"><b>Runix Bench</b><span>Self-test guide</span></a></li>
+    <li><a href="/docs/bench"><b>Runix Bench</b><span>Self-test guide</span></a></li>
   </ul>
   <p class="doc-side-h">03 &middot; Models</p>
   <ul>
-    <li><a href="/models#early-access"><b>Runix Models</b><span>Engagement guide</span></a></li>
+    <li><a href="/docs/models"><b>Runix Models</b><span>Engagement guide</span></a></li>
   </ul>
   <p class="doc-side-h">02 &middot; Data</p>
   <ul>
-    <li><a href="/data#early-access"><b>Runix Data</b><span>Engagement guide</span></a></li>
+    <li><a href="/docs/data"><b>Runix Data</b><span>Engagement guide</span></a></li>
     <li><a href="/docs/pipeline"><b>Runix Pipeline</b><span>Engagement guide</span></a></li>
   </ul>
   <p class="doc-side-h">01 &middot; Infrastructure</p>
@@ -248,7 +261,7 @@ resp = client.chat.completions.create(
 </ul>
 
 <h2 id="streaming">3. Streaming</h2>
-<p>Pass <code>"stream": true</code> and responses arrive as standard server-sent events, exactly as your SDK already expects. Streaming passes through the router rather than being buffered and replayed, including tool-call deltas, so the first token is forwarded as soon as the provider emits it rather than after the response completes. That is a statement about the mechanism, not a performance claim: measure time to first token against the provider directly and you will see what the router costs you.</p>
+<p>Pass <code>"stream": true</code> and responses arrive as standard server-sent events, exactly as your SDK already expects. Streaming passes through the router rather than being buffered and replayed, including tool-call deltas (see <a href="/blog/tool-calling-and-structured-outputs-across-providers">tool calling and structured outputs across LLM providers</a> for cross-provider schema pitfalls), so the first token is forwarded as soon as the provider emits it rather than after the response completes. That is a statement about the mechanism, not a performance claim: measure time to first token against the provider directly and you will see what the router costs you.</p>
 
 <h2 id="when-a-provider-fails">4. When a provider fails</h2>
 <p>Each model is served by one provider today, so a provider's failure reaches you, in a form your client already handles:</p>
@@ -310,7 +323,7 @@ failed (section 4) both arrive in this shape.</p>
 
 <h2 id="data-handling">7. Data handling</h2>
 <p>Prompt and response content is processed to serve your request; it is not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support. The full statement is in the <a href="/privacy">Privacy Policy</a>, and the security posture in <a href="/security">Security</a>.</p>
-<p>If you are evaluating us — or any gateway — <a href="/blog/llm-gateway-security-review">the security review an LLM gateway should survive</a> is the list of questions we think you should ask, including of Runix.</p>
+<p>If you are evaluating us — or any gateway — <a href="/blog/llm-gateway-security-review">the security review an LLM gateway should survive</a> is the list of questions we think you should ask, including of Runix. For how control-plane guardrails and regional routing fit together, see <a href="/blog/llm-data-residency-and-gateway-guardrails">LLM data residency and gateway guardrails</a>, and for operating trade-offs versus running a proxy in-house, see <a href="/blog/self-hosted-vs-managed-llm-gateway">self-hosted versus managed LLM gateways</a>.</p>
 
 <h2 id="getting-a-key">8. Getting a key</h2>
 <p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> — models, expected volume, latency needs — or email <a href="mailto:sales@runixcloud.io">sales@runixcloud.io</a>, and we reply within one business day and set the account up for you. Evaluation credits are issued on request, so you can test against real traffic before you pay. Once the account exists, keys are created on the <b>Tokens</b> page of the <a href="https://router.runixcloud.io/console">console</a>.</p>
@@ -323,6 +336,7 @@ failed (section 4) both arrive in this shape.</p>
 <nav class="doc-next" aria-labelledby="more-docs">
   <p id="more-docs" class="toc-title">More documentation</p>
   <ul>
+    <li><a href="/docs/bench">Bench documentation</a></li>
     <li><a href="/docs/fs">FS documentation</a></li>
     <li><a href="/docs/pipeline">Pipeline documentation</a></li>
     <li><a href="/docs/code">Code documentation</a></li>
@@ -386,7 +400,10 @@ failed (section 4) both arrive in this shape.</p>
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

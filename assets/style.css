@@ -738,6 +738,8 @@ main .doc-next a { color: var(--indigo); font-weight: 500; }
   border-top: 1px solid var(--line); margin-top: 44px; padding-top: 24px;
   font-style: normal; color: var(--ink-3); font-size: var(--text-xs); line-height: 2;
 }
+.footer-identity p { margin: 0; }
+.footer-identity p + p { margin-top: 4px; }
 .footer-identity strong { color: var(--ink-2); font-weight: 600; }
 .footer-identity a { display: inline; margin: 0; color: var(--ink-2); }
 

@@ -14,13 +14,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82">
-<script src="assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=83">
+<script src="assets/site-config.js?v=18" defer></script>
 <title>When a Provider Fails: Runix Router Reliability | Runix</title>
 <meta name="description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
 <link rel="canonical" href="https://runixcloud.io/reliability">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="How Runix Router handles provider failure — Runix">
+<meta property="og:title" content="When a Provider Fails: Runix Router Reliability | Runix">
 <meta property="og:description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/reliability">
@@ -28,8 +28,10 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/reliability.png?v=48c416b9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When a Provider Fails: Runix Router Reliability | Runix">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/reliability.png?v=48c416b9">
+<meta name="twitter:image:alt" content="When a Provider Fails: Runix Router Reliability | Runix">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,6 +80,14 @@
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
@@ -90,7 +100,7 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="How Runix Router handles provider failure — Runix">
+<meta name="twitter:title" content="When a Provider Fails: Runix Router Reliability | Runix">
 <meta name="twitter:description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
@@ -261,7 +271,10 @@ requirement for you, say so in your <a href="/access">first message</a>.</p>
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

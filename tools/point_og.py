@@ -16,6 +16,7 @@ Pages with no card of their own (the home page keeps the brand cover) are left
 alone. Idempotent: running twice changes nothing.
 """
 import hashlib
+import html as _html
 import os
 import pathlib
 import re
@@ -45,6 +46,34 @@ def point_ld_image(doc, url):
     return LD_BLOCK.sub(fix_block, doc)
 
 
+def sync_image_alt(doc):
+    """Keep og:image:alt and twitter:image:alt present and aligned with the page title."""
+    tm = re.search(r"<title>(.*?)</title>", doc, re.S)
+    if not tm:
+        return doc
+    raw = " ".join(_html.unescape(tm.group(1)).split())
+    alt = _html.escape(raw.replace('"', "'"), quote=False)
+
+    og_tag = f'<meta property="og:image:alt" content="{alt}">'
+    tw_tag = f'<meta name="twitter:image:alt" content="{alt}">'
+
+    if 'property="og:image:alt"' in doc:
+        doc = re.sub(r'<meta property="og:image:alt" content="[^"]*">', lambda _: og_tag, doc, count=1)
+    elif 'property="og:image:height"' in doc:
+        doc = re.sub(r'(<meta property="og:image:height" content="[^"]*">)',
+                     lambda m: m.group(1) + "\n" + og_tag, doc, count=1)
+    elif 'property="og:image"' in doc:
+        doc = re.sub(r'(<meta property="og:image" content="[^"]*">)',
+                     lambda m: m.group(1) + "\n" + og_tag, doc, count=1)
+
+    if 'name="twitter:image:alt"' in doc:
+        doc = re.sub(r'<meta name="twitter:image:alt" content="[^"]*">', lambda _: tw_tag, doc, count=1)
+    elif 'name="twitter:image"' in doc:
+        doc = re.sub(r'(<meta name="twitter:image" content="[^"]*">)',
+                     lambda m: m.group(1) + "\n" + tw_tag, doc, count=1)
+    return doc
+
+
 def main():
     changed = 0
     missing = []
@@ -53,21 +82,22 @@ def main():
                        | set(str(p) for p in [_p for _p in pathlib.Path("docs").glob("*.html") if not _p.name.startswith("_")])):
         if path in SKIP:
             continue
+        doc = before = pathlib.Path(path).read_text(encoding="utf-8")
         slug = path.replace("/", "-").replace(".html", "")
         card = pathlib.Path("assets/og") / f"{slug}.png"
-        if not card.exists():
-            continue
-        ver = hashlib.sha256(card.read_bytes()).hexdigest()[:8]
-        url = f"{SITE}/assets/og/{slug}.png?v={ver}"
-        doc = before = pathlib.Path(path).read_text()
-        for attr in ATTRS:
-            doc = re.sub(rf'({re.escape(attr)} content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc)
-        if 'property="og:image"' not in doc:
-            missing.append(path)
-            continue
-        doc = point_ld_image(doc, url)
+        if card.exists():
+            ver = hashlib.sha256(card.read_bytes()).hexdigest()[:8]
+            url = f"{SITE}/assets/og/{slug}.png?v={ver}"
+            for attr in ATTRS:
+                doc = re.sub(rf'({re.escape(attr)} content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc)
+            if 'property="og:image"' not in doc:
+                missing.append(path)
+                continue
+            doc = point_ld_image(doc, url)
+        if 'property="og:image"' in doc:
+            doc = sync_image_alt(doc)
         if doc != before:
-            pathlib.Path(path).write_text(doc)
+            pathlib.Path(path).write_text(doc, encoding="utf-8")
             changed += 1
     if missing:
         for m in missing:

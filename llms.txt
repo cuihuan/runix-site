@@ -8,10 +8,9 @@
 > storage), data (Runix Data, domain training and evaluation data, and Runix Pipeline, the
 > data tooling), models (Runix Models, fine-tuning and dedicated serving of open-weight
 > models), gateway (Runix Router, one OpenAI-compatible API in front of many model
-> providers, and Runix Bench, the open benchmark for LLM gateways) and agents (Runix Code and Runix Comic, independent agents for their domains, each with its own harness). Operated by Runix AI Inc, a
-> company incorporated in Wyoming, United States. Router is available and Bench is open
+> providers, and Runix Bench, the open benchmark for LLM gateways) and agents (Runix Code and Runix Comic, independent agents for their domains, each with its own harness). Operated through two independent legal entities: Runix AI Inc (Wyoming, United States, Company No. 2026-002036618) and Runix Cloud Limited (Hong Kong, BRN 81929192). Router is available and Bench is open
 > source; FS, Data and Models are in early access. Accounts and engagements are set up on
-> request rather than through self-serve signup.
+> request rather than through self-serve signup. Full structured reference: https://runixcloud.io/llms-full.txt
 
 ## The idea
 
@@ -122,6 +121,9 @@ for anything forward-looking. https://runixcloud.io/roadmap
 - [Docs hub](https://runixcloud.io/docs/): guides for every product, honest about status.
 - [Router quickstart](https://runixcloud.io/docs/router): base URL and key, model selection, streaming, provider errors, limits.
 - [Router models catalogue](https://runixcloud.io/router-models): every model Router routes to, at the vendor's public list price per million tokens, with context window and source.
+- [Bench self-test guide](https://runixcloud.io/docs/bench): run the open gateway benchmark locally with your own key and read all five dimensions.
+- [Models engagement guide](https://runixcloud.io/docs/models): licence review, SFT/LoRA/QLoRA/DPO, baseline evaluation, and single-tenant serving.
+- [Data engagement guide](https://runixcloud.io/docs/data): six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits and quality reports.
 - [FS quick start](https://runixcloud.io/docs/fs): start a cluster, attach an S3 bucket, FUSE mount, Kubernetes CSI volumes, cache management.
 - [Pipeline engagement guide](https://runixcloud.io/docs/pipeline): scoping, the six stages, delivery and the quality report.
 - [Code rollout guide](https://runixcloud.io/docs/code): cohorts, seats and policies, the review-gated workflow.
@@ -129,11 +131,15 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 ## Facts a buyer usually asks for
 
-- Legal entity: Runix AI Inc, Wyoming, United States.
+- Legal entities (independent; specified on your order form):
+  - United States: Runix AI Inc, incorporated in Wyoming, United States (Company No. 2026-002036618; 30 N Gould St Ste R, Sheridan, WY 82801, United States; +1 (308) 689-0770; support@runixcloud.io).
+  - Hong Kong: Runix Cloud Limited, incorporated in Hong Kong (BRN 81929192; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong; contact@runixcloud.io).
 - Contracting: MSA and DPA on request, reviewed per engagement; an order form takes
   precedence over the standard Terms.
 - Billing: USD, usage-based (per token or per request, by model), itemised statements,
-  prepaid draw-down or invoiced. There is no published rate card; quotes are per workload.
+  prepaid draw-down or invoiced. For Router, every model on https://runixcloud.io/router-models
+  is billed at its vendor's public list price; volume rates and FS, Data, Models and
+  Pipeline are quoted per workload in writing before you commit.
 - Data handling: customer prompt and response content is not used to train models and is
   not sold. The one exception is Runix Models, where data a customer provides trains the
   model that customer asked for, as Section 5 of the Terms of Service sets out. Operational metadata (usage counts, latency, error codes) is kept to run
@@ -169,8 +175,16 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 ## Writing
 
-All 60 posts, newest first. Descriptions are the pages' own.
+All 68 posts, newest first. Descriptions are the pages' own.
 
+- [Checkpointing and KV cache offloading on object storage: avoiding GPU stalls](https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage) — Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.
+- [Model weight loading: why LLM inference cold starts stall and how to cut them](https://runixcloud.io/blog/fast-model-weight-loading-for-llm-inference-cold-starts) — Why fetching multi-gigabyte safetensors from object storage slows GPU autoscaling, and how distributed caches, POSIX mounts, and warming cut cold starts.
+- [GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic](https://runixcloud.io/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving) — How to calculate VRAM for LLM fine-tuning and inference serving: weights, optimizer states, gradients, LoRA vs QLoRA, and KV cache memory per concurrent user.
+- [LLM data residency and gateway guardrails: what belongs at the control plane](https://runixcloud.io/blog/llm-data-residency-and-gateway-guardrails) — How to enforce regional routing, zero-retention terms, PII redaction, and audit trails at the LLM gateway without slowing down or breaking production traffic.
+- [Self-hosted versus managed LLM gateways: the operating trade-offs](https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway) — When to self-host an open-source LLM proxy versus run a managed gateway: upgrades, key custody, failover, procurement contracts, and total operating cost.
+- [Synthetic data for LLM training: where verification works and where collapse starts](https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse) — When synthetic data improves fine-tuning and when unverified generation causes model collapse, benchmark leakage, and licensing risk in production AI.
+- [Tool calling and structured outputs across LLM providers: where compatibility breaks](https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers) — Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.
+- [Tracking and capping AI agent token costs in production](https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs) — Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.
 - [How to benchmark an LLM gateway before it carries production traffic](https://runixcloud.io/blog/how-to-benchmark-an-llm-gateway) — Five checks to run on any LLM gateway or relay API from the outside: is the model real, price against list, 30-day uptime, speed, and whether caching works.
 - [JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data](https://runixcloud.io/blog/juicefs-alluxio-mountpoint-and-runix-fs) — Four ways to read object storage as files for AI training and agents, sorted by two questions: does the bucket stay readable, and where does the cache live.
 - [Domain-specific AI agents: why agents are built one profession at a time](https://runixcloud.io/blog/ai-agents-by-domain) — Why AI agents are built per profession: the domain supplies the tools, the data rules, the evaluation and the review gate, and a generic agent lacks all four.

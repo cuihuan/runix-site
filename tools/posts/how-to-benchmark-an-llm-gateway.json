@@ -1,6 +1,6 @@
 {
  "slug": "how-to-benchmark-an-llm-gateway",
- "title": "How to benchmark an LLM gateway: trust, price, uptime, speed | Runix",
+ "title": "How to Benchmark an LLM Gateway: 5 Checks | Runix",
  "h1": "How to benchmark an LLM gateway before it carries production traffic",
  "description": "Five checks to run on any LLM gateway or relay API from the outside: is the model real, price against list, 30-day uptime, speed, and whether caching works.",
  "category": "Buyer's guide",

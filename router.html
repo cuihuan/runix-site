@@ -25,12 +25,14 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Router — One LLM API Key for Every Model">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
+<meta name="twitter:image:alt" content="Runix Router — One LLM API Key for Every Model">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82">
-<script src="assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=83">
+<script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,7 +81,7 @@
       "name": "Can we sign a contract and get invoiced?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Runix AI Inc is incorporated in Wyoming. MSA and DPA on request; an order form takes precedence over the standard Terms . USD billing with itemised statements, prepaid or invoiced."
+        "text": "Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard Terms . USD billing with itemised statements, prepaid or invoiced."
       }
     },
     {
@@ -123,6 +125,14 @@
       "name": "Runix AI Inc",
       "alternateName": "Runix Lab",
       "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "alternateName": "Runix Lab",
+      "url": "https://runixcloud.io/about",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
@@ -225,7 +235,7 @@
         <div><dt>Request log</dt><dd>Model, tokens, cost and request id, per call</dd></div>
         <div><dt>Data terms</dt><dd>Content never used for training</dd></div>
         <div><dt>Billing</dt><dd>Usage-based, USD, itemised</dd></div>
-        <div><dt>Contracting</dt><dd>Runix AI Inc &middot; MSA &amp; DPA on request</dd></div>
+        <div><dt>Contracting</dt><dd>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) &middot; MSA &amp; DPA on request</dd></div>
         <div><dt>Status</dt><dd>Available; accounts opened by our team</dd></div>
         </dl>
       </div>
@@ -275,9 +285,9 @@
       </div>
       <div class="pillar">
         <h3>Something procurement can sign</h3>
-        <p class="lead-line">A registered US company to contract with, and terms written down before you ask.</p>
+        <p class="lead-line">Registered US and Hong Kong entities to contract with, and terms written down before you ask.</p>
         <ul>
-          <li><b>US entity</b> — Runix AI Inc, Wyoming, invoiced in USD</li>
+          <li><b>US &amp; Hong Kong entities</b> — Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), invoiced in USD</li>
           <li><b>MSA &amp; DPA on request</b> — reviewed per engagement; an order form overrides the standard Terms</li>
           <li><b>Data handling in writing</b> — content versus metadata, and how long each is kept</li>
           <li><b>No invented badges</b> — we state the posture we actually hold, and name what we do not</li>
@@ -289,7 +299,7 @@
         <ul>
           <li><b>Per-key quotas</b> — a spending limit, an expiry date, the models a key may call and the IPs it may call from</li>
           <li><b>Usage on every response</b> — the token breakdown comes back with the answer, so one call can be checked against the rate card</li>
-          <li><b>One bill</b> — every model at its vendor's public list price, billed in USD by Runix AI Inc, itemised</li>
+          <li><b>One bill</b> — every model at its vendor's public list price, billed in USD by your contracting Runix entity, itemised</li>
           <li><b>Streaming preserved</b> — token streaming and tool calls pass through intact, not buffered and replayed</li>
         </ul>
       </div>
@@ -488,7 +498,7 @@
       <div class="qa"><h3>How much of my code has to change?</h3><p>Runix Router speaks the OpenAI API. In most cases you change the base URL and the key; the SDK you already use keeps working, including streaming and tool calls.</p></div>
       <div class="qa"><h3>What happens when a provider fails?</h3><p>The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed; <a href="/reliability">Reliability</a> says what Router does today.</p></div>
       <div class="qa"><h3>Is my prompt content used for training?</h3><p>No. Content is processed to serve your request, not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support. See <a href="/privacy">Privacy</a>.</p></div>
-      <div class="qa"><h3>Can we sign a contract and get invoiced?</h3><p>Yes. Runix AI Inc is incorporated in Wyoming. MSA and DPA on request; an order form takes precedence over the standard <a href="/terms">Terms</a>. USD billing with itemised statements, prepaid or invoiced.</p></div>
+      <div class="qa"><h3>Can we sign a contract and get invoiced?</h3><p>Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard <a href="/terms">Terms</a>. USD billing with itemised statements, prepaid or invoiced.</p></div>
       <div class="qa"><h3>How do I get access?</h3><p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. The full process is on <a href="/access">Access</a>.</p></div>
     </div>
   </div>
@@ -557,7 +567,10 @@
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

@@ -43,6 +43,17 @@
     businessPhone: "+1 (308) 689-0770",     // display form; the tel: link is derived, digits only
     // EIN / tax id is intentionally absent — it must never appear on the site.
 
+    // --- Hong Kong operating entity (independent legal entity alongside US entity) ---
+    // Contracts, invoices and accounts are kept separate per contracting entity;
+    // the applicable entity is specified on the order form or agreement.
+    hkEntity: {
+      legalCompanyName: "Runix Cloud Limited",
+      registrationJurisdiction: "Hong Kong",
+      registrationNumber: "81929192",       // Hong Kong Business Registration Number (BRN)
+      businessAddress: "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong",
+      contactEmail: "contact@runixcloud.io"
+    },
+
     // --- Contact (addresses route to the owner's inbox via Cloudflare Email Routing) ---
     contactEmail: "contact@runixcloud.io",
     supportEmail: "support@runixcloud.io",

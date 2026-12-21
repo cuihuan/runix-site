@@ -25,12 +25,14 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og-cover.png?v=15">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Lab — AI Unix: AI Infrastructure, Rebuilt by AI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og-cover.png?v=15">
+<meta name="twitter:image:alt" content="Runix Lab — AI Unix: AI Infrastructure, Rebuilt by AI">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82">
-<script src="assets/site-config.js?v=17" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=83">
+<script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,13 +76,46 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://runixcloud.io/#org-hk",
+  "name": "Runix Cloud Limited",
+  "legalName": "Runix Cloud Limited",
+  "alternateName": "Runix Lab",
+  "url": "https://runixcloud.io/about",
+  "logo": "https://runixcloud.io/assets/logo.svg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road",
+    "addressLocality": "Causeway Bay",
+    "addressRegion": "Hong Kong",
+    "addressCountry": "HK"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "email": "contact@runixcloud.io",
+      "contactType": "customer support"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "Hong Kong Business Registration Number",
+    "value": "81929192"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": "https://runixcloud.io/#website",
   "name": "Runix Lab",
   "url": "https://runixcloud.io/",
   "publisher": {
     "@id": "https://runixcloud.io/#org"
-  }
+  },
+  "description": "Runix Lab is an AI-native company rebuilding AI infrastructure as one simple system, like Unix: file system, data, models, gateway, agents, open benchmark.",
+  "inLanguage": "en"
 }
 </script>
 <meta property="og:locale" content="en_US">
@@ -589,51 +624,51 @@
         <p class="card-layer">Layer 05</p>
         <h3>Agents</h3>
         <ul class="wlist">
+          <li><a href="/blog/tracking-and-capping-ai-agent-token-costs">Tracking and capping AI agent token costs in production</a></li>
           <li><a href="/blog/what-is-a-coding-agent">What is a coding agent? From autocomplete to pull requests</a></li>
           <li><a href="/blog/the-harness-what-runs-an-ai-agent">The harness: what actually runs an AI agent</a></li>
-          <li><a href="/blog/reviewable-by-default-agent-changes-as-diffs">Reviewable by default: why an agent's changes should land as diffs</a></li>
         </ul>
-        <a class="read-more" href="/blog/#agents">All 7 Agents posts&nbsp;&rarr;</a>
+        <a class="read-more" href="/blog/#agents">All 8 Agents posts&nbsp;&rarr;</a>
       </div>
       <div class="card wcard">
         <p class="card-layer">Layer 04</p>
         <h3>Gateway</h3>
         <ul class="wlist">
-          <li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></li>
-          <li><a href="/blog/llm-budgets-per-team-and-per-feature">Turning an LLM bill into a policy: budgets per team and per feature</a></li>
-          <li><a href="/blog/how-to-read-an-llm-price-list">How to read an LLM price list</a></li>
+          <li><a href="/blog/tool-calling-and-structured-outputs-across-providers">Tool calling and structured outputs across LLM providers: where compatibility breaks</a></li>
+          <li><a href="/blog/self-hosted-vs-managed-llm-gateway">Self-hosted versus managed LLM gateways: the operating trade-offs</a></li>
+          <li><a href="/blog/llm-data-residency-and-gateway-guardrails">LLM data residency and gateway guardrails: what belongs at the control plane</a></li>
         </ul>
-        <a class="read-more" href="/blog/#gateway">All 28 Gateway posts&nbsp;&rarr;</a>
+        <a class="read-more" href="/blog/#gateway">All 31 Gateway posts&nbsp;&rarr;</a>
       </div>
       <div class="card wcard">
         <p class="card-layer">Layer 03</p>
         <h3>Models</h3>
         <ul class="wlist">
+          <li><a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic</a></li>
           <li><a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained: what a dedicated LLM inference endpoint changes</a></li>
           <li><a href="/blog/lora-qlora-and-full-fine-tuning">LoRA vs QLoRA vs full fine-tuning: what each one changes in the weights</a></li>
-          <li><a href="/blog/how-to-read-an-open-weight-model-licence">How to read an open-weight model licence before you fine-tune it</a></li>
         </ul>
-        <a class="read-more" href="/blog/#models">All 6 Models posts&nbsp;&rarr;</a>
+        <a class="read-more" href="/blog/#models">All 7 Models posts&nbsp;&rarr;</a>
       </div>
       <div class="card wcard">
         <p class="card-layer">Layer 02</p>
         <h3>Data</h3>
         <ul class="wlist">
+          <li><a href="/blog/synthetic-data-for-llm-training-verification-and-collapse">Synthetic data for LLM training: where verification works and where collapse starts</a></li>
           <li><a href="/blog/what-a-data-quality-report-should-contain">What a data quality report should contain, and how to read one sceptically</a></li>
           <li><a href="/blog/training-data-provenance-and-licence">Training data provenance: what every record should carry, and why a README is not proof</a></li>
-          <li><a href="/blog/split-by-source-not-by-row">Split by source, not by row: how benchmark contamination reaches your own evaluation set</a></li>
         </ul>
-        <a class="read-more" href="/blog/#data">All 8 Data posts&nbsp;&rarr;</a>
+        <a class="read-more" href="/blog/#data">All 9 Data posts&nbsp;&rarr;</a>
       </div>
       <div class="card wcard">
         <p class="card-layer">Layer 01</p>
         <h3>Infrastructure</h3>
         <ul class="wlist">
+          <li><a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">Model weight loading: why LLM inference cold starts stall and how to cut them</a></li>
+          <li><a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">Checkpointing and KV cache offloading on object storage: avoiding GPU stalls</a></li>
           <li><a href="/blog/juicefs-alluxio-mountpoint-and-runix-fs">JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data</a></li>
-          <li><a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">When the bucket is the truth: AI file system cache mode versus file-system mode</a></li>
-          <li><a href="/blog/small-files-problem-in-ml-training">The small files problem in machine learning: millions of samples, one metadata bill</a></li>
         </ul>
-        <a class="read-more" href="/blog/#infrastructure">All 8 Infrastructure posts&nbsp;&rarr;</a>
+        <a class="read-more" href="/blog/#infrastructure">All 10 Infrastructure posts&nbsp;&rarr;</a>
       </div>
       <div class="card wcard">
         <p class="card-layer">Company</p>
@@ -716,7 +751,10 @@
       </div>
     </div>
     <!--identity-->
-    <address class="footer-identity"><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></address>
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
     <!--/identity-->
     <div class="footer-bottom">
       <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>

@@ -43,7 +43,7 @@ def read_posts():
         s = p.read_text()
         meta = re.search(
             r'<div class="post-meta"><span class="cat">([^<]*)</span>'
-            r"<span>([^<]*)</span><span>·</span><span>([^<]*)</span></div>", s)
+            r"<span>(?:<time[^>]*>)?([^<]*)(?:</time>)?</span><span>·</span><span>([^<]*)</span></div>", s)
         tag = re.search(r'<meta property="article:tag" content="([^"]*)">', s)
         cat = meta.group(1)
         posts.append({

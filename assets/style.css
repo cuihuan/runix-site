@@ -2757,13 +2757,19 @@ main a.os-tile.os-t-open:not(.btn):is(:hover, :focus-visible) { border-color: va
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   flex-wrap: wrap; margin-bottom: 10px;
 }
+.grid.cols-3 .card-tier-row {
+  flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 12px;
+}
 .model-chips-live {
   display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0;
 }
+.card ul.model-chips-live { margin: 12px 0 0; padding: 0; }
+.card ul.model-chips-live li,
 .model-chips-live li {
-  padding: 4px 10px; border: 1px solid var(--line-2); border-radius: var(--radius-xs);
+  padding: 4px 10px; margin: 0; border: 1px solid var(--line-2); border-radius: var(--radius-xs);
   background: var(--bg-alt); font: 500 var(--text-2xs)/1.3 var(--mono); color: var(--ink);
 }
+.card ul.model-chips-live li::before { content: none; }
 .bp-callout {
   margin-top: 24px; padding: 16px 20px; border: 1px dashed var(--line-2);
   border-radius: var(--radius); background: var(--surface);

@@ -25,12 +25,11 @@ needs to buy it: contracts, key custody and deployment into its own cloud accoun
 Five layers, top to bottom as the home page draws them, standing on the customer's own
 compute (GPUs, power and cloud capacity), which Runix Lab does not sell:
 
-- Layer 5, Agents: Runix Code, Runix Comic (independent domain agents and their harnesses)
-- Layer 4, Gateway: Runix Router, Runix Bench
-- Layer 3, Models: Runix Models
-- Layer 2, Data: Runix Data, Runix Pipeline (domains: code, the focus; finance;
-  cybersecurity; legal; embodied AI; AI for Science)
-- Layer 1, Infrastructure: Runix FS
+- Layer 5, Agents: Runix Code, Runix Science (AI for Science), Runix Robotics (Embodied AI), Runix Industry, Runix Finance, Runix Legal & Runix Comic (all waitlist open)
+- Layer 4, Gateway: Runix Router (Model Gateway, Agent & Sandbox Aggregation, Data Gateway), Runix Bench (Benchmark Gateway)
+- Layer 3, Models: Runix Models (Cloud foundation models, self-hosted open weights such as DeepSeek/Qwen/Llama, and edge small models)
+- Layer 2, Data: Runix Data (multi-domain corpora incl. patents & proteins, AI Data Lake, cybersecurity), Runix Pipeline
+- Layer 1, Infrastructure: Runix FS (high-performance cached POSIX FS), Runix Sandbox, Runix Multi-FS federation
 
 ## Products
 
@@ -77,15 +76,8 @@ Eight products at different stages. The statuses below are literal.
   Runix Data, being built for teams to run themselves. Managed data preparation for AI: ingestion, cleaning, three tiers of deduplication, schema-validated
   LLM extraction, PII masking that fails closed, and a quality report with every delivery.
   Scoped and priced per project or volume. https://runixcloud.io/pipeline
-- **Runix Code** — *status: in development, waitlist open.* An AI coding agent being built
-  for teams: codebase-aware completion and chat, agentic multi-file tasks that land as
-  reviewable diffs, and team controls (seats, usage attribution, model routing policies,
-  written data terms). Not generally available. https://runixcloud.io/code
-- **Runix Comic** — *status: in development, waitlist open.* An end-to-end AI studio for
-  comic dramas being built to cover pre-production (scripts, consistent characters,
-  storyboards), production (styled panels, motion, voice-over, subtitles) and publishing
-  (export, multi-platform distribution, promotional assets). Not generally available.
-  https://runixcloud.io/comic
+- **Runix Code** — *status: waitlist open.* An AI coding agent for teams: codebase-aware completion and chat, agentic multi-file tasks that land as reviewable diffs, sandbox verification, and team controls. https://runixcloud.io/code
+- **Runix Comic** — *status: waitlist open.* An end-to-end AI studio for comic dramas covering pre-production, production and publishing. https://runixcloud.io/comic
 
 ## Solutions, by team
 
@@ -102,12 +94,10 @@ Hub: https://runixcloud.io/solutions
 
 ## The Agents layer, by domain
 
-The top layer is presented by professional domain. Two agents are in active development
-today with waitlists open: software engineering (Runix Code) and media and comic drama
-(Runix Comic). Companion & interactive AI and enterprise workflow tracks are under
-exploration, and the domains the Data layer already has rules for (finance, cybersecurity,
-legal, AI for Science) are named as candidates; no additional agent is announced yet.
-https://runixcloud.io/agents
+Layer 05 focuses on domain-native product design across six core agents — Runix Code
+(software engineering), Runix Science (AI for Science), Runix Robotics (Embodied AI),
+Runix Industry (manufacturing), Runix Finance and Runix Legal — alongside Runix Comic
+for media. Every agent is waitlist open. https://runixcloud.io/agents
 
 ## Roadmap
 

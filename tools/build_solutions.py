@@ -351,65 +351,59 @@ def hub_schema():
 # ------------------------------------------------------------------- agents
 def agents_main():
     d = AGENTS_HUB
-    links = [("what", "What an agent is"), ("domains", "By domain"), ("next", "Future tracks"),
-             ("architecture", "Five-layer harness"), ("principles", "Principles"), ("faq", "Questions")]
+    links = [("what", "Product design"), ("suite", "Six domain agents"),
+             ("architecture", "Five-layer stack"), ("principles", "Principles"), ("faq", "Questions")]
     num, lname = LAYER_OF["applications"]
     defs = "\n".join(
         f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>'
         for i, (t, x) in enumerate(d["definition"], 1))
-    doms = []
-    for dom in d["domains"]:
-        k = dom["product"]
-        p = PRODUCTS[k]
-        mail = f'mailto:contact@runixcloud.io?subject=Runix%20{p[2].split()[-1]}%20waitlist'
-        doms.append(f'''      <div class="adom" id="{dom["key"]}">
-        <p class="k">For {E(dom["audience"].lower())}</p>
-        <h3>{E(dom["name"])}</h3>
-        <p class="aud">Served today by <a href="{p[1]}">{E(p[2])}</a> &middot; {E(p[3])}</p>
-        <p>{L(dom["text"])}</p>
-        <span class="st">Status: {p[5]}</span>
+    cards = []
+    for item in d["suite"]:
+        mail = f'mailto:contact@runixcloud.io?subject={item["subject"]}'
+        specs = "".join(f"\n          <li>{E(s)}</li>" for s in item["specs"])
+        cards.append(f'''      <div class="adom adom-compact" id="{item["key"]}">
+        <p class="k">{E(item["domain"])}</p>
+        <h3>{E(item["name"])}</h3>
+        <p>{L(item["summary"])}</p>
+        <ul class="brochure-list">{specs}
+        </ul>
+        <span class="st">Status: waitlist open</span>
         <div class="actions">
-          <a class="btn btn-primary" href="{p[1]}">Explore {E(p[2])}</a>
-          <!--email_off--><a class="btn btn-ghost" href="{mail}">Join the waitlist</a><!--/email_off-->
+          <a class="btn btn-primary" href="{item["href"]}">{E(item["cta"])}</a>
+          <!--email_off--><a class="btn btn-ghost" href="{mail}">Join waitlist</a><!--/email_off-->
         </div>
       </div>''')
-    dom_pages = {label: slug for slug, label, _focus in DOMAINS}
-    nxt = []
-    for name, track_status, why in d["next"]:
-        slug = dom_pages.get(name)
-        link = f'\n        <a class="read-more" href="/{slug}">The {E(name)} data rules&nbsp;&rarr;</a>' if slug else ""
-        nxt.append(f'      <div class="card">\n        <p class="card-layer">{E(track_status)}</p>\n        <h3>{E(name)}</h3>\n        <p>{L(why)}</p>{link}\n      </div>')
+    m = d["media"]
+    media_mail = f'mailto:contact@runixcloud.io?subject={m["subject"]}'
     stack_rows = "\n".join(
         f'      <div class="srow">\n        <div class="sp"><span class="sp-layer">Layer {E(no)}</span><strong>{E(layer_name)}</strong></div>\n        <div class="sr">{E(role)}</div>\n      </div>'
         for no, layer_name, role in d["stack_map"])
     princ = "\n".join(
         f'      <div class="card">\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>' for t, x in d["principles"])
     glance = "\n".join(
-        f'        <div><dt>{E(dom["name"])}</dt><dd>{E(PRODUCTS[dom["product"]][2])} &middot; {PRODUCTS[dom["product"]][5]}</dd></div>'
-        for dom in d["domains"])
+        f'        <div><dt>{E(item["name"])}</dt><dd>{E(item["domain"])} &middot; waitlist open</dd></div>'
+        for item in d["suite"])
     return f'''<main id="main" class="has-pbar">
-{bar("Agents", f'<a class="pbar-layer" href="/#platform">{num:02d} &middot; {lname}</a>', '<span class="pbar-status">2 in dev &middot; 6 tracks</span>', links, SALES, "Contact sales")}
+{bar("Agents", f'<a class="pbar-layer" href="/#platform">{num:02d} &middot; {lname}</a>', '<span class="pbar-status">Waitlist open</span>', links, SALES, "Contact sales")}
 <section class="split-hero" id="overview">
   <div class="container">
     <div>
-      <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>Layer {num:02d} &middot; {lname}<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Agents &middot; by domain</span></div>
+      <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>Layer {num:02d} &middot; {lname}<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Agents &middot; Waitlist open</span></div>
       <h1><span class="line">{E(d["h1"][0])}</span>
 <span class="line">{E(d["h1"][1])}</span></h1>
       <p class="sub">{E(d["sub"])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#domains">Active agents</a>
-        <a class="btn btn-ghost" href="#next">Exploration &amp; future tracks</a>
+        <a class="btn btn-primary" href="#suite">Explore the six agents</a>
+        <a class="btn btn-ghost" href="#architecture">How the five layers connect</a>
       </div>
-      <p class="hero-note">Two named agents are in active development with waitlists open. Companion, interactive, enterprise and vertical tracks are mapped honestly below without unbacked launch promises.</p>
+      <p class="hero-note">All Layer 05 domain agents are waitlist open — focused on real domain product design without unlaunched subdomain clutter.</p>
     </div>
     <div>
       <div class="glance">
-        <p class="glance-title">The layer at a glance</p>
+        <p class="glance-title">Layer 05 &middot; Waitlist open</p>
         <dl>
 {glance}
-        <div><dt>Exploring</dt><dd>Companion &amp; interactive AI, Enterprise workflows</dd></div>
-        <div><dt>Domain candidates</dt><dd>Finance, Cybersecurity, Legal, AI for Science (Layer 02 rules ready)</dd></div>
-        <div><dt>Architecture</dt><dd>Independent harnesses backed optionally by Router, Models, Data &amp; FS</dd></div>
+        <div><dt>Studio media</dt><dd><a href="/comic">Runix Comic</a> &middot; waitlist open</dd></div>
         </dl>
       </div>
     </div>
@@ -418,59 +412,53 @@ def agents_main():
 
 <section class="section" id="what">
   <div class="container">
-{head(2, "Definitions", "What an agent in this layer is", "Three definitions the rest of the page depends on.", "what-an-agent-in-this-layer-is")}
+{head(2, "Product design", "How Layer 05 is designed", "Compact, domain-native product design sitting cleanly on top of the lower four layers.", "what-an-agent-in-this-layer-is")}
     <div class="fgrid">
 {defs}
     </div>
   </div>
 </section>
 
-<section class="section alt" id="domains">
+<section class="section alt" id="suite">
   <div class="container">
-{head(3, "Active development", "The agents in development today", "One agent per domain, each built around the tools, data rules, evaluation and review gate of that profession.", "the-agents-by-professional-domain")}
-    <div class="agent-dom">
-{chr(10).join(doms)}
+{head(3, "Domain suite", "Six domain agents, waitlist open", "Each agent is designed around one domain's real artefacts, verification rules and review checkpoints.", "the-agents-by-professional-domain")}
+    <div class="next-grid agent-suite">
+{chr(10).join(cards)}
+    </div>
+    <div class="notice" id="{m["key"]}" style="margin-top: 24px;">
+      <p><strong>{E(m["name"])} ({E(m["domain"])})</strong> &mdash; {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <!--email_off--><a href="{media_mail}">Join waitlist</a><!--/email_off--></p>
     </div>
   </div>
 </section>
 
-<section class="section" id="next">
+<section class="section" id="architecture">
   <div class="container">
-{head(4, "Future tracks", "Companion, enterprise and vertical agent tracks", "Where the five-layer architecture naturally extends next: interactive companion and enterprise workflows under exploration, plus four verticals where Layer 02 Data already maintains domain rules. None of these is an announced product.", "where-the-next-agents-come-from")}
-    <div class="next-grid">
-{chr(10).join(nxt)}
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="architecture">
-  <div class="container">
-{head(5, "Architecture", "How every agent sits on the five layers", "Whether an agent writes code, produces comic drama, sustains a companion persona or runs enterprise workflows, it composes the same four layers underneath.", "how-every-agent-sits-on-the-five-layers")}
+{head(4, "Architecture", "How every agent sits on the five layers", "Code, Science, Robotics, Industry, Finance and Legal agents all compose the same Gateway, Model, Data and Infrastructure layers underneath.", "how-every-agent-sits-on-the-five-layers")}
     <div class="stackrole">
 {stack_rows}
     </div>
   </div>
 </section>
 
-<section class="section" id="principles">
+<section class="section alt" id="principles">
   <div class="container">
-{head(6, "Principles", "What every agent here must satisfy", "", "what-every-agent-here-must-satisfy")}
+{head(5, "Principles", "What every agent here must satisfy", "", "what-every-agent-here-must-satisfy")}
     <div class="grid cols-2">
 {princ}
     </div>
   </div>
 </section>
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
-{head(7, "Questions", "Common questions", "", "common-questions")}
+{head(6, "Questions", "Common questions", "", "common-questions")}
     <div class="qas">
 {qas(d["faq"])}
     </div>
   </div>
 </section>
 
-{close("Tell us which domain you work in", "The job you want an agent to take over, the material it would work on, and who reviews its output. We reply within one business day with where the nearest agent is and what it can do today.", SALES, "Contact sales")}
+{close("Join a Layer 05 waitlist cohort", "Tell us your domain (Code, Science, Robotics, Industry, Finance or Legal), the workflow you want automated, and how your team reviews output. We reply within one business day.", SALES, "Contact sales")}
 </main>'''
 
 
@@ -480,8 +468,8 @@ def agents_schema():
     return [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": text(d["title"]),
          "description": text(d["description"]), "url": url, "isPartOf": {"@id": f"{SITE}/#website"},
-         "hasPart": [{"@type": "SoftwareApplication", "name": PRODUCTS[dom["product"]][2],
-                      "url": f"{SITE}{PRODUCTS[dom['product']][1]}", "applicationCategory": dom["name"]} for dom in d["domains"]]},
+         "hasPart": [{"@type": "SoftwareApplication", "name": item["name"],
+                      "url": f"{SITE}{item['href']}", "applicationCategory": item["domain"]} for item in d["suite"]]},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": text(q),
                          "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in d["faq"]]},
@@ -520,7 +508,7 @@ def roadmap_main():
     for v in PRODUCTS.values():
         counts[v[5]] = counts.get(v[5], 0) + 1
     glance = "\n".join(f'        <div><dt>{E(st.capitalize())}</dt><dd>{", ".join(E(v[2]) for v in PRODUCTS.values() if v[5] == st)}</dd></div>'
-                       for st in ("available", "early access", "in development"))
+                       for st in ("available", "early access", "waitlist open", "in development"))
     return f'''<main id="main" class="has-pbar">
 {bar("Roadmap", '<a class="pbar-layer" href="/about">Company</a>', '<span class="pbar-status">No dates published</span>', links, SALES, "Contact sales")}
 <section class="split-hero" id="overview">
@@ -691,7 +679,7 @@ def write_home():
                    s, count=1, flags=re.S)
     if "<!--roadmap-->" in s:
         ea = [v for v in PRODUCTS.values() if v[5] in ("available", "early access")]
-        dev = [v for v in PRODUCTS.values() if v[5] == "in development"]
+        dev = [v for v in PRODUCTS.values() if v[5] in ("waitlist open", "in development")]
         li = lambda items: "".join(f'\n          <li><a href="{v[1]}">{E(v[2])}</a><span>{E(v[3])}</span></li>' for v in items)  # noqa: E731
         ga = "".join(f'\n          <li><b>{E(t)}</b></li>' for t, _ in ROADMAP["ga"])
         block = f'''<!--roadmap-->
@@ -703,7 +691,7 @@ def write_home():
         </ul>
       </div>
       <div class="card">
-        <p class="card-layer">Building &middot; in development</p>
+        <p class="card-layer">Waitlist &amp; partners</p>
         <h3>{len(dev)} products with waitlists and design partners</h3>
         <ul class="wlist">{li(dev)}
         </ul>

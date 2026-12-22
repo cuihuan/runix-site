@@ -433,105 +433,98 @@ SOLUTIONS = [{'key': 'platform-teams',
            'contract before training starts.']],
   'cta': 'Tell us where the data lives'}]
 
-AGENTS_HUB = {'title': 'Domain Agents: Coding, Media, Companion & Enterprise | Runix',
- 'description': 'Layer 05 of the Runix stack: Runix Code and Runix Comic in development, plus companion, enterprise and vertical agent tracks built on one five-layer harness.',
- 'h1': ['One composable stack,', 'domain agents on top'],
- 'sub': 'Layer 05 is where AI does real work across domains: independent agents, each built around its own harness, tools, memory and human review gates. Two agents are in active development today (Runix Code for software engineering and Runix Comic for comic drama production), while companion, interactive and vertical enterprise tracks are mapped onto the same lower four layers.',
- 'definition': [['What a domain agent is',
-                 "A domain agent does the work of one profession or interactive scenario, inside that domain's material: a "
-                 'coding agent in a repository, a studio agent in a script and its episodes, or a stateful companion across '
-                 'long-horizon sessions. It runs independently and produces output a person can review or steer directly.'],
-                ['What the harness is',
-                 'The harness is what runs the agent: the loop that takes an instruction, manages memory and context, '
-                 'calls the model, runs domain tools, enforces token and cost budgets, and stops where a person has to look. '
-                 'Each agent has a harness shaped for its domain, built on common infrastructure beneath it.'],
-                ['How the lower four layers compose',
-                 'Every agent can sit directly on the lower four Runix layers: Layer 04 Router for multi-provider access '
-                 'and per-key limits, Layer 03 Models for tuned specialist weights, Layer 02 Data for domain rules and '
-                 'evaluation sets, and Layer 01 FS for fast access to repositories, media assets and persistent state.']],
- 'domains': [{'key': 'engineering',
-              'name': 'Software engineering',
-              'audience': 'Engineering teams',
-              'product': 'code',
-              'text': 'Runix Code is an AI coding agent being built for teams: grounded in your repository, '
-                      'with multi-file implement, refactor and test from one instruction, and every change '
-                      'landing as a reviewable diff. Seats, per-key limits and usage attribution by '
-                      'developer are part of it. In development, waitlist open.'},
-             {'key': 'media',
-              'name': 'Media and comic drama',
-              'audience': 'Studios and creators',
-              'product': 'comic',
-              'text': 'Runix Comic is an AI studio agent for comic dramas being built around the whole job: '
-                      'scripts, episode plans, consistent characters and storyboards; styled panels, motion '
-                      'and camera, voice, music and subtitles; vertical cuts and full episodes for the '
-                      'platforms you name. In development, waitlist open.'}],
- 'next': [('Companion & Interactive AI',
-           'Exploring',
-           'Long-horizon stateful characters, voice and multimodal dialogue, persistent persona memory and '
-           'low-latency streaming. Naturally maps to Router for fast failover and spend caps, Models for '
-           'tuned persona weights and FS for durable state; currently exploring, no product announced.'),
-          ('Enterprise Workflows',
-           'Exploring',
-           'Multi-step operational assistants across internal documents, tickets, approvals and tool chains, '
-           'governed by per-seat budgets, audit logs and human review gates before side effects execute. '
-           'Currently exploring with design partners; no product announced.'),
-          ('Finance',
-           'Data rules ready',
-           'The Data layer already has rules for finance data, with the public standards they follow. An '
-           'agent for the domain would start from that same judgement; none is announced.'),
-          ('Cybersecurity',
-           'Data rules ready',
-           'Cybersecurity is one of the six Data domains, with its own definition of a clean record. That '
-           'judgement is the groundwork an agent would need; no agent is announced.'),
-          ('Legal',
-           'Data rules ready',
-           'Legal data has its own rules in the Data layer, with the public standards they follow. An agent '
-           'in this domain is a candidate for the same reason; nothing is scheduled.'),
-          ('AI for Science',
-           'Data rules ready',
-           "The Data layer's work here is limited to biological data, antibody and protein records, with "
-           'rules of its own plus Runix FS for large dataset buckets. An agent is a candidate only where '
-           'that judgement is already in place; none is announced.')],
- 'stack_map': [('05', 'Agents & Harness', 'Domain execution loops (coding, comic drama, companion, enterprise), tool sandboxes, persistent session memory and human review checkpoints.'),
-               ('04', 'Gateway (Router & Bench)', 'One OpenAI-compatible API across frontier and tuned models, with central key custody, per-agent spend caps, failover and independent quality probes.'),
-               ('03', 'Models (Runix Models)', 'Single-tenant open-weight specialists (code, character consistency, domain extraction) fine-tuned on clean data and served at the same endpoint.'),
-               ('02', 'Data (Data & Pipeline)', 'Provenance-tracked training sets, evaluation splits by source and fail-closed PII masking that keep agent quality measurable.'),
-               ('01', 'Infrastructure (Runix FS)', 'POSIX file system and memory/SSD/HDD cache over your S3 buckets so repos, media assets, checkpoints and agent memory stay fast and portable.')],
- 'principles': [['Reviewable output',
-                 "An agent's output is something a person in the domain reviews before it counts. Runix Code "
-                 'is built so every change lands as a reviewable diff, never a silent write; the same rule '
-                 'holds for every agent in the layer.'],
-                ['Grounded in your material',
-                 'Runix Code works from your repository: its modules, idioms and the versions you run. Runix '
-                 'Comic works from your script, with characters that hold across scenes; neither starts from '
-                 "a tutorial's example."],
-                ['Team controls & cost caps',
-                 'Seats, per-key limits, token caps and usage attribution by developer or workflow, so an '
-                 'organisation can roll an agent out safely instead of discovering runaway spend on an invoice.'],
-                ['Data terms in writing',
-                 "Where Runix Router sits in front of an agent's model calls, its written data terms apply: "
-                 'content processed to serve the request, never used for training. Contracting is available through '
-                 'Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), with an MSA and a DPA on request.']],
- 'faq': [['How many agents exist today?',
-          'Two named products are in active development: Runix Code for software engineering and Runix Comic '
-          'for comic dramas. Both are in development and not generally available; their waitlists are open. '
-          'Companion, interactive and enterprise workflow tracks are under exploration, not announced products.'],
-         ['Does an agent need Runix Router?',
-          'No. Each agent runs independently, with its own harness. Router is optional in front of its model '
-          'calls, for teams that want one endpoint, per-key limits and one itemised bill.'],
-         ['Will there be an agent for my domain?',
-          "Nothing beyond Code and Comic is announced, and no dates are published. Companion and enterprise "
-          'tracks plus the Data layer domains show where the architecture naturally extends, and waitlist '
-          'cohorts set the order of what gets built.']]}
+AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics & Enterprise | Runix',
+ 'description': 'Layer 05 of the Runix stack: domain agent product designs for Code, AI for Science, Robotics, Industry, Finance and Legal, all waitlist open.',
+ 'h1': ['Six domain agents,', 'designed on one stack'],
+ 'sub': 'Layer 05 brings the stack directly into vertical product design: Runix Code, Runix Science (AI for Science), Runix Robotics (Embodied AI), Runix Industry, Runix Finance and Runix Legal — alongside Runix Comic for serialised media. Every domain agent opens via waitlist and composes the unified Gateway, Model, Data and Infrastructure layers beneath it.',
+ 'definition': [['Domain-native product design',
+                 'Each agent is designed around the real artefacts of its profession: repository diffs and test containers for Code, protein sequences and patent corpora for Science, sensor trajectories for Robotics, plant telemetry for Industry, filings for Finance and clauses for Legal.'],
+                ['Shared harness, strict review gates',
+                 'Every agent runs inside a domain harness that manages multi-step tool execution, memory, sandbox isolation and token caps — stopping at a reviewable checkpoint before any external action commits.'],
+                ['Powered by the lower four layers',
+                 'Layer 04 Router aggregates model, agent, sandbox and data traffic; Layer 03 Models serves cloud, self-hosted (DeepSeek, Qwen, Llama) and edge weights; Layer 02 Data supplies domain lakes and pipelines; Layer 01 Infra runs Runix FS, Runix Sandbox and Multi-FS.']],
+ 'suite': [{'key': 'engineering',
+            'name': 'Runix Code',
+            'domain': 'Software Engineering',
+            'href': '/code',
+            'cta': 'Explore Runix Code',
+            'subject': 'Runix%20Code%20waitlist',
+            'summary': 'Repository-grounded coding agent for engineering teams: multi-file implementation, refactoring and containerised test verification where every edit lands as a reviewable diff with seat controls and per-developer token attribution.',
+            'specs': ['Grounded in repo idioms & test suites', 'Isolated Layer 01 Sandbox verification', 'Reviewable diffs & per-seat spend caps']},
+           {'key': 'science',
+            'name': 'Runix Science',
+            'domain': 'AI for Science',
+            'href': '/ai-for-science-data',
+            'cta': 'AI for Science data rules',
+            'subject': 'Runix%20Science%20waitlist',
+            'summary': 'Scientific research agent built for biological and patent-heavy R&D: antibody and protein sequence analysis, patent prior-art synthesis, assay pipeline execution and provenance-cited research briefs over Runix FS buckets.',
+            'specs': ['Antibody, protein & patent corpora', 'Verifiable literature & sequence citations', 'Direct S3/POSIX mounts via Runix FS']},
+           {'key': 'robotics',
+            'name': 'Runix Robotics',
+            'domain': 'Embodied AI & Robotics',
+            'href': '/embodied-ai-data',
+            'cta': 'Embodied AI data rules',
+            'subject': 'Runix%20Robotics%20waitlist',
+            'summary': 'Embodied intelligence agent spanning trajectory curation, simulation evaluation loops, policy regression checks and edge-model deployment for robotics teams working with multimodal sensor streams.',
+            'specs': ['Multimodal trajectory & episode curation', 'Edge small-model distillation & eval', 'High-throughput cache over object stores']},
+           {'key': 'industry',
+            'name': 'Runix Industry',
+            'domain': 'Industrial & Manufacturing',
+            'href': '/solutions',
+            'cta': 'Enterprise solutions',
+            'subject': 'Runix%20Industry%20waitlist',
+            'summary': 'Industrial operations agent built for manufacturing and supply-chain workflows: equipment telemetry anomaly triage, technical SOP and CAD/spec extraction, quality inspection loops and human-gated maintenance actions.',
+            'specs': ['SOP, spec & telemetry structuring', 'Self-hosted VPC / edge deployment ready', 'Human-in-the-loop action approvals']},
+           {'key': 'finance',
+            'name': 'Runix Finance',
+            'domain': 'Finance & Quantitative Ops',
+            'href': '/finance-data',
+            'cta': 'Finance data rules',
+            'subject': 'Runix%20Finance%20waitlist',
+            'summary': 'Financial analysis and compliance workflow agent grounded in structured filings, disclosures and numeric reconciliation — enforcing strict citation trails, period alignment and fail-closed PII boundaries.',
+            'specs': ['Filing & table numeric reconciliation', 'Source-cited audit trails per output', 'Dedicated single-tenant serving option']},
+           {'key': 'legal',
+            'name': 'Runix Legal',
+            'domain': 'Legal & Contract Review',
+            'href': '/legal-data',
+            'cta': 'Legal data rules',
+            'subject': 'Runix%20Legal%20waitlist',
+            'summary': 'Legal research and contract review agent built around clause comparison, jurisdictional citation integrity, redline diffs and strict zero-training data terms backed by written MSA and DPA.',
+            'specs': ['Jurisdiction & effective-date awareness', 'Redline diffs with clause provenance', 'Zero training on client documents']}],
+ 'media': {'key': 'media',
+           'name': 'Runix Comic',
+           'domain': 'Media & Comic Drama',
+           'href': '/comic',
+           'cta': 'Explore Runix Comic',
+           'subject': 'Runix%20Comic%20waitlist',
+           'summary': 'Alongside our enterprise and scientific domain agents, Runix Comic is our studio agent for serialised comic dramas — covering scripts, consistent character sheets, storyboards, motion, voice, subtitles and multi-platform cuts. Waitlist open.'},
+ 'stack_map': [('05', 'Agents & Product Design', 'Six core domain agents (Code, Science, Robotics, Industry, Finance, Legal) plus Comic, all waitlist open, with reviewable outputs and domain harnesses.'),
+               ('04', 'Gateway (Router & Bench)', 'Unified aggregation gateway for models, agents, sandboxes and data flows (Runix Router & Data Gateway), plus external verification via Runix Bench.'),
+               ('03', 'Models (Runix Models)', 'Three tiers under one interface: cloud foundation models, self-hosted open weights (DeepSeek, Qwen, Llama) and compact edge/small models.'),
+               ('02', 'Data (Data, Lake & Pipeline)', 'Multi-domain corpora (code, patents, proteins, finance, legal, cybersecurity, embodied AI), AI data lake, six-stage pipeline and fail-closed security.'),
+               ('01', 'Infrastructure (FS, Sandbox & Multi-FS)', 'High-performance cached POSIX file system (Runix FS), isolated execution sandboxes (Runix Sandbox) and multi-filesystem federation (Runix Multi-FS).')],
+ 'principles': [['Reviewable by default',
+                 'Every agent outputs an inspectable artefact — a diff, a cited brief, a reconciled table or a redline — so domain experts approve before side effects ship.'],
+                ['Grounded in real domain data',
+                 'Each agent inherits the domain cleaning, deduplication and verification rules maintained in Layer 02 Data rather than prompting a generic chat wrapper.'],
+                ['Unified cost & sandbox governance',
+                 'Routing through Layer 04 Router gives every agent per-key token caps, sandbox execution policies, failover and itemised USD cost attribution.'],
+                ['Written enterprise data terms',
+                 'Prompts and outputs are never used to train third-party models. Contracting is available via Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) with MSA and DPA on request.']],
+ 'faq': [['How do we get access to the Agents layer?',
+          'Every agent in Layer 05 is waitlist open. Send your target domain, workload and team size and we invite cohorts in order, replying within one business day.'],
+         ['Do we need the whole five-layer stack to use an agent?',
+          'No. Each layer works independently. Teams can start with Runix Router, Runix Models, Runix Data or Runix FS today and adopt Layer 05 agents as waitlist cohorts open.'],
+         ['Why are no separate agent subdomains listed?',
+          'We only list active production hosts on the stack map. Waitlist-open domain agents stay consolidated under runixcloud.io/agents and their cohort onboarding workspace.']]}
 
 ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
  'description': 'The status of every Runix product in literal terms: available, early access or in '
                 'development, what general availability adds, and how the order is decided.',
  'h1': ['Where Runix is,', 'and what comes next'],
- 'sub': 'Eight products in five layers, at deliberately different stages. The statuses on this page are the '
-        'ones used everywhere else on the site: Router and Bench are available; Models, Data and FS are in early access; Pipeline, '
-        'Code and Comic are in development. What each status means, what general availability adds, and how '
-        'the order is decided, without dates.',
+ 'sub': 'Eight core products across five layers, at clear stages. The statuses on this page match the '
+        'rest of the site: Router and Bench are available; Models, Data and FS are in early access; '
+        'Layer 05 domain agents are waitlist open; Pipeline is in development with design partners.',
  'now': 'Available means a production service, with the account opened by our team rather than by a signup '
         'form: Runix Router is available. Early access means a product you can use today, set up by the team '
         'rather than bought off a shelf. '
@@ -570,7 +563,9 @@ ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
                                'levels agreed in the order form',
                  'early access': 'a team can be onboarded today, set up by us after a short intake, with '
                                  'evaluation or scoping before any payment',
-                 'in development': 'the product page describes what is being built; it cannot be bought yet'},
+                 'waitlist open': 'cohort waitlist open for early onboarding; product design and workflows are '
+                                  'shaped directly with admitted teams',
+                 'in development': 'built with design partners beneath Runix Data; not sold standalone yet'},
  'ga_lede': 'General availability is a state, not a date. On this site it means these three things exist.',
  'products': {'bench': ('Available as open source. Eleven endpoints are registered and one is measured live so '
                        'far; every raw result is public, and the self-test runs against any OpenAI-compatible '

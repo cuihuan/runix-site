@@ -29,23 +29,23 @@ which entity you contract with.
 
 Statuses below are literal and match tools/stack.py.
 
-### Layer 05 — Agents (Domain agents, and the harnesses that run them)
-- **Runix Code** — status: *in development* (waitlist open). An independent coding agent, reviewable in your repository. https://runixcloud.io/code · https://code.runixcloud.io/
-- **Runix Comic** — status: *in development* (waitlist open). An independent agent for comic dramas, script to episode. https://runixcloud.io/comic · https://comic.runixcloud.io/
+### Layer 05 — Agents (Domain agent product design — Code, Science, Robotics, Industry, Finance &amp; Legal)
+- **Runix Code** — status: *waitlist open* (cohort access). Repository-grounded coding agent with reviewable diffs and team controls. https://runixcloud.io/code
+- **Runix Comic** — status: *waitlist open* (cohort access). End-to-end studio agent for serialised comic dramas, script to episode. https://runixcloud.io/comic
 
-### Layer 04 — Gateway (One way in to every model)
-- **Runix Router** — status: *available* (set up by our team). One compliant endpoint for every model. https://runixcloud.io/router · https://router.runixcloud.io/
-- **Runix Bench** — status: *available* (open source). The open benchmark for LLM gateways. https://runixcloud.io/bench · https://benchmark.runixcloud.io/
+### Layer 04 — Gateway (Unified aggregation for models, agents, sandboxes, data &amp; benchmarks)
+- **Runix Router** — status: *available* (set up by our team). Unified gateway aggregating models, agents, sandboxes and data flows. https://runixcloud.io/router · https://router.runixcloud.io/
+- **Runix Bench** — status: *available* (open source). Open benchmark gateway for LLM trust, price, latency and caching. https://runixcloud.io/bench · https://benchmark.runixcloud.io/
 
-### Layer 03 — Models (Open-weight models, tuned and served)
-- **Runix Models** — status: *early access* (by engagement). Fine-tune and serve open-weight models. https://runixcloud.io/models · https://models.runixcloud.io/
+### Layer 03 — Models (Cloud foundation models, self-hosted open weights &amp; edge small models)
+- **Runix Models** — status: *early access* (by engagement). Cloud foundation models, self-hosted DeepSeek/open weights and edge models. https://runixcloud.io/models · https://models.runixcloud.io/
 
-### Layer 02 — Data (Domain data, cleaned for training and evaluation)
-- **Runix Data** — status: *early access* (by engagement). Domain data for training and evaluation. https://runixcloud.io/data · https://data.runixcloud.io/
-- **Runix Pipeline** — status: *in development* (design partners). The tooling that makes data model-ready. https://runixcloud.io/pipeline
+### Layer 02 — Data (Multi-domain corpora, AI data lake, pipelines, patents, proteins &amp; security)
+- **Runix Data** — status: *early access* (by engagement). Multi-domain data lake, patents, protein corpora and cybersecurity datasets. https://runixcloud.io/data · https://data.runixcloud.io/
+- **Runix Pipeline** — status: *in development* (design partners). Six-stage auditable data pipeline, lakehouse ingestion and PII masking. https://runixcloud.io/pipeline
 
-### Layer 01 — Infrastructure (Storage that keeps GPUs fed)
-- **Runix FS** — status: *early access* (deployed per customer). AI-native file system on your object storage. https://runixcloud.io/fs · https://fs.runixcloud.io/
+### Layer 01 — Infrastructure (High-performance cached FS, isolated sandboxes &amp; multi-FS management)
+- **Runix FS** — status: *early access* (deployed per customer). Cached AI file system, Runix Sandbox and multi-filesystem federation. https://runixcloud.io/fs · https://fs.runixcloud.io/
 
 ## Documentation Guides
 

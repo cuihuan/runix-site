@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix FS — AI File System and S3 Cache for Training">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=86">
+<link rel="stylesheet" href="assets/style.css?v=87">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -182,27 +182,27 @@
         <div class="nav-panel">
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
-            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
-            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Coding, comic drama, companion &amp; vertical agents</span></a>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>04</span>Gateway</p>
-            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
-            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>03</span>Models</p>
-            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>02</span>Data</p>
-            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
-            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>01</span>Infrastructure</p>
-            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></a>
           </div>
           <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
         </div>
@@ -224,7 +224,7 @@
     <a class="pbar-name" href="#overview">Runix FS</a>
     <a class="pbar-layer" href="/#platform">01 &middot; Infrastructure</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#infra-suite">Suite</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20FS%20early%20access">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -248,12 +248,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
+        <div><dt>Infra suite</dt><dd>Runix FS (cached POSIX), Runix Sandbox &amp; Runix Multi-FS federation</dd></div>
         <div><dt>Interfaces</dt><dd>FUSE, Hadoop-compatible client, Java, Python and Rust SDKs, Kubernetes CSI</dd></div>
-        <div><dt>Storage</dt><dd>S3-compatible object storage; paths map one-to-one to object keys</dd></div>
-        <div><dt>Cache</dt><dd>Memory, SSD and HDD tiers on the workers</dd></div>
+        <div><dt>Storage</dt><dd>S3, GCS, Azure Blob, MinIO &amp; HDFS under one federated Multi-FS namespace</dd></div>
+        <div><dt>Cache</dt><dd>Memory, SSD and HDD distributed cache tiers on workers</dd></div>
+        <div><dt>Sandboxes</dt><dd>Runix Sandbox: isolated fast-boot containers for agent &amp; code execution</dd></div>
         <div><dt>Metadata</dt><dd>Masters replicated with Raft</dd></div>
-        <div><dt>Mount modes</dt><dd>Cache mode, or file-system mode with background sync</dd></div>
-        <div><dt>Runs in</dt><dd>Your AWS, Google Cloud or Azure account</dd></div>
         <div><dt>Built on</dt><dd>Curvine: Apache 2.0, CNCF Sandbox</dd></div>
         <div><dt>Status</dt><dd>Early access, per deployment</dd></div>
         </dl>
@@ -319,10 +319,37 @@ $ ls /mnt/curvine/training-data/imagenet
   </div>
 </section>
 
-<section class="section" id="capabilities">
+<section class="section" id="infra-suite">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Capabilities</p>
+      <p class="sec-no">03 &middot; Suite</p>
+      <h2>Layer 01 infrastructure: FS, Sandbox and Multi-FS</h2>
+      <p>High-performance cached storage, isolated execution environments and multi-filesystem federation — running in your own cloud account over the buckets and GPUs you already operate.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <p class="card-layer">Cached AI File System</p>
+        <h3>Runix FS</h3>
+        <p>POSIX file system and memory / SSD / HDD distributed cache over S3-compatible storage (built on Apache 2.0 CNCF Sandbox Curvine). Training jobs, inference servers and agents read buckets as local paths with zero copies.</p>
+      </div>
+      <div class="card">
+        <p class="card-layer">Isolated Execution</p>
+        <h3>Runix Sandbox</h3>
+        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls — aggregated cleanly through Layer 04 <a href="/router#gateways">Runix Router</a>.</p>
+      </div>
+      <div class="card">
+        <p class="card-layer">Multi-Filesystem Management</p>
+        <h3>Runix Multi-FS</h3>
+        <p>Unified global namespace federating multiple S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache/sync policies, cross-store interoperability and centralised lifecycle management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">04 &middot; Capabilities</p>
       <h2>Object-storage economics, local-file semantics</h2>
       <p>Object storage is where AI data lives because it is cheap and durable. It is also slow to list, slow to open and poor at renames. Runix FS puts a file system and a cache in front of the bucket, and each mount picks how writes reach it: read-heavy data keeps the bucket as the source of truth, write-heavy work completes in Runix FS first and is synchronised to the bucket in the background.</p>
     </div>
@@ -361,10 +388,10 @@ $ ls /mnt/curvine/training-data/imagenet
   </div>
 </section>
 
-<section class="section alt" id="how">
+<section class="section" id="how">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; How it works</p>
+      <p class="sec-no">05 &middot; How it works</p>
       <h2>Where it sits in your stack</h2>
       <p>Between the workloads that read data and the bucket that keeps it. Metadata goes to the masters; data is served by the workers, which read from the bucket on a miss and write back to it, directly or through a background sync depending on the mount mode.</p>
     </div>
@@ -392,10 +419,10 @@ $ ls /mnt/curvine/training-data/imagenet
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Integration</p>
+      <p class="sec-no">06 &middot; Integration</p>
       <h2>Your code does not change</h2>
       <p>Four examples against the same namespace. Every command below is from the Curvine documentation; hosts and bucket names are placeholders.</p>
     </div>
@@ -454,10 +481,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Workloads</p>
+      <p class="sec-no">07 &middot; Workloads</p>
       <h2>Built for the workloads that stall on I/O</h2>
       <p>GPUs are the expensive part of an AI cluster, and they sit idle while data crosses the network one object at a time. These are the places where it shows up first.</p>
     </div>
@@ -498,10 +525,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Results</p>
+      <p class="sec-no">08 &middot; Results</p>
       <h2>What the project has measured</h2>
       <p>These figures are published in the Curvine project's README. They are not a Runix service level. During early access we measure on your data, your instances and your access pattern.</p>
     </div>
@@ -526,10 +553,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">08 &middot; Open source</p>
+      <p class="sec-no">09 &middot; Open source</p>
       <h2>Open source, or run with us</h2>
       <p>The file system is the same. What Runix adds is the part a production team needs around it: someone to size it, deploy it, answer for it, and sign for it.</p>
     </div>
@@ -550,10 +577,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 </section>
 
 <!--pt:specs-->
-<section class="section" id="specs">
+<section class="section alt" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">09 &middot; Specifications</p>
+      <p class="sec-no">10 &middot; Specifications</p>
       <h2>The details a review asks for</h2>
       <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
     </div>
@@ -561,14 +588,14 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
       <table aria-label="Runix FS specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Interfaces</th><td>FUSE mount; Hadoop-compatible client; Java, Python and Rust SDKs; Kubernetes CSI driver</td><td><a href="/docs/fs">Quick start</a></td></tr>
-          <tr><th scope="row">Object storage</th><td>S3-compatible; the bucket keeps its layout and stays independently readable</td><td>This page</td></tr>
+          <tr><th scope="row">Runix FS</th><td>POSIX FUSE, Hadoop client, Java/Python/Rust SDKs and Kubernetes CSI over S3-compatible storage</td><td><a href="/docs/fs">Quick start</a></td></tr>
+          <tr><th scope="row">Runix Sandbox</th><td>Fast-boot isolated execution environments with CPU/RAM/egress caps for coding, science and agent tools</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
+          <tr><th scope="row">Runix Multi-FS</th><td>Unified namespace, cross-bucket/cross-cloud mount federation and cache policy governance</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
           <tr><th scope="row">Cache tiers</th><td>Memory, SSD and HDD, written to the fastest available tier first</td><td>This page</td></tr>
           <tr><th scope="row">Metadata</th><td>Masters replicated with Raft</td><td>This page</td></tr>
-          <tr><th scope="row">Mount modes</th><td>Cache mode: the bucket is the source of truth and writes pass through. File-system mode: operations complete in the cluster, then sync to the bucket</td><td><a href="/docs/fs">Quick start</a></td></tr>
-          <tr><th scope="row">Kubernetes</th><td>The CSI driver provisions ReadWriteMany volumes by creating a directory, not by calling a cloud API</td><td><a href="/docs/fs">Quick start</a></td></tr>
+          <tr><th scope="row">Mount modes</th><td>Cache mode: bucket as source of truth. File-system mode: local commit with background sync</td><td><a href="/docs/fs">Quick start</a></td></tr>
           <tr><th scope="row">Source</th><td>Public Runix FS fork of Curvine under Apache 2.0</td><td><a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Source and development</a></td></tr>
-          <tr><th scope="row">Deployment</th><td>Sized and deployed with you, in your own cloud account; supported under contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong)</td><td>This page</td></tr>
+          <tr><th scope="row">Deployment</th><td>Sized and deployed with you in AWS, GCP or Azure; supported under US or HK contract</td><td>This page</td></tr>
           <tr><th scope="row">Published results</th><td>The Curvine project's own figures, labelled as such; not a Runix service level</td><td><a href="/fs#published-results">Published results</a></td></tr>
           <tr><th scope="row">Pricing</th><td>Quoted per deployment during early access</td><td><a href="/plans">Pricing</a></td></tr>
         </tbody>
@@ -579,10 +606,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 <!--/pt:specs-->
 
 <!--pt:with-->
-<section class="section alt" id="works-with">
+<section class="section" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">10 &middot; Works with</p>
+      <p class="sec-no">11 &middot; Works with</p>
       <h2>The layers on either side</h2>
       <p>Runix FS hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
     </div>
@@ -590,19 +617,19 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
       <a class="card card-clickable" href="/data" aria-label="Explore Runix Data">
         <p class="card-layer">Above &middot; 02 Data</p>
         <h3>Runix Data and Runix Pipeline</h3>
-        <p>Raw material is read through the file system before it is cleaned.</p>
+        <p>AI Data Lake datasets, patents and protein corpora are read and written through Runix FS.</p>
         <span class="read-more">Explore Runix Data&nbsp;&rarr;</span>
       </a>
-      <a class="card card-clickable" href="/models" aria-label="Explore Runix Models">
-        <p class="card-layer">Above &middot; 03 Models</p>
-        <h3>Runix Models</h3>
-        <p>Training reads datasets and checkpoints through one path instead of waiting on the bucket.</p>
-        <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
+      <a class="card card-clickable" href="/router" aria-label="Explore Runix Router">
+        <p class="card-layer">Above &middot; 04 Gateway</p>
+        <h3>Runix Router</h3>
+        <p>Router aggregates Layer 01 Runix Sandbox execution alongside model and agent traffic.</p>
+        <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/#platform" aria-label="See the stack">
         <p class="card-layer">Below &middot; 00 Compute &amp; energy</p>
         <h3>Your own cloud</h3>
-        <p>GPUs, object storage and Kubernetes in your account. The file system runs on them and replaces none of them.</p>
+        <p>GPUs, object storage and Kubernetes in your account. The infra layer runs on them and replaces none.</p>
         <span class="read-more">See the stack&nbsp;&rarr;</span>
       </a>
     </div>
@@ -610,10 +637,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 </section>
 <!--/pt:with-->
 
-<section class="section" id="early-access">
+<section class="section alt" id="early-access">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">11 &middot; How to start</p>
+      <p class="sec-no">12 &middot; How to start</p>
       <h2>How early access works</h2>
       <p>Three steps, each with a person on the other end: Runix FS is not self-serve during early access.</p>
     </div>
@@ -634,10 +661,10 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   </div>
 </section>
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">12 &middot; Questions</p>
+      <p class="sec-no">13 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

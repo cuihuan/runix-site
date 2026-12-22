@@ -6,7 +6,7 @@
     its literal status, standing on the customer's compute.
   * The locator at the top of every product page: which layer the product sits
     in, linked back to the stack, beside the product's status badge. It goes
-    above the <h1> on every page, so all seven heroes open the same way.
+    above the <h1> on every page, so all eight heroes open the same way.
 
 Generated rather than typed, so a product that changes layer or status changes
 in one file. Idempotent: a second run changes nothing. Run from the site root.
@@ -16,12 +16,29 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from stack import LAYERS, PRODUCTS, LAYER_OF, DOMAINS, HUBS, AGENT_DOMAINS, AGENT_TRACKS, QUALIFIER, SITES, products_in  # noqa: E402
+from stack import (  # noqa: E402
+    LAYERS, PRODUCTS, LAYER_OF, DOMAINS, HUBS, AGENT_CHIPS,
+    GATEWAY_CHIPS, MODEL_CHIPS, DATA_EXTRA_CHIPS, INFRA_CHIPS,
+    QUALIFIER, SITES, products_in,
+)
 
 START, END = "<!--stack-->", "<!--/stack-->"
 GROUND = ("GPUs, power and cloud capacity in your own account, with the "
           "object storage and Kubernetes you already run. The stack runs on "
           "them and replaces none of them.")
+
+
+def _chip_row(i2, i3, i4, label, chips, more=None):
+    out = [f'{i2}<div class="pmap-domains"><p class="pd-label">{label}</p>',
+           f'{i3}<ul>']
+    for href, text, tag in chips:
+        suffix = f" <i>{tag}</i>" if tag else ""
+        out.append(f'{i4}<li><a class="pd-chip" href="{href}">{text}{suffix}</a></li>')
+    if more:
+        href, text = more
+        out.append(f'{i4}<li><a class="pd-chip pd-more" href="{href}">{text} <span aria-hidden="true">&rarr;</span></a></li>')
+    out += [f'{i3}</ul>', f'{i2}</div>']
+    return out
 
 
 def home_stack(indent):
@@ -32,8 +49,7 @@ def home_stack(indent):
            f'{i1}<div class="pmap-cap"><p>Runix Lab &middot; the AI operating system</p>'
            f'<p>{words[len(LAYERS)].capitalize()} layers, {words[n_products]} products</p></div>']
     for key, num, name, role in LAYERS:
-        extra = " has-domains" if key in ("data", "applications") else ""
-        out.append(f'{i1}<div class="pmap-row{extra}" id="layer-{key}-map" data-layer="{key}">')
+        out.append(f'{i1}<div class="pmap-row has-domains" id="layer-{key}-map" data-layer="{key}">')
         out.append(f'{i2}<p class="pmap-layer"><span class="pl-no">{num:02d}</span>'
                    f'<span class="pl-name">{name}</span><span class="pl-role">{role}</span></p>')
         out.append(f'{i2}<ul class="pmap-cells">')
@@ -44,38 +60,36 @@ def home_stack(indent):
             q = QUALIFIER.get(pk)
             qual = f'<span class="pmap-q">{q}</span>' if q else ""
             site = SITES.get(pk)
-            # Always present (empty without a subdomain) so tiles in one row stay one height.
-            host = (f'<span class="pmap-host"><a href="https://{site}/">{site}</a></span>'
-                    if site else '<span class="pmap-host" aria-hidden="true"></span>')
-            out.append(f'{i3}<li><div class="pmap-tile"><a class="pmap-cell{live}" href="{href}"><b>{pname}{new}</b>'
+            # Only emit host lines for layers that carry active subdomains;
+            # Layer 05 omits unlaunched domains cleanly to stay compact.
+            if key == "applications":
+                host = ""
+            else:
+                host = (f'<span class="pmap-host"><a href="https://{site}/">{site}</a></span>'
+                        if site else '<span class="pmap-host" aria-hidden="true"></span>')
+            out.append(f'{i3}<li><div class="pmap-tile"><a class="pmap-cell{live}" href="{href}" aria-label="Explore {pname}"><b>{pname}{new}</b>'
                        f'<span>{line}</span><em class="pmap-st">{status.capitalize()}{qual}</em></a></div>{host}</li>')
         out.append(f'{i2}</ul>')
-        if key == "data":
-            # The domains the data layer works in, each a link to its own page. Drawn under the layer's products because they belong to the
-            # layer's work, not to one product's tile.
+        if key == "applications":
+            hub_href, hub_label, _ = HUBS["applications"]
+            out += _chip_row(i2, i3, i4, "Suite", AGENT_CHIPS, more=(hub_href, hub_label))
+        elif key == "gateway":
+            out += _chip_row(i2, i3, i4, "Gateways", GATEWAY_CHIPS)
+        elif key == "models":
+            out += _chip_row(i2, i3, i4, "Tiers", MODEL_CHIPS)
+        elif key == "data":
             out.append(f'{i2}<div class="pmap-domains"><p class="pd-label">Domains</p>')
             out.append(f'{i3}<ul>')
             for slug, label, focus in DOMAINS:
                 cls = "pd-chip pd-focus" if focus else "pd-chip"
                 tag = " <i>Focus</i>" if focus else ""
                 out.append(f'{i4}<li><a class="{cls}" href="/{slug}">{label}{tag}</a></li>')
+            for href, label, tag in DATA_EXTRA_CHIPS:
+                out.append(f'{i4}<li><a class="pd-chip" href="{href}">{label} <i>{tag}</i></a></li>')
             out.append(f'{i3}</ul>')
             out.append(f'{i2}</div>')
-        if key == "applications":
-            # The Agents layer by professional domain (2026-10-07): each chip
-            # names the domain and the agent that serves it today, and the
-            # last one goes to the layer's hub, which says what comes next.
-            hub_href, hub_label, _ = HUBS["applications"]
-            out.append(f'{i2}<div class="pmap-domains"><p class="pd-label">Domains</p>')
-            out.append(f'{i3}<ul>')
-            for anchor, label, pk in AGENT_DOMAINS:
-                short = PRODUCTS[pk][2].replace("Runix ", "")
-                out.append(f'{i4}<li><a class="pd-chip" href="{hub_href}#{anchor}">{label} <i>{short}</i></a></li>')
-            for anchor, label, badge in AGENT_TRACKS:
-                out.append(f'{i4}<li><a class="pd-chip" href="{hub_href}#{anchor}">{label} <i>{badge}</i></a></li>')
-            out.append(f'{i4}<li><a class="pd-chip pd-more" href="{hub_href}">{hub_label} <span aria-hidden="true">&rarr;</span></a></li>')
-            out.append(f'{i3}</ul>')
-            out.append(f'{i2}</div>')
+        elif key == "infrastructure":
+            out += _chip_row(i2, i3, i4, "Suite", INFRA_CHIPS)
         out.append(f'{i1}</div>')
     out += [f'{i1}<div class="pmap-row pmap-base">',
             f'{i2}<p class="pmap-layer"><span class="pl-no">00</span>'
@@ -94,9 +108,6 @@ def eyebrow(key):
     num, lname = LAYER_OF[layer]
     bars = "".join('<i class="on"></i>' if n == num else "<i></i>"
                    for _k, n, *_ in LAYERS)
-    # The link sits in a wrapper of its own: it is a standalone pill, not a
-    # link inside a sentence, and the wrapper is how the render check tells the
-    # two apart (it measures a link against its parent's text colour).
     return (f'<div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform">'
             f'<span class="sl-mini" aria-hidden="true">{bars}</span>'
             f'Layer {num:02d} \u00b7 {lname}'
@@ -118,7 +129,6 @@ def place_eyebrow(t, key, rel, problems):
     badge = re.compile(r'[ \t]*<span class="badge">' + re.escape(name)
                        + r' (?:·|&middot;) [^<]*</span>\n?')
     b = badge.search(t, h.start())
-    # The badge has to be the hero's own, not one further down the page.
     nxt = t.find("<section", h.end())
     if h1 < 0 or not b or (nxt > 0 and b.start() > nxt):
         problems.append(f"{rel}: hero has no <h1> or no {name} badge")

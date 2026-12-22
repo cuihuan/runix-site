@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Router — One LLM API Key for Every Model">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=86">
+<link rel="stylesheet" href="assets/style.css?v=87">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -167,27 +167,27 @@
         <div class="nav-panel">
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
-            <a class="nav-prod" href="/code"><b>Runix Code</b><span>An independent coding agent, reviewable in your repository</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>An independent agent for comic dramas, script to episode</span></a>
-            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Coding, comic drama, companion &amp; vertical agents</span></a>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>04</span>Gateway</p>
-            <a class="nav-prod" href="/router"><b>Runix Router</b><span>One compliant endpoint for every model</span></a>
-            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>The open benchmark for LLM gateways</span></a>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>03</span>Models</p>
-            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Fine-tune and serve open-weight models</span></a>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>02</span>Data</p>
-            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Domain data for training and evaluation</span></a>
-            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>The tooling that makes data model-ready</span></a>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>01</span>Infrastructure</p>
-            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>AI-native file system on your object storage</span></a>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></a>
           </div>
           <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
         </div>
@@ -209,7 +209,7 @@
     <a class="pbar-name" href="#overview">Runix Router</a>
     <a class="pbar-layer" href="/#platform">04 &middot; Gateway</a>
     <span class="pbar-status pbar-live">Available</span>
-    <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="/router-models">Models</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#gateways">Gateways</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="/router-models">Models</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
     <a class="pbar-cta" href="/about#contact">Open an account</a>
   </div>
 </nav>
@@ -233,13 +233,13 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Interface</dt><dd>OpenAI-compatible API</dd></div>
-        <div><dt>Endpoint</dt><dd><code>router.runixcloud.io/v1</code></dd></div>
-        <div><dt>Keys</dt><dd>Per key: quota, expiry, allowed models, IP allowlist</dd></div>
-        <div><dt>Models</dt><dd>Public list prices, <a href="/router-models">on the catalogue</a></dd></div>
+        <div><dt>Aggregation</dt><dd>Models, agents, sandboxes and data flows under one control plane</dd></div>
+        <div><dt>Gateways</dt><dd>Model Gateway, Agent/Sandbox Router, Data Gateway &amp; Runix Bench</dd></div>
+        <div><dt>Interface</dt><dd>OpenAI-compatible API (<code>router.runixcloud.io/v1</code>)</dd></div>
+        <div><dt>Keys &amp; limits</dt><dd>Per key: quota, expiry, allowed models, sandbox &amp; IP allowlist</dd></div>
+        <div><dt>Models</dt><dd>Cloud &amp; self-hosted models; public list prices <a href="/router-models">on the catalogue</a></dd></div>
         <div><dt>Request log</dt><dd>Model, tokens, cost and request id, per call</dd></div>
-        <div><dt>Data terms</dt><dd>Content never used for training</dd></div>
-        <div><dt>Billing</dt><dd>Usage-based, USD, itemised</dd></div>
+        <div><dt>Data terms</dt><dd>Content never used for training; fail-closed PII hooks</dd></div>
         <div><dt>Contracting</dt><dd>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) &middot; MSA &amp; DPA on request</dd></div>
         <div><dt>Status</dt><dd>Available; accounts opened by our team</dd></div>
         </dl>
@@ -270,10 +270,42 @@
 </section>
 <!--/pt:example-->
 
-<section class="section" id="capabilities">
+<section class="section" id="gateways">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Capabilities</p>
+      <p class="sec-no">03 &middot; Gateways</p>
+      <h2>Unified gateway for models, agents, sandboxes and data</h2>
+      <p>Layer 04 sits at the centre of the stack: Runix Router aggregates models, agent sessions, sandbox execution and data ingestion under one policy and billing surface, verified externally by Runix Bench.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <p class="card-layer">Model Gateway</p>
+        <h3>Cloud, self-hosted &amp; edge model aggregation</h3>
+        <p>One OpenAI-compatible API routing across frontier cloud providers, dedicated self-hosted weights (DeepSeek, Qwen, Llama) and small edge endpoints with per-key quotas, failover and public list pricing.</p>
+      </div>
+      <div class="card">
+        <p class="card-layer">Agent &amp; Sandbox Aggregation</p>
+        <h3>Multi-agent routing &amp; isolated sandbox dispatch</h3>
+        <p>Aggregates multi-turn agent tool loops and dispatches code or scientific execution cleanly into Layer 01 <a href="/fs#infra-suite">Runix Sandbox</a> containers with unified token caps, egress policies and per-session logs.</p>
+      </div>
+      <div class="card">
+        <p class="card-layer">Data Gateway</p>
+        <h3>Policy-checked AI data routing</h3>
+        <p>Normalises structured and unstructured ingestion into Layer 02 <a href="/data">Runix Data</a> and AI Data Lake targets with fail-closed PII redaction, licence verification and schema enforcement at the edge.</p>
+      </div>
+      <div class="card">
+        <p class="card-layer">Benchmark Gateway</p>
+        <h3>External verification via Runix Bench</h3>
+        <p><a href="/bench">Runix Bench</a> probes any OpenAI-compatible gateway from the outside — checking model fidelity, price against vendor list, 30-day stability, streaming speed and prompt cache hits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">04 &middot; Capabilities</p>
       <h2>Built for the three things that block rollouts</h2>
       <p>Teams rarely stall on whether a model works. They stall on who holds the keys, what legal can sign, and who can say what the models cost.</p>
     </div>
@@ -316,7 +348,7 @@
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container">
     <div class="feature">
       <div>
@@ -332,10 +364,10 @@
   </div>
 </section>
 
-<section class="section" id="how">
+<section class="section alt" id="how">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; How it works</p>
+      <p class="sec-no">05 &middot; How it works</p>
       <h2>What happens to one request</h2>
       <p>Your application holds one base URL and one key. This is everything Router does with a call, in order.</p>
     </div>
@@ -407,10 +439,10 @@
 </section>
 
 <!--pt:specs-->
-<section class="section alt" id="specs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Specifications</p>
+      <p class="sec-no">06 &middot; Specifications</p>
       <h2>The details a review asks for</h2>
       <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
     </div>
@@ -436,10 +468,10 @@
 <!--/pt:specs-->
 
 <!--pt:with-->
-<section class="section" id="works-with">
+<section class="section alt" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Works with</p>
+      <p class="sec-no">07 &middot; Works with</p>
       <h2>The layers on either side</h2>
       <p>Runix Router hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
     </div>
@@ -468,10 +500,10 @@
 <!--/pt:with-->
 
 <!--pt:start-->
-<section class="section alt" id="start">
+<section class="section" id="start">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; How to start</p>
+      <p class="sec-no">08 &middot; How to start</p>
       <h2>How to start</h2>
       <p>Three steps, each with a person on the other end: Runix Router is not self-serve.</p>
     </div>
@@ -493,10 +525,10 @@
 </section>
 <!--/pt:start-->
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">08 &middot; Questions</p>
+      <p class="sec-no">09 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

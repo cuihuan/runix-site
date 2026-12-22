@@ -519,8 +519,8 @@ AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics & Enterprise | Ru
           'We only list active production hosts on the stack map. Waitlist-open domain agents stay consolidated under runixcloud.io/agents and their cohort onboarding workspace.']]}
 
 ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
- 'description': 'The status of every Runix product in literal terms: available, early access, '
-                'waitlist open or in development, what general availability adds, and how order is decided.',
+ 'description': 'The literal status of every Runix product: available, early access, waitlist open '
+                'or in development, what general availability adds and how order is set.',
  'h1': ['Where Runix is,', 'and what comes next'],
  'sub': 'Eight core products across five layers, at clear stages. The statuses on this page match the '
         'rest of the site: Router and Bench are available; Models, Data and FS are in early access; '

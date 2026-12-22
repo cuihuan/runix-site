@@ -121,7 +121,7 @@ for anything forward-looking. https://runixcloud.io/roadmap
 - Resources, brochures & corporate verification: https://runixcloud.io/resources
   - Runix AI Inc (US) Company Profile PDF (4 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
   - Runix Cloud Limited (Hong Kong) Company Profile PDF (8 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
-- Regions & languages hub (English `runixcloud.io`, Chinese `runixcloud.io/zh/`, mainland `runixcloud.com` ICP pending): https://runixcloud.io/region
+- Regions & languages hub (global English `runixcloud.io`, global Chinese `runixcloud.io/zh/`, separate China mainland website `runixcloud.com` awaiting ICP filing): https://runixcloud.io/region
 - Chinese edition home: https://runixcloud.io/zh/
 
 ## Documentation

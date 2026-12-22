@@ -29,22 +29,22 @@ which entity you contract with.
 
 Statuses below are literal and match tools/stack.py.
 
-### Layer 05 — Agents (Domain agent product design — Code, Science, Robotics, Industry, Finance &amp; Legal)
+### Layer 05 — Agents (Domain agent product design — Code, Science, Robotics, Industry, Finance & Legal)
 - **Runix Code** — status: *waitlist open* (cohort access). Repository-grounded coding agent with reviewable diffs and team controls. https://runixcloud.io/code
 - **Runix Comic** — status: *waitlist open* (cohort access). End-to-end studio agent for serialised comic dramas, script to episode. https://runixcloud.io/comic
 
-### Layer 04 — Gateway (Unified aggregation for models, agents, sandboxes, data &amp; benchmarks)
+### Layer 04 — Gateway (Unified aggregation for models, agents, sandboxes, data & benchmarks)
 - **Runix Router** — status: *available* (set up by our team). Unified gateway aggregating models, agents, sandboxes and data flows. https://runixcloud.io/router · https://router.runixcloud.io/
 - **Runix Bench** — status: *available* (open source). Open benchmark gateway for LLM trust, price, latency and caching. https://runixcloud.io/bench · https://benchmark.runixcloud.io/
 
-### Layer 03 — Models (Cloud foundation models, self-hosted open weights &amp; edge small models)
+### Layer 03 — Models (Cloud foundation models, self-hosted open weights & edge small models)
 - **Runix Models** — status: *early access* (by engagement). Cloud foundation models, self-hosted DeepSeek/open weights and edge models. https://runixcloud.io/models · https://models.runixcloud.io/
 
-### Layer 02 — Data (Multi-domain corpora, AI data lake, pipelines, patents, proteins &amp; security)
+### Layer 02 — Data (Multi-domain corpora, AI data lake, pipelines, patents, proteins & security)
 - **Runix Data** — status: *early access* (by engagement). Multi-domain data lake, patents, protein corpora and cybersecurity datasets. https://runixcloud.io/data · https://data.runixcloud.io/
 - **Runix Pipeline** — status: *in development* (design partners). Six-stage auditable data pipeline, lakehouse ingestion and PII masking. https://runixcloud.io/pipeline
 
-### Layer 01 — Infrastructure (High-performance cached FS, isolated sandboxes &amp; multi-FS management)
+### Layer 01 — Infrastructure (High-performance cached FS, isolated sandboxes & multi-FS management)
 - **Runix FS** — status: *early access* (deployed per customer). Cached AI file system, Runix Sandbox and multi-filesystem federation. https://runixcloud.io/fs · https://fs.runixcloud.io/
 
 ## Documentation Guides
@@ -63,7 +63,7 @@ Statuses below are literal and match tools/stack.py.
 ## Frequently Asked Questions
 
 ### Which Runix products can I use today?
-Runix Router is available, with accounts opened by our team, and Runix Bench is available as open source under MIT. Runix FS, Runix Data and Runix Models are in early access, each scoped and set up with our engineers. Runix Pipeline is being built with design partners. Runix Code and Runix Comic are in development with waitlists open: they are not generally available.
+Runix Router is available, with accounts opened by our team, and Runix Bench is available as open source under MIT. Runix FS, Runix Data and Runix Models are in early access, each scoped and set up with our engineers. Runix Pipeline is being built with design partners. Layer 05 domain agents (Runix Code, Science, Robotics, Industry, Finance, Legal and Comic) are waitlist open.
 
 ### How do I get access to the Router?
 Access is invite-only: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message.

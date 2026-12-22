@@ -497,7 +497,7 @@ AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics & Enterprise | Ru
            'href': '/comic',
            'cta': 'Explore Runix Comic',
            'subject': 'Runix%20Comic%20waitlist',
-           'summary': 'Alongside our enterprise and scientific domain agents, Runix Comic is our studio agent for serialised comic dramas — covering scripts, consistent character sheets, storyboards, motion, voice, subtitles and multi-platform cuts. Waitlist open.'},
+           'summary': 'Alongside our enterprise and scientific domain agents, Runix Comic is our studio agent for serialised comic dramas, covering scripts, consistent character sheets, storyboards, motion, voice, subtitles and multi-platform cuts. Waitlist open.'},
  'stack_map': [('05', 'Agents & Product Design', 'Six core domain agents (Code, Science, Robotics, Industry, Finance, Legal) plus Comic, all waitlist open, with reviewable outputs and domain harnesses.'),
                ('04', 'Gateway (Router & Bench)', 'Unified aggregation gateway for models, agents, sandboxes and data flows (Runix Router & Data Gateway), plus external verification via Runix Bench.'),
                ('03', 'Models (Runix Models)', 'Three tiers under one interface: cloud foundation models, self-hosted open weights (DeepSeek, Qwen, Llama) and compact edge/small models.'),
@@ -519,8 +519,8 @@ AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics & Enterprise | Ru
           'We only list active production hosts on the stack map. Waitlist-open domain agents stay consolidated under runixcloud.io/agents and their cohort onboarding workspace.']]}
 
 ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
- 'description': 'The status of every Runix product in literal terms: available, early access or in '
-                'development, what general availability adds, and how the order is decided.',
+ 'description': 'The status of every Runix product in literal terms: available, early access, '
+                'waitlist open or in development, what general availability adds, and how order is decided.',
  'h1': ['Where Runix is,', 'and what comes next'],
  'sub': 'Eight core products across five layers, at clear stages. The statuses on this page match the '
         'rest of the site: Router and Bench are available; Models, Data and FS are in early access; '

@@ -153,7 +153,7 @@ def build():
         "",
     ]
     for key, num, name, role in LAYERS:
-        lines.append(f"### Layer {num:02d} — {name} ({role})")
+        lines.append(f"### Layer {num:02d} — {name} ({_html.unescape(role)})")
         for pk in products_in(key):
             _page, href, pname, desc, _layer, status, _tag = PRODUCTS[pk]
             qual = QUALIFIER.get(pk, "")

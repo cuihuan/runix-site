@@ -2595,14 +2595,15 @@ main a.solcard:not(.btn):hover { border-color: var(--ink-3); }
 /* Compact Layer 05 domain agent product-design strip on homepage & /agents */
 .agent-design-strip {
   grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
-  padding-top: 20px; border-top: 1px solid var(--line);
+  list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line);
 }
+.agent-design-strip li { display: flex; }
 main a.ad-mini:not(.btn) {
-  display: flex; flex-direction: column; gap: 4px; padding: 14px;
+  display: flex; flex-direction: column; width: 100%; gap: 4px; padding: 14px;
   background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-sm);
   color: var(--ink); text-decoration: none;
 }
-main a.ad-mini:not(.btn):hover { border-color: var(--indigo); }
+main a.ad-mini:not(.btn):is(:hover, :focus-visible) { border-color: var(--indigo); }
 .ad-mini b { font-size: var(--text-sm); font-weight: 650; color: var(--ink); }
 .ad-mini span { font-size: var(--text-xs); line-height: 1.45; color: var(--ink-2); }
 .ad-mini i {
@@ -2613,7 +2614,7 @@ main a.ad-mini:not(.btn):hover { border-color: var(--indigo); }
 .adom.adom-compact .brochure-list { margin: 12px 0 8px; }
 .adom.adom-compact .actions { padding-top: 14px; }
 @media (max-width: 1200px) {
-  .agent-design-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-design-strip { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 }
 @media (max-width: 560px) {
   .agent-design-strip { grid-template-columns: minmax(0, 1fr); }

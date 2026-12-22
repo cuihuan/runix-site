@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Draw the Runix Lab AI Operating System Master Canvas from tools/stack.py.
+"""Draw the Runix Lab one-screen AI OS Architecture Blueprint from tools/stack.py.
 
-  * The home page's AI OS architecture canvas (#platform), between <!--stack-->
-    and <!--/stack-->: five numbered layers with an explicit visual maturity
-    legend (Open Access, Early Access, Whitelist, OS Blueprint), peer-level
-    capability modules with zero duplication, and the customer compute plinth.
+  * The home page's AI OS blueprint (#platform), between <!--stack--> and
+    <!--/stack-->: five single-row layers of minimal keyword blocks (product
+    name + 2-3 word keyword + subtle status dot/bar) fitting cleanly inside one
+    desktop viewport, plus a click-to-inspect detail drawer (progressive
+    enhancement; direct links with JS off) and a native <details> drawer for
+    planned OS Blueprint subsystems.
   * The layer locator above <h1> on every canonical product page.
 
 Idempotent: a second run changes nothing. Run from the site root.
@@ -15,12 +17,15 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from stack import (  # noqa: E402
-    LAYERS, UNIX_ANALOGY, PRODUCTS, OS_MODULES, OS_LAYER_NOTES, OS_BLUEPRINT, LAYER_OF,
+    LAYERS, UNIX_ANALOGY, PRODUCTS, OS_MODULES, OS_BLUEPRINT, LAYER_OF,
 )
 
 START, END = "<!--stack-->", "<!--/stack-->"
-GROUND = ("GPUs, power, VPC, object storage (S3, GCS, Azure, MinIO) and Kubernetes in your own cloud account. "
-          "Runix runs on top of your infrastructure and replaces none of it.")
+GROUND = "Customer GPUs &middot; VPC &middot; S3 / GCS / Azure / MinIO &middot; Kubernetes (yours, not ours)"
+
+
+def _plain(s):
+    return s.replace("&nbsp;", " ").replace("&amp;", "and").replace("&ndash;", "-")
 
 
 def home_stack(indent):
@@ -28,60 +33,90 @@ def home_stack(indent):
     out = [
         f'{indent}<div class="os-canvas" id="platform">',
         f'{i1}<div class="os-head">',
-        f'{i2}<div class="os-head-title"><p class="os-kicker">Runix Lab &middot; AI Operating System (AI Unix)</p>'
-        f'<p class="os-sub">Five layers from cached storage and sandboxes to domain agents, colour-coded by live access tier</p></div>',
+        f'{i2}<p class="os-kicker">Runix Lab &middot; AI Operating System (AI Unix)</p>',
         f'{i2}<ul class="os-legend" aria-label="Access maturity tiers">',
         f'{i3}<li class="os-leg os-leg-open"><i aria-hidden="true"></i>Open Access</li>',
         f'{i3}<li class="os-leg os-leg-early"><i aria-hidden="true"></i>Early Access</li>',
         f'{i3}<li class="os-leg os-leg-wl"><i aria-hidden="true"></i>Whitelist</li>',
-        f'{i3}<li class="os-leg os-leg-bp"><i aria-hidden="true"></i>OS Blueprint (Planned)</li>',
         f'{i2}</ul>',
         f'{i1}</div>',
     ]
 
+    drawer_panels = []
+    bp_rows = []
     for key, num, name, _role in LAYERS:
         mods = OS_MODULES[key]
-        cols = 3 if len(mods) in (3, 6) else 2
+        cols = len(mods)
         row_cls = "os-layer os-layer-live" if key == "gateway" else "os-layer"
         unix = UNIX_ANALOGY[key]
+        bp_name, bp_desc = OS_BLUEPRINT[key]
+        bp_rows.append(
+            f'{i4}<li><span class="os-bp-lno">L{num:02d}</span>'
+            f'<div><strong>{bp_name}:</strong> {bp_desc}</div></li>'
+        )
+
         out.append(f'{i1}<div class="{row_cls}" id="layer-{key}-map" data-layer="{key}">')
-        out.append(f'{i2}<div class="os-rail">')
-        out.append(f'{i3}<p class="os-lno">Layer {num:02d}</p>')
-        out.append(f'{i3}<p class="os-lname">{name}</p>')
-        out.append(f'{i3}<p class="os-unix">{unix}</p>')
-        out.append(f'{i2}</div>')
+        out.append(
+            f'{i2}<div class="os-rail">'
+            f'<p class="os-lno"><span>{num:02d}</span>{name}</p>'
+            f'<p class="os-unix">{unix}</p>'
+            f'</div>'
+        )
         out.append(f'{i2}<div class="os-body">')
         out.append(f'{i3}<ul class="os-grid os-cols-{cols}">')
         for m in mods:
             tier = m["tier"]
             tlabel = m["tier_label"]
-            plain_name = m["name"].replace("&nbsp;", " ").replace("&amp;", "and")
+            short_plain = _plain(m["short"])
+            kw_plain = _plain(m["kw"])
             out.append(
-                f'{i4}<li><a class="os-tile os-t-{tier}" href="{m["href"]}" aria-label="{plain_name} ({tlabel})">'
-                f'<span class="os-tile-top"><b>{m["name"]}</b>'
-                f'<em class="os-pill os-pill-{tier}">{tlabel}</em></span>'
-                f'<span class="os-tile-desc">{m["desc"]}</span>'
-                f'<span class="os-tile-meta">{m["meta"]}</span>'
+                f'{i4}<li><a class="os-node os-t-{tier}" href="{m["href"]}" '
+                f'data-os-id="{m["id"]}" aria-expanded="false" aria-controls="os-p-{m["id"]}" '
+                f'aria-label="{short_plain}: {kw_plain} ({tlabel})">'
+                f'<span class="os-n-head"><i class="os-dot" aria-hidden="true"></i><b>{m["short"]}</b></span>'
+                f'<span class="os-kw">{m["kw"]}</span>'
                 f'</a></li>'
             )
+            drawer_panels.append(
+                f'{i2}<div class="os-detail" id="os-p-{m["id"]}" data-os-panel="{m["id"]}" hidden>\n'
+                f'{i3}<div class="os-d-top">\n'
+                f'{i4}<div class="os-d-id">'
+                f'<span class="os-d-layer">Layer {num:02d} &middot; {name}</span>'
+                f'<strong class="os-d-title">{m["name"]}</strong>'
+                f'<em class="os-pill os-pill-{tier}">{tlabel}</em>'
+                f'</div>\n'
+                f'{i4}<button type="button" class="os-close" aria-label="Close details">&times;</button>\n'
+                f'{i3}</div>\n'
+                f'{i3}<p class="os-d-desc">{m["desc"]}</p>\n'
+                f'{i3}<div class="os-d-foot">\n'
+                f'{i4}<span class="os-d-meta">{m["meta"]} &middot; Planned: {bp_name}</span>\n'
+                f'{i4}<a class="os-d-go" href="{m["href"]}">Open {m["short"]}&nbsp;&rarr;</a>\n'
+                f'{i3}</div>\n'
+                f'{i2}</div>'
+            )
         out.append(f'{i3}</ul>')
-        if key in OS_LAYER_NOTES:
-            prefix, nhref, nlabel, suffix = OS_LAYER_NOTES[key]
-            out.append(f'{i3}<p class="os-extra">{prefix}<a href="{nhref}">{nlabel}</a>{suffix}</p>')
-        bp_name, bp_desc = OS_BLUEPRINT[key]
-        out.append(
-            f'{i3}<div class="os-bp">'
-            f'<span class="os-bp-tag">OS Blueprint &middot; Planned</span>'
-            f'<p><strong>{bp_name}:</strong> {bp_desc}</p>'
-            f'</div>'
-        )
         out.append(f'{i2}</div>')
         out.append(f'{i1}</div>')
 
     out += [
         f'{i1}<div class="os-layer os-base">',
-        f'{i2}<div class="os-rail"><p class="os-lno">Layer 00</p><p class="os-lname">Compute &amp; energy</p><p class="os-unix">Yours, not ours</p></div>',
+        f'{i2}<div class="os-rail"><p class="os-lno"><span>00</span>Compute</p></div>',
         f'{i2}<div class="os-body"><p class="os-ground">{GROUND}</p></div>',
+        f'{i1}</div>',
+        f'{i1}<div class="os-drawer" hidden>',
+        *drawer_panels,
+        f'{i1}</div>',
+        f'{i1}<div class="os-foot">',
+        f'{i2}<p class="os-hint">Click any block above to inspect details, or open its page directly.</p>',
+        f'{i2}<div class="os-foot-links">',
+        f'{i3}<a class="os-foot-link" href="/comic">Media: Runix Comic (Whitelist)</a>',
+        f'{i3}<details class="os-bp-toggle">',
+        f'{i4}<summary>OS Blueprint &middot; 5 Planned</summary>',
+        f'{i4}<ul class="os-bp-list">',
+        *bp_rows,
+        f'{i4}</ul>',
+        f'{i3}</details>',
+        f'{i2}</div>',
         f'{i1}</div>',
         f'{indent}</div>',
     ]

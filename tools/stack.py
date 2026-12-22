@@ -23,13 +23,13 @@ LAYERS = [
     ("infrastructure", 1, "Infrastructure", "High-performance cached POSIX FS, isolated sandboxes &amp; multi-FS federation"),
 ]
 
-# Unix analogy label per layer for the master OS canvas left rail.
+# Compact Unix analogy label per layer for the one-screen OS canvas rail.
 UNIX_ANALOGY = {
-    "applications": "Userland · Domain Apps",
-    "gateway": "Syscalls · Live Control Plane",
-    "models": "Compute Kernel · 3 Tiers",
-    "data": "Pipes &amp; Formats · Lake",
-    "infrastructure": "FS &amp; Process Isolation",
+    "applications": "Userland",
+    "gateway": "Live Control",
+    "models": "3 Tiers",
+    "data": "Lake &amp; Pipes",
+    "infrastructure": "FS &amp; Exec",
 }
 
 # Canonical product pages (kept in sync with docs/, plans.html, product_template.py, qa.py).
@@ -67,37 +67,43 @@ PRODUCTS = {
 OS_MODULES = {
     "applications": [
         {
-            "id": "code", "name": "Runix Code", "href": "/code",
+            "id": "code", "short": "Runix Code", "kw": "Software Eng",
+            "name": "Runix Code", "href": "/code",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Software engineering: repo-grounded multi-file diffs, sandboxed test runs and seat cost attribution.",
             "meta": "Software Engineering",
         },
         {
-            "id": "science", "name": "Runix Science", "href": "/agents#science",
+            "id": "science", "short": "Runix Science", "kw": "AI for Science",
+            "name": "Runix Science", "href": "/agents#science",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "AI for Science: antibody and protein sequence analysis, patent prior-art synthesis and lab workflows.",
             "meta": "AI for Science",
         },
         {
-            "id": "robotics", "name": "Runix Robotics", "href": "/agents#robotics",
+            "id": "robotics", "short": "Runix Robotics", "kw": "Embodied AI",
+            "name": "Runix Robotics", "href": "/agents#robotics",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Embodied AI: multimodal trajectory curation, simulation eval loops and edge policy deployment.",
             "meta": "Embodied AI",
         },
         {
-            "id": "industry", "name": "Runix Industry", "href": "/agents#industry",
+            "id": "industry", "short": "Runix Industry", "kw": "Manufacturing",
+            "name": "Runix Industry", "href": "/agents#industry",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Industrial operations: SOP and CAD/spec extraction, equipment telemetry triage and approval gates.",
             "meta": "Manufacturing",
         },
         {
-            "id": "finance", "name": "Runix Finance", "href": "/agents#finance",
+            "id": "finance", "short": "Runix Finance", "kw": "Finance",
+            "name": "Runix Finance", "href": "/agents#finance",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Financial workflows: filings and table numeric reconciliation, period alignment and source citations.",
             "meta": "Finance &amp; Ops",
         },
         {
-            "id": "legal", "name": "Runix Legal", "href": "/agents#legal",
+            "id": "legal", "short": "Runix Legal", "kw": "Legal",
+            "name": "Runix Legal", "href": "/agents#legal",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Legal review: clause comparison, jurisdictional citation integrity, redlines and zero-training terms.",
             "meta": "Legal &amp; Compliance",
@@ -105,27 +111,31 @@ OS_MODULES = {
     ],
     "gateway": [
         {
-            "id": "router", "name": "Runix Router · Model&nbsp;Gateway", "href": "/router",
+            "id": "router", "short": "Runix Router", "kw": "Model Gateway · Open",
+            "name": "Runix Router · Model&nbsp;Gateway", "href": "/router",
             "tier": "open", "tier_label": "Open Access",
             "desc": "One OpenAI-compatible API across cloud, self-hosted and edge models with key custody, quotas, failover and USD billing.",
             "meta": "router.runixcloud.io/v1",
             "host": "router.runixcloud.io",
         },
         {
-            "id": "bench", "name": "Runix Bench · Benchmark&nbsp;Gateway", "href": "/bench",
+            "id": "bench", "short": "Runix Bench", "kw": "Benchmark · MIT",
+            "name": "Runix Bench · Benchmark&nbsp;Gateway", "href": "/bench",
             "tier": "open", "tier_label": "Open Access",
             "desc": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
             "meta": "benchmark.runixcloud.io",
             "host": "benchmark.runixcloud.io",
         },
         {
-            "id": "agent-agg", "name": "Agent &amp; Sandbox&nbsp;Aggregation", "href": "/router#gateways",
+            "id": "agent-agg", "short": "Agent &amp; Sandbox", "kw": "Tool &amp; Exec Hub",
+            "name": "Agent &amp; Sandbox&nbsp;Aggregation", "href": "/router#gateways",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox execution under per-key budgets and egress policies.",
             "meta": "Control Plane",
         },
         {
-            "id": "data-gw", "name": "Runix Data&nbsp;Gateway", "href": "/router#gateways",
+            "id": "data-gw", "short": "Data Gateway", "kw": "PII &amp; Ingestion",
+            "name": "Runix Data&nbsp;Gateway", "href": "/router#gateways",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
             "meta": "Ingestion &amp; PII",
@@ -133,20 +143,23 @@ OS_MODULES = {
     ],
     "models": [
         {
-            "id": "cloud-models", "name": "Cloud Foundation&nbsp;Models", "href": "/router-models",
+            "id": "cloud-models", "short": "Cloud Models", "kw": "Claude · GPT · Qwen · GLM · +3",
+            "name": "Cloud Foundation&nbsp;Models", "href": "/router-models",
             "tier": "open", "tier_label": "Open via Router",
             "desc": "Five catalogued list-price vendors (Claude 5, GPT-5.6, Qwen3, GLM-5, MiniMax), plus Google Gemini 3 and DeepSeek-V4 via GET /v1/models.",
             "meta": "5 priced vendors · +Gemini 3 &amp; DeepSeek",
         },
         {
-            "id": "self-hosted", "name": "Self-Hosted &amp; Tuned&nbsp;Weights", "href": "/models#tiers",
+            "id": "self-hosted", "short": "Self-Hosted Weights", "kw": "DeepSeek · Qwen · Llama",
+            "name": "Self-Hosted &amp; Tuned&nbsp;Weights", "href": "/models#tiers",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Dedicated single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of DeepSeek, Qwen, Llama, Mistral and Gemma.",
             "meta": "VPC · Single-tenant",
             "host": "models.runixcloud.io",
         },
         {
-            "id": "edge-models", "name": "Edge &amp; Small&nbsp;Models", "href": "/models#tiers",
+            "id": "edge-models", "short": "Edge &amp; Small", "kw": "1B&ndash;14B On-Device",
+            "name": "Edge &amp; Small&nbsp;Models", "href": "/models#tiers",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Compact quantised 1B&ndash;14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.",
             "meta": "On-device · Quantised",
@@ -154,26 +167,30 @@ OS_MODULES = {
     ],
     "data": [
         {
-            "id": "corpora", "name": "Multi-Domain Corpora", "href": "/data#domains",
+            "id": "corpora", "short": "Domain Corpora", "kw": "Patents · Proteins · Code",
+            "name": "Multi-Domain Corpora", "href": "/data#domains",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Curated datasets with field-specific rules: verified Code, Patents &amp; Proteins, Robotics, Finance, Legal and Security.",
             "meta": "Patents · Proteins · Code",
             "host": "data.runixcloud.io",
         },
         {
-            "id": "lake", "name": "AI Data&nbsp;Lake", "href": "/data#lake",
+            "id": "lake", "short": "AI Data Lake", "kw": "Versioned S3 Lake",
+            "name": "AI Data&nbsp;Lake", "href": "/data#lake",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Versioned multimodal Parquet/JSONL lakehouse on S3 and Runix FS with per-record provenance, SPDX licences and source splits.",
             "meta": "Versioned Lakehouse",
         },
         {
-            "id": "security-data", "name": "Data Cybersecurity", "href": "/cybersecurity-data",
+            "id": "security-data", "short": "Cybersecurity", "kw": "Fail-Closed PII",
+            "name": "Data Cybersecurity", "href": "/cybersecurity-data",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Fail-closed PII masking, credential scrubbing, vulnerability advisory corpora and tamper-evident delivery quality reports.",
             "meta": "Fail-closed Governance",
         },
         {
-            "id": "pipeline", "name": "Runix Pipeline", "href": "/pipeline",
+            "id": "pipeline", "short": "Runix Pipeline", "kw": "6-Stage Factory",
+            "name": "Runix Pipeline", "href": "/pipeline",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) built with design partners.",
             "meta": "In development · Design partners",
@@ -181,20 +198,23 @@ OS_MODULES = {
     ],
     "infrastructure": [
         {
-            "id": "fs", "name": "Runix FS · Cached&nbsp;POSIX", "href": "/fs",
+            "id": "fs", "short": "Runix FS", "kw": "Cached POSIX · Curvine",
+            "name": "Runix FS · Cached&nbsp;POSIX", "href": "/fs",
             "tier": "early", "tier_label": "Early Access",
             "desc": "High-performance POSIX file system and memory/SSD/HDD cache over S3 (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).",
             "meta": "fs.runixcloud.io",
             "host": "fs.runixcloud.io",
         },
         {
-            "id": "sandbox", "name": "Runix Sandbox", "href": "/fs#infra-suite",
+            "id": "sandbox", "short": "Runix Sandbox", "kw": "Isolated Execution",
+            "name": "Runix Sandbox", "href": "/fs#infra-suite",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Fast-boot isolated execution environments with CPU, memory and egress caps for coding tests, scientific scripts and agent tools.",
             "meta": "Isolated Execution",
         },
         {
-            "id": "multi-fs", "name": "Runix Multi-FS", "href": "/fs#infra-suite",
+            "id": "multi-fs", "short": "Runix Multi-FS", "kw": "S3 · GCS · Azure · HDFS",
+            "name": "Runix Multi-FS", "href": "/fs#infra-suite",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache/sync and lifecycle policies.",
             "meta": "Cross-Cloud Federation",

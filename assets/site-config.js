@@ -318,3 +318,57 @@
     menu.addEventListener("focusout", reopen);
   });
 })();
+
+/* One-screen AI OS canvas: click any block to inspect its detail panel.
+   Every block stays a real <a href> link (works with JS off, middle-click or
+   Cmd/Ctrl+click). Escape or clicking the active block closes the drawer. */
+(function () {
+  var canvas = document.getElementById("platform");
+  if (!canvas) return;
+  var drawer = canvas.querySelector(".os-drawer");
+  if (!drawer) return;
+  var nodes = canvas.querySelectorAll(".os-node[data-os-id]");
+  var panels = drawer.querySelectorAll(".os-detail[data-os-panel]");
+  var activeId = null;
+
+  function closeAll() {
+    activeId = null;
+    drawer.setAttribute("hidden", "");
+    nodes.forEach(function (n) {
+      n.classList.remove("is-active");
+      n.setAttribute("aria-expanded", "false");
+    });
+    panels.forEach(function (p) { p.setAttribute("hidden", ""); });
+  }
+
+  function openId(id) {
+    if (activeId === id) { closeAll(); return; }
+    var target = drawer.querySelector('.os-detail[data-os-panel="' + id + '"]');
+    if (!target) return;
+    closeAll();
+    activeId = id;
+    drawer.removeAttribute("hidden");
+    target.removeAttribute("hidden");
+    nodes.forEach(function (n) {
+      var on = n.getAttribute("data-os-id") === id;
+      n.classList.toggle("is-active", on);
+      n.setAttribute("aria-expanded", String(on));
+    });
+  }
+
+  nodes.forEach(function (node) {
+    node.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      openId(node.getAttribute("data-os-id"));
+    });
+  });
+
+  drawer.addEventListener("click", function (event) {
+    if (event.target.closest(".os-close")) closeAll();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && activeId) closeAll();
+  });
+})();

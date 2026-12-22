@@ -100,7 +100,7 @@ var NOWRAP='.btn,button,.badge,.pd-chip,.pmap-st,.pbar-cta,.pbar-status,.pbar-la
   var w=words(e,false), by=new Map(); w.forEach(function(o){if(!by.has(o.p))by.set(o.p,[]); by.get(o.p).push(o);});
   by.forEach(function(g){if(g.length<2)return; var L=lines(g);
     if(L.length>1&&out.wraps.length<20)out.wraps.push('wraps: '+label(e)+' "'+g.map(function(o){return o.x;}).join(' ').slice(0,40)+'" ('+L.length+' lines)');});});
-var TITLES='h1,h2,h3,h4,.pmap-cell b,.os-tile-top b,.lead-line,dt,.glance-title,figcaption,.cta-band p,.hero-note,.read-more,.eyebrow,.kicker,.hero-kicker';
+var TITLES='h1,h2,h3,h4,.pmap-cell b,.os-node b,.lead-line,dt,.glance-title,figcaption,.cta-band p,.hero-note,.read-more,.eyebrow,.kicker,.hero-kicker';
 // Chinese characters join directly, Latin words with a space.
 function txt(ws){return ws.reduce(function(s,o,i){return s+(i&&!(o.cjk||o.punct)&&!(ws[i-1].cjk||ws[i-1].punct)?' ':'')+o.x;},'');}
 function orphan(e,where){var w=words(e,true); if(w.length<3)return; var L=lines(w); if(L.length<2)return;

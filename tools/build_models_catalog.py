@@ -179,6 +179,10 @@ def main():
     for attr, prop in (("property", "og:title"), ("name", "twitter:title"), ("property", "og:image:alt"), ("name", "twitter:image:alt")):
         s = re.sub(rf'<meta {attr}="{prop}" content="[^"]*">', f'<meta {attr}="{prop}" content="{html.escape(TITLE)}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}/router-models">', s, count=1)
+    # router.html carries hreflang alternates and a /zh/router nav-lang link;
+    # router-models has no Chinese counterpart so strip alternates and point nav-lang at /zh/.
+    s = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", s)
+    s = re.sub(r'(<a class="nav-lang" href=")[^"]*(")', r'\1/zh/\2', s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{SITE}/router-models">', s, count=1)
     # the page's own card; point_og.py versions it once make_og.py has drawn it
     card = f"{SITE}/assets/og/router-models.png"

@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix FS — AI File System and S3 Cache for Training">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=95">
+<link rel="stylesheet" href="assets/style.css?v=97">
 <script src="assets/site-config.js?v=19" defer></script>
 <script type="application/ld+json">
 {
@@ -184,7 +184,7 @@
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
             <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
-            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance and Legal</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>04</span>Gateway</p>
@@ -193,11 +193,11 @@
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>03</span>Models</p>
-            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span></a>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Foundation models, self-hosted open weights, domain fine-tuning and edge models</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>02</span>Data</p>
-            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span></a>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Code, science, robotics, cyber, finance and legal datasets with Data Lake</span></a>
             <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
           </div>
           <div class="nav-layer">
@@ -323,24 +323,39 @@ $ ls /mnt/curvine/training-data/imagenet
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">03 &middot; Suite</p>
-      <h2>Layer 01 infrastructure: FS, Sandbox and Multi-FS</h2>
-      <p>High-performance cached storage, isolated execution environments and multi-filesystem federation — running in your own cloud account over the buckets and GPUs you already operate.</p>
+      <h2>Layer 01 infrastructure</h2>
+      <p>Six modular infrastructure building blocks running over the cloud buckets and GPUs you already operate: Runix FS, Cache, Sandbox, Multi-FS, Payment and planned CDN.</p>
     </div>
     <div class="grid cols-3">
       <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Cached AI File System</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <div class="card-tier-row"><p class="card-layer">POSIX Storage</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Runix FS</h3>
-        <p>POSIX file system and memory / SSD / HDD distributed cache over S3-compatible storage (built on Apache 2.0 CNCF Sandbox Curvine). Training jobs, inference servers and agents read buckets as local paths with zero copies.</p>
+        <p>High-performance POSIX file system over S3-compatible object storage (built on Apache 2.0 CNCF Sandbox Curvine). Training jobs, inference servers and agents read buckets as local paths without data copies.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Tiered Cache</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <h3>Runix Cache</h3>
+        <p>Distributed memory, SSD and HDD cache tiers sitting in front of object storage to eliminate GPU data-loading stalls across training epochs and high-concurrency inference.</p>
       </div>
       <div class="card">
         <div class="card-tier-row"><p class="card-layer">Isolated Execution</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Sandbox</h3>
-        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls, aggregated cleanly through Layer 04 <a href="/router#gateways">Runix Router</a>.</p>
+        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls, dispatched via Layer 04 <a href="/router#gateways">Sandbox Gateway</a>.</p>
       </div>
       <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Multi-Filesystem Management</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
+        <div class="card-tier-row"><p class="card-layer">Multi-Cloud FS</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Multi-FS</h3>
-        <p>Unified global namespace federating multiple S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache/sync policies, cross-store interoperability and centralised lifecycle management.</p>
+        <p>Unified global namespace federating multiple S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache, sync and lifecycle management policies.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Metering and Billing</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <h3>Runix Payment</h3>
+        <p>Usage-based USD metering, per-key spend limits, itemised statements and hosted Stripe or Airwallex checkout powering <a href="/plans">Runix accounts</a>.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Edge Delivery</p><em class="os-pill os-pill-planned">Planned</em></div>
+        <h3>Runix CDN</h3>
+        <p>Planned regional edge delivery for model weights, large dataset shards and generated media assets close to GPU clusters and end users.</p>
       </div>
     </div>
     <div class="bp-callout">

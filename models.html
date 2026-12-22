@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=95">
+<link rel="stylesheet" href="assets/style.css?v=97">
 <script src="assets/site-config.js?v=19" defer></script>
 <script type="application/ld+json">
 {
@@ -176,7 +176,7 @@
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
             <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
-            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance and Legal</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>04</span>Gateway</p>
@@ -185,11 +185,11 @@
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>03</span>Models</p>
-            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span></a>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Foundation models, self-hosted open weights, domain fine-tuning and edge models</span></a>
           </div>
           <div class="nav-layer">
             <p class="nav-layer-name"><span>02</span>Data</p>
-            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span></a>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Code, science, robotics, cyber, finance and legal datasets with Data Lake</span></a>
             <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
           </div>
           <div class="nav-layer">
@@ -216,7 +216,7 @@
     <a class="pbar-name" href="#overview">Runix Models</a>
     <a class="pbar-layer" href="/#platform">03 &middot; Models</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#tiers">Tiers</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#tiers">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Models%20early%20access">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -303,14 +303,14 @@ serving:
 <section class="section" id="tiers">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Tiers</p>
-      <h2>Three model tiers, one interface</h2>
-      <p>Match each workload to the exact latency, residency and unit-cost tier it requires — all callable through Layer 04 <a href="/router">Runix Router</a> without changing client code.</p>
+      <p class="sec-no">03 &middot; Four model categories</p>
+      <h2>Four model categories, one interface</h2>
+      <p>Match each workload to the exact capability, residency and unit-cost tier it requires: Foundation, Open-Weight, Domain and Edge Models, all callable through Layer 04 <a href="/router">Model Gateway</a>.</p>
     </div>
-    <div class="grid cols-3">
+    <div class="grid cols-2">
       <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Tier 01 &middot; Cloud Foundation</p><em class="os-pill os-pill-open">Open via Router</em></div>
-        <h3>Major cloud provider models</h3>
+        <div class="card-tier-row"><p class="card-layer">Tier 01 &middot; Foundation Models</p><em class="os-pill os-pill-open">Open via Router</em></div>
+        <h3>Cloud large language models</h3>
         <p>Live access via Layer 04 <a href="/router">Runix Router</a>: 5 list-priced vendors (11 models) on our public catalogue plus Google Gemini 3 and DeepSeek-V4 via <code>GET /v1/models</code>. <a href="/router-models">View list-price catalogue&nbsp;&rarr;</a></p>
         <ul class="model-chips-live" aria-label="Live open-access model families">
           <li>Anthropic Claude 5</li>
@@ -323,14 +323,19 @@ serving:
         </ul>
       </div>
       <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Tier 02 &middot; Self-Hosted &amp; Tuned</p><em class="os-pill os-pill-early">Early Access</em></div>
-        <h3>Dedicated open weights (DeepSeek &amp; more)</h3>
-        <p>Single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of <strong>DeepSeek</strong>, Qwen, Llama, Mistral and Gemma inside your VPC or isolated GPU clusters for data residency and steady high volume.</p>
+        <div class="card-tier-row"><p class="card-layer">Tier 02 &middot; Open-Weight Models</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <h3>Dedicated self-hosted open weights</h3>
+        <p>Single-tenant hosting of <strong>DeepSeek</strong>, Qwen, Llama, Mistral and Gemma inside your VPC or isolated GPU clusters for data residency, predictable latency and steady high volume.</p>
       </div>
       <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Tier 03 &middot; Edge &amp; Small Models</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
-        <h3>Compact on-device &amp; specialist models</h3>
-        <p>Quantised 1B&ndash;14B models distilled and tuned for edge hardware, robotics, strict JSON extraction, routing classifiers and air-gapped environments where low latency and zero cloud egress matter.</p>
+        <div class="card-tier-row"><p class="card-layer">Tier 03 &middot; Domain Models</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <h3>Task-specific fine-tuned specialists</h3>
+        <p>SFT, LoRA, QLoRA and DPO fine-tuning on Layer 02 <a href="/data">domain datasets</a> (code, science, finance, legal), evaluated on held-out sets against your live baseline before rollout.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Tier 04 &middot; Edge Models</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
+        <h3>Compact on-device small models</h3>
+        <p>Quantised 1B&ndash;14B models distilled and tuned for edge hardware, robotics, structured JSON extraction, routing classifiers and air-gapped environments with zero cloud egress.</p>
       </div>
     </div>
     <div class="bp-callout">

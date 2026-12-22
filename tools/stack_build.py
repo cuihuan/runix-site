@@ -2,11 +2,10 @@
 """Draw the Runix Lab one-screen AI OS Architecture Blueprint from tools/stack.py.
 
   * The home page's AI OS blueprint (#platform), between <!--stack--> and
-    <!--/stack-->: five single-row layers of minimal keyword blocks (product
-    name + 2-3 word keyword + subtle status dot/bar) fitting cleanly inside one
-    desktop viewport, plus a click-to-inspect detail drawer (progressive
-    enhancement; direct links with JS off) and a native <details> drawer for
-    planned OS Blueprint subsystems.
+    <!--/stack-->: five layers of minimal keyword blocks with unified per-layer
+    naming (no ampersands), subtle status dot/bar, click-to-inspect detail
+    drawer (progressive enhancement; direct links with JS off), and a native
+    <details> disclosure for planned OS Blueprint subsystems.
   * The layer locator above <h1> on every canonical product page.
 
 Idempotent: a second run changes nothing. Run from the site root.
@@ -28,6 +27,27 @@ def _plain(s):
     return s.replace("&nbsp;", " ").replace("&amp;", "and").replace("&ndash;", "-")
 
 
+def _render_nodes(mods, indent, cols, extra_cls=""):
+    i1 = indent + "  "
+    cls = f"os-grid os-cols-{cols}" + (f" {extra_cls}" if extra_cls else "")
+    out = [f'{indent}<ul class="{cls}">']
+    for m in mods:
+        tier = m["tier"]
+        tlabel = m["tier_label"]
+        short_plain = _plain(m["short"])
+        kw_plain = _plain(m["kw"])
+        out.append(
+            f'{i1}<li><a class="os-node os-t-{tier}" href="{m["href"]}" '
+            f'data-os-id="{m["id"]}" aria-expanded="false" aria-controls="os-p-{m["id"]}" '
+            f'aria-label="{short_plain}: {kw_plain} ({tlabel})">'
+            f'<span class="os-n-head"><i class="os-dot" aria-hidden="true"></i><b>{m["short"]}</b></span>'
+            f'<span class="os-kw">{m["kw"]}</span>'
+            f'</a></li>'
+        )
+    out.append(f'{indent}</ul>')
+    return out
+
+
 def home_stack(indent):
     i1, i2, i3, i4 = (indent + "  " * n for n in (1, 2, 3, 4))
     out = [
@@ -38,6 +58,7 @@ def home_stack(indent):
         f'{i3}<li class="os-leg os-leg-open"><i aria-hidden="true"></i>Open Access</li>',
         f'{i3}<li class="os-leg os-leg-early"><i aria-hidden="true"></i>Early Access</li>',
         f'{i3}<li class="os-leg os-leg-wl"><i aria-hidden="true"></i>Whitelist</li>',
+        f'{i3}<li class="os-leg os-leg-planned"><i aria-hidden="true"></i>Planned</li>',
         f'{i2}</ul>',
         f'{i1}</div>',
     ]
@@ -46,7 +67,8 @@ def home_stack(indent):
     bp_rows = []
     for key, num, name, _role in LAYERS:
         mods = OS_MODULES[key]
-        cols = len(mods)
+        main_mods = [m for m in mods if not m.get("subrow")]
+        sub_mods = [m for m in mods if m.get("subrow")]
         row_cls = "os-layer os-layer-live" if key == "gateway" else "os-layer"
         unix = UNIX_ANALOGY[key]
         bp_name, bp_desc = OS_BLUEPRINT[key]
@@ -63,20 +85,15 @@ def home_stack(indent):
             f'</div>'
         )
         out.append(f'{i2}<div class="os-body">')
-        out.append(f'{i3}<ul class="os-grid os-cols-{cols}">')
+        out.extend(_render_nodes(main_mods, i3, len(main_mods)))
+        if sub_mods:
+            out.extend(_render_nodes(sub_mods, i3, len(sub_mods), "os-subrow"))
+        out.append(f'{i2}</div>')
+        out.append(f'{i1}</div>')
+
         for m in mods:
             tier = m["tier"]
             tlabel = m["tier_label"]
-            short_plain = _plain(m["short"])
-            kw_plain = _plain(m["kw"])
-            out.append(
-                f'{i4}<li><a class="os-node os-t-{tier}" href="{m["href"]}" '
-                f'data-os-id="{m["id"]}" aria-expanded="false" aria-controls="os-p-{m["id"]}" '
-                f'aria-label="{short_plain}: {kw_plain} ({tlabel})">'
-                f'<span class="os-n-head"><i class="os-dot" aria-hidden="true"></i><b>{m["short"]}</b></span>'
-                f'<span class="os-kw">{m["kw"]}</span>'
-                f'</a></li>'
-            )
             drawer_panels.append(
                 f'{i2}<div class="os-detail" id="os-p-{m["id"]}" data-os-panel="{m["id"]}" hidden>\n'
                 f'{i3}<div class="os-d-top">\n'
@@ -94,9 +111,6 @@ def home_stack(indent):
                 f'{i3}</div>\n'
                 f'{i2}</div>'
             )
-        out.append(f'{i3}</ul>')
-        out.append(f'{i2}</div>')
-        out.append(f'{i1}</div>')
 
     out += [
         f'{i1}<div class="os-layer os-base">',

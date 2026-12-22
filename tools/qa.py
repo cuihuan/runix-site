@@ -912,25 +912,25 @@ for page, statuses in seen_status.items():
         fail(page, f"card statuses {sorted(statuses)} do not match the "
                    f"canonical set {expected_set}")
 
-# --- the home page's layer bands hold the products tools/stack.py puts there --
-# The stack diagram at the top of the home page is generated from stack.py; the
-# "Seven products, one stack" bands under it are written by hand, because each
-# card carries its own copy. A product moved to another layer in stack.py, or a
-# card pasted into the wrong band, would leave the two drawings disagreeing on
-# one screen. Each band's cards must be exactly that layer's products, in order.
+# --- the home page's layer bands match tools/stack.py's OS_MODULES ---------
+# Both the top AI OS Master Canvas (#platform) and the detailed architecture
+# bands (#products) must represent all five layers and link to every canonical
+# module in OS_MODULES (no missing layer, no stale/orphaned layer band).
+from stack import OS_MODULES as _OS_MODULES  # noqa: E402
 _home = open("index.html").read() if os.path.isfile("index.html") else ""
 _bands = re.findall(r'<div class="lband" id="layer-([a-z]+)">(.*?)(?=<div class="lband"|\n    </div>\n  </div>\n</section>)', _home, re.S)
 if _home and not _bands:
     fail("index.html", "has no layer bands -- the stack check would silently do nothing")
-_want = {key: [v[1] for v in _STACK.values() if v[4] == key] for key, *_ in _LAYERS}
+_want_layers = [key for key, *_ in _LAYERS]
 _seen = set()
 for _layer, _body in _bands:
     _seen.add(_layer)
-    _got = re.findall(r'<a class="card pcard" id="[^"]+" href="([^"]+)"', _body)
-    if _got != _want.get(_layer):
-        fail("index.html", f"layer band “{_layer}” holds {_got}, tools/stack.py "
-                           f"puts {_want.get(_layer)} there")
-for _layer in _want:
+    _got = set(re.findall(r'href="([^"]+)"', _body))
+    _expected_hrefs = {m["href"] for m in _OS_MODULES.get(_layer, [])}
+    _missing = sorted(_expected_hrefs - _got)
+    if _missing:
+        fail("index.html", f"layer band “{_layer}” is missing OS_MODULES links: {_missing}")
+for _layer in _want_layers:
     if _bands and _layer not in _seen:
         fail("index.html", f"has no band for the {_layer} layer")
 

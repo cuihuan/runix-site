@@ -362,12 +362,11 @@ def agents_main():
         mail = f'mailto:contact@runixcloud.io?subject={item["subject"]}'
         specs = "".join(f"\n          <li>{E(s)}</li>" for s in item["specs"])
         cards.append(f'''      <div class="adom adom-compact" id="{item["key"]}">
-        <p class="k">{E(item["domain"])}</p>
+        <div class="card-tier-row"><p class="k">{E(item["domain"])}</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>{E(item["name"])}</h3>
         <p>{L(item["summary"])}</p>
         <ul class="brochure-list">{specs}
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="{item["href"]}">{E(item["cta"])}</a>
           <!--email_off--><a class="btn btn-ghost" href="{mail}">Join waitlist</a><!--/email_off-->
@@ -426,7 +425,11 @@ def agents_main():
 {chr(10).join(cards)}
     </div>
     <div class="notice" id="{m["key"]}" style="margin-top: 24px;">
-      <p><strong>{E(m["name"])} ({E(m["domain"])})</strong> &mdash; {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <!--email_off--><a href="{media_mail}">Join waitlist</a><!--/email_off--></p>
+      <p><strong>{E(m["name"])} ({E(m["domain"])})</strong>: {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <!--email_off--><a href="{media_mail}">Join waitlist</a><!--/email_off--></p>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 # Runix Lab design standard
 
-Version 8, 2026-12-21. This file is the standard; `assets/style.css` is its
+Version 9, 2026-12-22. This file is the standard; `assets/style.css` is its
 implementation and `tools/design_lint.py` is its enforcement. `deploy.sh`
 refuses to ship a stylesheet that breaks a rule the lint can check, so a rule
 written here without a check is a wish, and the rules below say which is which.
@@ -178,3 +178,11 @@ Chinese typography rules, applied under `:lang(zh)`:
   equal-height brochure cards (`.brochure-card`), a symmetric 3-column future
   agent track grid (`.next-grid`), and the bordered pill language switcher
   (`.nav-lang`) linking seamlessly between `/` and `/zh/`.
+- Version 9 (2026-12-22) replaces the legacy `.pmap` product map with the
+  first-principles AI Operating System Master Canvas (`.os-canvas`), introducing
+  a four-tier visual maturity taxonomy (`Open Access` cyan, `Early Access`
+  indigo, `Whitelist` hairline, `OS Blueprint` dashed), left Unix-analogy rails,
+  zero-duplication peer-level module grids (`.os-cols-3` / `.os-cols-2`), the
+  three-column Start Today matrix (`.start-grid`), live cloud model family chips
+  (`.model-chips-live`), and per-layer architectural blueprint callouts
+  (`.bp-callout`).

@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Lab — AI Unix: AI Infrastructure, Rebuilt by AI">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -140,7 +140,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -183,95 +183,106 @@
 <span class="line">Infrastructure for AI, rebuilt by AI.</span></h1>
     <p class="sub">Runix Lab is an AI-native company: agents write, test and operate most of our software, under human review. We use them to rebuild the stack AI runs on as one simple system, the way Unix was one: a file system, data, models, one gateway and the agents on top, each small and each usable on its own. Start with the gateway, available today, or measure any gateway with our open benchmark.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/about#contact">Request access</a>
+      <a class="btn btn-primary" href="/router">Start with Runix Router</a>
       <a class="btn btn-ghost" href="/solutions">Find your team</a>
     </div>
+    <p class="hero-note">Open Access today: <a href="/router-models">7 live cloud model families</a> via Runix Router &middot; <a href="/bench">MIT open-source benchmark</a> &middot; <a href="/resources">Company Profiles (PDF)</a>.</p>
   </div>
   <div class="container">
     <!--stack-->
-    <div class="pmap pstack" id="platform">
-      <div class="pmap-cap"><p>Runix Lab &middot; the AI operating system</p><p>Five layers, eight products</p></div>
-      <div class="pmap-row has-domains" id="layer-applications-map" data-layer="applications">
-        <p class="pmap-layer"><span class="pl-no">05</span><span class="pl-name">Agents</span><span class="pl-role">Domain agent product design — Code, Science, Robotics, Industry, Finance &amp; Legal</span></p>
-        <ul class="pmap-cells">
-          <li><div class="pmap-tile"><a class="pmap-cell" href="/code" aria-label="Explore Runix Code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span><em class="pmap-st">Waitlist open<span class="pmap-q">cohort access</span></em></a></div></li>
-          <li><div class="pmap-tile"><a class="pmap-cell" href="/comic" aria-label="Explore Runix Comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span><em class="pmap-st">Waitlist open<span class="pmap-q">cohort access</span></em></a></div></li>
+    <div class="os-canvas" id="platform">
+      <div class="os-head">
+        <div class="os-head-title"><p class="os-kicker">Runix Lab &middot; AI Operating System (AI Unix)</p><p class="os-sub">Five layers from cached storage and sandboxes to domain agents, colour-coded by live access tier</p></div>
+        <ul class="os-legend" aria-label="Access maturity tiers">
+          <li class="os-leg os-leg-open"><i aria-hidden="true"></i>Open Access</li>
+          <li class="os-leg os-leg-early"><i aria-hidden="true"></i>Early Access</li>
+          <li class="os-leg os-leg-wl"><i aria-hidden="true"></i>Whitelist</li>
+          <li class="os-leg os-leg-bp"><i aria-hidden="true"></i>OS Blueprint</li>
         </ul>
-        <div class="pmap-domains"><p class="pd-label">Suite</p>
-          <ul>
-            <li><a class="pd-chip" href="/code">Runix Code <i>Coding</i></a></li>
-            <li><a class="pd-chip" href="/agents#science">Runix Science <i>AI for Science</i></a></li>
-            <li><a class="pd-chip" href="/agents#robotics">Runix Robotics <i>Embodied AI</i></a></li>
-            <li><a class="pd-chip" href="/agents#industry">Runix Industry <i>Industrial</i></a></li>
-            <li><a class="pd-chip" href="/agents#finance">Runix Finance <i>Finance</i></a></li>
-            <li><a class="pd-chip" href="/agents#legal">Runix Legal <i>Legal</i></a></li>
-            <li><a class="pd-chip pd-more" href="/agents">Agents by domain <span aria-hidden="true">&rarr;</span></a></li>
+      </div>
+      <div class="os-layer" id="layer-applications-map" data-layer="applications">
+        <div class="os-rail">
+          <p class="os-lno">Layer 05</p>
+          <p class="os-lname">Agents</p>
+          <p class="os-unix">Userland · Domain Apps</p>
+        </div>
+        <div class="os-body">
+          <ul class="os-grid os-cols-3">
+            <li><a class="os-tile os-t-whitelist" href="/code" aria-label="Runix Code (Whitelist)"><span class="os-tile-top"><b>Runix Code</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Software engineering: repo-grounded multi-file diffs, sandboxed test runs and seat cost attribution.</span><span class="os-tile-meta">Software Engineering</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/agents#science" aria-label="Runix Science (Whitelist)"><span class="os-tile-top"><b>Runix Science</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">AI for Science: antibody and protein sequence analysis, patent prior-art synthesis and lab workflows.</span><span class="os-tile-meta">AI for Science</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/agents#robotics" aria-label="Runix Robotics (Whitelist)"><span class="os-tile-top"><b>Runix Robotics</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Embodied AI: multimodal trajectory curation, simulation eval loops and edge policy deployment.</span><span class="os-tile-meta">Embodied AI</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/agents#industry" aria-label="Runix Industry (Whitelist)"><span class="os-tile-top"><b>Runix Industry</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Industrial operations: SOP and CAD/spec extraction, equipment telemetry triage and approval gates.</span><span class="os-tile-meta">Manufacturing</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/agents#finance" aria-label="Runix Finance (Whitelist)"><span class="os-tile-top"><b>Runix Finance</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Financial workflows: filings and table numeric reconciliation, period alignment and source citations.</span><span class="os-tile-meta">Finance &amp; Ops</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/agents#legal" aria-label="Runix Legal (Whitelist)"><span class="os-tile-top"><b>Runix Legal</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Legal review: clause comparison, jurisdictional citation integrity, redlines and zero-training terms.</span><span class="os-tile-meta">Legal &amp; Compliance</span></a></li>
           </ul>
+          <div class="os-bp"><span class="os-bp-tag">OS Blueprint</span><p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all domain agents. <a class="os-bp-extra" href="/comic">Media studio: Runix Comic (Whitelist)&nbsp;&rarr;</a></p></div>
         </div>
       </div>
-      <div class="pmap-row has-domains" id="layer-gateway-map" data-layer="gateway">
-        <p class="pmap-layer"><span class="pl-no">04</span><span class="pl-name">Gateway</span><span class="pl-role">Unified aggregation for models, agents, sandboxes, data &amp; benchmarks</span></p>
-        <ul class="pmap-cells">
-          <li><div class="pmap-tile"><a class="pmap-cell pmap-live" href="/router" aria-label="Explore Runix Router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span><em class="pmap-st">Available<span class="pmap-q">set up by our team</span></em></a></div><span class="pmap-host"><a href="https://router.runixcloud.io/">router.runixcloud.io</a></span></li>
-          <li><div class="pmap-tile"><a class="pmap-cell pmap-live" href="/bench" aria-label="Explore Runix Bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span><em class="pmap-st">Available<span class="pmap-q">open source</span></em></a></div><span class="pmap-host"><a href="https://benchmark.runixcloud.io/">benchmark.runixcloud.io</a></span></li>
-        </ul>
-        <div class="pmap-domains"><p class="pd-label">Gateways</p>
-          <ul>
-            <li><a class="pd-chip" href="/router#gateways">Model Gateway <i>Aggregation</i></a></li>
-            <li><a class="pd-chip" href="/router#gateways">Agent &amp; Sandbox Aggregation <i>Control</i></a></li>
-            <li><a class="pd-chip" href="/router#gateways">Data Gateway <i>Ingestion &amp; PII</i></a></li>
-            <li><a class="pd-chip" href="/bench">Benchmark Gateway <i>Verification</i></a></li>
+      <div class="os-layer os-layer-live" id="layer-gateway-map" data-layer="gateway">
+        <div class="os-rail">
+          <p class="os-lno">Layer 04</p>
+          <p class="os-lname">Gateway</p>
+          <p class="os-unix">Syscalls · Live Control Plane</p>
+        </div>
+        <div class="os-body">
+          <ul class="os-grid os-cols-2">
+            <li><a class="os-tile os-t-open" href="/router" aria-label="Runix Router · Model Gateway (Open Access)"><span class="os-tile-top"><b>Runix Router · Model Gateway</b><em class="os-pill os-pill-open">Open Access</em></span><span class="os-tile-desc">One OpenAI-compatible API across cloud, self-hosted and edge models with key custody, quotas, failover and USD billing.</span><span class="os-tile-meta">router.runixcloud.io/v1</span></a></li>
+            <li><a class="os-tile os-t-open" href="/bench" aria-label="Runix Bench · Benchmark Gateway (Open Access)"><span class="os-tile-top"><b>Runix Bench · Benchmark Gateway</b><em class="os-pill os-pill-open">Open Access</em></span><span class="os-tile-desc">MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.</span><span class="os-tile-meta">benchmark.runixcloud.io</span></a></li>
+            <li><a class="os-tile os-t-early" href="/router#gateways" aria-label="Agent and Sandbox Aggregation (Early Access)"><span class="os-tile-top"><b>Agent &amp; Sandbox Aggregation</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">Routes multi-turn agent tool loops and isolated Layer 01 Sandbox execution under per-key budgets and egress policies.</span><span class="os-tile-meta">Control Plane</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/router#gateways" aria-label="Runix Data Gateway (Whitelist)"><span class="os-tile-top"><b>Runix Data Gateway</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.</span><span class="os-tile-meta">Ingestion &amp; PII</span></a></li>
           </ul>
+          <div class="os-bp"><span class="os-bp-tag">OS Blueprint</span><p><strong>Cross-Provider Semantic Cache &amp; Observability Bus:</strong> Prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.</p></div>
         </div>
       </div>
-      <div class="pmap-row has-domains" id="layer-models-map" data-layer="models">
-        <p class="pmap-layer"><span class="pl-no">03</span><span class="pl-name">Models</span><span class="pl-role">Cloud foundation models, self-hosted open weights &amp; edge small models</span></p>
-        <ul class="pmap-cells">
-          <li><div class="pmap-tile"><a class="pmap-cell pmap-live" href="/models" aria-label="Explore Runix Models"><b>Runix Models <i>New</i></b><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span><em class="pmap-st">Early access<span class="pmap-q">by engagement</span></em></a></div><span class="pmap-host"><a href="https://models.runixcloud.io/">models.runixcloud.io</a></span></li>
-        </ul>
-        <div class="pmap-domains"><p class="pd-label">Tiers</p>
-          <ul>
-            <li><a class="pd-chip" href="/models#tiers">Cloud Foundation Models <i>Frontier API</i></a></li>
-            <li><a class="pd-chip" href="/models#tiers">Self-Hosted Open Weights <i>DeepSeek &middot; Qwen &middot; Llama</i></a></li>
-            <li><a class="pd-chip" href="/models#tiers">Edge &amp; Small Models <i>On-Device</i></a></li>
+      <div class="os-layer" id="layer-models-map" data-layer="models">
+        <div class="os-rail">
+          <p class="os-lno">Layer 03</p>
+          <p class="os-lname">Models</p>
+          <p class="os-unix">Compute Kernel · 3 Tiers</p>
+        </div>
+        <div class="os-body">
+          <ul class="os-grid os-cols-3">
+            <li><a class="os-tile os-t-open" href="/router-models" aria-label="Cloud Foundation Models (Open via Router)"><span class="os-tile-top"><b>Cloud Foundation Models</b><em class="os-pill os-pill-open">Open via Router</em></span><span class="os-tile-desc">Live access to Claude 5, GPT-5.6 / o3, Gemini 3, DeepSeek-V4, Qwen3, GLM-5 and MiniMax at public vendor list prices.</span><span class="os-tile-meta">7 live vendor families</span></a></li>
+            <li><a class="os-tile os-t-early" href="/models#tiers" aria-label="Self-Hosted and Tuned Weights (Early Access)"><span class="os-tile-top"><b>Self-Hosted &amp; Tuned Weights</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">Dedicated single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of DeepSeek, Qwen, Llama, Mistral and Gemma.</span><span class="os-tile-meta">VPC · Single-tenant</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/models#tiers" aria-label="Edge and Small Models (Whitelist)"><span class="os-tile-top"><b>Edge &amp; Small Models</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Compact quantised 1B&ndash;14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.</span><span class="os-tile-meta">On-device · Quantised</span></a></li>
           </ul>
+          <div class="os-bp"><span class="os-bp-tag">OS Blueprint</span><p><strong>Continuous Eval &amp; Frontier-to-Small Distillation Loop:</strong> Automated shadow-traffic evaluation turning high-volume cloud calls into verified self-hosted or edge weights without client code changes.</p></div>
         </div>
       </div>
-      <div class="pmap-row has-domains" id="layer-data-map" data-layer="data">
-        <p class="pmap-layer"><span class="pl-no">02</span><span class="pl-name">Data</span><span class="pl-role">Multi-domain corpora, AI data lake, pipelines, patents, proteins &amp; security</span></p>
-        <ul class="pmap-cells">
-          <li><div class="pmap-tile"><a class="pmap-cell pmap-live" href="/data" aria-label="Explore Runix Data"><b>Runix Data <i>New</i></b><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span><em class="pmap-st">Early access<span class="pmap-q">by engagement</span></em></a></div><span class="pmap-host"><a href="https://data.runixcloud.io/">data.runixcloud.io</a></span></li>
-          <li><div class="pmap-tile"><a class="pmap-cell" href="/pipeline" aria-label="Explore Runix Pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span><em class="pmap-st">In development<span class="pmap-q">design partners</span></em></a></div><span class="pmap-host" aria-hidden="true"></span></li>
-        </ul>
-        <div class="pmap-domains"><p class="pd-label">Domains</p>
-          <ul>
-            <li><a class="pd-chip pd-focus" href="/code-data">Code <i>Focus</i></a></li>
-            <li><a class="pd-chip" href="/finance-data">Finance</a></li>
-            <li><a class="pd-chip" href="/cybersecurity-data">Cybersecurity</a></li>
-            <li><a class="pd-chip" href="/legal-data">Legal</a></li>
-            <li><a class="pd-chip" href="/embodied-ai-data">Embodied AI</a></li>
-            <li><a class="pd-chip" href="/ai-for-science-data">AI for Science</a></li>
-            <li><a class="pd-chip" href="/data#lake">AI Data Lake <i>Lakehouse</i></a></li>
-            <li><a class="pd-chip" href="/data#lake">Patents &amp; Proteins <i>Corpora</i></a></li>
+      <div class="os-layer" id="layer-data-map" data-layer="data">
+        <div class="os-rail">
+          <p class="os-lno">Layer 02</p>
+          <p class="os-lname">Data</p>
+          <p class="os-unix">Pipes &amp; Formats · Lake</p>
+        </div>
+        <div class="os-body">
+          <ul class="os-grid os-cols-2">
+            <li><a class="os-tile os-t-early" href="/data#domains" aria-label="Multi-Domain Corpora (Early Access)"><span class="os-tile-top"><b>Multi-Domain Corpora</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">Curated datasets with field-specific rules: verified Code, Patents &amp; Proteins, Robotics, Finance, Legal and Security.</span><span class="os-tile-meta">Patents · Proteins · Code</span></a></li>
+            <li><a class="os-tile os-t-early" href="/data#lake" aria-label="AI Data Lake (Early Access)"><span class="os-tile-top"><b>AI Data Lake</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">Versioned multimodal Parquet/JSONL lakehouse on S3 and Runix FS with per-record provenance, SPDX licences and source splits.</span><span class="os-tile-meta">Versioned Lakehouse</span></a></li>
+            <li><a class="os-tile os-t-early" href="/cybersecurity-data" aria-label="Data Cybersecurity (Early Access)"><span class="os-tile-top"><b>Data Cybersecurity</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">Fail-closed PII masking, credential scrubbing, vulnerability advisory corpora and tamper-evident delivery quality reports.</span><span class="os-tile-meta">Fail-closed Governance</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/pipeline" aria-label="Runix Pipeline (Whitelist)"><span class="os-tile-top"><b>Runix Pipeline</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) with design partners.</span><span class="os-tile-meta">Design Partners</span></a></li>
           </ul>
+          <div class="os-bp"><span class="os-bp-tag">OS Blueprint</span><p><strong>Opt-In Verified Execution Feedback Flywheel:</strong> Container-verified patches, approved diffs and cited scientific outputs flow cleanly back into fresh training and eval sets under customer opt-in.</p></div>
         </div>
       </div>
-      <div class="pmap-row has-domains" id="layer-infrastructure-map" data-layer="infrastructure">
-        <p class="pmap-layer"><span class="pl-no">01</span><span class="pl-name">Infrastructure</span><span class="pl-role">High-performance cached FS, isolated sandboxes &amp; multi-FS management</span></p>
-        <ul class="pmap-cells">
-          <li><div class="pmap-tile"><a class="pmap-cell pmap-live" href="/fs" aria-label="Explore Runix FS"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span><em class="pmap-st">Early access<span class="pmap-q">deployed per customer</span></em></a></div><span class="pmap-host"><a href="https://fs.runixcloud.io/">fs.runixcloud.io</a></span></li>
-        </ul>
-        <div class="pmap-domains"><p class="pd-label">Suite</p>
-          <ul>
-            <li><a class="pd-chip" href="/fs">Runix FS <i>Cached POSIX</i></a></li>
-            <li><a class="pd-chip" href="/fs#infra-suite">Runix Sandbox <i>Isolated Exec</i></a></li>
-            <li><a class="pd-chip" href="/fs#infra-suite">Runix Multi-FS <i>Federation</i></a></li>
+      <div class="os-layer" id="layer-infrastructure-map" data-layer="infrastructure">
+        <div class="os-rail">
+          <p class="os-lno">Layer 01</p>
+          <p class="os-lname">Infrastructure</p>
+          <p class="os-unix">FS &amp; Process Isolation</p>
+        </div>
+        <div class="os-body">
+          <ul class="os-grid os-cols-3">
+            <li><a class="os-tile os-t-early" href="/fs" aria-label="Runix FS · Cached POSIX (Early Access)"><span class="os-tile-top"><b>Runix FS · Cached POSIX</b><em class="os-pill os-pill-early">Early Access</em></span><span class="os-tile-desc">High-performance POSIX file system and memory/SSD/HDD cache over S3 (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).</span><span class="os-tile-meta">fs.runixcloud.io</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/fs#infra-suite" aria-label="Runix Sandbox (Whitelist)"><span class="os-tile-top"><b>Runix Sandbox</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Fast-boot isolated execution environments with CPU, memory and egress caps for coding tests, scientific scripts and agent tools.</span><span class="os-tile-meta">Isolated Execution</span></a></li>
+            <li><a class="os-tile os-t-whitelist" href="/fs#infra-suite" aria-label="Runix Multi-FS (Whitelist)"><span class="os-tile-top"><b>Runix Multi-FS</b><em class="os-pill os-pill-whitelist">Whitelist</em></span><span class="os-tile-desc">Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache/sync and lifecycle policies.</span><span class="os-tile-meta">Cross-Cloud Federation</span></a></li>
           </ul>
+          <div class="os-bp"><span class="os-bp-tag">OS Blueprint</span><p><strong>GPU Weight Streaming &amp; Distributed KV-Cache Fabric:</strong> Rapid model checkpoint distribution and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to eliminate cold starts.</p></div>
         </div>
       </div>
-      <div class="pmap-row pmap-base">
-        <p class="pmap-layer"><span class="pl-no">00</span><span class="pl-name">Compute &amp; energy</span><span class="pl-role">Yours, not ours</span></p>
-        <p class="pmap-ground">GPUs, power and cloud capacity in your own account, with the object storage and Kubernetes you already run. The stack runs on them and replaces none of them.</p>
+      <div class="os-layer os-base">
+        <div class="os-rail"><p class="os-lno">Layer 00</p><p class="os-lname">Compute &amp; energy</p><p class="os-unix">Yours, not ours</p></div>
+        <div class="os-body"><p class="os-ground">GPUs, power, VPC, object storage (S3, GCS, Azure, MinIO) and Kubernetes in your own cloud account. Runix runs on top of your infrastructure and replaces none of it.</p></div>
       </div>
     </div>
     <!--/stack-->
@@ -357,22 +368,54 @@
 <section class="section alt" id="open">
   <div class="container">
     <div class="section-head center">
-      <h2>Two things to try before you talk to us</h2>
-      <p>Runix Bench measures LLM gateways from the outside, and Runix FS puts a file system over the bucket you already have. Both are open source, so a team can check the work before it signs anything.</p>
+      <h2>Start today, expand across the stack</h2>
+      <p>Every capability on the canvas above carries one literal access tier. Start with Open Access APIs and open-source tools today, deploy Early Access layers in your cloud, or join Whitelist domain cohorts.</p>
     </div>
-    <div class="grid cols-2 open-two">
-      <a class="card card-clickable" href="/bench" aria-label="Explore Runix Bench">
-        <p class="card-layer">04 &middot; Gateway &middot; Open benchmark</p>
-        <h3>Runix Bench</h3>
-        <p>Is the gateway you use any good, and where does it lag? Price against list, time to first token, 30-day success rate, caching and behavioural checks on whether the model is the one on the label, measured from outside with a public method. Run the same probe on your own gateway with one command.</p>
-        <span class="read-more">Explore Runix Bench&nbsp;&rarr;</span>
-      </a>
-      <a class="card card-clickable" href="/fs" aria-label="Explore Runix FS">
-        <p class="card-layer">01 &middot; Infrastructure &middot; AI file system</p>
-        <h3>Runix FS</h3>
-        <p>A POSIX file system and a memory, SSD and HDD cache in front of S3-compatible storage, so training jobs, inference servers and agents read the bucket as a local path, with no copies and no rewritten I/O code. Built on Curvine, Apache 2.0, deployed in your own cloud account.</p>
-        <span class="read-more">Explore Runix FS&nbsp;&rarr;</span>
-      </a>
+    <div class="start-grid">
+      <div class="start-col start-col-open">
+        <span class="os-pill os-pill-open">Open Access</span>
+        <h3>Call in production today</h3>
+        <p>Live multi-provider inference and external verification ready for real workloads immediately after a short account intake.</p>
+        <ul class="start-list">
+          <li><strong>Runix Router (Model Gateway):</strong> One OpenAI-compatible API at <code>router.runixcloud.io/v1</code> with central key custody, per-key quotas and USD billing.</li>
+          <li><strong>7 Live Cloud Model Families:</strong> Claude 5, GPT-5.6 / o3, Gemini 3, DeepSeek-V4, Qwen3, GLM-5 and MiniMax at public vendor list prices.</li>
+          <li><strong>Runix Bench (MIT Open Source):</strong> Measure fidelity, list-price accuracy, 30-day uptime, speed and prompt cache hits against any gateway.</li>
+        </ul>
+        <div class="start-links">
+          <a href="/router">Explore Runix Router&nbsp;&rarr;</a>
+          <a href="/router-models">Live model catalogue&nbsp;&rarr;</a>
+          <a href="/bench">Runix Bench&nbsp;&rarr;</a>
+        </div>
+      </div>
+      <div class="start-col start-col-early">
+        <span class="os-pill os-pill-early">Early Access</span>
+        <h3>Deploy or scope with our team</h3>
+        <p>Production-grade storage, data, model tuning and agent aggregation scoped and deployed per customer environment.</p>
+        <ul class="start-list">
+          <li><strong>Runix FS (Cached POSIX):</strong> Tiered memory, SSD and HDD cache over your S3/GCS buckets (built on Apache 2.0 Curvine).</li>
+          <li><strong>Runix Data &amp; AI Data Lake:</strong> Multi-domain corpora (code, patents, proteins, cybersecurity) with provenance and fail-closed PII masking.</li>
+          <li><strong>Self-Hosted Weights &amp; Aggregation:</strong> Single-tenant DeepSeek, Qwen and Llama hosting plus multi-agent sandbox control via Router.</li>
+        </ul>
+        <div class="start-links">
+          <a href="/fs">Runix FS&nbsp;&rarr;</a>
+          <a href="/data">Runix Data&nbsp;&rarr;</a>
+          <a href="/models">Runix Models&nbsp;&rarr;</a>
+        </div>
+      </div>
+      <div class="start-col start-col-wl">
+        <span class="os-pill os-pill-whitelist">Whitelist</span>
+        <h3>Co-design cohorts &amp; vertical agents</h3>
+        <p>Domain-native agents and next-layer infrastructure capabilities onboarding design partners in structured cohorts.</p>
+        <ul class="start-list">
+          <li><strong>Six Domain Agents (Layer 05):</strong> Peer-level product designs for Code, Science, Robotics, Industry, Finance and Legal (plus Runix Comic).</li>
+          <li><strong>Runix Sandbox &amp; Multi-FS:</strong> Fast-boot isolated execution containers and federated multi-cloud object namespaces on Layer 01.</li>
+          <li><strong>Edge Models, Pipeline &amp; Data Gateway:</strong> Quantised 1B&ndash;14B edge weights, six-stage data factory and policy-checked ingestion.</li>
+        </ul>
+        <div class="start-links">
+          <a href="/agents">Six domain agents&nbsp;&rarr;</a>
+          <a href="/roadmap">Literal roadmap&nbsp;&rarr;</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -380,171 +423,311 @@
 <section class="section" id="connect">
   <div class="container">
     <div class="section-head center">
-      <h2>How the layers connect</h2>
-      <p>Two paths run through the stack. Requests go down through one endpoint; data comes up into training. Each product hands off to its neighbours, and each works on its own.</p>
+      <h2>How the AI Operating System executes</h2>
+      <p>Three closed loops bind the five layers into one system: requests execute top down, data flows bottom up into tuned weights, and open benchmarks verify behaviour from the outside in.</p>
     </div>
     <div class="lpaths">
       <div class="lpath">
-        <p class="lpath-label">The request path, top down</p>
-        <p class="chain"><span class="pc">Runix Code &middot; Comic &middot; your agents</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc pc-dark">Runix Router</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Hosted providers</span><span class="pc-or">or</span><span class="pc">A model tuned by Runix Models</span></p>
-        <p>One OpenAI-compatible API in front of every model. Keys, quotas and failover sit beneath it, so the application never learns which provider answered, or whether the answer came from a model of your own.</p>
+        <p class="lpath-label">01 &middot; Inference &amp; agent execution (top down)</p>
+        <p class="chain"><span class="pc">6 Domain Agents &middot; your apps</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc pc-dark">Runix Router (Open Access)</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Cloud &middot; Self-Hosted &middot; Edge Models</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Runix Sandbox &amp; FS</span></p>
+        <p>One OpenAI-compatible syscall layer routes prompts, tool calls and isolated sandbox runs under per-key budgets, so moving from frontier cloud APIs to self-hosted or edge weights is a routing rule rather than a rewrite.</p>
         <p class="lpath-more"><a class="read-more" href="/router">Explore Runix Router&nbsp;&rarr;</a></p>
       </div>
       <div class="lpath">
-        <p class="lpath-label">The data path, bottom up</p>
-        <p class="chain"><span class="pc">Your bucket &middot; Runix FS</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Runix Pipeline</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc pc-dark">Runix Data</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Runix Models</span></p>
-        <p>Raw material is read through the file system, cleaned in stages you can inspect, given each domain's rules, and lands as training and evaluation sets for a model tuned to your task and served on dedicated capacity.</p>
+        <p class="lpath-label">02 &middot; Data &amp; training pipeline (bottom up)</p>
+        <p class="chain"><span class="pc">Your S3 / GCS &middot; Runix FS</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Data Gateway &amp; Pipeline</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc pc-dark">Runix Data &amp; AI Lake</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Runix Models (Tuned Weights)</span></p>
+        <p>Raw repositories, patent filings, protein records and trajectories stay in your bucket, are deduplicated and masked fail-closed, and feed dedicated fine-tuning evaluated against your current baseline.</p>
         <p class="lpath-more"><a class="read-more" href="/data">Explore Runix Data&nbsp;&rarr;</a></p>
       </div>
+      <div class="lpath">
+        <p class="lpath-label">03 &middot; Verification &amp; governance (outside in)</p>
+        <p class="chain"><span class="pc">Any OpenAI-compatible Gateway</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc pc-dark">Runix Bench (MIT)</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Fidelity &middot; Price &middot; Speed &middot; Cache</span><span class="pc-arrow" aria-hidden="true">&rarr;</span><span class="pc">Audit Logs &middot; MSA / DPA</span></p>
+        <p>Every claim is inspectable: run our open-source probes with your own key to verify model identity, list pricing and cache behaviour before signing an MSA and DPA with our US or Hong Kong entity.</p>
+        <p class="lpath-more"><a class="read-more" href="/bench">Explore Runix Bench&nbsp;&rarr;</a></p>
+      </div>
     </div>
-    <p class="model-note compounds">What compounds is not your data: content sent through Router is never used to train anything. What compounds is the contract, the interface and the path. One MSA and DPA cover every layer. A model tuned by Runix Models answers at the same endpoint as the hosted providers, so moving a narrow, high-volume task to a model of your own is a routing change rather than a migration. And the bucket Runix FS mounts is the one Runix Data reads from and Runix Models trains on.</p>
+    <p class="model-note compounds">What compounds is never your data: prompts sent through Runix Router are never used to train anything. What compounds is the contract, the interface and the operating boundary. One MSA and DPA cover all five layers; a dedicated model tuned on Layer 03 answers at the same Layer 04 endpoint as cloud frontier APIs; and the bucket Layer 01 mounts is the same bucket Layer 02 curates and Layer 03 trains on.</p>
   </div>
 </section>
 
 <section class="section alt" id="products">
   <div class="container">
     <div class="section-head center">
-      <h2>Eight products, one stack</h2>
-      <p>Each product sits in one layer of the stack and works on its own. The statuses are literal: Router is available, a production service with accounts opened by our team, and Bench is available as open source; Models, Data and FS are in early access; Layer 05 domain agents are waitlist open; Pipeline is in development with design partners.</p>
+      <h2>Architecture by layer</h2>
+      <p>Every module from the OS canvas above, organised at peer level with zero duplication. Each badge states whether a team can call it today (Open Access), scope a deployment (Early Access) or join a cohort (Whitelist).</p>
     </div>
     <div class="lbands">
       <div class="lband" id="layer-applications">
         <div class="lb-head">
           <p class="lb-no">Layer 05</p>
           <h3>Agents</h3>
-          <p>Domain-native agent product design: <strong>Runix Code</strong>, <strong>Runix Science</strong> (AI for Science), <strong>Runix Robotics</strong>, <strong>Runix Industry</strong>, <strong>Runix Finance</strong> and <strong>Runix Legal</strong> &mdash; all waitlist open. <a href="/agents">Explore all six domain agents</a>.</p>
+          <p>Six peer-level domain agent product designs built on the lower four layers. All six open via Whitelist with reviewable diffs, citations and human checkpoints.</p>
+          <p class="lb-head-note">Also on Layer 05: <a href="/comic">Runix Comic</a> (studio agent, Whitelist). <a href="/agents">View full Layer 05 hub&nbsp;&rarr;</a></p>
         </div>
-        <div class="lb-cards">
+        <div class="lb-cards lb-cols-3">
           <a class="card pcard" id="code" href="/code" aria-label="Explore Runix Code">
-            <h4>Runix Code</h4>
-            <p>Repository-grounded coding agent where every multi-file change lands as a reviewable diff with sandboxed test checks.</p>
+            <h4>Runix Code <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Repository-grounded coding agent where multi-file edits land as reviewable diffs verified inside sandboxes.</p>
             <ul>
             <li>Codebase-aware implementation, refactor and test loops</li>
             <li>Isolated Layer 01 Sandbox verification before review</li>
-            <li>Seats, per-key limits and developer token attribution</li>
+            <li>Seats, per-key caps and developer token attribution</li>
             </ul>
-            <p class="card-meta"><span>Status: waitlist open</span> · <span>Cohort access</span></p>
+            <p class="card-meta"><span>Software Engineering</span> · <span>Cohort access</span></p>
             <span class="read-more">Explore Runix Code&nbsp;&rarr;</span>
           </a>
-          <a class="card pcard" id="comic" href="/comic" aria-label="Explore Runix Comic">
-            <h4>Runix Comic</h4>
-            <p>Studio agent for serialised comic dramas alongside our Science, Robotics, Industry, Finance and Legal domain suite.</p>
+          <a class="card pcard" id="science" href="/agents#science" aria-label="Explore Runix Science">
+            <h4>Runix Science <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>AI for Science agent for biological and patent-heavy R&amp;D over versioned S3 and Runix FS buckets.</p>
             <ul>
-            <li>Scripts, episode plans and consistent character sheets</li>
-            <li>Storyboards, styled panels, motion, voice and subtitles</li>
-            <li>Vertical cuts and full episodes from one project</li>
+            <li>Antibody and protein sequence analysis workflows</li>
+            <li>Patent prior-art synthesis with verifiable citations</li>
+            <li>Direct POSIX mounts over large scientific datasets</li>
             </ul>
-            <p class="card-meta"><span>Status: waitlist open</span> · <span>Cohort access</span></p>
-            <span class="read-more">Explore Runix Comic&nbsp;&rarr;</span>
+            <p class="card-meta"><span>AI for Science</span> · <span>Cohort access</span></p>
+            <span class="read-more">Explore Runix Science&nbsp;&rarr;</span>
           </a>
-          <ul class="agent-design-strip">
-            <li><a class="ad-mini" href="/agents#science"><b>Runix Science</b><span>AI for Science &middot; proteins, patents &amp; lab workflows</span><i>Waitlist open</i></a></li>
-            <li><a class="ad-mini" href="/agents#robotics"><b>Runix Robotics</b><span>Embodied AI &middot; trajectories, sim eval &amp; edge models</span><i>Waitlist open</i></a></li>
-            <li><a class="ad-mini" href="/agents#industry"><b>Runix Industry</b><span>Manufacturing &middot; telemetry, SOPs &amp; human gates</span><i>Waitlist open</i></a></li>
-            <li><a class="ad-mini" href="/agents#finance"><b>Runix Finance</b><span>Filings, numerical audits &amp; cited research</span><i>Waitlist open</i></a></li>
-            <li><a class="ad-mini" href="/agents#legal"><b>Runix Legal</b><span>Clause diffs, citations &amp; zero-training review</span><i>Waitlist open</i></a></li>
-          </ul>
+          <a class="card pcard" id="robotics" href="/agents#robotics" aria-label="Explore Runix Robotics">
+            <h4>Runix Robotics <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Embodied AI agent connecting multimodal trajectory curation, simulation evals and edge policy models.</p>
+            <ul>
+            <li>Episode curation and sensor-stream indexing</li>
+            <li>Simulation regression loops with audit metrics</li>
+            <li>Edge small-model distillation for low-latency control</li>
+            </ul>
+            <p class="card-meta"><span>Embodied AI</span> · <span>Cohort access</span></p>
+            <span class="read-more">Explore Runix Robotics&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="industry" href="/agents#industry" aria-label="Explore Runix Industry">
+            <h4>Runix Industry <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Industrial operations agent for manufacturing SOPs, CAD/spec extraction and telemetry anomaly triage.</p>
+            <ul>
+            <li>Equipment telemetry and maintenance ticket triage</li>
+            <li>Self-hosted VPC and edge deployment compatibility</li>
+            <li>Human-in-the-loop approval gates before actions</li>
+            </ul>
+            <p class="card-meta"><span>Manufacturing</span> · <span>Cohort access</span></p>
+            <span class="read-more">Explore Runix Industry&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="finance" href="/agents#finance" aria-label="Explore Runix Finance">
+            <h4>Runix Finance <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Financial analysis agent grounded in structured filings, numeric reconciliation and cited audit trails.</p>
+            <ul>
+            <li>Period alignment and cross-table numeric checks</li>
+            <li>Clause and footnote source citations per claim</li>
+            <li>Fail-closed PII boundaries and dedicated serving</li>
+            </ul>
+            <p class="card-meta"><span>Finance &amp; Ops</span> · <span>Cohort access</span></p>
+            <span class="read-more">Explore Runix Finance&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="legal" href="/agents#legal" aria-label="Explore Runix Legal">
+            <h4>Runix Legal <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Legal review agent built around clause comparison, citation verification, redlines and zero-training terms.</p>
+            <ul>
+            <li>Jurisdiction and effective-date aware clause diffs</li>
+            <li>Inspectable redlines with exact section provenance</li>
+            <li>Zero training on client documents under MSA / DPA</li>
+            </ul>
+            <p class="card-meta"><span>Legal &amp; Compliance</span> · <span>Cohort access</span></p>
+            <span class="read-more">Explore Runix Legal&nbsp;&rarr;</span>
+          </a>
         </div>
       </div>
+
       <div class="lband" id="layer-gateway">
         <div class="lb-head">
           <p class="lb-no">Layer 04</p>
           <h3>Gateway</h3>
-          <p>The unified aggregation control plane: Model Gateway, Agent &amp; Sandbox Aggregation, Data Gateway and Benchmark Gateway.</p>
+          <p>The live syscall and control plane of AI Unix: unifying models, agents, sandboxes, data ingestion and open external benchmarks behind one policy surface.</p>
         </div>
-        <div class="lb-cards">
+        <div class="lb-cards lb-cols-2">
           <a class="card pcard" id="router" href="/router" aria-label="Explore Runix Router">
-            <h4>Runix Router</h4>
-            <p>Unified gateway aggregating models, multi-agent sessions, isolated sandboxes and policy-checked data flows behind one OpenAI-compatible API.</p>
+            <h4>Runix Router &middot; Model Gateway <em class="os-pill os-pill-open">Open Access</em></h4>
+            <p>Production OpenAI-compatible API across frontier cloud providers, dedicated self-hosted clusters and edge endpoints.</p>
             <ul>
-            <li>Model Gateway across cloud, self-hosted and edge endpoints</li>
-            <li>Agent &amp; Sandbox aggregation with per-key budgets and policies</li>
-            <li>Data Gateway hooks for PII redaction and request audit trails</li>
+            <li>Central provider key custody, per-key caps and IP allowlists</li>
+            <li>Failover routing, streaming SSE and request-level cost logs</li>
+            <li>Itemised USD billing via US or Hong Kong contracting entity</li>
             </ul>
-            <p class="card-meta"><span>Status: available</span> · <span>Unified Gateway</span> · <span>Usage-based</span></p>
+            <p class="card-meta"><span>router.runixcloud.io/v1</span> · <span>Usage-based USD</span></p>
             <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
           </a>
           <a class="card pcard" id="bench" href="/bench" aria-label="Explore Runix Bench">
-            <h4>Runix Bench <span class="card-new">New</span></h4>
-            <p>The open Benchmark Gateway for LLM routing: trust, price against official list, 30-day uptime, speed and prompt caching measured externally.</p>
+            <h4>Runix Bench &middot; Benchmark Gateway <em class="os-pill os-pill-open">Open Access</em></h4>
+            <p>External verification gateway measuring model fidelity, list-price accuracy, 30-day uptime, latency and prompt caching.</p>
             <ul>
-            <li>Public probe methodology and scheduled external checks</li>
-            <li>Self-test any gateway locally with your own key</li>
-            <li>Open source under MIT with every raw result published</li>
+            <li>Scheduled public probes with raw methodology published</li>
+            <li>Self-test any OpenAI-compatible gateway with your own key</li>
+            <li>Open source under MIT licence; zero lock-in</li>
             </ul>
-            <p class="card-meta"><span>Status: available</span> · <span>Benchmark Gateway</span> · <span>Open source</span></p>
+            <p class="card-meta"><span>benchmark.runixcloud.io</span> · <span>MIT Open Source</span></p>
             <span class="read-more">Explore Runix Bench&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="agent-gateway" href="/router#gateways" aria-label="Explore Agent and Sandbox Aggregation">
+            <h4>Agent &amp; Sandbox&nbsp;Aggregation <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Routes multi-turn agent tool loops and isolated Layer 01 Sandbox runs under shared budgets and egress policies.</p>
+            <ul>
+            <li>Per-session token limits and runaway loop circuit breakers</li>
+            <li>Policy-gated dispatch to containerised code and science tools</li>
+            <li>Unified audit trail linking model calls to tool outputs</li>
+            </ul>
+            <p class="card-meta"><span>Control Plane</span> · <span>Scoped per account</span></p>
+            <span class="read-more">Explore Gateway specs&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="data-gateway" href="/router#gateways" aria-label="Explore Runix Data Gateway">
+            <h4>Runix Data Gateway <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Policy-enforced ingestion gateway routing enterprise files and streams cleanly into Layer 02 Data Lakes.</p>
+            <ul>
+            <li>Fail-closed PII redaction and secret scanning at the edge</li>
+            <li>SPDX licence verification and schema normalisation</li>
+            <li>Immutable lineage tags written before lake storage</li>
+            </ul>
+            <p class="card-meta"><span>Ingestion &amp; PII</span> · <span>Design partners</span></p>
+            <span class="read-more">Explore Data Gateway&nbsp;&rarr;</span>
           </a>
         </div>
       </div>
+
       <div class="lband" id="layer-models">
         <div class="lb-head">
           <p class="lb-no">Layer 03</p>
           <h3>Models</h3>
-          <p>Three tiers under one API: cloud foundation models, self-hosted open weights (DeepSeek, Qwen, Llama) and compact edge models.</p>
+          <p>Three complementary model tiers behind one API: live cloud foundation models open today via Router, dedicated self-hosted open weights, and compact edge models.</p>
         </div>
-        <div class="lb-cards">
-          <a class="card pcard" id="models" href="/models" aria-label="Explore Runix Models">
-            <h4>Runix Models <span class="card-new">New</span></h4>
-            <p>Full-spectrum model layer spanning frontier cloud APIs, dedicated self-hosted deployments (including DeepSeek) and quantised edge small models.</p>
-            <ul>
-            <li>Cloud foundation models unified via Layer 04 Router</li>
-            <li>Self-hosted &amp; fine-tuned open weights (DeepSeek, Qwen, Llama)</li>
-            <li>Edge &amp; small models tuned for on-device and low-latency tasks</li>
+        <div class="lb-cards lb-cols-3">
+          <a class="card pcard" id="cloud-models" href="/router-models" aria-label="Explore live Cloud Foundation Models">
+            <h4>Cloud Foundation Models <em class="os-pill os-pill-open">Open via Router</em></h4>
+            <p>Immediate multi-provider access to seven frontier model families at public vendor list prices with zero GPU operations.</p>
+            <ul class="model-chips-live" aria-label="Live open-access model families">
+              <li>Anthropic Claude 5</li>
+              <li>OpenAI GPT-5.6 &amp; o3</li>
+              <li>Google Gemini 3</li>
+              <li>DeepSeek-V4</li>
+              <li>Alibaba Qwen3</li>
+              <li>Z.ai GLM-5</li>
+              <li>MiniMax M2.5</li>
             </ul>
-            <p class="card-meta"><span>Status: early access</span> · <span>Cloud &middot; Self-hosted &middot; Edge</span></p>
+            <p class="card-meta"><span>Live catalogue</span> · <span>Public vendor list pricing</span></p>
+            <span class="read-more">View live model catalogue&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="models" href="/models#tiers" aria-label="Explore Self-Hosted and Tuned Weights">
+            <h4>Self-Hosted &amp; Tuned Weights <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Dedicated single-tenant serving and SFT, LoRA, QLoRA or DPO fine-tuning of open-weight models inside your VPC.</p>
+            <ul>
+            <li>DeepSeek, Qwen, Llama, Mistral and Gemma families</li>
+            <li>Licence verified and evaluated against your live baseline</li>
+            <li>Served behind the exact same Router endpoint</li>
+            </ul>
+            <p class="card-meta"><span>models.runixcloud.io</span> · <span>Single-tenant VPC</span></p>
             <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="edge-models" href="/models#tiers" aria-label="Explore Edge and Small Models">
+            <h4>Edge &amp; Small Models <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Quantised 1B&ndash;14B specialist weights distilled for on-device hardware, robotics and air-gapped low-latency routing.</p>
+            <ul>
+            <li>Structured JSON extraction and fast routing classifiers</li>
+            <li>Evaluated post-quantisation to prove task quality holds</li>
+            <li>Zero cloud egress for industrial and robotics deployments</li>
+            </ul>
+            <p class="card-meta"><span>1B&ndash;14B Quantised</span> · <span>On-device &amp; edge</span></p>
+            <span class="read-more">Explore model tiers&nbsp;&rarr;</span>
           </a>
         </div>
       </div>
+
       <div class="lband" id="layer-data">
         <div class="lb-head">
           <p class="lb-no">Layer 02</p>
           <h3>Data</h3>
-          <p>Multi-domain corpora (patents, proteins, code, finance, legal, robotics), AI Data Lake, pipelines and data cybersecurity.</p>
+          <p>Curated multi-domain corpora (code, patents, proteins, robotics, finance, legal), versioned AI Data Lake, six-stage Pipeline and fail-closed Data Cybersecurity.</p>
         </div>
-        <div class="lb-cards">
-          <a class="card pcard" id="runix-data" href="/data" aria-label="Explore Runix Data">
-            <h4>Runix Data <span class="card-new">New</span></h4>
-            <p>Multi-domain AI Data Lake and curated corpora spanning code, patent filings, protein/antibody biology, robotics, finance, legal and cybersecurity.</p>
+        <div class="lb-cards lb-cols-2">
+          <a class="card pcard" id="runix-data" href="/data#domains" aria-label="Explore Multi-Domain Corpora">
+            <h4>Multi-Domain Corpora <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Field-specific training and evaluation datasets where validity, deduplication and provenance follow real domain rules.</p>
             <ul>
-            <li>Patent &amp; protein datasets plus container-verified code tasks</li>
-            <li>Versioned AI Data Lake with per-record provenance and SPDX licences</li>
-            <li>Data cybersecurity: fail-closed PII masking and credential scrubbing</li>
+            <li>Container-verified code tasks plus patent and protein corpora</li>
+            <li>Financial filings, legal contracts and robotics trajectories</li>
+            <li>Source-level train/eval splits with delivery quality reports</li>
             </ul>
-            <p class="card-meta"><span>Status: early access</span> · <span>Data Lake &amp; Multi-domain</span></p>
+            <p class="card-meta"><span>data.runixcloud.io</span> · <span>Six domains</span></p>
             <span class="read-more">Explore Runix Data&nbsp;&rarr;</span>
           </a>
-          <a class="card pcard" id="pipeline" href="/pipeline" aria-label="Explore Runix Pipeline">
-            <h4>Runix Pipeline</h4>
-            <p>Six-stage auditable data engineering pipeline powering Runix Data: ingest, dedupe, extract, mask, report and deliver into your data lake.</p>
+          <a class="card pcard" id="data-lake" href="/data#lake" aria-label="Explore AI Data Lake">
+            <h4>AI Data Lake <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Versioned multimodal Parquet, JSONL and binary shards kept directly in your own object storage without vendor lock-in.</p>
             <ul>
-            <li>Exact, near and semantic deduplication with audit counts</li>
-            <li>Schema-validated extraction and fail-closed security filtering</li>
-            <li>Quantitative quality report with every batch or stream</li>
+            <li>Mounted locally over S3 or GCS via Layer 01 Runix FS</li>
+            <li>Per-record provenance, SPDX licence lineage and snapshots</li>
+            <li>Shared source of truth for both fine-tuning and evaluation</li>
             </ul>
-            <p class="card-meta"><span>Status: in development</span> · <span>Design partners</span></p>
+            <p class="card-meta"><span>Versioned Lakehouse</span> · <span>Customer S3 / GCS</span></p>
+            <span class="read-more">Explore AI Data Lake&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="data-security" href="/cybersecurity-data" aria-label="Explore Data Cybersecurity">
+            <h4>Data Cybersecurity <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Fail-closed PII masking, credential scrubbing and normalised vulnerability corpora built for regulated AI teams.</p>
+            <ul>
+            <li>API keys, tokens and personal identifiers removed pre-training</li>
+            <li>Uncertain records held back rather than passed through silently</li>
+            <li>Structured CVE and advisory datasets for security evaluation</li>
+            </ul>
+            <p class="card-meta"><span>Fail-closed Governance</span> · <span>Audit reports</span></p>
+            <span class="read-more">Explore Cybersecurity data&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="pipeline" href="/pipeline" aria-label="Explore Runix Pipeline">
+            <h4>Runix Pipeline <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Six-stage auditable data factory powering Runix Data engagements from raw ingestion to verified lake delivery.</p>
+            <ul>
+            <li>Ingest, exact/near/semantic dedupe and schema extraction</li>
+            <li>Fail-closed masking and inspectable drop-reason accounting</li>
+            <li>Quantitative quality report emitted for every batch</li>
+            </ul>
+            <p class="card-meta"><span>Six auditable stages</span> · <span>Design partners</span></p>
             <span class="read-more">Explore Runix Pipeline&nbsp;&rarr;</span>
           </a>
         </div>
       </div>
+
       <div class="lband" id="layer-infrastructure">
         <div class="lb-head">
           <p class="lb-no">Layer 01</p>
           <h3>Infrastructure</h3>
-          <p>High-performance cached AI file system (Runix FS), isolated execution sandboxes (Runix Sandbox) and Multi-FS federation.</p>
+          <p>High-performance cached POSIX storage, isolated fast-boot execution sandboxes and multi-cloud filesystem federation running in your own cloud account.</p>
         </div>
-        <div class="lb-cards">
+        <div class="lb-cards lb-cols-3">
           <a class="card pcard" id="fs" href="/fs" aria-label="Explore Runix FS">
-            <h4>Runix FS</h4>
-            <p>High-performance POSIX file system and tiered cache over object storage, extended with Runix Sandbox isolation and Runix Multi-FS federation.</p>
+            <h4>Runix FS &middot; Cached POSIX <em class="os-pill os-pill-early">Early Access</em></h4>
+            <p>Distributed memory, SSD and HDD cache and POSIX file system over S3-compatible object storage, built on Curvine.</p>
             <ul>
-            <li>Memory, SSD and HDD cache tiers over S3 (FUSE, CSI, SDKs, Curvine)</li>
-            <li>Runix Sandbox: fast-boot isolated execution for agent &amp; code workloads</li>
-            <li>Runix Multi-FS: unified namespace and cross-cloud multi-FS management</li>
+            <li>FUSE, Hadoop client, Kubernetes CSI and Rust/Python/Java SDKs</li>
+            <li>Zero data copies; buckets stay directly readable in your account</li>
+            <li>Apache 2.0 CNCF Sandbox foundation with Raft metadata</li>
             </ul>
-            <p class="card-meta"><span>Status: early access</span> · <span>FS &middot; Sandbox &middot; Multi-FS</span></p>
+            <p class="card-meta"><span>fs.runixcloud.io</span> · <span>Apache 2.0 Curvine</span></p>
             <span class="read-more">Explore Runix FS&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="sandbox" href="/fs#infra-suite" aria-label="Explore Runix Sandbox">
+            <h4>Runix Sandbox <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Fast-boot, resource-capped execution environments isolating AI coding tests, scientific scripts and agent tools.</p>
+            <ul>
+            <li>Strict CPU, memory, filesystem and network egress caps</li>
+            <li>Dispatched cleanly via Layer 04 Router aggregation</li>
+            <li>Ephemeral workspaces with reproducible container snapshots</li>
+            </ul>
+            <p class="card-meta"><span>Isolated Execution</span> · <span>Agent &amp; Code runtime</span></p>
+            <span class="read-more">Explore Infra suite&nbsp;&rarr;</span>
+          </a>
+          <a class="card pcard" id="multi-fs" href="/fs#infra-suite" aria-label="Explore Runix Multi-FS">
+            <h4>Runix Multi-FS <em class="os-pill os-pill-whitelist">Whitelist</em></h4>
+            <p>Unified global namespace federating multiple object stores and filesystems across clouds and on-premise clusters.</p>
+            <ul>
+            <li>Single mount spanning S3, GCS, Azure Blob, MinIO and HDFS</li>
+            <li>Per-mount cache, write-through and async sync policies</li>
+            <li>Cross-store movement without rewriting training I/O code</li>
+            </ul>
+            <p class="card-meta"><span>Cross-Cloud Federation</span> · <span>Unified namespace</span></p>
+            <span class="read-more">Explore Multi-FS&nbsp;&rarr;</span>
           </a>
         </div>
       </div>
@@ -645,50 +828,7 @@
   </div>
 </section>
 
-<section class="section" id="roadmap">
-  <div class="container">
-    <div class="section-head center">
-      <h2>Where this is, and what comes next</h2>
-      <p>Drawn from the same product definitions as the stack above. No dates are published; a status changes when the thing changes.</p>
-    </div>
-    <!--roadmap-->
-    <div class="grid cols-3 rm-sum">
-      <div class="card">
-        <p class="card-layer"><b>Now</b> &middot; available and early access</p>
-        <h3>5 products a team can use today</h3>
-        <ul class="wlist">
-          <li><a href="/router">Runix Router</a><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></li>
-          <li><a href="/bench">Runix Bench</a><span>Open benchmark gateway for LLM trust, price, latency and caching</span></li>
-          <li><a href="/models">Runix Models</a><span>Cloud foundation models, self-hosted DeepSeek/open weights and edge models</span></li>
-          <li><a href="/data">Runix Data</a><span>Multi-domain data lake, patents, protein corpora and cybersecurity datasets</span></li>
-          <li><a href="/fs">Runix FS</a><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <p class="card-layer">Waitlist &amp; partners</p>
-        <h3>3 products with waitlists and design partners</h3>
-        <ul class="wlist">
-          <li><a href="/code">Runix Code</a><span>Repository-grounded coding agent with reviewable diffs and team controls</span></li>
-          <li><a href="/comic">Runix Comic</a><span>End-to-end studio agent for serialised comic dramas, script to episode</span></li>
-          <li><a href="/pipeline">Runix Pipeline</a><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <p class="card-layer">Next &middot; at general availability</p>
-        <h3>What general availability adds</h3>
-        <ul class="wlist">
-          <li><b>A complete API reference</b></li>
-          <li><b>A published service level for Router</b></li>
-          <li><b>Self-serve signup and checkout</b></li>
-        </ul>
-        <a class="read-more" href="/roadmap">The roadmap, without dates&nbsp;&rarr;</a>
-      </div>
-    </div>
-    <!--/roadmap-->
-  </div>
-</section>
-
-<section class="section alt" id="writing">
+<section class="section" id="writing">
   <div class="container">
     <div class="section-head center">
       <h2>Writing, by layer</h2>

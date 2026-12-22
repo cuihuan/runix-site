@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 
-from stack import LAYERS, PRODUCTS, QUALIFIER, SITES, products_in  # noqa: E402
+from stack import LAYERS, PRODUCTS, QUALIFIER, SITES, OS_MODULES, OS_BLUEPRINT, products_in  # noqa: E402
 from render_identity import read_config  # noqa: E402
 
 SITE = "https://runixcloud.io"
@@ -154,13 +154,19 @@ def build():
     ]
     for key, num, name, role in LAYERS:
         lines.append(f"### Layer {num:02d} — {name} ({_html.unescape(role)})")
+        for m in OS_MODULES.get(key, []):
+            mname = _html.unescape(m["name"])
+            mdesc = _html.unescape(m["desc"])
+            lines.append(f"- **{mname}** [{m['tier_label']}] — {mdesc} {SITE}{m['href']}")
+        bp_name, bp_desc, _eh, _el = OS_BLUEPRINT[key]
+        lines.append(f"- *OS Blueprint — {_html.unescape(bp_name)}*: {_html.unescape(bp_desc)}")
         for pk in products_in(key):
             _page, href, pname, desc, _layer, status, _tag = PRODUCTS[pk]
             qual = QUALIFIER.get(pk, "")
             sub = SITES.get(pk)
             sub_str = f" · https://{sub}/" if sub else ""
             qual_str = f" ({qual})" if qual else ""
-            lines.append(f"- **{pname}** — status: *{status}*{qual_str}. {desc}. {SITE}{href}{sub_str}")
+            lines.append(f"- Product page: **{pname}** — status: *{status}*{qual_str}. {desc}. {SITE}{href}{sub_str}")
         lines.append("")
 
     lines += [

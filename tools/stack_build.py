@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Draw the Runix Lab stack from tools/stack.py, in the two places it appears.
+"""Draw the Runix Lab AI Operating System Master Canvas from tools/stack.py.
 
-  * The home page's stack diagram (#platform), between the <!--stack--> and
-    <!--/stack--> markers: five numbered layers, each product in its layer with
-    its literal status, standing on the customer's compute.
-  * The locator at the top of every product page: which layer the product sits
-    in, linked back to the stack, beside the product's status badge. It goes
-    above the <h1> on every page, so all eight heroes open the same way.
+  * The home page's AI OS architecture canvas (#platform), between <!--stack-->
+    and <!--/stack-->: five numbered layers with an explicit visual maturity
+    legend (Open Access, Early Access, Whitelist, OS Blueprint), peer-level
+    capability modules with zero duplication, and the customer compute plinth.
+  * The layer locator above <h1> on every canonical product page.
 
-Generated rather than typed, so a product that changes layer or status changes
-in one file. Idempotent: a second run changes nothing. Run from the site root.
+Idempotent: a second run changes nothing. Run from the site root.
 """
 import pathlib
 import re
@@ -17,93 +15,79 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from stack import (  # noqa: E402
-    LAYERS, PRODUCTS, LAYER_OF, DOMAINS, HUBS, AGENT_CHIPS,
-    GATEWAY_CHIPS, MODEL_CHIPS, DATA_EXTRA_CHIPS, INFRA_CHIPS,
-    QUALIFIER, SITES, products_in,
+    LAYERS, UNIX_ANALOGY, PRODUCTS, OS_MODULES, OS_BLUEPRINT, LAYER_OF,
 )
 
 START, END = "<!--stack-->", "<!--/stack-->"
-GROUND = ("GPUs, power and cloud capacity in your own account, with the "
-          "object storage and Kubernetes you already run. The stack runs on "
-          "them and replaces none of them.")
-
-
-def _chip_row(i2, i3, i4, label, chips, more=None):
-    out = [f'{i2}<div class="pmap-domains"><p class="pd-label">{label}</p>',
-           f'{i3}<ul>']
-    for href, text, tag in chips:
-        suffix = f" <i>{tag}</i>" if tag else ""
-        out.append(f'{i4}<li><a class="pd-chip" href="{href}">{text}{suffix}</a></li>')
-    if more:
-        href, text = more
-        out.append(f'{i4}<li><a class="pd-chip pd-more" href="{href}">{text} <span aria-hidden="true">&rarr;</span></a></li>')
-    out += [f'{i3}</ul>', f'{i2}</div>']
-    return out
+GROUND = ("GPUs, power, VPC, object storage (S3, GCS, Azure, MinIO) and Kubernetes in your own cloud account. "
+          "Runix runs on top of your infrastructure and replaces none of it.")
 
 
 def home_stack(indent):
     i1, i2, i3, i4 = (indent + "  " * n for n in (1, 2, 3, 4))
-    n_products = len(PRODUCTS)
-    words = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
-    out = [f'{indent}<div class="pmap pstack" id="platform">',
-           f'{i1}<div class="pmap-cap"><p>Runix Lab &middot; the AI operating system</p>'
-           f'<p>{words[len(LAYERS)].capitalize()} layers, {words[n_products]} products</p></div>']
-    for key, num, name, role in LAYERS:
-        out.append(f'{i1}<div class="pmap-row has-domains" id="layer-{key}-map" data-layer="{key}">')
-        out.append(f'{i2}<p class="pmap-layer"><span class="pl-no">{num:02d}</span>'
-                   f'<span class="pl-name">{name}</span><span class="pl-role">{role}</span></p>')
-        out.append(f'{i2}<ul class="pmap-cells">')
-        for pk in products_in(key):
-            _, href, pname, line, _l, status, tag = PRODUCTS[pk]
-            live = " pmap-live" if status in ("available", "early access") else ""
-            new = f" <i>{tag}</i>" if tag else ""
-            q = QUALIFIER.get(pk)
-            qual = f'<span class="pmap-q">{q}</span>' if q else ""
-            site = SITES.get(pk)
-            # Only emit host lines for layers that carry active subdomains;
-            # Layer 05 omits unlaunched domains cleanly to stay compact.
-            if key == "applications":
-                host = ""
-            else:
-                host = (f'<span class="pmap-host"><a href="https://{site}/">{site}</a></span>'
-                        if site else '<span class="pmap-host" aria-hidden="true"></span>')
-            out.append(f'{i3}<li><div class="pmap-tile"><a class="pmap-cell{live}" href="{href}" aria-label="Explore {pname}"><b>{pname}{new}</b>'
-                       f'<span>{line}</span><em class="pmap-st">{status.capitalize()}{qual}</em></a></div>{host}</li>')
-        out.append(f'{i2}</ul>')
-        if key == "applications":
-            hub_href, hub_label, _ = HUBS["applications"]
-            out += _chip_row(i2, i3, i4, "Suite", AGENT_CHIPS, more=(hub_href, hub_label))
-        elif key == "gateway":
-            out += _chip_row(i2, i3, i4, "Gateways", GATEWAY_CHIPS)
-        elif key == "models":
-            out += _chip_row(i2, i3, i4, "Tiers", MODEL_CHIPS)
-        elif key == "data":
-            out.append(f'{i2}<div class="pmap-domains"><p class="pd-label">Domains</p>')
-            out.append(f'{i3}<ul>')
-            for slug, label, focus in DOMAINS:
-                cls = "pd-chip pd-focus" if focus else "pd-chip"
-                tag = " <i>Focus</i>" if focus else ""
-                out.append(f'{i4}<li><a class="{cls}" href="/{slug}">{label}{tag}</a></li>')
-            for href, label, tag in DATA_EXTRA_CHIPS:
-                out.append(f'{i4}<li><a class="pd-chip" href="{href}">{label} <i>{tag}</i></a></li>')
-            out.append(f'{i3}</ul>')
-            out.append(f'{i2}</div>')
-        elif key == "infrastructure":
-            out += _chip_row(i2, i3, i4, "Suite", INFRA_CHIPS)
+    out = [
+        f'{indent}<div class="os-canvas" id="platform">',
+        f'{i1}<div class="os-head">',
+        f'{i2}<div class="os-head-title"><p class="os-kicker">Runix Lab &middot; AI Operating System (AI Unix)</p>'
+        f'<p class="os-sub">Five layers from cached storage and sandboxes to domain agents, colour-coded by live access tier</p></div>',
+        f'{i2}<ul class="os-legend" aria-label="Access maturity tiers">',
+        f'{i3}<li class="os-leg os-leg-open"><i aria-hidden="true"></i>Open Access</li>',
+        f'{i3}<li class="os-leg os-leg-early"><i aria-hidden="true"></i>Early Access</li>',
+        f'{i3}<li class="os-leg os-leg-wl"><i aria-hidden="true"></i>Whitelist</li>',
+        f'{i3}<li class="os-leg os-leg-bp"><i aria-hidden="true"></i>OS Blueprint</li>',
+        f'{i2}</ul>',
+        f'{i1}</div>',
+    ]
+
+    for key, num, name, _role in LAYERS:
+        mods = OS_MODULES[key]
+        cols = 3 if len(mods) in (3, 6) else 2
+        row_cls = "os-layer os-layer-live" if key == "gateway" else "os-layer"
+        unix = UNIX_ANALOGY[key]
+        out.append(f'{i1}<div class="{row_cls}" id="layer-{key}-map" data-layer="{key}">')
+        out.append(f'{i2}<div class="os-rail">')
+        out.append(f'{i3}<p class="os-lno">Layer {num:02d}</p>')
+        out.append(f'{i3}<p class="os-lname">{name}</p>')
+        out.append(f'{i3}<p class="os-unix">{unix}</p>')
+        out.append(f'{i2}</div>')
+        out.append(f'{i2}<div class="os-body">')
+        out.append(f'{i3}<ul class="os-grid os-cols-{cols}">')
+        for m in mods:
+            tier = m["tier"]
+            tlabel = m["tier_label"]
+            plain_name = re.sub(r"&[a-z]+;", "and", m["name"])
+            out.append(
+                f'{i4}<li><a class="os-tile os-t-{tier}" href="{m["href"]}" aria-label="{plain_name} ({tlabel})">'
+                f'<span class="os-tile-top"><b>{m["name"]}</b>'
+                f'<em class="os-pill os-pill-{tier}">{tlabel}</em></span>'
+                f'<span class="os-tile-desc">{m["desc"]}</span>'
+                f'<span class="os-tile-meta">{m["meta"]}</span>'
+                f'</a></li>'
+            )
+        out.append(f'{i3}</ul>')
+        bp_name, bp_desc, extra_href, extra_label = OS_BLUEPRINT[key]
+        extra = (f' <a class="os-bp-extra" href="{extra_href}">{extra_label}&nbsp;&rarr;</a>'
+                 if extra_href else "")
+        out.append(
+            f'{i3}<div class="os-bp">'
+            f'<span class="os-bp-tag">OS Blueprint</span>'
+            f'<p><strong>{bp_name}:</strong> {bp_desc}{extra}</p>'
+            f'</div>'
+        )
+        out.append(f'{i2}</div>')
         out.append(f'{i1}</div>')
-    out += [f'{i1}<div class="pmap-row pmap-base">',
-            f'{i2}<p class="pmap-layer"><span class="pl-no">00</span>'
-            f'<span class="pl-name">Compute &amp; energy</span><span class="pl-role">Yours, not ours</span></p>',
-            f'{i2}<p class="pmap-ground">{GROUND}</p>',
-            f'{i1}</div>',
-            f'{indent}</div>']
+
+    out += [
+        f'{i1}<div class="os-layer os-base">',
+        f'{i2}<div class="os-rail"><p class="os-lno">Layer 00</p><p class="os-lname">Compute &amp; energy</p><p class="os-unix">Yours, not ours</p></div>',
+        f'{i2}<div class="os-body"><p class="os-ground">{GROUND}</p></div>',
+        f'{i1}</div>',
+        f'{indent}</div>',
+    ]
     return "\n".join(out)
 
 
 def eyebrow(key):
-    # A literal middle dot, not &middot;: qa.py reads the status out of the
-    # badge by splitting on the character, and an entity would make the status
-    # gate skip the badge without saying so.
     _, _, name, _, layer, status, _ = PRODUCTS[key]
     num, lname = LAYER_OF[layer]
     bars = "".join('<i class="on"></i>' if n == num else "<i></i>"

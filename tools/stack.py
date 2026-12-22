@@ -1,41 +1,49 @@
-"""The Runix Lab product stack: five layers and the eight products in them.
+"""The Runix Lab AI Operating System: five layers, access tiers and OS blueprint.
 
-One definition, read by every builder that draws the stack: the header's
-Products menu (flagship_nav.py), the layer locator on each product page
-(stack_build.py) and the status gate in qa.py. The home page draws the same
-stack by hand, and qa.py checks that its drawing agrees with this file.
+One canonical architectural model powering:
+  - the homepage AI OS Master Canvas (tools/stack_build.py),
+  - the header Products menu and footer sitemap (tools/flagship_nav.py),
+  - the product-page layer locators and templates (tools/product_template.py),
+  - cross-cutting solution/agent/roadmap hubs (tools/build_solutions.py),
+  - automated status and architecture checks (tools/qa.py).
 
-Layers are numbered bottom-up, the way the industry's layered view of AI is
-drawn (energy and chips at the bottom, applications at the top). Runix builds
-the five software layers; the compute and energy underneath are the
-customer's own cloud, which the home page shows as the ground the stack
-stands on rather than as a sixth product layer.
+Access / maturity tiers (ordered from immediately usable to future blueprint):
+  - open      : Open Access — live in production today (Router, Bench, Cloud Models)
+  - early     : Early Access — active customer deployments & scoped engagements
+  - whitelist : Whitelist — cohort/whitelist onboarding & product design
+  - blueprint : OS Blueprint — planned system-level subsystems completing AI Unix
 """
 
 # (key, number, name, role) -- top to bottom, the order they are drawn in.
 LAYERS = [
-    ("applications", 5, "Agents", "Domain agent product design — Code, Science, Robotics, Industry, Finance &amp; Legal"),
-    ("gateway", 4, "Gateway", "Unified aggregation for models, agents, sandboxes, data &amp; benchmarks"),
-    ("models", 3, "Models", "Cloud foundation models, self-hosted open weights &amp; edge small models"),
-    ("data", 2, "Data", "Multi-domain corpora, AI data lake, pipelines, patents, proteins &amp; security"),
-    ("infrastructure", 1, "Infrastructure", "High-performance cached FS, isolated sandboxes &amp; multi-FS management"),
+    ("applications", 5, "Agents", "Six peer-level domain agents: Code, Science, Robotics, Industry, Finance &amp; Legal"),
+    ("gateway", 4, "Gateway", "Unified live control plane for models, agents, sandboxes, data &amp; benchmarks"),
+    ("models", 3, "Models", "Cloud foundation models (open via Router), self-hosted open weights &amp; edge models"),
+    ("data", 2, "Data", "Multi-domain corpora (patents, proteins, code), AI Data Lake, pipeline &amp; security"),
+    ("infrastructure", 1, "Infrastructure", "High-performance cached POSIX FS, isolated sandboxes &amp; multi-FS federation"),
 ]
 
+# Unix analogy label per layer for the master OS canvas left rail.
+UNIX_ANALOGY = {
+    "applications": "Userland · Domain Apps",
+    "gateway": "Syscalls · Live Control Plane",
+    "models": "Compute Kernel · 3 Tiers",
+    "data": "Pipes &amp; Formats · Lake",
+    "infrastructure": "FS &amp; Process Isolation",
+}
+
+# Canonical product pages (kept in sync with docs/, plans.html, product_template.py, qa.py).
 # key -> (page, href, name, one-line description, layer, status, tag)
-# `status` is the literal label the site uses everywhere; qa.py fails a page
-# whose badge or card says anything else.
 PRODUCTS = {
     "code": ("code.html", "/code", "Runix Code",
              "Repository-grounded coding agent with reviewable diffs and team controls",
              "applications", "waitlist open", ""),
     "comic": ("comic.html", "/comic", "Runix Comic",
-              "End-to-end studio agent for serialised comic dramas, script to episode",
+              "Studio agent for serialised comic dramas, script to episode",
               "applications", "waitlist open", ""),
     "router": ("router.html", "/router", "Runix Router",
                "Unified gateway aggregating models, agents, sandboxes and data flows",
                "gateway", "available", ""),
-    # 2026-11-27: the open benchmark, the tool that measures the layer from
-    # outside. Its live table is benchmark.runixcloud.io.
     "bench": ("bench.html", "/bench", "Runix Bench",
               "Open benchmark gateway for LLM trust, price, latency and caching",
               "gateway", "available", "New"),
@@ -53,28 +61,189 @@ PRODUCTS = {
            "infrastructure", "early access", ""),
 }
 
-# The Data layer's domains, from tools/domains.py (which also holds each
-# domain page's content). Code is the focus (2026-09-30: "coding data is an
-# important part of the business") -- the one marked, not the largest; nothing
-# on the site claims a size.  (page slug, label, focus)
+# Master AI OS Canvas modules per layer — zero duplication, peer-level layout,
+# explicit maturity tier (`open`, `early`, `whitelist`) and optional live host.
+# Each entry: dict(id, name, href, tier, tier_label, desc, meta, host?)
+OS_MODULES = {
+    "applications": [
+        {
+            "id": "code", "name": "Runix Code", "href": "/code",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Software engineering: repo-grounded multi-file diffs, sandboxed test runs and seat cost attribution.",
+            "meta": "Software Engineering",
+        },
+        {
+            "id": "science", "name": "Runix Science", "href": "/agents#science",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "AI for Science: antibody and protein sequence analysis, patent prior-art synthesis and lab workflows.",
+            "meta": "AI for Science",
+        },
+        {
+            "id": "robotics", "name": "Runix Robotics", "href": "/agents#robotics",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Embodied AI: multimodal trajectory curation, simulation eval loops and edge policy deployment.",
+            "meta": "Embodied AI",
+        },
+        {
+            "id": "industry", "name": "Runix Industry", "href": "/agents#industry",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Industrial operations: SOP and CAD/spec extraction, equipment telemetry triage and approval gates.",
+            "meta": "Manufacturing",
+        },
+        {
+            "id": "finance", "name": "Runix Finance", "href": "/agents#finance",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Financial workflows: filings and table numeric reconciliation, period alignment and source citations.",
+            "meta": "Finance &amp; Ops",
+        },
+        {
+            "id": "legal", "name": "Runix Legal", "href": "/agents#legal",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Legal review: clause comparison, jurisdictional citation integrity, redlines and zero-training terms.",
+            "meta": "Legal &amp; Compliance",
+        },
+    ],
+    "gateway": [
+        {
+            "id": "router", "name": "Runix Router · Model Gateway", "href": "/router",
+            "tier": "open", "tier_label": "Open Access",
+            "desc": "One OpenAI-compatible API across cloud, self-hosted and edge models with key custody, quotas, failover and USD billing.",
+            "meta": "router.runixcloud.io/v1",
+            "host": "router.runixcloud.io",
+        },
+        {
+            "id": "bench", "name": "Runix Bench · Benchmark Gateway", "href": "/bench",
+            "tier": "open", "tier_label": "Open Access",
+            "desc": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
+            "meta": "benchmark.runixcloud.io",
+            "host": "benchmark.runixcloud.io",
+        },
+        {
+            "id": "agent-agg", "name": "Agent &amp; Sandbox Aggregation", "href": "/router#gateways",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox execution under per-key budgets and egress policies.",
+            "meta": "Control Plane",
+        },
+        {
+            "id": "data-gw", "name": "Runix Data Gateway", "href": "/router#gateways",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
+            "meta": "Ingestion &amp; PII",
+        },
+    ],
+    "models": [
+        {
+            "id": "cloud-models", "name": "Cloud Foundation Models", "href": "/router-models",
+            "tier": "open", "tier_label": "Open via Router",
+            "desc": "Live access to Claude 5, GPT-5.6 / o3, Gemini 3, DeepSeek-V4, Qwen3, GLM-5 and MiniMax at public vendor list prices.",
+            "meta": "7 live vendor families",
+        },
+        {
+            "id": "self-hosted", "name": "Self-Hosted &amp; Tuned Weights", "href": "/models#tiers",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "Dedicated single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of DeepSeek, Qwen, Llama, Mistral and Gemma.",
+            "meta": "VPC · Single-tenant",
+            "host": "models.runixcloud.io",
+        },
+        {
+            "id": "edge-models", "name": "Edge &amp; Small Models", "href": "/models#tiers",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Compact quantised 1B&ndash;14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.",
+            "meta": "On-device · Quantised",
+        },
+    ],
+    "data": [
+        {
+            "id": "corpora", "name": "Multi-Domain Corpora", "href": "/data#domains",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "Curated datasets with field-specific rules: verified Code, Patents &amp; Proteins, Robotics, Finance, Legal and Security.",
+            "meta": "Patents · Proteins · Code",
+            "host": "data.runixcloud.io",
+        },
+        {
+            "id": "lake", "name": "AI Data Lake", "href": "/data#lake",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "Versioned multimodal Parquet/JSONL lakehouse on S3 and Runix FS with per-record provenance, SPDX licences and source splits.",
+            "meta": "Versioned Lakehouse",
+        },
+        {
+            "id": "security-data", "name": "Data Cybersecurity", "href": "/cybersecurity-data",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "Fail-closed PII masking, credential scrubbing, vulnerability advisory corpora and tamper-evident delivery quality reports.",
+            "meta": "Fail-closed Governance",
+        },
+        {
+            "id": "pipeline", "name": "Runix Pipeline", "href": "/pipeline",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) with design partners.",
+            "meta": "Design Partners",
+        },
+    ],
+    "infrastructure": [
+        {
+            "id": "fs", "name": "Runix FS · Cached POSIX", "href": "/fs",
+            "tier": "early", "tier_label": "Early Access",
+            "desc": "High-performance POSIX file system and memory/SSD/HDD cache over S3 (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).",
+            "meta": "fs.runixcloud.io",
+            "host": "fs.runixcloud.io",
+        },
+        {
+            "id": "sandbox", "name": "Runix Sandbox", "href": "/fs#infra-suite",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Fast-boot isolated execution environments with CPU, memory and egress caps for coding tests, scientific scripts and agent tools.",
+            "meta": "Isolated Execution",
+        },
+        {
+            "id": "multi-fs", "name": "Runix Multi-FS", "href": "/fs#infra-suite",
+            "tier": "whitelist", "tier_label": "Whitelist",
+            "desc": "Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache/sync and lifecycle policies.",
+            "meta": "Cross-Cloud Federation",
+        },
+    ],
+}
+
+# Strategic OS Blueprint subsystems completing the AI Unix architecture (explicitly
+# marked as architectural roadmap / blueprint, never claimed as shipped).
+OS_BLUEPRINT = {
+    "applications": (
+        "Shared Agent Runtime &amp; Eval Harness",
+        "Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all domain agents.",
+        '/comic', 'Media studio: Runix Comic (Whitelist)',
+    ),
+    "gateway": (
+        "Cross-Provider Semantic Cache &amp; Observability Bus",
+        "Prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.",
+        None, None,
+    ),
+    "models": (
+        "Continuous Eval &amp; Frontier-to-Small Distillation Loop",
+        "Automated shadow-traffic evaluation turning high-volume cloud calls into verified self-hosted or edge weights without client code changes.",
+        None, None,
+    ),
+    "data": (
+        "Opt-In Verified Execution Feedback Flywheel",
+        "Container-verified patches, approved diffs and cited scientific outputs flow cleanly back into fresh training and eval sets under customer opt-in.",
+        None, None,
+    ),
+    "infrastructure": (
+        "GPU Weight Streaming &amp; Distributed KV-Cache Fabric",
+        "Rapid model checkpoint distribution and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to eliminate cold starts.",
+        None, None,
+    ),
+}
+
+# The Data layer's domains, from tools/domains.py.
 from domains import DOMAINS as _DOMAIN_PAGES  # noqa: E402
 DOMAINS = [(d["slug"], d["name"], d["key"] == "code") for d in _DOMAIN_PAGES]
 
-# What the status looks like in practice, drawn under it on the home stack
-# (2026-10-07): "early access" covers a key, a deployment and a scoped
-# engagement, and an investor or a buyer should see which from the first screen.
 QUALIFIER = {
-    "router": "set up by our team", "bench": "open source", "fs": "deployed per customer",
+    "router": "open access", "bench": "open source", "fs": "deployed per customer",
     "models": "by engagement", "data": "by engagement",
-    "pipeline": "design partners", "code": "cohort access", "comic": "cohort access",
+    "pipeline": "design partners", "code": "whitelist", "comic": "whitelist",
 }
 
 LAYER_OF = {key: (num, name) for key, num, name, _ in LAYERS}
 
-
-# Active product subdomains linked from their tiles on the home page stack.
-# Agents layer intentionally omits unlaunched/secondary subdomains to keep the
-# stack clean and focused on product design.
 SITES = {
     "router": "router.runixcloud.io",
     "bench": "benchmark.runixcloud.io",
@@ -83,57 +252,14 @@ SITES = {
     "fs": "fs.runixcloud.io",
 }
 
-# A layer hub: one page that presents a whole layer, for the layer that is
-# asked about by domain rather than by product.
-# layer key -> (href, label, one line)
 HUBS = {
     "applications": ("/agents", "Agents by domain",
                      "Code, Science, Robotics, Industry, Finance &amp; Legal"),
 }
 
-# Layer 05 domain agent product-design chips shown compactly in the stack map.
-# (href, label, badge)
-AGENT_CHIPS = [
-    ("/code", "Runix Code", "Coding"),
-    ("/agents#science", "Runix Science", "AI for Science"),
-    ("/agents#robotics", "Runix Robotics", "Embodied AI"),
-    ("/agents#industry", "Runix Industry", "Industrial"),
-    ("/agents#finance", "Runix Finance", "Finance"),
-    ("/agents#legal", "Runix Legal", "Legal"),
-]
-
-# Retained for backwards compatibility with any importer expecting AGENT_DOMAINS.
 AGENT_DOMAINS = [
     ("engineering", "Software engineering", "code"),
     ("media", "Media and comic drama", "comic"),
-]
-
-# Layer 04 Gateway capabilities shown under Router & Bench.
-GATEWAY_CHIPS = [
-    ("/router#gateways", "Model Gateway", "Aggregation"),
-    ("/router#gateways", "Agent &amp; Sandbox Aggregation", "Control"),
-    ("/router#gateways", "Data Gateway", "Ingestion &amp; PII"),
-    ("/bench", "Benchmark Gateway", "Verification"),
-]
-
-# Layer 03 Model tiers shown under Runix Models.
-MODEL_CHIPS = [
-    ("/models#tiers", "Cloud Foundation Models", "Frontier API"),
-    ("/models#tiers", "Self-Hosted Open Weights", "DeepSeek &middot; Qwen &middot; Llama"),
-    ("/models#tiers", "Edge &amp; Small Models", "On-Device"),
-]
-
-# Layer 02 extra platform chips shown beside the six domains.
-DATA_EXTRA_CHIPS = [
-    ("/data#lake", "AI Data Lake", "Lakehouse"),
-    ("/data#lake", "Patents &amp; Proteins", "Corpora"),
-]
-
-# Layer 01 Infrastructure capabilities shown under Runix FS.
-INFRA_CHIPS = [
-    ("/fs", "Runix FS", "Cached POSIX"),
-    ("/fs#infra-suite", "Runix Sandbox", "Isolated Exec"),
-    ("/fs#infra-suite", "Runix Multi-FS", "Federation"),
 ]
 
 

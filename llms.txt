@@ -25,11 +25,11 @@ needs to buy it: contracts, key custody and deployment into its own cloud accoun
 Five layers, top to bottom as the home page draws them, standing on the customer's own
 compute (GPUs, power and cloud capacity), which Runix Lab does not sell:
 
-- Layer 5, Agents: Runix Code, Runix Science (AI for Science), Runix Robotics (Embodied AI), Runix Industry, Runix Finance, Runix Legal & Runix Comic (all waitlist open)
-- Layer 4, Gateway: Runix Router (Model Gateway, Agent & Sandbox Aggregation, Data Gateway), Runix Bench (Benchmark Gateway)
-- Layer 3, Models: Runix Models (Cloud foundation models, self-hosted open weights such as DeepSeek/Qwen/Llama, and edge small models)
-- Layer 2, Data: Runix Data (multi-domain corpora incl. patents & proteins, AI Data Lake, cybersecurity), Runix Pipeline
-- Layer 1, Infrastructure: Runix FS (high-performance cached POSIX FS), Runix Sandbox, Runix Multi-FS federation
+- Layer 5, Agents (Userland): Six peer-level domain agents — Runix Code, Runix Science (AI for Science), Runix Robotics (Embodied AI), Runix Industry, Runix Finance, Runix Legal (plus Runix Comic), all Whitelist. OS Blueprint: Shared Agent Runtime & Eval Harness.
+- Layer 4, Gateway (Syscalls · Live Control Plane): Runix Router Model Gateway (Open Access), Runix Bench Benchmark Gateway (Open Access, MIT), Agent & Sandbox Aggregation (Early Access), Runix Data Gateway (Whitelist). OS Blueprint: Cross-Provider Semantic Cache & Observability Bus.
+- Layer 3, Models (Compute Kernel · 3 Tiers): Cloud Foundation Models (Open via Router: Anthropic Claude 5, OpenAI GPT-5.6/o3, Google Gemini 3, DeepSeek-V4, Alibaba Qwen3, Z.ai GLM-5, MiniMax M2.5 at public list prices), Self-Hosted & Tuned Weights (Early Access: DeepSeek, Qwen, Llama, Mistral, Gemma), Edge & Small Models (Whitelist: quantised 1B-14B). OS Blueprint: Continuous Eval & Frontier-to-Small Distillation Loop.
+- Layer 2, Data (Pipes & Formats · Lake): Multi-Domain Corpora incl. patents & proteins (Early Access), AI Data Lake (Early Access), Data Cybersecurity (Early Access), Runix Pipeline (Whitelist). OS Blueprint: Opt-In Verified Execution Feedback Flywheel.
+- Layer 1, Infrastructure (FS & Process Isolation): Runix FS cached POSIX over S3/GCS (Early Access), Runix Sandbox (Whitelist), Runix Multi-FS cross-cloud federation (Whitelist). OS Blueprint: GPU Weight Streaming & Distributed KV-Cache Fabric.
 
 ## Products
 

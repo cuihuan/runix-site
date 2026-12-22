@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -189,7 +189,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -300,7 +300,7 @@
     </div>
     <div class="next-grid agent-suite">
       <div class="adom adom-compact" id="engineering">
-        <p class="k">Software Engineering</p>
+        <div class="card-tier-row"><p class="k">Software Engineering</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Code</h3>
         <p>Repository-grounded coding agent for engineering teams: multi-file implementation, refactoring and containerised test verification where every edit lands as a reviewable diff with seat controls and per-developer token attribution.</p>
         <ul class="brochure-list">
@@ -308,14 +308,13 @@
           <li>Isolated Layer 01 Sandbox verification</li>
           <li>Reviewable diffs &amp; per-seat spend caps</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/code">Explore Runix Code</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Code%20waitlist">Join waitlist</a><!--/email_off-->
         </div>
       </div>
       <div class="adom adom-compact" id="science">
-        <p class="k">AI for Science</p>
+        <div class="card-tier-row"><p class="k">AI for Science</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Science</h3>
         <p>Scientific research agent built for biological and patent-heavy R&amp;D: antibody and protein sequence analysis, patent prior-art synthesis, assay pipeline execution and provenance-cited research briefs over Runix FS buckets.</p>
         <ul class="brochure-list">
@@ -323,14 +322,13 @@
           <li>Verifiable literature &amp; sequence citations</li>
           <li>Direct S3/POSIX mounts via Runix FS</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/ai-for-science-data">AI for Science data rules</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Science%20waitlist">Join waitlist</a><!--/email_off-->
         </div>
       </div>
       <div class="adom adom-compact" id="robotics">
-        <p class="k">Embodied AI &amp; Robotics</p>
+        <div class="card-tier-row"><p class="k">Embodied AI &amp; Robotics</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Robotics</h3>
         <p>Embodied intelligence agent spanning trajectory curation, simulation evaluation loops, policy regression checks and edge-model deployment for robotics teams working with multimodal sensor streams.</p>
         <ul class="brochure-list">
@@ -338,14 +336,13 @@
           <li>Edge small-model distillation &amp; eval</li>
           <li>High-throughput cache over object stores</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/embodied-ai-data">Embodied AI data rules</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Robotics%20waitlist">Join waitlist</a><!--/email_off-->
         </div>
       </div>
       <div class="adom adom-compact" id="industry">
-        <p class="k">Industrial &amp; Manufacturing</p>
+        <div class="card-tier-row"><p class="k">Industrial &amp; Manufacturing</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Industry</h3>
         <p>Industrial operations agent built for manufacturing and supply-chain workflows: equipment telemetry anomaly triage, technical SOP and CAD/spec extraction, quality inspection loops and human-gated maintenance actions.</p>
         <ul class="brochure-list">
@@ -353,14 +350,13 @@
           <li>Self-hosted VPC / edge deployment ready</li>
           <li>Human-in-the-loop action approvals</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/solutions">Enterprise solutions</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Industry%20waitlist">Join waitlist</a><!--/email_off-->
         </div>
       </div>
       <div class="adom adom-compact" id="finance">
-        <p class="k">Finance &amp; Quantitative Ops</p>
+        <div class="card-tier-row"><p class="k">Finance &amp; Quantitative Ops</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Finance</h3>
         <p>Financial analysis and compliance workflow agent grounded in structured filings, disclosures and numeric reconciliation — enforcing strict citation trails, period alignment and fail-closed PII boundaries.</p>
         <ul class="brochure-list">
@@ -368,14 +364,13 @@
           <li>Source-cited audit trails per output</li>
           <li>Dedicated single-tenant serving option</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/finance-data">Finance data rules</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Finance%20waitlist">Join waitlist</a><!--/email_off-->
         </div>
       </div>
       <div class="adom adom-compact" id="legal">
-        <p class="k">Legal &amp; Contract Review</p>
+        <div class="card-tier-row"><p class="k">Legal &amp; Contract Review</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Legal</h3>
         <p>Legal research and contract review agent built around clause comparison, jurisdictional citation integrity, redline diffs and strict zero-training data terms backed by written MSA and DPA.</p>
         <ul class="brochure-list">
@@ -383,7 +378,6 @@
           <li>Redline diffs with clause provenance</li>
           <li>Zero training on client documents</li>
         </ul>
-        <span class="st">Status: waitlist open</span>
         <div class="actions">
           <a class="btn btn-primary" href="/legal-data">Legal data rules</a>
           <!--email_off--><a class="btn btn-ghost" href="mailto:contact@runixcloud.io?subject=Runix%20Legal%20waitlist">Join waitlist</a><!--/email_off-->
@@ -391,7 +385,11 @@
       </div>
     </div>
     <div class="notice" id="media" style="margin-top: 24px;">
-      <p><strong>Runix Comic (Media &amp; Comic Drama)</strong> &mdash; Alongside our enterprise and scientific domain agents, Runix Comic is our studio agent for serialised comic dramas, covering scripts, consistent character sheets, storyboards, motion, voice, subtitles and multi-platform cuts. Waitlist open. <a href="/comic">Explore Runix Comic&nbsp;&rarr;</a> &middot; <!--email_off--><a href="mailto:contact@runixcloud.io?subject=Runix%20Comic%20waitlist">Join waitlist</a><!--/email_off--></p>
+      <p><strong>Runix Comic (Media &amp; Comic Drama)</strong>: Alongside our enterprise and scientific domain agents, Runix Comic is our studio agent for serialised comic dramas, covering scripts, consistent character sheets, storyboards, motion, voice, subtitles and multi-platform cuts. Waitlist open. <a href="/comic">Explore Runix Comic&nbsp;&rarr;</a> &middot; <!--email_off--><a href="mailto:contact@runixcloud.io?subject=Runix%20Comic%20waitlist">Join waitlist</a><!--/email_off--></p>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
     </div>
   </div>
 </section>

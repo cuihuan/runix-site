@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix FS — AI File System and S3 Cache for Training">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -183,7 +183,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -328,20 +328,24 @@ $ ls /mnt/curvine/training-data/imagenet
     </div>
     <div class="grid cols-3">
       <div class="card">
-        <p class="card-layer">Cached AI File System</p>
+        <div class="card-tier-row"><p class="card-layer">Cached AI File System</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Runix FS</h3>
         <p>POSIX file system and memory / SSD / HDD distributed cache over S3-compatible storage (built on Apache 2.0 CNCF Sandbox Curvine). Training jobs, inference servers and agents read buckets as local paths with zero copies.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Isolated Execution</p>
+        <div class="card-tier-row"><p class="card-layer">Isolated Execution</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Sandbox</h3>
-        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls — aggregated cleanly through Layer 04 <a href="/router#gateways">Runix Router</a>.</p>
+        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls, aggregated cleanly through Layer 04 <a href="/router#gateways">Runix Router</a>.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Multi-Filesystem Management</p>
+        <div class="card-tier-row"><p class="card-layer">Multi-Filesystem Management</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Multi-FS</h3>
         <p>Unified global namespace federating multiple S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache/sync policies, cross-store interoperability and centralised lifecycle management.</p>
       </div>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>GPU Weight Streaming &amp; Distributed KV-Cache Fabric:</strong> Rapid model checkpoint distribution and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to eliminate cold starts.</p>
     </div>
   </div>
 </section>

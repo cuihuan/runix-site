@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Router — One LLM API Key for Every Model">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -168,7 +168,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -279,25 +279,29 @@
     </div>
     <div class="grid cols-2">
       <div class="card">
-        <p class="card-layer">Model Gateway</p>
+        <div class="card-tier-row"><p class="card-layer">Model Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
         <h3>Cloud, self-hosted &amp; edge model aggregation</h3>
-        <p>One OpenAI-compatible API routing across frontier cloud providers, dedicated self-hosted weights (DeepSeek, Qwen, Llama) and small edge endpoints with per-key quotas, failover and public list pricing.</p>
+        <p>One OpenAI-compatible API routing across frontier cloud providers (<a href="/router-models">7 live families at list prices</a>), dedicated self-hosted weights (DeepSeek, Qwen, Llama) and small edge endpoints with per-key quotas and failover.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Agent &amp; Sandbox Aggregation</p>
+        <div class="card-tier-row"><p class="card-layer">Benchmark Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
+        <h3>External verification via Runix Bench</h3>
+        <p><a href="/bench">Runix Bench</a> probes any OpenAI-compatible gateway from the outside: checking model fidelity, price against vendor list, 30-day stability, streaming speed and prompt cache hits (MIT open source).</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Agent &amp; Sandbox Aggregation</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Multi-agent routing &amp; isolated sandbox dispatch</h3>
         <p>Aggregates multi-turn agent tool loops and dispatches code or scientific execution cleanly into Layer 01 <a href="/fs#infra-suite">Runix Sandbox</a> containers with unified token caps, egress policies and per-session logs.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Data Gateway</p>
+        <div class="card-tier-row"><p class="card-layer">Data Gateway</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Policy-checked AI data routing</h3>
         <p>Normalises structured and unstructured ingestion into Layer 02 <a href="/data">Runix Data</a> and AI Data Lake targets with fail-closed PII redaction, licence verification and schema enforcement at the edge.</p>
       </div>
-      <div class="card">
-        <p class="card-layer">Benchmark Gateway</p>
-        <h3>External verification via Runix Bench</h3>
-        <p><a href="/bench">Runix Bench</a> probes any OpenAI-compatible gateway from the outside — checking model fidelity, price against vendor list, 30-day stability, streaming speed and prompt cache hits.</p>
-      </div>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>Cross-Provider Semantic Cache &amp; Observability Bus:</strong> Prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.</p>
     </div>
   </div>
 </section>

@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Data — Domain Data for Model Training and Evaluation">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -167,7 +167,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -308,25 +308,29 @@
     </div>
     <div class="grid cols-2">
       <div class="card">
-        <p class="card-layer">Multi-Domain Corpora</p>
+        <div class="card-tier-row"><p class="card-layer">Multi-Domain Corpora</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Patents, proteins, code &amp; enterprise verticals</h3>
         <p>Curated datasets with domain-native validity rules: patent prior-art and claims corpora, antibody and protein sequences, container-verified code tasks, financial filings, legal contracts and robotics trajectories.</p>
       </div>
       <div class="card">
-        <p class="card-layer">AI Data Lake</p>
+        <div class="card-tier-row"><p class="card-layer">AI Data Lake</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Versioned multimodal lakehouse on S3</h3>
         <p>Immutable Parquet, JSONL and binary shards stored directly in your object storage (mounted via <a href="/fs">Runix FS</a>) with per-record provenance, SPDX licence lineage and source-level train/eval splits.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Runix Pipeline</p>
-        <h3>Six-stage auditable data factory</h3>
-        <p><a href="/pipeline">Runix Pipeline</a> runs ingestion, exact/near/semantic deduplication, schema-validated extraction, fail-closed masking, quality reporting and continuous delivery with inspectable counts at every step.</p>
-      </div>
-      <div class="card">
-        <p class="card-layer">Data Cybersecurity</p>
+        <div class="card-tier-row"><p class="card-layer">Data Cybersecurity</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Fail-closed PII, secrets &amp; vulnerability hygiene</h3>
         <p>Scrubs credentials, API keys and personal data before training (holding back uncertain records rather than passing them silently), alongside normalised <a href="/cybersecurity-data">cybersecurity advisory corpora</a>.</p>
       </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Runix Pipeline</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
+        <h3>Six-stage auditable data factory</h3>
+        <p><a href="/pipeline">Runix Pipeline</a> runs ingestion, exact/near/semantic deduplication, schema-validated extraction, fail-closed masking, quality reporting and continuous delivery with inspectable counts at every step.</p>
+      </div>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>Opt-In Verified Execution Feedback Flywheel:</strong> Container-verified patches, approved diffs and cited scientific outputs flow cleanly back into fresh training and eval sets under customer opt-in.</p>
     </div>
   </div>
 </section>

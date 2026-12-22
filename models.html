@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script src="assets/site-config.js?v=18" defer></script>
 <script type="application/ld+json">
 {
@@ -175,7 +175,7 @@
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
             <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
-            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>End-to-end studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
             <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance &amp; Legal</span></a>
           </div>
           <div class="nav-layer">
@@ -309,20 +309,33 @@ serving:
     </div>
     <div class="grid cols-3">
       <div class="card">
-        <p class="card-layer">Tier 01 &middot; Cloud Foundation</p>
+        <div class="card-tier-row"><p class="card-layer">Tier 01 &middot; Cloud Foundation</p><em class="os-pill os-pill-open">Open via Router</em></div>
         <h3>Major cloud provider models</h3>
-        <p>Unified access to frontier reasoning and multimodal models across cloud providers (OpenAI, Anthropic, Google, AWS Bedrock, Vertex AI) at vendor public list prices with zero GPU operations.</p>
+        <p>Live access via Layer 04 <a href="/router">Runix Router</a> at public vendor list prices with zero GPU operations. <a href="/router-models">View live catalogue&nbsp;&rarr;</a></p>
+        <ul class="model-chips-live" aria-label="Live open-access model families">
+          <li>Anthropic Claude 5</li>
+          <li>OpenAI GPT-5.6 &amp; o3</li>
+          <li>Google Gemini 3</li>
+          <li>DeepSeek-V4</li>
+          <li>Alibaba Qwen3</li>
+          <li>Z.ai GLM-5</li>
+          <li>MiniMax M2.5</li>
+        </ul>
       </div>
       <div class="card">
-        <p class="card-layer">Tier 02 &middot; Self-Hosted &amp; Tuned</p>
+        <div class="card-tier-row"><p class="card-layer">Tier 02 &middot; Self-Hosted &amp; Tuned</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Dedicated open weights (DeepSeek &amp; more)</h3>
         <p>Single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of <strong>DeepSeek</strong>, Qwen, Llama, Mistral and Gemma inside your VPC or isolated GPU clusters for data residency and steady high volume.</p>
       </div>
       <div class="card">
-        <p class="card-layer">Tier 03 &middot; Edge &amp; Small Models</p>
+        <div class="card-tier-row"><p class="card-layer">Tier 03 &middot; Edge &amp; Small Models</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Compact on-device &amp; specialist models</h3>
         <p>Quantised 1B&ndash;14B models distilled and tuned for edge hardware, robotics, strict JSON extraction, routing classifiers and air-gapped environments where low latency and zero cloud egress matter.</p>
       </div>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint</span>
+      <p><strong>Continuous Eval &amp; Frontier-to-Small Distillation Loop:</strong> Automated shadow-traffic evaluation turning high-volume cloud calls into verified self-hosted or edge weights without client code changes.</p>
     </div>
   </div>
 </section>

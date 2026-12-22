@@ -160,7 +160,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                  'and Runix Router for model policy, per-key limits and attribution.',
   'h1': ['AI coding rolled out,', 'not smuggled in'],
   'sub': 'For organisations adopting AI coding across many developers and many repositories, where a pile of '
-         'personal accounts and no visibility is the current state. Runix Code, in development, is being '
+         'personal accounts and no visibility is the current state. Runix Code, waitlist open, is being '
          'built so every change lands as a reviewable diff, with seats, per-key limits and attribution by '
          'developer. Runix Router gives the model calls one policy and one bill.',
   'situation': [['Personal accounts, no visibility',
@@ -228,7 +228,7 @@ SOLUTIONS = [{'key': 'platform-teams',
                  'in development, from script and storyboard to published episode.',
   'h1': ['A studio for comic dramas,', 'from script to episode'],
   'sub': 'For studios and independent creators making serialised visual stories, comic dramas in particular, '
-         'where the work is the whole production line and not a single picture. Runix Comic, in development, '
+         'where the work is the whole production line and not a single picture. Runix Comic, waitlist open, '
          'is being built around pre-production, production and publishing, as an independent agent with its '
          'own harness. Runix Router is optional in front of its model calls.',
   'situation': [['Characters that drift between scenes',
@@ -522,9 +522,10 @@ ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
  'description': 'The literal status of every Runix product: available, early access, waitlist open '
                 'or in development, what general availability adds and how order is set.',
  'h1': ['Where Runix is,', 'and what comes next'],
- 'sub': 'Eight core products across five layers, at clear stages. The statuses on this page match the '
-        'rest of the site: Router and Bench are available; Models, Data and FS are in early access; '
-        'Layer 05 domain agents are waitlist open; Pipeline is in development with design partners.',
+ 'sub': 'Eight core products across five layers, at clear stages matching the home AI OS canvas: '
+        'Open Access (Router and Bench are available today); Early Access (Models, Data and FS); '
+        'Whitelist (Layer 05 domain agents are waitlist open and Pipeline is in development with design partners); '
+        'and OS Blueprint (planned architectural extensions, not yet shipped).',
  'now': 'Available means a production service, with the account opened by our team rather than by a signup '
         'form: Runix Router is available. Early access means a product you can use today, set up by the team '
         'rather than bought off a shelf. '

@@ -925,11 +925,17 @@ _want_layers = [key for key, *_ in _LAYERS]
 _seen = set()
 for _layer, _body in _bands:
     _seen.add(_layer)
-    _got = set(re.findall(r'href="([^"]+)"', _body))
-    _expected_hrefs = {m["href"] for m in _OS_MODULES.get(_layer, [])}
-    _missing = sorted(_expected_hrefs - _got)
-    if _missing:
-        fail("index.html", f"layer band “{_layer}” is missing OS_MODULES links: {_missing}")
+    _cards = re.findall(r'<a\s+class="card pcard"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', _body, re.S)
+    _expected = _OS_MODULES.get(_layer, [])
+    _got_hrefs = [h for h, _ in _cards]
+    _exp_hrefs = [m["href"] for m in _expected]
+    if _got_hrefs != _exp_hrefs:
+        fail("index.html", f"layer band “{_layer}” pcard hrefs {_got_hrefs} do not match OS_MODULES {_exp_hrefs}")
+    else:
+        for _m, (_h, _cbody) in zip(_expected, _cards):
+            _pill = re.search(r'class="os-pill os-pill-([a-z]+)"', _cbody)
+            if not _pill or _pill.group(1) != _m["tier"]:
+                fail("index.html", f"layer band “{_layer}” card {_h} tier pill does not match OS_MODULES ({_m['tier']})")
 for _layer in _want_layers:
     if _bands and _layer not in _seen:
         fail("index.html", f"has no band for the {_layer} layer")

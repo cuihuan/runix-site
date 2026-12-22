@@ -123,7 +123,7 @@ def main():
         </tbody>
       </table>
     </div>
-    <p class="src-note">USD per million tokens as published by {join(vendors)} on {as_of}. Vendors change prices without notice; the date is the day these were read, and the catalogue is rebuilt from its data file on every deploy. A model whose vendor has withdrawn its public list price is left off until it is re-priced.</p>
+    <p class="src-note">USD per million tokens as published by {join(vendors)} on {as_of}. Vendors change prices without notice; the date is the day these were read, and the catalogue is rebuilt from its data file on every deploy. Additional active Router routes (such as Google Gemini 3 and DeepSeek-V4) appear in <code>GET /v1/models</code> once enabled on your key and are added to this table when vendor list prices are verified. A model whose vendor has withdrawn its public list price is left off until it is re-priced.</p>
   </div>
 </section>
 

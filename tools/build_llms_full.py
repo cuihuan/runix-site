@@ -153,13 +153,13 @@ def build():
         "",
     ]
     for key, num, name, role in LAYERS:
-        lines.append(f"### Layer {num:02d} — {name} ({_html.unescape(role)})")
+        lines.append(f"### Layer {num:02d}: {name} ({_html.unescape(role)})")
         for m in OS_MODULES.get(key, []):
-            mname = _html.unescape(m["name"])
+            mname = _html.unescape(m["name"]).replace("\u00a0", " ")
             mdesc = _html.unescape(m["desc"])
-            lines.append(f"- **{mname}** [{m['tier_label']}] — {mdesc} {SITE}{m['href']}")
-        bp_name, bp_desc, _eh, _el = OS_BLUEPRINT[key]
-        lines.append(f"- *OS Blueprint — {_html.unescape(bp_name)}*: {_html.unescape(bp_desc)}")
+            lines.append(f"- **{mname}** [{m['tier_label']}]: {mdesc} {SITE}{m['href']}")
+        bp_name, bp_desc = OS_BLUEPRINT[key]
+        lines.append(f"- *OS Blueprint (Planned) / {_html.unescape(bp_name)}*: {_html.unescape(bp_desc)}")
         for pk in products_in(key):
             _page, href, pname, desc, _layer, status, _tag = PRODUCTS[pk]
             qual = QUALIFIER.get(pk, "")

@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from stack import (  # noqa: E402
-    LAYERS, UNIX_ANALOGY, PRODUCTS, OS_MODULES, OS_BLUEPRINT, LAYER_OF,
+    LAYERS, UNIX_ANALOGY, PRODUCTS, OS_MODULES, OS_LAYER_NOTES, OS_BLUEPRINT, LAYER_OF,
 )
 
 START, END = "<!--stack-->", "<!--/stack-->"
@@ -34,7 +34,7 @@ def home_stack(indent):
         f'{i3}<li class="os-leg os-leg-open"><i aria-hidden="true"></i>Open Access</li>',
         f'{i3}<li class="os-leg os-leg-early"><i aria-hidden="true"></i>Early Access</li>',
         f'{i3}<li class="os-leg os-leg-wl"><i aria-hidden="true"></i>Whitelist</li>',
-        f'{i3}<li class="os-leg os-leg-bp"><i aria-hidden="true"></i>OS Blueprint</li>',
+        f'{i3}<li class="os-leg os-leg-bp"><i aria-hidden="true"></i>OS Blueprint (Planned)</li>',
         f'{i2}</ul>',
         f'{i1}</div>',
     ]
@@ -55,7 +55,7 @@ def home_stack(indent):
         for m in mods:
             tier = m["tier"]
             tlabel = m["tier_label"]
-            plain_name = re.sub(r"&[a-z]+;", "and", m["name"])
+            plain_name = m["name"].replace("&nbsp;", " ").replace("&amp;", "and")
             out.append(
                 f'{i4}<li><a class="os-tile os-t-{tier}" href="{m["href"]}" aria-label="{plain_name} ({tlabel})">'
                 f'<span class="os-tile-top"><b>{m["name"]}</b>'
@@ -65,13 +65,14 @@ def home_stack(indent):
                 f'</a></li>'
             )
         out.append(f'{i3}</ul>')
-        bp_name, bp_desc, extra_href, extra_label = OS_BLUEPRINT[key]
-        extra = (f' <a class="os-bp-extra" href="{extra_href}">{extra_label}&nbsp;&rarr;</a>'
-                 if extra_href else "")
+        if key in OS_LAYER_NOTES:
+            prefix, nhref, nlabel, suffix = OS_LAYER_NOTES[key]
+            out.append(f'{i3}<p class="os-extra">{prefix}<a href="{nhref}">{nlabel}</a>{suffix}</p>')
+        bp_name, bp_desc = OS_BLUEPRINT[key]
         out.append(
             f'{i3}<div class="os-bp">'
-            f'<span class="os-bp-tag">OS Blueprint</span>'
-            f'<p><strong>{bp_name}:</strong> {bp_desc}{extra}</p>'
+            f'<span class="os-bp-tag">OS Blueprint &middot; Planned</span>'
+            f'<p><strong>{bp_name}:</strong> {bp_desc}</p>'
             f'</div>'
         )
         out.append(f'{i2}</div>')

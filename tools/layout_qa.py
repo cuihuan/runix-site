@@ -93,14 +93,14 @@ function words(e,pureInline){var w=[],tw=document.createTreeWalker(e,NodeFilter.
   return w;}
 function lines(w){var L=[]; w.forEach(function(o){var hit=L.filter(function(l){return Math.abs(l.cy-o.cy)<0.5*Math.min(l.h,o.h);})[0];
   if(hit)hit.n.push(o); else L.push({cy:o.cy,h:o.h,n:[o]});}); return L.sort(function(a,b){return a.cy-b.cy;});}
-var NOWRAP='.btn,button,.badge,.pd-chip,.pmap-st,.pbar-cta,.pbar-status,.pbar-layer,.stack-loc,.sec-no,.page-eyebrow,.card-new,.tag,.chip';
+var NOWRAP='.btn,button,.badge,.pd-chip,.pmap-st,.pbar-cta,.pbar-status,.pbar-layer,.stack-loc,.sec-no,.page-eyebrow,.card-new,.tag,.chip,.os-pill,.os-leg,.os-bp-tag';
 [].forEach.call(document.querySelectorAll(NOWRAP),function(e){if(!vis(e)||e.closest('nav.site-nav,.mobile-nav'))return; out.seen.texts++;
   // A control laid out as stacked blocks (a title over a sub-line) is meant to be two lines.
   if([].some.call(e.children,function(c){var d=getComputedStyle(c).display;return d==='block'||d==='grid'||d==='flex';}))return;
   var w=words(e,false), by=new Map(); w.forEach(function(o){if(!by.has(o.p))by.set(o.p,[]); by.get(o.p).push(o);});
   by.forEach(function(g){if(g.length<2)return; var L=lines(g);
     if(L.length>1&&out.wraps.length<20)out.wraps.push('wraps: '+label(e)+' "'+g.map(function(o){return o.x;}).join(' ').slice(0,40)+'" ('+L.length+' lines)');});});
-var TITLES='h1,h2,h3,h4,.pmap-cell b,.lead-line,dt,.glance-title,figcaption,.cta-band p,.hero-note,.read-more,.eyebrow,.kicker,.hero-kicker';
+var TITLES='h1,h2,h3,h4,.pmap-cell b,.os-tile-top b,.lead-line,dt,.glance-title,figcaption,.cta-band p,.hero-note,.read-more,.eyebrow,.kicker,.hero-kicker';
 // Chinese characters join directly, Latin words with a space.
 function txt(ws){return ws.reduce(function(s,o,i){return s+(i&&!(o.cjk||o.punct)&&!(ws[i-1].cjk||ws[i-1].punct)?' ':'')+o.x;},'');}
 function orphan(e,where){var w=words(e,true); if(w.length<3)return; var L=lines(w); if(L.length<2)return;

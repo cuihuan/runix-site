@@ -105,27 +105,27 @@ OS_MODULES = {
     ],
     "gateway": [
         {
-            "id": "router", "name": "Runix Router · Model Gateway", "href": "/router",
+            "id": "router", "name": "Runix Router · Model&nbsp;Gateway", "href": "/router",
             "tier": "open", "tier_label": "Open Access",
             "desc": "One OpenAI-compatible API across cloud, self-hosted and edge models with key custody, quotas, failover and USD billing.",
             "meta": "router.runixcloud.io/v1",
             "host": "router.runixcloud.io",
         },
         {
-            "id": "bench", "name": "Runix Bench · Benchmark Gateway", "href": "/bench",
+            "id": "bench", "name": "Runix Bench · Benchmark&nbsp;Gateway", "href": "/bench",
             "tier": "open", "tier_label": "Open Access",
             "desc": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
             "meta": "benchmark.runixcloud.io",
             "host": "benchmark.runixcloud.io",
         },
         {
-            "id": "agent-agg", "name": "Agent &amp; Sandbox Aggregation", "href": "/router#gateways",
+            "id": "agent-agg", "name": "Agent &amp; Sandbox&nbsp;Aggregation", "href": "/router#gateways",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox execution under per-key budgets and egress policies.",
             "meta": "Control Plane",
         },
         {
-            "id": "data-gw", "name": "Runix Data Gateway", "href": "/router#gateways",
+            "id": "data-gw", "name": "Runix Data&nbsp;Gateway", "href": "/router#gateways",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
             "meta": "Ingestion &amp; PII",
@@ -133,20 +133,20 @@ OS_MODULES = {
     ],
     "models": [
         {
-            "id": "cloud-models", "name": "Cloud Foundation Models", "href": "/router-models",
+            "id": "cloud-models", "name": "Cloud Foundation&nbsp;Models", "href": "/router-models",
             "tier": "open", "tier_label": "Open via Router",
-            "desc": "Live access to Claude 5, GPT-5.6 / o3, Gemini 3, DeepSeek-V4, Qwen3, GLM-5 and MiniMax at public vendor list prices.",
-            "meta": "7 live vendor families",
+            "desc": "Five catalogued list-price vendors (Claude 5, GPT-5.6, Qwen3, GLM-5, MiniMax), plus Google Gemini 3 and DeepSeek-V4 via GET /v1/models.",
+            "meta": "5 priced vendors · +Gemini 3 &amp; DeepSeek",
         },
         {
-            "id": "self-hosted", "name": "Self-Hosted &amp; Tuned Weights", "href": "/models#tiers",
+            "id": "self-hosted", "name": "Self-Hosted &amp; Tuned&nbsp;Weights", "href": "/models#tiers",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Dedicated single-tenant hosting and SFT / LoRA / QLoRA / DPO fine-tuning of DeepSeek, Qwen, Llama, Mistral and Gemma.",
             "meta": "VPC · Single-tenant",
             "host": "models.runixcloud.io",
         },
         {
-            "id": "edge-models", "name": "Edge &amp; Small Models", "href": "/models#tiers",
+            "id": "edge-models", "name": "Edge &amp; Small&nbsp;Models", "href": "/models#tiers",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Compact quantised 1B&ndash;14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.",
             "meta": "On-device · Quantised",
@@ -161,7 +161,7 @@ OS_MODULES = {
             "host": "data.runixcloud.io",
         },
         {
-            "id": "lake", "name": "AI Data Lake", "href": "/data#lake",
+            "id": "lake", "name": "AI Data&nbsp;Lake", "href": "/data#lake",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Versioned multimodal Parquet/JSONL lakehouse on S3 and Runix FS with per-record provenance, SPDX licences and source splits.",
             "meta": "Versioned Lakehouse",
@@ -175,13 +175,13 @@ OS_MODULES = {
         {
             "id": "pipeline", "name": "Runix Pipeline", "href": "/pipeline",
             "tier": "whitelist", "tier_label": "Whitelist",
-            "desc": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) with design partners.",
-            "meta": "Design Partners",
+            "desc": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) built with design partners.",
+            "meta": "In development · Design partners",
         },
     ],
     "infrastructure": [
         {
-            "id": "fs", "name": "Runix FS · Cached POSIX", "href": "/fs",
+            "id": "fs", "name": "Runix FS · Cached&nbsp;POSIX", "href": "/fs",
             "tier": "early", "tier_label": "Early Access",
             "desc": "High-performance POSIX file system and memory/SSD/HDD cache over S3 (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).",
             "meta": "fs.runixcloud.io",
@@ -202,33 +202,38 @@ OS_MODULES = {
     ],
 }
 
+# Companion layer notes for additional Whitelist products kept outside OS Blueprint.
+OS_LAYER_NOTES = {
+    "applications": (
+        "Also on Layer 05 (Whitelist): ",
+        "/comic",
+        "Runix Comic",
+        ", end-to-end studio agent for serialised comic dramas.",
+    ),
+}
+
 # Strategic OS Blueprint subsystems completing the AI Unix architecture (explicitly
-# marked as architectural roadmap / blueprint, never claimed as shipped).
+# marked as planned architectural roadmap, not yet shipped).
 OS_BLUEPRINT = {
     "applications": (
         "Shared Agent Runtime &amp; Eval Harness",
-        "Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all domain agents.",
-        '/comic', 'Media studio: Runix Comic (Whitelist)',
+        "Planned shared memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all domain agents.",
     ),
     "gateway": (
         "Cross-Provider Semantic Cache &amp; Observability Bus",
-        "Prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.",
-        None, None,
+        "Planned prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.",
     ),
     "models": (
         "Continuous Eval &amp; Frontier-to-Small Distillation Loop",
-        "Automated shadow-traffic evaluation turning high-volume cloud calls into verified self-hosted or edge weights without client code changes.",
-        None, None,
+        "Planned shadow-traffic evaluation designed to turn high-volume cloud calls into verified self-hosted or edge weights without client code changes.",
     ),
     "data": (
         "Opt-In Verified Execution Feedback Flywheel",
-        "Container-verified patches, approved diffs and cited scientific outputs flow cleanly back into fresh training and eval sets under customer opt-in.",
-        None, None,
+        "Planned customer opt-in loop to feed container-verified patches, approved diffs and cited scientific outputs back into fresh training and eval sets.",
     ),
     "infrastructure": (
         "GPU Weight Streaming &amp; Distributed KV-Cache Fabric",
-        "Rapid model checkpoint distribution and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to eliminate cold starts.",
-        None, None,
+        "Planned model checkpoint streaming and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to reduce inference cold-start time.",
     ),
 }
 

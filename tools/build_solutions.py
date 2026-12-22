@@ -428,8 +428,8 @@ def agents_main():
       <p><strong>{E(m["name"])} ({E(m["domain"])})</strong>: {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <!--email_off--><a href="{media_mail}">Join waitlist</a><!--/email_off--></p>
     </div>
     <div class="bp-callout">
-      <span class="os-bp-tag">OS Blueprint</span>
-      <p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Common memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
+      <span class="os-bp-tag">OS Blueprint &middot; Planned</span>
+      <p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Planned shared memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
     </div>
   </div>
 </section>

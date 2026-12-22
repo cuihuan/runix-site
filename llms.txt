@@ -102,11 +102,12 @@ Hub: https://runixcloud.io/solutions
 
 ## The Agents layer, by domain
 
-The top layer is presented by professional domain. Two agents exist today, both in
-development with waitlists open: software engineering (Runix Code) and media and
-entertainment (Runix Comic). The domains the Data layer already has rules for (finance,
-cybersecurity, legal, AI for Science) are named as candidates; no agent is announced for
-them. https://runixcloud.io/agents
+The top layer is presented by professional domain. Two agents are in active development
+today with waitlists open: software engineering (Runix Code) and media and comic drama
+(Runix Comic). Companion & interactive AI and enterprise workflow tracks are under
+exploration, and the domains the Data layer already has rules for (finance, cybersecurity,
+legal, AI for Science) are named as candidates; no additional agent is announced yet.
+https://runixcloud.io/agents
 
 ## Roadmap
 
@@ -114,6 +115,14 @@ Where each product is, drawn from the same product definitions as the home page,
 general availability adds (a complete API reference, a published service level for Router,
 self-serve signup and checkout), and what has shipped with the date. No dates are published
 for anything forward-looking. https://runixcloud.io/roadmap
+
+## Resources, Company Profiles & Regions
+
+- Resources, brochures & corporate verification: https://runixcloud.io/resources
+  - Runix AI Inc (US) Company Profile PDF (4 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
+  - Runix Cloud Limited (Hong Kong) Company Profile PDF (8 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
+- Regions & languages hub (English `runixcloud.io`, Chinese `runixcloud.io/zh/`, mainland `runixcloud.com` ICP pending): https://runixcloud.io/region
+- Chinese edition home: https://runixcloud.io/zh/
 
 ## Documentation
 

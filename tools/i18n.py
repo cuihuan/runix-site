@@ -8,29 +8,31 @@ runixcloud.io directly.
 """
 
 EN = "https://runixcloud.io"
-# Whether runixcloud.com serves the Chinese edition yet. Until it does, the
-# English pages carry no language link and no hreflang to it: a link to a
-# domain that does not answer is worse than no link. Flip to True once the
-# domain points at the runix-cn Pages project, then run flagship_nav.py and
-# build_cn.py --alternates.
+# Whether runixcloud.com serves the Chinese edition yet (blocked until ICP
+# filing clears on Alibaba Cloud Hangzhou).
 ZH_LIVE = False
+# Serve the full Chinese edition in-place under https://runixcloud.io/zh/
+# while runixcloud.com awaits ICP approval, so global visitors get instant
+# one-click EN <-> ZH switching and valid hreflang links today.
+ZH_SUBPATH = True
+ZH_PREFIX = "/zh"
 ZH = "https://runixcloud.com"
 ZH_LANG = "zh-CN"
+ZH_HREFLANG = "zh-Hans"
 
-# Pages with a Chinese edition (2026-11-27, first wave): the brand, the two
-# products the content pass leads with, the gateway, and the company.
+# Pages with a Chinese edition: the brand, all eight products, Solutions,
+# Resources/Brochures, Region selector, core docs and flagship writing.
 CN_PAGES = [
     "index.html", "bench.html", "fs.html", "router.html", "models.html", "data.html",
     "agents.html", "about.html", "404.html",
-    # second wave (2026-11-27): the rest of the stack, pricing, the docs a buyer
-    # opens first, and the writing the content pass leads with
+    # second wave: the rest of the stack, pricing, core docs and flagship writing
     "pipeline.html", "code.html", "comic.html", "solutions.html", "plans.html",
-    "docs/index.html", "docs/fs.html",
+    "docs/index.html", "docs/fs.html", "docs/bench.html", "docs/data.html", "docs/models.html",
     "blog/rebuild-ai-unix.html", "blog/how-to-benchmark-an-llm-gateway.html",
     "blog/juicefs-alluxio-mountpoint-and-runix-fs.html", "blog/introducing-runix-fs.html",
-    # third wave (2026-11-27): what a buyer and their legal team read before talking to us
+    # third wave: buyer diligence, legal readiness, brochures and region hub
     "faq.html", "security.html", "access.html", "reliability.html", "roadmap.html",
-    "code-data.html", "docs/router.html",
+    "code-data.html", "docs/router.html", "resources.html", "region.html",
 ]
 
 
@@ -68,7 +70,16 @@ CN_PATHS = {path_of(p) for p in CN_PAGES if p != "404.html"}
 def counterpart(path, to):
     """The URL of `path` in the other edition, or that edition's home page when
     the page has no Chinese edition."""
+    if to == "zh" and not ZH_LIVE and ZH_SUBPATH:
+        if path not in CN_PATHS:
+            return ZH_PREFIX + "/"
+        return ZH_PREFIX + ("/" if path == "/" else path)
     base = ZH if to == "zh" else EN
     if to == "zh" and path not in CN_PATHS:
         return ZH + "/"
     return base + path
+
+
+def zh_public_base():
+    """Canonical public URL base for the active Chinese edition."""
+    return ZH if ZH_LIVE else (EN + ZH_PREFIX)

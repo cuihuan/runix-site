@@ -28,7 +28,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 TRACKED = ["style.css", "site-config.js", "favicon.svg", "logo.svg", "og-cover.png",
-           "fonts/archivo-latin.woff2", "fonts/archivo-latin-ext.woff2"]
+           "fonts/archivo-latin.woff2", "fonts/archivo-latin-ext.woff2",
+           "brochures/Runix-AI-Inc-Company-Profile.pdf",
+           "brochures/Runix-Cloud-Limited-Company-Profile.pdf"]
 MANIFEST = os.path.join("tools", "assets.json")
 
 if_changed = "--if-changed" in sys.argv
@@ -61,7 +63,7 @@ if unknown:
 # a year-long immutable cache that URL can still be answered with July's bytes.
 pages = (glob.glob("*.html") + glob.glob("docs/*.html") + glob.glob("blog/*.html")
          + [d for d in glob.glob("scheduled/*.html") if not d.split("/")[-1].startswith("_")]
-         + ["assets/style.css"])
+         + ["assets/style.css", "llms.txt"])
 current = {}
 for asset in wanted:
     seen = set()

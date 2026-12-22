@@ -33,12 +33,11 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from stack import LAYERS, PRODUCTS as STACK, HUBS, products_in, product_pages  # noqa: E402
-from i18n import ZH_LIVE, counterpart, path_of  # noqa: E402
+from i18n import ZH_LIVE, ZH_SUBPATH, ZH_HREFLANG, counterpart, path_of  # noqa: E402
 
 
-# 2026-10-07: "Solutions" sits first after Products -- the site is browsed by
-# what a team is trying to do as well as by product.
-TOP = [("/solutions", "Solutions"), ("/plans", "Pricing"), ("/docs/", "Docs"), ("/about", "Company")]
+# Top navigation: concise enterprise pillars + Resources (brochures/trust) + Company.
+TOP = [("/solutions", "Solutions"), ("/plans", "Pricing"), ("/docs/", "Docs"), ("/resources", "Resources"), ("/about", "Company")]
 SOLUTION_PAGES = {"solutions.html"} | {f"for-{k}.html" for k in (
     "platform-teams", "model-teams", "engineering-orgs", "studios", "regulated-industries", "research-labs")}
 PRODUCT_PAGES = set(product_pages())
@@ -58,9 +57,10 @@ TAGLINE_NEW = ("Rebuild AI Unix: an efficient, stable, enterprise-grade AI "
                "operating system, in five layers from storage to agents.")
 
 
-COMPANY = [("/about", "About"), ("/roadmap", "Roadmap"), ("/about#contact", "Contact"), ("/security", "Security"),
-           ("/reliability", "Reliability"), ("/faq", "FAQ"), ("/glossary", "Glossary"),
-           ("/access", "Access"), ("/careers", "Careers"), ("/blog/", "Blog")]
+COMPANY = [("/about", "About"), ("/resources", "Resources &amp; Brochures"), ("/roadmap", "Roadmap"),
+           ("/about#contact", "Contact"), ("/security", "Security"), ("/reliability", "Reliability"),
+           ("/faq", "FAQ"), ("/glossary", "Glossary"), ("/access", "Access"),
+           ("/region", "Regions &amp; Languages"), ("/careers", "Careers"), ("/blog/", "Blog")]
 LEGAL = [("/terms", "Terms of Service"), ("/privacy", "Privacy Policy"), ("/refund", "Refund Policy"),
          ("/delivery", "Shipping &amp; Delivery"), ("/cancellation", "Cancellation Policy"),
          ("/acceptable-use", "Acceptable Use")]
@@ -109,8 +109,10 @@ def active_for(path):
     p = str(path)
     if p.startswith("docs/"):
         return "/docs/"
+    if p == "resources.html":
+        return "/resources"
     if p in ("about.html", "security.html", "reliability.html", "access.html",
-             "faq.html", "glossary.html", "careers.html"):
+             "faq.html", "glossary.html", "careers.html", "region.html"):
         return "/about"
     if p in ("plans.html", "pricing.html", "code-plans.html"):
         return "/plans"
@@ -179,9 +181,9 @@ def build_nav(path, indent):
     # 2026-11-27: the language link, to the same page in the Chinese edition
     # (runixcloud.com) when it has one, else to that edition's home page.
     # build_cn.py turns it round on the Chinese pages.
-    if ZH_LIVE:
+    if ZH_LIVE or ZH_SUBPATH:
         zh = counterpart(path_of(str(path)), "zh")
-        lines.append(f'{i1}<a class="nav-lang" href="{zh}" hreflang="zh-CN" lang="zh-CN">中文</a>')
+        lines.append(f'{i1}<a class="nav-lang" href="{zh}" hreflang="{ZH_HREFLANG}" lang="{ZH_HREFLANG}">中文</a>')
     lines.append(f'{i1}<a class="nav-cta" href="/about#contact">Contact sales</a>')
     lines.append(f'{indent}</div>')
     return "\n".join(lines)

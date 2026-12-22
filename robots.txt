@@ -67,3 +67,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://runixcloud.io/sitemap.xml
+Sitemap: https://runixcloud.io/sitemap-zh.xml

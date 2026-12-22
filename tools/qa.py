@@ -46,6 +46,10 @@ def fail(page, msg):
     failures.append(f"{page}: {msg}")
 
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from i18n import CN_PATHS as _CN_PATHS, ZH_PREFIX as _ZH_PREFIX  # noqa: E402
+
+
 def resolve(src_file, href):
     """Map an href to a file on disk, or None if it is external/unresolvable."""
     if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
@@ -53,6 +57,14 @@ def resolve(src_file, href):
     path = href.split("#", 1)[0].split("?", 1)[0]
     if not path:
         return src_file
+    # Subpath Chinese edition (/zh/...) is rendered into the deploy stage from
+    # i18n.CN_PAGES; map verified CN_PATHS to their real local HTML file so
+    # #fragment anchor validation checks the target page, not src_file.
+    if path == _ZH_PREFIX or path.startswith(_ZH_PREFIX + "/"):
+        inner = path[len(_ZH_PREFIX):] or "/"
+        if inner not in _CN_PATHS:
+            return path
+        path = inner
     base = "" if path.startswith("/") else os.path.dirname(src_file)
     target = os.path.normpath(os.path.join(base, path.lstrip("/")))
     for candidate in (target, target + ".html", os.path.join(target, "index.html")):
@@ -138,8 +150,11 @@ for page in PAGES + DRAFTS:
         fail(page, "placeholder text left in the page")
     # The range is escaped rather than written literally, so this file does not
     # contain the very characters it exists to reject — otherwise the tool trips
-    # its own check the moment anyone points it at itself.
-    if re.search(r"[\u4e00-\u9fff]", html):
+    # its own check the moment anyone points it at itself. Explicit language
+    # switcher links (lang="zh-...") are allowed so visitors can switch to the
+    # Chinese edition; stray CJK anywhere else still fails.
+    _html_no_lang_switch = re.sub(r'<a\b[^>]*\blang="zh-[^"]*"[^>]*>.*?</a>', "", html, flags=re.S)
+    if re.search(r"[\u4e00-\u9fff]", _html_no_lang_switch):
         fail(page, "CJK characters in an English-only site")
     for comment in re.findall(r"<!--(.*?)-->", html, re.S):
         if re.search(r"\.md\b|internal|margin|supply cost", comment, re.I):

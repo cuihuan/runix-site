@@ -1,6 +1,6 @@
 # Runix Lab design standard
 
-Version 7, 2026-12-12. This file is the standard; `assets/style.css` is its
+Version 8, 2026-12-21. This file is the standard; `assets/style.css` is its
 implementation and `tools/design_lint.py` is its enforcement. `deploy.sh`
 refuses to ship a stylesheet that breaks a rule the lint can check, so a rule
 written here without a check is a wish, and the rules below say which is which.
@@ -172,3 +172,9 @@ Chinese typography rules, applied under `:lang(zh)`:
 - `style.css` is still ordered by when each pass landed, not by component.
   Reordering it is a pure refactor and should be done as one change with
   `visual_qa.py` before and after.
+- Version 8 (2026-12-21) adds the high-contrast dark proof band (`.section-dark`
+  + `.proof-grid` using `--panel` / `--panel-raised` / `--on-panel-*` tokens),
+  a hairline-divided two-column layout for solo product bands (`.pcard:only-child`),
+  equal-height brochure cards (`.brochure-card`), a symmetric 3-column future
+  agent track grid (`.next-grid`), and the bordered pill language switcher
+  (`.nav-lang`) linking seamlessly between `/` and `/zh/`.

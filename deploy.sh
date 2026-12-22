@@ -190,6 +190,23 @@ rsync -a \
   --include '_headers' --include '_redirects' \
   --exclude '_*' \
   "$SRC/" "$STAGE/"
+echo "==> Render and verify the in-place Chinese edition (/zh/) and sitemap-zh.xml into stage"
+python3 "$SRC/tools/build_cn.py" --out "$STAGE/zh" --target subpath --sitemap "$STAGE/sitemap-zh.xml"
+python3 - "$STAGE/zh" "$STAGE/sitemap-zh.xml" <<'PY'
+import pathlib, sys, xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+zh_dir, sm_file = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+tree = ET.parse(sm_file)
+locs = tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+assert len(locs) >= 25, f"sitemap-zh.xml too small: {len(locs)}"
+htmls = sorted(zh_dir.rglob("*.html"))
+assert len(htmls) == len(locs), f"zh html count ({len(htmls)}) != sitemap-zh ({len(locs)})"
+for p in htmls:
+    s = p.read_text(encoding="utf-8")
+    assert 'lang="zh-CN"' in s and 'hreflang="zh-Hans"' in s, f"{p}: missing zh lang/hreflang"
+    HTMLParser().feed(s)
+print(f"    verified {len(htmls)} /zh/ HTML pages and sitemap-zh.xml ({len(locs)} URLs)")
+PY
 echo "    $(find "$STAGE" -type f | wc -l | tr -d ' ') files"
 
 echo "==> Deploy to Cloudflare Pages project $PROJECT (branch $PROD_BRANCH)"
@@ -277,6 +294,19 @@ for path in /payments/money.js /package.json; do
   code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 15 "$DOMAIN$path")
   printf '    %-20s %s (expect 404)\n' "$path" "$code"
   [ "$code" = "404" ] || fail=1
+done
+# in-place Chinese subpath and official PDF brochures must return direct HTTP 200 (with edge retry, no -L masking redirects)
+for path in /zh/ /zh/about /zh/resources /zh/region /sitemap-zh.xml \
+  /assets/brochures/Runix-AI-Inc-Company-Profile.pdf \
+  /assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf; do
+  code=""
+  for attempt in 1 2 3; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$DOMAIN$path")
+    [ "$code" = "200" ] && break
+    sleep 6
+  done
+  printf '    %-56s %s (expect 200)\n' "$path" "$code"
+  [ "$code" = "200" ] || fail=1
 done
 
 [ "$fail" = "0" ] && echo "==> Deploy OK" || { echo "==> Deploy FAILED verification"; exit 1; }

@@ -433,29 +433,22 @@ SOLUTIONS = [{'key': 'platform-teams',
            'contract before training starts.']],
   'cta': 'Tell us where the data lives'}]
 
-AGENTS_HUB = {'title': 'Domain Agents: Software Engineering and Media | Runix',
- 'description': 'The Agents layer of the Runix stack by domain: Runix Code for software engineering, Runix '
-                'Comic for media, both in development, and which domains may follow.',
- 'h1': ['One agent per domain,', 'two domains so far'],
- 'sub': 'The top layer of the stack: independent agents, each built for one professional domain and run by '
-        'its own harness. Today there are two: Runix Code for software engineering and Runix Comic for media '
-        'and entertainment, both in development with waitlists open. The layer is presented the way a buyer '
-        'thinks, by the work to be done.',
+AGENTS_HUB = {'title': 'Domain Agents: Coding, Media, Companion & Enterprise | Runix',
+ 'description': 'Layer 05 of the Runix stack: Runix Code and Runix Comic in development, plus companion, enterprise and vertical agent tracks built on one five-layer harness.',
+ 'h1': ['One composable stack,', 'domain agents on top'],
+ 'sub': 'Layer 05 is where AI does real work across domains: independent agents, each built around its own harness, tools, memory and human review gates. Two agents are in active development today (Runix Code for software engineering and Runix Comic for comic drama production), while companion, interactive and vertical enterprise tracks are mapped onto the same lower four layers.',
  'definition': [['What a domain agent is',
-                 "A domain agent does the work of one profession, inside that profession's material: a "
-                 'coding agent in a repository, a studio agent in a script and its episodes. It is '
-                 'independent: it runs on its own and does not depend on the rest of the stack to do its '
-                 'job. What it produces is something a person in that domain already knows how to review.'],
+                 "A domain agent does the work of one profession or interactive scenario, inside that domain's material: a "
+                 'coding agent in a repository, a studio agent in a script and its episodes, or a stateful companion across '
+                 'long-horizon sessions. It runs independently and produces output a person can review or steer directly.'],
                 ['What the harness is',
-                 'The harness is what runs the agent: the loop that takes an instruction, plans the work, '
-                 'calls the model, applies the result to the material and stops where a person has to look. '
-                 'Each agent has its own, built for its domain, because the steps that make sense in a '
-                 'repository are not the steps that make sense in an episode.'],
-                ['Where the gateway sits',
-                 "Runix Router is optional in front of an agent's model calls: one OpenAI-compatible "
-                 'endpoint, with keys, quotas and allowed models beneath it. The agent runs independently of '
-                 "it. Put Router in front when you want the agent's model usage governed and billed the same "
-                 'way as every other call.']],
+                 'The harness is what runs the agent: the loop that takes an instruction, manages memory and context, '
+                 'calls the model, runs domain tools, enforces token and cost budgets, and stops where a person has to look. '
+                 'Each agent has a harness shaped for its domain, built on common infrastructure beneath it.'],
+                ['How the lower four layers compose',
+                 'Every agent can sit directly on the lower four Runix layers: Layer 04 Router for multi-provider access '
+                 'and per-key limits, Layer 03 Models for tuned specialist weights, Layer 02 Data for domain rules and '
+                 'evaluation sets, and Layer 01 FS for fast access to repositories, media assets and persistent state.']],
  'domains': [{'key': 'engineering',
               'name': 'Software engineering',
               'audience': 'Engineering teams',
@@ -465,26 +458,45 @@ AGENTS_HUB = {'title': 'Domain Agents: Software Engineering and Media | Runix',
                       'landing as a reviewable diff. Seats, per-key limits and usage attribution by '
                       'developer are part of it. In development, waitlist open.'},
              {'key': 'media',
-              'name': 'Media and entertainment',
+              'name': 'Media and comic drama',
               'audience': 'Studios and creators',
               'product': 'comic',
               'text': 'Runix Comic is an AI studio agent for comic dramas being built around the whole job: '
                       'scripts, episode plans, consistent characters and storyboards; styled panels, motion '
                       'and camera, voice, music and subtitles; vertical cuts and full episodes for the '
                       'platforms you name. In development, waitlist open.'}],
- 'next': [['Finance',
+ 'next': [('Companion & Interactive AI',
+           'Exploring',
+           'Long-horizon stateful characters, voice and multimodal dialogue, persistent persona memory and '
+           'low-latency streaming. Naturally maps to Router for fast failover and spend caps, Models for '
+           'tuned persona weights and FS for durable state; currently exploring, no product announced.'),
+          ('Enterprise Workflows',
+           'Exploring',
+           'Multi-step operational assistants across internal documents, tickets, approvals and tool chains, '
+           'governed by per-seat budgets, audit logs and human review gates before side effects execute. '
+           'Currently exploring with design partners; no product announced.'),
+          ('Finance',
+           'Data rules ready',
            'The Data layer already has rules for finance data, with the public standards they follow. An '
-           'agent for the domain would start from that same judgement; none is announced.'],
-          ['Cybersecurity',
+           'agent for the domain would start from that same judgement; none is announced.'),
+          ('Cybersecurity',
+           'Data rules ready',
            'Cybersecurity is one of the six Data domains, with its own definition of a clean record. That '
-           'judgement is the groundwork an agent would need; no agent is announced.'],
-          ['Legal',
+           'judgement is the groundwork an agent would need; no agent is announced.'),
+          ('Legal',
+           'Data rules ready',
            'Legal data has its own rules in the Data layer, with the public standards they follow. An agent '
-           'in this domain is a candidate for the same reason; nothing is scheduled.'],
-          ['AI for Science',
+           'in this domain is a candidate for the same reason; nothing is scheduled.'),
+          ('AI for Science',
+           'Data rules ready',
            "The Data layer's work here is limited to biological data, antibody and protein records, with "
-           'rules of its own. An agent would be a candidate only where that judgement is already in place; '
-           'none is announced.']],
+           'rules of its own plus Runix FS for large dataset buckets. An agent is a candidate only where '
+           'that judgement is already in place; none is announced.')],
+ 'stack_map': [('05', 'Agents & Harness', 'Domain execution loops (coding, comic drama, companion, enterprise), tool sandboxes, persistent session memory and human review checkpoints.'),
+               ('04', 'Gateway (Router & Bench)', 'One OpenAI-compatible API across frontier and tuned models, with central key custody, per-agent spend caps, failover and independent quality probes.'),
+               ('03', 'Models (Runix Models)', 'Single-tenant open-weight specialists (code, character consistency, domain extraction) fine-tuned on clean data and served at the same endpoint.'),
+               ('02', 'Data (Data & Pipeline)', 'Provenance-tracked training sets, evaluation splits by source and fail-closed PII masking that keep agent quality measurable.'),
+               ('01', 'Infrastructure (Runix FS)', 'POSIX file system and memory/SSD/HDD cache over your S3 buckets so repos, media assets, checkpoints and agent memory stay fast and portable.')],
  'principles': [['Reviewable output',
                  "An agent's output is something a person in the domain reviews before it counts. Runix Code "
                  'is built so every change lands as a reviewable diff, never a silent write; the same rule '
@@ -493,24 +505,24 @@ AGENTS_HUB = {'title': 'Domain Agents: Software Engineering and Media | Runix',
                  'Runix Code works from your repository: its modules, idioms and the versions you run. Runix '
                  'Comic works from your script, with characters that hold across scenes; neither starts from '
                  "a tutorial's example."],
-                ['Team controls',
-                 'Seats, per-key limits and usage attribution by developer, as Runix Code is being built '
-                 'with, so an organisation can roll an agent out rather than discover it. The controls are '
-                 'set up with you, not left to the honour system.'],
+                ['Team controls & cost caps',
+                 'Seats, per-key limits, token caps and usage attribution by developer or workflow, so an '
+                 'organisation can roll an agent out safely instead of discovering runaway spend on an invoice.'],
                 ['Data terms in writing',
                  "Where Runix Router sits in front of an agent's model calls, its written data terms apply: "
                  'content processed to serve the request, never used for training. Contracting is available through '
                  'Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), with an MSA and a DPA on request.']],
  'faq': [['How many agents exist today?',
-          'Two: Runix Code for software engineering and Runix Comic for comic dramas. Both are in '
-          'development and not generally available; their waitlists are open.'],
+          'Two named products are in active development: Runix Code for software engineering and Runix Comic '
+          'for comic dramas. Both are in development and not generally available; their waitlists are open. '
+          'Companion, interactive and enterprise workflow tracks are under exploration, not announced products.'],
          ['Does an agent need Runix Router?',
           'No. Each agent runs independently, with its own harness. Router is optional in front of its model '
           'calls, for teams that want one endpoint, per-key limits and one itemised bill.'],
          ['Will there be an agent for my domain?',
-          "Nothing beyond Code and Comic is announced, and no dates are published. The Data layer's six "
-          'domains are where the domain judgement already exists, and waitlist cohorts set the order of what '
-          'gets built.']]}
+          "Nothing beyond Code and Comic is announced, and no dates are published. Companion and enterprise "
+          'tracks plus the Data layer domains show where the architecture naturally extends, and waitlist '
+          'cohorts set the order of what gets built.']]}
 
 ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
  'description': 'The status of every Runix product in literal terms: available, early access or in '

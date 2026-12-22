@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from stack import LAYERS, PRODUCTS, LAYER_OF, DOMAINS, HUBS, AGENT_DOMAINS, QUALIFIER, SITES, products_in  # noqa: E402
+from stack import LAYERS, PRODUCTS, LAYER_OF, DOMAINS, HUBS, AGENT_DOMAINS, AGENT_TRACKS, QUALIFIER, SITES, products_in  # noqa: E402
 
 START, END = "<!--stack-->", "<!--/stack-->"
 GROUND = ("GPUs, power and cloud capacity in your own account, with the "
@@ -71,6 +71,8 @@ def home_stack(indent):
             for anchor, label, pk in AGENT_DOMAINS:
                 short = PRODUCTS[pk][2].replace("Runix ", "")
                 out.append(f'{i4}<li><a class="pd-chip" href="{hub_href}#{anchor}">{label} <i>{short}</i></a></li>')
+            for anchor, label, badge in AGENT_TRACKS:
+                out.append(f'{i4}<li><a class="pd-chip" href="{hub_href}#{anchor}">{label} <i>{badge}</i></a></li>')
             out.append(f'{i4}<li><a class="pd-chip pd-more" href="{hub_href}">{hub_label} <span aria-hidden="true">&rarr;</span></a></li>')
             out.append(f'{i3}</ul>')
             out.append(f'{i2}</div>')

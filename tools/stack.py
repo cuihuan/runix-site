@@ -87,17 +87,26 @@ SITES = {
 # layer key -> (href, label, one line)
 HUBS = {
     "applications": ("/agents", "Agents by domain",
-                     "Software engineering, media, and what comes next"),
+                     "Coding, comic drama, companion &amp; vertical agents"),
 }
 
 # The Agents layer's domains, the way a buyer asks for an agent. Each entry is
 # an anchor on the hub page, its label, and the product that serves it today.
-# Two domains have an agent; the hub says so literally and names the domains
-# the Data layer already has rules for as the candidates, without a promise.
+# Two domains have an agent in development; the hub says so literally and maps
+# the exploration tracks (companion/interactive, enterprise workflows) and the
+# Data-layer domain candidates without announcing unbuilt products.
 # (anchor, label, product key)
 AGENT_DOMAINS = [
     ("engineering", "Software engineering", "code"),
-    ("media", "Media and entertainment", "comic"),
+    ("media", "Media and comic drama", "comic"),
+]
+
+# Exploration and candidate tracks displayed alongside active agents on the
+# home stack map, linking straight into /agents#next.
+# (anchor, label, badge)
+AGENT_TRACKS = [
+    ("next", "Companion &amp; interactive", "Exploring"),
+    ("next", "Enterprise &amp; vertical", "Candidates"),
 ]
 
 

@@ -42,7 +42,7 @@ import sys
 from html.parser import HTMLParser
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from i18n import CN_PAGES, EN, ZH, ZH_LANG, ZH_LIVE, pages_for, path_of  # noqa: E402
+from i18n import CN_PAGES, EN, ZH, ZH_LANG, ZH_HREFLANG, ZH_LIVE, ZH_SUBPATH, ZH_PREFIX, pages_for, path_of, zh_public_base  # noqa: E402
 
 # The pages of the edition being rendered; render() narrows it for a profile.
 PAGES = list(CN_PAGES)
@@ -263,16 +263,35 @@ def load_catalog():
     return {}
 
 
-def rewrite_href(href, src_page):
+def rewrite_href(href, src_page, prefix=""):
     """Internal links stay on the Chinese edition when the target has one, else go to English."""
     if href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return href
+    if prefix:
+        # Subpath mode (/zh/ on runixcloud.io): asset/feed links stay at root,
+        # translated pages get prefixed with /zh, English-only pages stay at root.
+        if href.startswith(EN):
+            rest = href[len(EN):] or "/"
+            path = rest.split("#")[0].split("?")[0]
+            if path in CN_PATHS:
+                return EN + prefix + ("/" if rest == "/" else rest)
+            return href
+        if href.startswith("/") and not href.startswith("//"):
+            if href.startswith(("/assets/", "/favicon", "/feed.xml", "/llms.txt", "/llms-full.txt", prefix + "/")):
+                return href
+            if href == prefix:
+                return prefix + "/"
+            path = href.split("#")[0].split("?")[0]
+            if path in CN_PATHS:
+                return prefix + ("/" if href == "/" else href)
+            return href
         return href
     if href.startswith(EN):
         rest = href[len(EN):] or "/"
         path = rest.split("#")[0].split("?")[0]
         return (ZH + rest) if path in CN_PATHS else href
     if href.startswith("/") and not href.startswith("//"):
-        if href.startswith(("/assets/", "/favicon", "/feed.xml", "/llms.txt")):
+        if href.startswith(("/assets/", "/favicon", "/feed.xml", "/llms.txt", "/llms-full.txt")):
             return href
         path = href.split("#")[0].split("?")[0]
         return href if path in CN_PATHS else EN + href
@@ -294,7 +313,8 @@ def keep_tail(zh):
     return TAIL.sub(r'<span class="nw-tail">\1</span>', zh, count=1)
 
 
-def localise(page, src, cat, missing, allow_stale):
+def localise(page, src, cat, missing, allow_stale, prefix=""):
+    zh_base = (EN + prefix) if prefix else ZH
     spans = units(src)
     out, pos = [], 0
     for s, e, msgid, kind in spans:
@@ -328,8 +348,8 @@ def localise(page, src, cat, missing, allow_stale):
                 return [walk(x, key) for x in v]
             if isinstance(v, str):
                 if key in ("url", "item") and v.startswith(EN):
-                    return rewrite_href(v, page)
-                if key in ("name", "description", "text", "headline", "alternativeHeadline") and has_letters(v):
+                    return rewrite_href(v, page, prefix)
+                if key in ("name", "description", "text", "headline", "alternativeHeadline", "alternateName") and has_letters(v):
                     t = cat.get(norm(v))
                     if t is None and not IDENTITY.match(v.strip()):
                         missing.setdefault(page, []).append(norm(v))
@@ -346,21 +366,34 @@ def localise(page, src, cat, missing, allow_stale):
         doc = re.sub(r'(<p class="sub">.*?</p>)', lambda m: m.group(1) + f'\n      <p class="cn-notice">{note}</p>', doc, count=1, flags=re.S)
     # language, canonical, alternates, locale
     path = path_of(page)
+    zh_url = f"{zh_base}{path}"
     doc = doc.replace('<html lang="en">', f'<html lang="{ZH_LANG}">', 1)
-    doc = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{ZH}{path}">', doc, count=1)
+    doc = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{zh_url}">', doc, count=1)
     doc = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", doc)
     if page != "404.html":
         alts = (f'<link rel="alternate" hreflang="en" href="{EN}{path}">\n'
-                f'<link rel="alternate" hreflang="{ZH_LANG}" href="{ZH}{path}">\n'
+                f'<link rel="alternate" hreflang="{ZH_HREFLANG}" href="{zh_url}">\n'
                 f'<link rel="alternate" hreflang="x-default" href="{EN}{path}">')
         doc = re.sub(r'(<link rel="canonical" href="[^"]*">)', r"\1\n" + alts.replace("\\", "\\\\"), doc, count=1)
     doc = doc.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="zh_CN">')
-    doc = re.sub(r'(<meta property="og:url" content=")' + re.escape(EN), r"\1" + ZH, doc)
-    # links
-    doc = re.sub(r'(<a\b[^>]*\shref=")([^"]*)(")', lambda m: m.group(1) + rewrite_href(m.group(2), page) + m.group(3), doc)
-    doc = re.sub(r'(<form\b[^>]*\saction=")([^"]*)(")', lambda m: m.group(1) + rewrite_href(m.group(2), page) + m.group(3), doc)
+    doc = re.sub(r'(<meta property="og:url" content=")' + re.escape(EN), r"\1" + zh_base, doc)
+    # In subpath mode (/zh/...), normalise relative asset paths (assets/... or ../assets/...) to /assets/...
+    if prefix:
+        doc = re.sub(r'((?:href|src)=")(?:\.\./)*assets/', r'\1/assets/', doc)
+    # links (preserve explicit hreflang="en" links pointing to the English edition;
+    # in standalone mode prefix="/" must expand to the English origin EN + href)
+    def _rewrite_anchor(m):
+        tag = m.group(0)
+        if 'hreflang="en"' in tag:
+            if prefix:
+                return tag
+            return re.sub(r'(\shref=")(/(?!/)[^"]*)(")', lambda hm: hm.group(1) + EN + hm.group(2) + hm.group(3), tag, count=1)
+        return re.sub(r'(\shref=")([^"]*)(")', lambda hm: hm.group(1) + rewrite_href(hm.group(2), page, prefix) + hm.group(3), tag, count=1)
+    doc = re.sub(r'<a\b[^>]*>', _rewrite_anchor, doc)
+    doc = re.sub(r'(<form\b[^>]*\saction=")([^"]*)(")', lambda m: m.group(1) + rewrite_href(m.group(2), page, prefix) + m.group(3), doc)
     # the language link points back at English
-    lang = f'<a class="nav-lang" href="{EN}{path if page != "404.html" else "/"}" hreflang="en" lang="en">English</a>'
+    en_href = (path if page != "404.html" else "/") if prefix else f"{EN}{path if page != '404.html' else '/'}"
+    lang = f'<a class="nav-lang" href="{en_href}" hreflang="en" lang="en">English</a>'
     if 'class="nav-lang"' in doc:
         doc = re.sub(r'<a class="nav-lang"[^>]*>[^<]*</a>', lang, doc)
     else:
@@ -426,23 +459,51 @@ def icp_footer(doc, number):
     return re.sub(r'(<div class="footer-bottom">\s*<span>&copy;[^\n]*\n)', lambda m: m.group(1) + "      " + link + "\n", doc, count=1)
 
 
-def render(out, profile="full", target="pages"):
+def render(out, profile="full", target="pages", sitemap_out=None):
     global PAGES, CN_PATHS
     PAGES = pages_for(profile)
     CN_PATHS = {path_of(p) for p in PAGES if p != "404.html"}
+    prefix = ZH_PREFIX if target == "subpath" else ""
+    zh_base = (EN + prefix) if prefix else ZH
     cat = load_catalog()
     allow = bool(os.environ.get("CN_STALE_OK"))
     missing = {}
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for page in PAGES:
+        if target == "subpath" and page == "404.html":
+            continue
         src = (ROOT / page).read_text(encoding="utf-8")
-        doc = localise(page, src, cat, missing, allow)
+        doc = localise(page, src, cat, missing, allow, prefix=prefix)
         if profile == "mainland" and os.environ.get("ICP_NUMBER"):
             doc = icp_footer(doc, os.environ["ICP_NUMBER"])
         dst = out / page
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(doc, encoding="utf-8")
+    if target == "subpath":
+        sm_urls = "\n".join(
+            f'  <url><loc>{zh_base}{path_of(p)}</loc>'
+            f'<xhtml:link rel="alternate" hreflang="en" href="{EN}{path_of(p)}"/>'
+            f'<xhtml:link rel="alternate" hreflang="{ZH_HREFLANG}" href="{zh_base}{path_of(p)}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{EN}{path_of(p)}"/></url>'
+            for p in PAGES if p != "404.html"
+        )
+        sm_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sm_urls + "\n</urlset>\n"
+        )
+        if sitemap_out:
+            pathlib.Path(sitemap_out).write_text(sm_xml, encoding="utf-8")
+        n = sum(len(set(v)) for v in missing.values())
+        if n and not allow:
+            for page, ids in missing.items():
+                for i in sorted(set(ids))[:8]:
+                    print(f"  untranslated  {page}: {i[:90]}")
+            print(f"build_cn: {n} untranslated string(s)")
+            return 1
+        print(f"build_cn: {len(PAGES) - 1} subpath page(s) rendered into {out} (prefix {prefix})")
+        return 0
     for f in SITE_FILES:
         s = ROOT / f
         if s.is_dir():
@@ -491,7 +552,8 @@ def render(out, profile="full", target="pages"):
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ZH}/sitemap.xml\n", encoding="utf-8")
     urls = "\n".join(f"  <url><loc>{ZH}{path_of(p)}</loc>"
                      f'<xhtml:link rel="alternate" hreflang="en" href="{EN}{path_of(p)}"/>'
-                     f'<xhtml:link rel="alternate" hreflang="{ZH_LANG}" href="{ZH}{path_of(p)}"/></url>'
+                     f'<xhtml:link rel="alternate" hreflang="{ZH_HREFLANG}" href="{ZH}{path_of(p)}"/>'
+                     f'<xhtml:link rel="alternate" hreflang="x-default" href="{EN}{path_of(p)}"/></url>'
                      for p in PAGES if p != "404.html")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -511,26 +573,30 @@ def render(out, profile="full", target="pages"):
 
 
 def alternates():
-    """hreflang on the English pages that have a Chinese edition, only while
-    runixcloud.com actually serves it (i18n.ZH_LIVE); removed otherwise."""
+    """hreflang on the English pages that have a Chinese edition, pointing to
+    runixcloud.com when ZH_LIVE or runixcloud.io/zh/ when ZH_SUBPATH."""
     changed = 0
+    active = ZH_LIVE or ZH_SUBPATH
+    zh_base = zh_public_base()
     for page in CN_PAGES:
         if page == "404.html":
             continue
         p = ROOT / page
+        if not p.exists():
+            continue
         t = p.read_text(encoding="utf-8")
         o = t
         t = re.sub(r'\n<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", t)
-        if ZH_LIVE:
+        if active:
             path = path_of(page)
             alts = (f'\n<link rel="alternate" hreflang="en" href="{EN}{path}">'
-                    f'\n<link rel="alternate" hreflang="{ZH_LANG}" href="{ZH}{path}">'
+                    f'\n<link rel="alternate" hreflang="{ZH_HREFLANG}" href="{zh_base}{path}">'
                     f'\n<link rel="alternate" hreflang="x-default" href="{EN}{path}">')
             t = re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + alts, t, count=1)
         if t != o:
             p.write_text(t, encoding="utf-8")
             changed += 1
-    print(f"build_cn alternates: {changed} page(s) changed (ZH_LIVE={ZH_LIVE})")
+    print(f"build_cn alternates: {changed} page(s) changed (ZH_LIVE={ZH_LIVE}, ZH_SUBPATH={ZH_SUBPATH})")
     return 0
 
 
@@ -545,7 +611,9 @@ def main():
         return 1 if todo() else 0
     if "--out" in a:
         profile = a[a.index("--profile") + 1] if "--profile" in a else "full"
-        return render(a[a.index("--out") + 1], profile, "nginx" if "--nginx" in a else "pages")
+        target = a[a.index("--target") + 1] if "--target" in a else ("nginx" if "--nginx" in a else "pages")
+        sitemap_out = a[a.index("--sitemap") + 1] if "--sitemap" in a else None
+        return render(a[a.index("--out") + 1], profile, target, sitemap_out=sitemap_out)
     print(__doc__)
     return 2
 

@@ -305,7 +305,7 @@ DOMAINS = [
             ("ANARCI", "https://github.com/oxpig/ANARCI", "Antibody numbering and receptor classification."),
             ("SAbDab", "https://sabdab.opig.stats.ox.ac.uk/", "The Structural Antibody Database (now SAbDab2), from Oxford's OPIG."),
             ("Observed Antibody Space", "https://opig.stats.ox.ac.uk/webapps/oas/", "A database of antibody repertoire sequences."),
-            ("AIRR Community", "https://www.antibodysociety.org/the-airr-community/", "Standards for adaptive immune receptor repertoire data."),
+            ("AIRR Community", "https://docs.airr-community.org/en/stable/", "Standards for adaptive immune receptor repertoire data."),
         ],
         "faq": [
             ("Do you work on materials or chemistry data?", "No. Our scope here is biological data: antibody and protein records."),

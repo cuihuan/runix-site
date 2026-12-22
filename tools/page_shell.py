@@ -37,6 +37,8 @@ PAGES = {
     "code-plans.html": ("Code plans", "Pricing", "/plans", SALES),
     "router-models.html": ("Models catalogue", "Runix Router", "/router", ("/about#contact", "Request access")),
     "about.html": ("About", "Company", "/about", ("#contact", "Contact us")),
+    "resources.html": ("Resources", "Resources", "/resources", SALES),
+    "region.html": ("Regions &amp; Languages", "Company", "/about", SALES),
     "security.html": ("Security", "Company", "/about", SALES),
     "reliability.html": ("Reliability", "Company", "/about", SALES),
     "access.html": ("Access", "Company", "/about", SALES),
@@ -69,6 +71,13 @@ LABELS = {
     "Background reading": "Reading", "Reliability requirements to check against": "Checklist",
     "Request an account": "Request",
     "The catalogue": "Catalogue", "How a request is priced": "Pricing",
+    "Official company profile brochures": "Brochures",
+    "Corporate and qualification registry": "Entities",
+    "Verified operational and technical proof": "Proof",
+    "Procurement and reviewer quick-links": "Checklist",
+    "Choose your edition": "Editions",
+    "How every edition stays aligned": "Alignment",
+    "Key company and compliance links": "Links",
 }
 
 

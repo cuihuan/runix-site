@@ -351,8 +351,8 @@ def hub_schema():
 # ------------------------------------------------------------------- agents
 def agents_main():
     d = AGENTS_HUB
-    links = [("what", "What an agent is"), ("domains", "By domain"), ("next", "What comes next"),
-             ("principles", "Principles"), ("faq", "Questions")]
+    links = [("what", "What an agent is"), ("domains", "By domain"), ("next", "Future tracks"),
+             ("architecture", "Five-layer harness"), ("principles", "Principles"), ("faq", "Questions")]
     num, lname = LAYER_OF["applications"]
     defs = "\n".join(
         f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>'
@@ -375,17 +375,20 @@ def agents_main():
       </div>''')
     dom_pages = {label: slug for slug, label, _focus in DOMAINS}
     nxt = []
-    for name, why in d["next"]:
+    for name, track_status, why in d["next"]:
         slug = dom_pages.get(name)
         link = f'\n        <a class="read-more" href="/{slug}">The {E(name)} data rules&nbsp;&rarr;</a>' if slug else ""
-        nxt.append(f'      <div class="card">\n        <h3>{E(name)}</h3>\n        <p>{L(why)}</p>{link}\n      </div>')
+        nxt.append(f'      <div class="card">\n        <p class="card-layer">{E(track_status)}</p>\n        <h3>{E(name)}</h3>\n        <p>{L(why)}</p>{link}\n      </div>')
+    stack_rows = "\n".join(
+        f'      <div class="srow">\n        <div class="sp"><span class="sp-layer">Layer {E(no)}</span><strong>{E(layer_name)}</strong></div>\n        <div class="sr">{E(role)}</div>\n      </div>'
+        for no, layer_name, role in d["stack_map"])
     princ = "\n".join(
         f'      <div class="card">\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>' for t, x in d["principles"])
     glance = "\n".join(
         f'        <div><dt>{E(dom["name"])}</dt><dd>{E(PRODUCTS[dom["product"]][2])} &middot; {PRODUCTS[dom["product"]][5]}</dd></div>'
         for dom in d["domains"])
     return f'''<main id="main" class="has-pbar">
-{bar("Agents", f'<a class="pbar-layer" href="/#platform">{num:02d} &middot; {lname}</a>', '<span class="pbar-status">Two agents today</span>', links, SALES, "Contact sales")}
+{bar("Agents", f'<a class="pbar-layer" href="/#platform">{num:02d} &middot; {lname}</a>', '<span class="pbar-status">2 in dev &middot; 6 tracks</span>', links, SALES, "Contact sales")}
 <section class="split-hero" id="overview">
   <div class="container">
     <div>
@@ -394,19 +397,19 @@ def agents_main():
 <span class="line">{E(d["h1"][1])}</span></h1>
       <p class="sub">{E(d["sub"])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#domains">The agents, by domain</a>
-        <a class="btn btn-ghost" href="#next">What comes next</a>
+        <a class="btn btn-primary" href="#domains">Active agents</a>
+        <a class="btn btn-ghost" href="#next">Exploration &amp; future tracks</a>
       </div>
-      <p class="hero-note">Two agents exist today, both in development with waitlists open. The rest of this page says where the next ones come from, without promising one.</p>
+      <p class="hero-note">Two named agents are in active development with waitlists open. Companion, interactive, enterprise and vertical tracks are mapped honestly below without unbacked launch promises.</p>
     </div>
     <div>
       <div class="glance">
         <p class="glance-title">The layer at a glance</p>
         <dl>
 {glance}
-        <div><dt>Runs as</dt><dd>An independent agent per domain, each with its own harness</dd></div>
-        <div><dt>Gateway</dt><dd>Runix Router is optional in front of an agent's model calls</dd></div>
-        <div><dt>Candidates</dt><dd>{", ".join(E(n) for n, _ in d["next"])}: domains the Data layer already has rules for</dd></div>
+        <div><dt>Exploring</dt><dd>Companion &amp; interactive AI, Enterprise workflows</dd></div>
+        <div><dt>Domain candidates</dt><dd>Finance, Cybersecurity, Legal, AI for Science (Layer 02 rules ready)</dd></div>
+        <div><dt>Architecture</dt><dd>Independent harnesses backed optionally by Router, Models, Data &amp; FS</dd></div>
         </dl>
       </div>
     </div>
@@ -424,7 +427,7 @@ def agents_main():
 
 <section class="section alt" id="domains">
   <div class="container">
-{head(3, "By domain", "The agents, by professional domain", "One agent per domain, each built around the tools, data rules, evaluation and review gate of that profession.", "the-agents-by-professional-domain")}
+{head(3, "Active development", "The agents in development today", "One agent per domain, each built around the tools, data rules, evaluation and review gate of that profession.", "the-agents-by-professional-domain")}
     <div class="agent-dom">
 {chr(10).join(doms)}
     </div>
@@ -433,25 +436,34 @@ def agents_main():
 
 <section class="section" id="next">
   <div class="container">
-{head(4, "Next", "Where the next agents come from", "An agent needs its domain's rules before it needs a model. The Data layer already has rules for these four; none of them has an agent announced, and this page does not announce one.", "where-the-next-agents-come-from")}
+{head(4, "Future tracks", "Companion, enterprise and vertical agent tracks", "Where the five-layer architecture naturally extends next: interactive companion and enterprise workflows under exploration, plus four verticals where Layer 02 Data already maintains domain rules. None of these is an announced product.", "where-the-next-agents-come-from")}
     <div class="next-grid">
 {chr(10).join(nxt)}
     </div>
   </div>
 </section>
 
-<section class="section alt" id="principles">
+<section class="section alt" id="architecture">
   <div class="container">
-{head(5, "Principles", "What every agent here must satisfy", "", "what-every-agent-here-must-satisfy")}
+{head(5, "Architecture", "How every agent sits on the five layers", "Whether an agent writes code, produces comic drama, sustains a companion persona or runs enterprise workflows, it composes the same four layers underneath.", "how-every-agent-sits-on-the-five-layers")}
+    <div class="stackrole">
+{stack_rows}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <div class="container">
+{head(6, "Principles", "What every agent here must satisfy", "", "what-every-agent-here-must-satisfy")}
     <div class="grid cols-2">
 {princ}
     </div>
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
-{head(6, "Questions", "Common questions", "", "common-questions")}
+{head(7, "Questions", "Common questions", "", "common-questions")}
     <div class="qas">
 {qas(d["faq"])}
     </div>

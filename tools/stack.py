@@ -26,10 +26,10 @@ LAYERS = [
 # Compact Unix analogy label per layer for the one-screen OS canvas rail.
 UNIX_ANALOGY = {
     "applications": "Userland",
-    "gateway": "Live Control",
-    "models": "3 Tiers",
+    "gateway": "Control Plane",
+    "models": "Compute Kernel",
     "data": "Lake &amp; Pipes",
-    "infrastructure": "FS &amp; Exec",
+    "infrastructure": "FS &amp; Isolation",
 }
 
 # Canonical product pages (kept in sync with docs/, plans.html, product_template.py, qa.py).
@@ -111,7 +111,7 @@ OS_MODULES = {
     ],
     "gateway": [
         {
-            "id": "router", "short": "Runix Router", "kw": "Model Gateway · Open",
+            "id": "router", "short": "Runix Router", "kw": "Model Gateway",
             "name": "Runix Router · Model&nbsp;Gateway", "href": "/router",
             "tier": "open", "tier_label": "Open Access",
             "desc": "One OpenAI-compatible API across cloud, self-hosted and edge models with key custody, quotas, failover and USD billing.",
@@ -119,7 +119,7 @@ OS_MODULES = {
             "host": "router.runixcloud.io",
         },
         {
-            "id": "bench", "short": "Runix Bench", "kw": "Benchmark · MIT",
+            "id": "bench", "short": "Runix Bench", "kw": "LLM Benchmark",
             "name": "Runix Bench · Benchmark&nbsp;Gateway", "href": "/bench",
             "tier": "open", "tier_label": "Open Access",
             "desc": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
@@ -127,14 +127,14 @@ OS_MODULES = {
             "host": "benchmark.runixcloud.io",
         },
         {
-            "id": "agent-agg", "short": "Agent &amp; Sandbox", "kw": "Tool &amp; Exec Hub",
+            "id": "agent-agg", "short": "Agent &amp; Sandbox", "kw": "Tool &amp; Sandbox Hub",
             "name": "Agent &amp; Sandbox&nbsp;Aggregation", "href": "/router#gateways",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox execution under per-key budgets and egress policies.",
             "meta": "Control Plane",
         },
         {
-            "id": "data-gw", "short": "Data Gateway", "kw": "PII &amp; Ingestion",
+            "id": "data-gw", "short": "Data Gateway", "kw": "Data Ingestion",
             "name": "Runix Data&nbsp;Gateway", "href": "/router#gateways",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
@@ -143,7 +143,7 @@ OS_MODULES = {
     ],
     "models": [
         {
-            "id": "cloud-models", "short": "Cloud Models", "kw": "Claude · GPT · Qwen · GLM · +3",
+            "id": "cloud-models", "short": "Cloud Models", "kw": "Frontier Cloud APIs",
             "name": "Cloud Foundation&nbsp;Models", "href": "/router-models",
             "tier": "open", "tier_label": "Open via Router",
             "desc": "Five catalogued list-price vendors (Claude 5, GPT-5.6, Qwen3, GLM-5, MiniMax), plus Google Gemini 3 and DeepSeek-V4 via GET /v1/models.",
@@ -182,7 +182,7 @@ OS_MODULES = {
             "meta": "Versioned Lakehouse",
         },
         {
-            "id": "security-data", "short": "Cybersecurity", "kw": "Fail-Closed PII",
+            "id": "security-data", "short": "Cybersecurity", "kw": "PII &amp; Security",
             "name": "Data Cybersecurity", "href": "/cybersecurity-data",
             "tier": "early", "tier_label": "Early Access",
             "desc": "Fail-closed PII masking, credential scrubbing, vulnerability advisory corpora and tamper-evident delivery quality reports.",
@@ -198,7 +198,7 @@ OS_MODULES = {
     ],
     "infrastructure": [
         {
-            "id": "fs", "short": "Runix FS", "kw": "Cached POSIX · Curvine",
+            "id": "fs", "short": "Runix FS", "kw": "Cached POSIX FS",
             "name": "Runix FS · Cached&nbsp;POSIX", "href": "/fs",
             "tier": "early", "tier_label": "Early Access",
             "desc": "High-performance POSIX file system and memory/SSD/HDD cache over S3 (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).",
@@ -213,7 +213,7 @@ OS_MODULES = {
             "meta": "Isolated Execution",
         },
         {
-            "id": "multi-fs", "short": "Runix Multi-FS", "kw": "S3 · GCS · Azure · HDFS",
+            "id": "multi-fs", "short": "Runix Multi-FS", "kw": "Multi-Cloud FS",
             "name": "Runix Multi-FS", "href": "/fs#infra-suite",
             "tier": "whitelist", "tier_label": "Whitelist",
             "desc": "Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache/sync and lifecycle policies.",

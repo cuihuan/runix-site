@@ -2710,23 +2710,13 @@ main a.os-tile.os-t-open:not(.btn):is(:hover, :focus-visible) { border-color: va
   border: 1px dashed var(--line-2); border-radius: var(--radius-xs);
   background: var(--bg-alt);
 }
-.os-layer-live .os-extra {
-  margin: 0; font-size: var(--text-xs); line-height: 1.5; color: var(--ink-2);
-}
-.os-extra a {
-  font-weight: 600; color: var(--indigo-ink); text-decoration: underline; text-underline-offset: 3px;
-}
-.os-bp { background: var(--surface); }
+.os-layer-live .os-bp { background: var(--surface); }
 .os-bp-tag {
   flex: none; font: 600 var(--text-2xs)/1.3 var(--mono); text-transform: uppercase;
   color: var(--ink-meta); white-space: nowrap;
 }
 .os-bp p { margin: 0; font-size: var(--text-xs); line-height: 1.5; color: var(--ink-2); }
 .os-bp strong { color: var(--ink); font-weight: 600; }
-.os-bp .os-bp-extra {
-  display: inline-block; margin-left: 6px; font-weight: 600; color: var(--indigo-ink);
-  text-decoration: underline; text-underline-offset: 3px;
-}
 
 .os-layer.os-base { background: var(--panel); color: var(--on-panel); border-bottom: 0; }
 .os-base .os-rail { border-right-color: var(--panel-line); }
@@ -2800,13 +2790,7 @@ main a.os-tile.os-t-open:not(.btn):is(:hover, :focus-visible) { border-color: va
 @media (max-width: 560px) {
   .os-head { padding: 16px; }
   .os-body { padding: 14px; }
-  .os-extra {
-  margin: 0; font-size: var(--text-xs); line-height: 1.5; color: var(--ink-2);
-}
-.os-extra a {
-  font-weight: 600; color: var(--indigo-ink); text-decoration: underline; text-underline-offset: 3px;
-}
-.os-bp { flex-direction: column; gap: 4px; }
+  .os-bp { flex-direction: column; gap: 4px; }
 }
 @media (max-width: 1200px) {
   .agent-design-strip { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }

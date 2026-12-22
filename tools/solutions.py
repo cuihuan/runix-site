@@ -433,7 +433,7 @@ SOLUTIONS = [{'key': 'platform-teams',
            'contract before training starts.']],
   'cta': 'Tell us where the data lives'}]
 
-AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics & Enterprise | Runix',
+AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics, Enterprise | Runix',
  'description': 'Layer 05 of the Runix stack: domain agent product designs for Code, AI for Science, Robotics, Industry, Finance and Legal, all waitlist open.',
  'h1': ['Six domain agents,', 'designed on one stack'],
  'sub': 'Layer 05 brings the stack directly into vertical product design: Runix Code, Runix Science (AI for Science), Runix Robotics (Embodied AI), Runix Industry, Runix Finance and Runix Legal — alongside Runix Comic for serialised media. Every domain agent opens via waitlist and composes the unified Gateway, Model, Data and Infrastructure layers beneath it.',

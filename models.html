@@ -13,25 +13,25 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runix Models — Fine-Tune and Serve Open-Weight Models</title>
-<meta name="description" content="Runix Models fine-tunes small and open-weight models on your domain data, tests them against the model you use today, and serves them on dedicated capacity.">
+<title>Runix Models — Foundation, Open-Weight and Edge Models</title>
+<meta name="description" content="Four unified AI model tiers: cloud foundation models via Router, self-hosted open weights (DeepSeek, Qwen, Llama), domain fine-tuning and edge models.">
 <link rel="canonical" href="https://runixcloud.io/models">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/models">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/models">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/models">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
-<meta property="og:description" content="Runix Models fine-tunes small and open-weight models on your domain data, tests them against the model you use today, and serves them on dedicated capacity.">
+<meta property="og:title" content="Runix Models — Foundation, Open-Weight and Edge Models">
+<meta property="og:description" content="Four unified AI model tiers: cloud foundation models via Router, self-hosted open weights (DeepSeek, Qwen, Llama), domain fine-tuning and edge models.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/models">
 <meta property="og:site_name" content="Runix Lab">
 <meta property="og:image" content="https://runixcloud.io/assets/og/models.png?v=6c687494">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
+<meta property="og:image:alt" content="Runix Models — Foundation, Open-Weight and Edge Models">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/models.png?v=6c687494">
-<meta name="twitter:image:alt" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
+<meta name="twitter:image:alt" content="Runix Models — Foundation, Open-Weight and Edge Models">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=97">
@@ -41,11 +41,67 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Runix Models",
-  "serviceType": "Fine-tuning and dedicated deployment of open-weight language models",
-  "description": "Fine-tuning of small and open-weight language models on a customer's own domain data, evaluated against the model the customer uses today and served on dedicated single-tenant capacity behind an OpenAI-compatible API.",
+  "serviceType": [
+    "Foundation Model Routing",
+    "Open-Weight Model Fine-Tuning",
+    "Single-Tenant LLM Serving",
+    "Edge Model Deployment"
+  ],
+  "description": "Four unified AI model tiers: cloud foundation models via Router, self-hosted open weights (DeepSeek, Qwen, Llama), domain fine-tuning and edge models.",
   "url": "https://runixcloud.io/models",
   "provider": {
     "@id": "https://runixcloud.io/#org"
+  },
+  "alternateName": [
+    "Runix Model Tiers",
+    "Runix AI Models"
+  ],
+  "category": "AI Infrastructure / Models",
+  "brand": {
+    "@id": "https://runixcloud.io/#brand"
+  },
+  "areaServed": "Worldwide",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Layer 03: Runix Model Tiers",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Foundation Models",
+          "description": "Frontier cloud LLMs via Runix Router: five catalogued list-price vendors (Claude 5, GPT-5.6, Qwen3, GLM-5, MiniMax), plus Google Gemini 3 and DeepSeek-V4 via GET /v1/models.",
+          "url": "https://runixcloud.io/router-models"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Open-Weight Models",
+          "description": "Dedicated single-tenant hosting of DeepSeek, Qwen, Llama, Mistral and Gemma inside your VPC or isolated GPU clusters.",
+          "url": "https://runixcloud.io/models#tiers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Domain Models",
+          "description": "Task-specific models fine-tuned with SFT, LoRA, QLoRA and DPO on Layer 02 domain data and evaluated against your live baseline before rollout.",
+          "url": "https://runixcloud.io/models"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Edge Models",
+          "description": "Compact quantised 1B–14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.",
+          "url": "https://runixcloud.io/models#tiers"
+        }
+      }
+    ]
   }
 }
 </script>
@@ -130,25 +186,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://runixcloud.io/#org",
-      "name": "Runix AI Inc",
-      "alternateName": "Runix Lab",
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
       "url": "https://runixcloud.io/",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
       "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
       "@id": "https://runixcloud.io/#org-hk",
       "name": "Runix Cloud Limited",
-      "alternateName": "Runix Lab",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
       "url": "https://runixcloud.io/about",
-      "logo": "https://runixcloud.io/assets/logo.svg"
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
+      "alternateName": "Runix",
       "url": "https://runixcloud.io/",
       "publisher": {
         "@id": "https://runixcloud.io/#org"
@@ -158,8 +258,8 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Models — Fine-Tune and Serve Open-Weight Models">
-<meta name="twitter:description" content="Runix Models fine-tunes small and open-weight models on your domain data, tests them against the model you use today, and serves them on dedicated capacity.">
+<meta name="twitter:title" content="Runix Models — Foundation, Open-Weight and Edge Models">
+<meta name="twitter:description" content="Four unified AI model tiers: cloud foundation models via Router, self-hosted open weights (DeepSeek, Qwen, Llama), domain fine-tuning and edge models.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>

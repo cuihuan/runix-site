@@ -295,8 +295,8 @@ for path in /payments/money.js /package.json; do
   printf '    %-20s %s (expect 404)\n' "$path" "$code"
   [ "$code" = "404" ] || fail=1
 done
-# in-place Chinese subpath and official PDF brochures must return direct HTTP 200 (with edge retry, no -L masking redirects)
-for path in /zh/ /zh/about /zh/resources /zh/region /sitemap-zh.xml \
+# in-place Chinese subpath, AI discovery files and official PDF brochures must return direct HTTP 200 (with edge retry, no -L masking redirects)
+for path in /zh/ /zh/about /zh/resources /zh/region /zh/llms.txt /entity.json /sitemap-zh.xml \
   /assets/brochures/Runix-AI-Inc-Company-Profile.pdf \
   /assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf; do
   code=""

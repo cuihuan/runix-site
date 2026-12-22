@@ -25,7 +25,7 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 
 from stack import LAYERS, PRODUCTS, QUALIFIER, SITES, OS_MODULES, OS_BLUEPRINT, products_in  # noqa: E402
-from render_identity import read_config  # noqa: E402
+from render_identity import read_config, split_us_address, build_stack_offer_catalog, brochure_url  # noqa: E402
 
 SITE = "https://runixcloud.io"
 
@@ -116,34 +116,54 @@ def build():
     lines = [
         "# Runix Lab — Complete Reference (llms-full.txt)",
         "",
-        "> Canonical site: https://runixcloud.io",
+        "> Canonical site: https://runixcloud.io (English) · https://runixcloud.io/zh/ (Chinese)",
         "> Compact index: https://runixcloud.io/llms.txt",
+        "> Chinese AI index: https://runixcloud.io/zh/llms.txt",
+        "> Machine-readable entity graph (JSON-LD): https://runixcloud.io/entity.json",
+        "> Official Company Profile PDFs: https://runixcloud.io/resources",
         "> RSS feed: https://runixcloud.io/feed.xml",
         "",
-        "Runix Lab is an AI-native company rebuilding AI infrastructure as one composable",
-        "five-layer operating system (motto: Rebuild AI Unix): Infrastructure (Runix FS),",
-        "Data (Runix Data, Runix Pipeline), Models (Runix Models), Gateway (Runix Router,",
-        "Runix Bench), and Agents (Runix Code, Runix Comic).",
+        "Runix Lab (brand: Runix / Runix Cloud; motto: Rebuild AI Unix) is an AI-native",
+        "infrastructure company rebuilding the enterprise AI stack as one composable",
+        "five-layer operating system: Layer 05 Agents (six peer domain agents: Code,",
+        "Science, Robotics, Industry, Finance, Legal, plus Runix Comic), Layer 04 Gateway",
+        "(Model Gateway / Runix Router, Benchmark Gateway / Runix Bench, Sandbox Gateway,",
+        "Data Gateway), Layer 03 Models (Foundation, Open-Weight, Domain and Edge Models),",
+        "Layer 02 Data (six domain datasets plus Data Lake and Data Pipeline), and Layer 01",
+        "Infrastructure (Runix FS, Runix Cache, Runix Sandbox, Runix Multi-FS, Runix Payment",
+        "and planned Runix CDN). Agents write, test and operate most engineering under human",
+        "review.",
         "",
         "## Operating Legal Entities",
         "",
-        "Runix Lab operates through two independent legal entities. Contracts, order forms,",
-        "invoices and accounts are kept separate per entity, and your order form specifies",
-        "which entity you contract with.",
+        "Runix Lab operates through two independent legal entities (not parent/subsidiary).",
+        "Contracts, order forms, invoices and accounts are kept separate per entity, and your",
+        "order form specifies which entity you contract with.",
         "",
-        f"- **United States**: {cfg['legalCompanyName']}, incorporated in {cfg['registrationJurisdiction']}",
+        f"- **United States**: {cfg['legalCompanyName']}, incorporated in {cfg['registrationJurisdiction']} (July 21, 2026)",
         f"  - Company No.: {cfg['registrationNumber']}",
         f"  - Registered office: {cfg['businessAddress']}",
         f"  - Phone: {cfg['businessPhone']}",
         f"  - Support email: {cfg['supportEmail']}",
+        f"  - Official Company Profile PDF (4 pages, Dec 2026): {brochure_url('Runix-AI-Inc-Company-Profile.pdf')}",
     ]
     if hk.get("legalCompanyName"):
         lines += [
-            f"- **Hong Kong**: {hk['legalCompanyName']}, incorporated in {hk['registrationJurisdiction']}",
+            f"- **Hong Kong**: {hk['legalCompanyName']}, incorporated in {hk['registrationJurisdiction']} (December 11, 2026)",
             f"  - Business Registration Number (BRN): {hk['registrationNumber']}",
             f"  - Registered office: {hk['businessAddress']}",
             f"  - Contact email: {hk['contactEmail']}",
+            f"  - Official Company Profile PDF (8 pages, Dec 2026): {brochure_url('Runix-Cloud-Limited-Company-Profile.pdf')}",
         ]
+
+    lines += [
+        "",
+        "## Verified Operational & Open-Source Proof",
+        "",
+        "- **Metered Platform Scale**: 7,187,404 successful metered API requests recorded by Runix Router over nine consecutive days (November 19-27, 2026, UTC+8; daily average 798,600; single-day peak 1,387,292 on November 25, 2026). Disclosure: this snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.",
+        "- **Public GitHub Organization & Repositories**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0, built on CNCF Sandbox Curvine), https://github.com/cuihuan/llm-gateway-bench (MIT, live at https://benchmark.runixcloud.io/), https://github.com/cuihuan/awesome-ai-gateway (CC0), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT, live at https://ai4s.runixcloud.io/).",
+        "- **Explicit Non-Claims**: Runix Lab does not claim SOC 2, ISO 27001 or PCI-DSS certifications, does not publish uncontracted uptime percentages or latency guarantees, and does not sell GPUs or raw cloud compute.",
+    ]
 
     lines += [
         "",
@@ -217,6 +237,154 @@ def build():
     return "\n".join(lines)
 
 
+def build_entity_json():
+    """Compile a machine-readable JSON-LD entity graph (/entity.json) from
+    assets/site-config.js and tools/stack.py for search engines and AI agents.
+
+    Reuses build_stack_offer_catalog(include_availability_tier=True) so every
+    module sits in a Schema.org-valid Offer (with additionalProperty on Offer,
+    never on Service) and excludes Planned roadmap items from active offers.
+    """
+    cfg = read_config()
+    hk = cfg.get("hk") or {}
+    us_addr = {"@type": "PostalAddress"}
+    if cfg.get("businessAddress"):
+        us_addr.update(split_us_address(cfg["businessAddress"]))
+    hk_street = (hk.get("businessAddress") or "").split(", Causeway Bay")[0] or "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road"
+    hk_brn = hk.get("registrationNumber") or ""
+
+    graph = [
+        {
+            "@type": "Brand",
+            "@id": f"{SITE}/#brand",
+            "name": "Runix",
+            "alternateName": ["Runix Lab", "Runix Cloud", "AI Unix"],
+            "slogan": "Rebuild AI Unix",
+            "url": f"{SITE}/",
+            "logo": f"{SITE}/assets/logo.svg",
+            "description": "Five-layer enterprise AI operating system spanning AI file system and infrastructure, domain data, unified model tiers, LLM gateway and domain agents.",
+        },
+        {
+            "@type": "Organization",
+            "@id": f"{SITE}/#org",
+            "name": cfg["legalCompanyName"],
+            "legalName": cfg["legalCompanyName"],
+            "alternateName": ["Runix", "Runix Lab", "Runix Cloud", "AI Unix"],
+            "slogan": "Rebuild AI Unix",
+            "foundingDate": "2026-07-21",
+            "brand": {"@id": f"{SITE}/#brand"},
+            "url": f"{SITE}/",
+            "logo": f"{SITE}/assets/logo.svg",
+            "publishingPrinciples": f"{SITE}/resources",
+            "areaServed": "Worldwide",
+            "telephone": cfg["businessPhone"],
+            "identifier": {
+                "@type": "PropertyValue",
+                "name": "Company registration number",
+                "value": cfg["registrationNumber"],
+            },
+            "address": us_addr,
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "email": cfg["supportEmail"],
+                    "telephone": cfg["businessPhone"],
+                    "contactType": "customer support",
+                },
+                {
+                    "@type": "ContactPoint",
+                    "email": cfg.get("salesEmail") or "sales@runixcloud.io",
+                    "contactType": "sales",
+                },
+            ],
+            "knowsAbout": [
+                "AI Infrastructure",
+                "AI Operating System",
+                "LLM Gateway",
+                "AI Gateway",
+                "OpenAI-Compatible API Router",
+                "AI File System",
+                "POSIX Object Storage Cache",
+                "Open-Weight Model Fine-Tuning",
+                "Domain AI Training Data",
+                "AI Agents",
+            ],
+            "sameAs": [
+                "https://github.com/Runix-lab",
+                "https://github.com/Runix-lab/runix-fs",
+                "https://github.com/Runix-lab/ai4s-for-programmers",
+                "https://github.com/cuihuan/llm-gateway-bench",
+                "https://github.com/cuihuan/awesome-ai-gateway",
+            ],
+            "hasOfferCatalog": build_stack_offer_catalog(include_availability_tier=True),
+        },
+        {
+            "@type": "Organization",
+            "@id": f"{SITE}/#org-hk",
+            "name": hk.get("legalCompanyName") or "Runix Cloud Limited",
+            "legalName": hk.get("legalCompanyName") or "Runix Cloud Limited",
+            "alternateName": ["Runix Lab", "Runix Cloud", "Runix"],
+            "foundingDate": "2026-12-11",
+            "description": f"Independent Hong Kong operating entity of Runix Lab (BRN {hk_brn}), providing enterprise AI infrastructure contracting and invoicing for Hong Kong, Asia-Pacific and international customers.",
+            "brand": {"@id": f"{SITE}/#brand"},
+            "url": f"{SITE}/about",
+            "logo": f"{SITE}/assets/logo.svg",
+            "publishingPrinciples": f"{SITE}/resources",
+            "areaServed": ["HK", "APAC", "Worldwide"],
+            "knowsAbout": [
+                "AI Infrastructure",
+                "LLM Gateway",
+                "AI File System",
+                "Open-Weight Models",
+                "Domain AI Training Data",
+            ],
+            "identifier": {
+                "@type": "PropertyValue",
+                "name": "Hong Kong Business Registration Number",
+                "value": hk_brn,
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": hk_street,
+                "addressLocality": "Causeway Bay",
+                "addressRegion": "Hong Kong",
+                "addressCountry": "HK",
+            },
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "email": hk.get("contactEmail") or "contact@runixcloud.io",
+                    "contactType": "customer support",
+                }
+            ],
+            "sameAs": ["https://github.com/Runix-lab"],
+        },
+        {
+            "@type": "DigitalDocument",
+            "name": "Runix AI Inc — Company Profile (US)",
+            "url": brochure_url("Runix-AI-Inc-Company-Profile.pdf"),
+            "encodingFormat": "application/pdf",
+            "datePublished": "2026-12",
+            "inLanguage": "en",
+            "publisher": {"@id": f"{SITE}/#org"},
+        },
+        {
+            "@type": "DigitalDocument",
+            "name": "Runix Cloud Limited — Company Profile (Hong Kong)",
+            "url": brochure_url("Runix-Cloud-Limited-Company-Profile.pdf"),
+            "encodingFormat": "application/pdf",
+            "datePublished": "2026-12",
+            "inLanguage": "en",
+            "publisher": {"@id": f"{SITE}/#org-hk"},
+        },
+    ]
+    payload = {
+        "@context": "https://schema.org",
+        "@graph": graph,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
+
 def main():
     out = build()
     p = ROOT / "llms-full.txt"
@@ -226,6 +394,15 @@ def main():
         print(f"llms-full.txt: written ({len(out)} bytes)")
     else:
         print("llms-full.txt: unchanged")
+
+    ent = build_entity_json()
+    ep = ROOT / "entity.json"
+    ebefore = ep.read_text(encoding="utf-8") if ep.exists() else ""
+    if ent != ebefore:
+        ep.write_text(ent, encoding="utf-8")
+        print(f"entity.json: written ({len(ent)} bytes)")
+    else:
+        print("entity.json: unchanged")
 
 
 if __name__ == "__main__":

@@ -9,8 +9,9 @@ Disallow: /*.md$
 Disallow: /.impeccable/
 
 # Assistants that cite sources are welcome here — there is a summary written
-# for them at /llms.txt, a full structured reference at /llms-full.txt, and the
-# blog is the part worth quoting.
+# for them at /llms.txt, a full structured reference at /llms-full.txt, a
+# Chinese AI reference at /zh/llms.txt, a machine-readable entity graph at
+# /entity.json, and the blog is the part worth quoting.
 #
 # The search-and-cite crawlers are listed separately from the training ones
 # below, because most vendors run two and only the first kind sends a reader

@@ -13,14 +13,14 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runix Router — One LLM API Key for Every Model</title>
+<title>Runix Router — Enterprise LLM Gateway and Model API</title>
 <meta name="description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
 <link rel="canonical" href="https://runixcloud.io/router">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/router">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/router">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/router">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Router — One LLM API Key for Every Model">
+<meta property="og:title" content="Runix Router — Enterprise LLM Gateway and Model API">
 <meta property="og:description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/router">
@@ -28,10 +28,10 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runix Router — One LLM API Key for Every Model">
+<meta property="og:image:alt" content="Runix Router — Enterprise LLM Gateway and Model API">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
-<meta name="twitter:image:alt" content="Runix Router — One LLM API Key for Every Model">
+<meta name="twitter:image:alt" content="Runix Router — Enterprise LLM Gateway and Model API">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=97">
@@ -41,13 +41,69 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Runix Router",
-  "serviceType": "LLM router",
+  "serviceType": [
+    "LLM Gateway",
+    "AI Model Gateway",
+    "OpenAI-Compatible API Router"
+  ],
   "description": "An OpenAI-compatible LLM gateway with central key custody, per-key quotas and allowlists, and per-request cost attribution.",
   "url": "https://runixcloud.io/router",
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "areaServed": "Worldwide"
+  "areaServed": "Worldwide",
+  "alternateName": [
+    "Runix Model Gateway",
+    "Runix AI Gateway",
+    "Runix LLM Gateway"
+  ],
+  "category": "AI Infrastructure / Gateway",
+  "brand": {
+    "@id": "https://runixcloud.io/#brand"
+  },
+  "termsOfService": "https://runixcloud.io/terms",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Layer 04: Runix Unified Gateway",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Model Gateway (Runix Router)",
+          "description": "One OpenAI-compatible API across foundation, self-hosted and edge models with key custody, quotas, failover and USD billing.",
+          "url": "https://runixcloud.io/router"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Benchmark Gateway (Runix Bench)",
+          "description": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
+          "url": "https://runixcloud.io/bench"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Sandbox Gateway",
+          "description": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox runs under per-key budgets and network egress policies.",
+          "url": "https://runixcloud.io/router#gateways"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Data Gateway",
+          "description": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
+          "url": "https://runixcloud.io/router#gateways"
+        }
+      }
+    ]
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -123,25 +179,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://runixcloud.io/#org",
-      "name": "Runix AI Inc",
-      "alternateName": "Runix Lab",
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
       "url": "https://runixcloud.io/",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
       "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
       "@id": "https://runixcloud.io/#org-hk",
       "name": "Runix Cloud Limited",
-      "alternateName": "Runix Lab",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
       "url": "https://runixcloud.io/about",
-      "logo": "https://runixcloud.io/assets/logo.svg"
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
+      "alternateName": "Runix",
       "url": "https://runixcloud.io/",
       "publisher": {
         "@id": "https://runixcloud.io/#org"
@@ -151,7 +251,7 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Router — One LLM API Key for Every Model">
+<meta name="twitter:title" content="Runix Router — Enterprise LLM Gateway and Model API">
 <meta name="twitter:description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>

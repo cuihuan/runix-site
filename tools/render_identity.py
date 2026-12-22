@@ -71,6 +71,8 @@ def read_config():
         "businessAddress",
         "businessPhone",
         "supportEmail",
+        "salesEmail",
+        "contactEmail",
         "industry",
     ):
         m = re.search(r'^\s*%s:\s*(null|"((?:[^"\\]|\\.)*)")' % key, top_src, re.M)
@@ -286,20 +288,98 @@ def split_us_address(one_line):
     return out
 
 
+def brochure_url(filename):
+    """Return the canonical URL for an official brochure PDF, reading its
+    active ?v= cache-bust query from resources.html so bump_assets.py stays
+    the sole owner of asset versions."""
+    site = "https://runixcloud.io"
+    res = os.path.join(ROOT, "resources.html")
+    if os.path.isfile(res):
+        s = open(res, encoding="utf-8").read()
+        m = re.search(r"/assets/brochures/" + re.escape(filename) + r"(?:\?v=\d+)?", s)
+        if m:
+            return site + m.group(0)
+    return f"{site}/assets/brochures/{filename}"
+
+
+def build_stack_offer_catalog(include_availability_tier=False):
+    """Build a concise 5-layer OfferCatalog directly from tools/stack.py so
+    index.html and entity.json share one canonical, Schema.org-valid graph.
+    Planned items are excluded from offers; Runix Comic is appended to Layer 05
+    so all eight products are represented."""
+    import html as _html
+    if os.path.join(ROOT, "tools") not in sys.path:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from stack import LAYERS, OS_MODULES, PRODUCTS
+    SITE = "https://runixcloud.io"
+    catalogs = []
+    for key, num, name, role in LAYERS:
+        items = []
+        for m in OS_MODULES.get(key, []):
+            if m.get("tier") == "planned":
+                continue
+            mname = _html.unescape(m["name"]).replace("\u00a0", " ")
+            mdesc = _html.unescape(m["desc"])
+            offer = {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": mname,
+                    "description": mdesc,
+                    "url": SITE + m["href"],
+                },
+            }
+            if include_availability_tier:
+                offer["additionalProperty"] = {
+                    "@type": "PropertyValue",
+                    "name": "availabilityTier",
+                    "value": m["tier_label"],
+                }
+            items.append(offer)
+        if key == "applications" and "comic" in PRODUCTS:
+            _p, href, pname, pdesc, _l, _st, _t = PRODUCTS["comic"]
+            comic_offer = {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": pname,
+                    "description": pdesc,
+                    "url": SITE + href,
+                },
+            }
+            if include_availability_tier:
+                comic_offer["additionalProperty"] = {
+                    "@type": "PropertyValue",
+                    "name": "availabilityTier",
+                    "value": "Whitelist",
+                }
+            items.append(comic_offer)
+        catalogs.append({
+            "@type": "OfferCatalog",
+            "name": f"Layer {num:02d}: {name}",
+            "description": _html.unescape(role),
+            "itemListElement": items,
+        })
+    return {
+        "@type": "OfferCatalog",
+        "name": "Runix AI Operating System (Five-Layer Stack)",
+        "itemListElement": catalogs,
+    }
+
+
 def patch_org_schema(src, cfg):
-    """Keep the Organization JSON-LD in step with the same three values.
+    """Keep the Organization JSON-LD in step with assets/site-config.js and
+    tools/stack.py.
 
-    Structured data is not what an acquirer reads, but it is what everything
-    else reads — and an Organization block that omits the phone and street
-    address while the footer prints them is exactly the kind of disagreement
-    that makes a site look assembled rather than operated. Edited as JSON, not
-    as text, so a value containing a quote cannot corrupt the block.
+    Structured data is not what an acquirer reads, but it is what search
+    engines and AI assistants read — and an Organization block that omits the
+    dual-entity graph, brand aliases, sameAs corroboration or product catalog
+    leaves entity disambiguation to third-party scrapers. Edited as JSON so
+    quotes can never corrupt the block.
 
-    Only the page that *defines* the Organization is touched. Every other page
-    carries `"publisher": {"@id": ".../#org"}` — a reference, not a definition —
-    and an earlier version of this matched those too, which would have
-    reformatted the JSON-LD on 51 pages to no purpose. So each block is parsed
-    and the type checked before anything is rewritten.
+    Only the page that *defines* the Organization standalone (index.html) is
+    touched. Every other page carries a compact @graph managed by
+    tools/add_org_graph.py.
     """
     m = None
     for cand in re.finditer(
@@ -314,6 +394,45 @@ def patch_org_schema(src, cfg):
             break
     if m is None:
         return src
+
+    dm = re.search(r'<meta name="description" content="([^"]*)"', src)
+    if dm:
+        import html as _html
+        org["description"] = _html.unescape(dm.group(1))
+
+    org["alternateName"] = ["Runix", "Runix Lab", "Runix Cloud", "AI Unix"]
+    org["foundingDate"] = "2026-07-21"
+    org["brand"] = {
+        "@type": "Brand",
+        "@id": "https://runixcloud.io/#brand",
+        "name": "Runix",
+        "alternateName": ["Runix Lab", "Runix Cloud"],
+        "slogan": "Rebuild AI Unix",
+        "url": "https://runixcloud.io/",
+        "logo": "https://runixcloud.io/assets/logo.svg",
+    }
+    org["areaServed"] = "Worldwide"
+    org["publishingPrinciples"] = "https://runixcloud.io/resources"
+    org["knowsAbout"] = [
+        "AI Infrastructure",
+        "AI Operating System",
+        "LLM Gateway",
+        "AI Gateway",
+        "OpenAI-Compatible API Router",
+        "AI File System",
+        "POSIX Object Storage Cache",
+        "Open-Weight Model Fine-Tuning",
+        "Domain AI Training Data",
+        "AI Agents",
+    ]
+    org["sameAs"] = [
+        "https://github.com/Runix-lab",
+        "https://github.com/Runix-lab/runix-fs",
+        "https://github.com/Runix-lab/ai4s-for-programmers",
+        "https://github.com/cuihuan/llm-gateway-bench",
+        "https://github.com/cuihuan/awesome-ai-gateway",
+    ]
+    org["hasOfferCatalog"] = build_stack_offer_catalog()
 
     if cfg["legalCompanyName"]:
         org["legalName"] = cfg["legalCompanyName"]
@@ -337,18 +456,44 @@ def patch_org_schema(src, cfg):
     # step with assets/site-config.js, right after the primary Organization.
     hk = cfg.get("hk") or {}
     if hk.get("legalCompanyName"):
+        hk_brn = hk.get("registrationNumber") or ""
+        hk_desc = (
+            f"Independent Hong Kong operating entity of Runix Lab (BRN {hk_brn}), "
+            "providing enterprise AI infrastructure contracting and invoicing for "
+            "Hong Kong, Asia-Pacific and international customers."
+        ) if hk_brn else (
+            "Independent Hong Kong operating entity of Runix Lab, providing "
+            "enterprise AI infrastructure contracting and invoicing for Hong Kong, "
+            "Asia-Pacific and international customers."
+        )
+        hk_street = (hk.get("businessAddress") or "").split(", Causeway Bay")[0] or "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road"
         hk_org = {
             "@context": "https://schema.org",
             "@type": "Organization",
             "@id": "https://runixcloud.io/#org-hk",
             "name": hk["legalCompanyName"],
             "legalName": hk["legalCompanyName"],
-            "alternateName": "Runix Lab",
+            "alternateName": ["Runix Lab", "Runix Cloud", "Runix"],
+            "foundingDate": "2026-12-11",
+            "description": hk_desc,
+            "brand": {"@id": "https://runixcloud.io/#brand"},
             "url": "https://runixcloud.io/about",
             "logo": "https://runixcloud.io/assets/logo.svg",
+            "publishingPrinciples": "https://runixcloud.io/resources",
+            "areaServed": ["HK", "APAC", "Worldwide"],
+            "knowsAbout": [
+                "AI Infrastructure",
+                "LLM Gateway",
+                "AI File System",
+                "Open-Weight Models",
+                "Domain AI Training Data",
+            ],
+            "sameAs": [
+                "https://github.com/Runix-lab",
+            ],
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road",
+                "streetAddress": hk_street,
                 "addressLocality": "Causeway Bay",
                 "addressRegion": "Hong Kong",
                 "addressCountry": "HK",

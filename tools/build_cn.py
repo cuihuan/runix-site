@@ -341,11 +341,23 @@ def localise(page, src, cat, missing, allow_stale, prefix=""):
         except ValueError:
             return m.group(0)
 
-        def walk(v, key=None):
+        def walk(v, key=None, parent_type=None):
             if isinstance(v, dict):
-                return {k: walk(x, k) for k, x in v.items()}
+                cur_type = v.get("@type")
+                res = {k: walk(x, k, cur_type) for k, x in v.items()}
+                if res.get("@type") == "Organization" and res.get("@id") == f"{EN}/#org-hk":
+                    extra = cat.get("@hk-alt-names") or []
+                    if extra:
+                        cur = res.get("alternateName", [])
+                        if isinstance(cur, str):
+                            cur = [cur]
+                        for alias in extra:
+                            if alias not in cur:
+                                cur.append(alias)
+                        res["alternateName"] = cur
+                return res
             if isinstance(v, list):
-                return [walk(x, key) for x in v]
+                return [walk(x, key, parent_type) for x in v]
             if isinstance(v, str):
                 if key in ("url", "item") and v.startswith(EN):
                     return rewrite_href(v, page, prefix)
@@ -355,6 +367,9 @@ def localise(page, src, cat, missing, allow_stale, prefix=""):
                         missing.setdefault(page, []).append(norm(v))
                     return _html.unescape(re.sub(r"<[^>]+>", "", t)) if t else v
                 if key == "inLanguage":
+                    # Preserve original language on external English PDF documents.
+                    if parent_type == "DigitalDocument":
+                        return v
                     return ZH_LANG
             return v
         data = walk(data)
@@ -495,6 +510,11 @@ def render(out, profile="full", target="pages", sitemap_out=None):
         )
         if sitemap_out:
             pathlib.Path(sitemap_out).write_text(sm_xml, encoding="utf-8")
+        # Ship /zh/llms.txt only in subpath mode on runixcloud.io (mainland
+        # builds exclude overseas entities/Router; runix-cn.pages.dev is noindex).
+        llms_zh = ROOT / "i18n" / "llms-zh.txt"
+        if llms_zh.exists():
+            (out / "llms.txt").write_text(llms_zh.read_text(encoding="utf-8"), encoding="utf-8")
         n = sum(len(set(v)) for v in missing.values())
         if n and not allow:
             for page, ids in missing.items():

@@ -54,6 +54,21 @@
     "codeRepository": "https://github.com/CurvineIO/curvine",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "programmingLanguage": "Rust"
+  },
+  "alternateName": [
+    "Runix AI File System",
+    "Runix Cache"
+  ],
+  "softwareRequirements": "S3-compatible object storage (AWS S3, GCS, Azure Blob, MinIO)",
+  "featureList": [
+    "POSIX FUSE mount over S3-compatible object storage",
+    "Multi-tier Memory, SSD and HDD distributed cache",
+    "Kubernetes CSI driver and Python, Java and Rust SDKs",
+    "One-to-one object key mapping with zero bucket lock-in",
+    "Built on Apache-2.0 CNCF Sandbox Curvine"
+  ],
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
   }
 }
 </script>
@@ -138,25 +153,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://runixcloud.io/#org",
-      "name": "Runix AI Inc",
-      "alternateName": "Runix Lab",
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
       "url": "https://runixcloud.io/",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
       "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
       "@id": "https://runixcloud.io/#org-hk",
       "name": "Runix Cloud Limited",
-      "alternateName": "Runix Lab",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
       "url": "https://runixcloud.io/about",
-      "logo": "https://runixcloud.io/assets/logo.svg"
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
+      "alternateName": "Runix",
       "url": "https://runixcloud.io/",
       "publisher": {
         "@id": "https://runixcloud.io/#org"

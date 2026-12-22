@@ -1,0 +1,594 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud",
+        "AI Unix"
+      ],
+      "slogan": "Rebuild AI Unix",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "description": "Five-layer enterprise AI operating system spanning AI file system and infrastructure, domain data, unified model tiers, LLM gateway and domain agents."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud",
+        "AI Unix"
+      ],
+      "slogan": "Rebuild AI Unix",
+      "foundingDate": "2026-07-21",
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "publishingPrinciples": "https://runixcloud.io/resources",
+      "areaServed": "Worldwide",
+      "telephone": "+1 (308) 689-0770",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "30 N Gould St Ste R",
+        "addressLocality": "Sheridan",
+        "addressRegion": "WY",
+        "postalCode": "82801",
+        "addressCountry": "US"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "support@runixcloud.io",
+          "telephone": "+1 (308) 689-0770",
+          "contactType": "customer support"
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "sales@runixcloud.io",
+          "contactType": "sales"
+        }
+      ],
+      "knowsAbout": [
+        "AI Infrastructure",
+        "AI Operating System",
+        "LLM Gateway",
+        "AI Gateway",
+        "OpenAI-Compatible API Router",
+        "AI File System",
+        "POSIX Object Storage Cache",
+        "Open-Weight Model Fine-Tuning",
+        "Domain AI Training Data",
+        "AI Agents"
+      ],
+      "sameAs": [
+        "https://github.com/Runix-lab",
+        "https://github.com/Runix-lab/runix-fs",
+        "https://github.com/Runix-lab/ai4s-for-programmers",
+        "https://github.com/cuihuan/llm-gateway-bench",
+        "https://github.com/cuihuan/awesome-ai-gateway"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Runix AI Operating System (Five-Layer Stack)",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Layer 05: Agents",
+            "description": "Six peer domain agents: Code, Science, Robotics, Industry, Finance and Legal",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Code",
+                  "description": "Software engineering agent delivering repository-grounded multi-file diffs, sandboxed test runs and seat cost attribution.",
+                  "url": "https://runixcloud.io/code"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Science",
+                  "description": "Scientific research agent for antibody and protein sequence analysis, patent prior-art synthesis and lab workflows.",
+                  "url": "https://runixcloud.io/agents#science"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Robotics",
+                  "description": "Embodied AI agent spanning multimodal trajectory curation, simulation evaluation loops and edge policy deployment.",
+                  "url": "https://runixcloud.io/agents#robotics"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Industry",
+                  "description": "Industrial operations agent for SOP and CAD/spec extraction, equipment telemetry triage and human approval gates.",
+                  "url": "https://runixcloud.io/agents#industry"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Finance",
+                  "description": "Financial workflow agent for filings and table numeric reconciliation, period alignment and source citations.",
+                  "url": "https://runixcloud.io/agents#finance"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Legal",
+                  "description": "Legal review agent for clause comparison, jurisdictional citation integrity, redlines and zero-training terms.",
+                  "url": "https://runixcloud.io/agents#legal"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Comic",
+                  "description": "Studio agent for serialised comic dramas, script to episode",
+                  "url": "https://runixcloud.io/comic"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Layer 04: Gateway",
+            "description": "Unified routing across Model, Benchmark, Sandbox and Data Gateways",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Model Gateway (Runix Router)",
+                  "description": "One OpenAI-compatible API across foundation, self-hosted and edge models with key custody, quotas, failover and USD billing.",
+                  "url": "https://runixcloud.io/router"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Open Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Benchmark Gateway (Runix Bench)",
+                  "description": "MIT open-source external verification measuring model fidelity, list-price accuracy, 30-day stability, speed and cache.",
+                  "url": "https://runixcloud.io/bench"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Open Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Sandbox Gateway",
+                  "description": "Routes multi-turn agent tool loops and isolated Layer 01 Sandbox runs under per-key budgets and network egress policies.",
+                  "url": "https://runixcloud.io/router#gateways"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Data Gateway",
+                  "description": "Policy-enforced ingestion gateway applying fail-closed PII redaction, licence checks and schema routing into Layer 02.",
+                  "url": "https://runixcloud.io/router#gateways"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Layer 03: Models",
+            "description": "Four model tiers: Foundation, Open-Weight, Domain and Edge Models",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Foundation Models",
+                  "description": "Frontier cloud LLMs via Runix Router: five catalogued list-price vendors (Claude 5, GPT-5.6, Qwen3, GLM-5, MiniMax), plus Google Gemini 3 and DeepSeek-V4 via GET /v1/models.",
+                  "url": "https://runixcloud.io/router-models"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Open via Router"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Open-Weight Models",
+                  "description": "Dedicated single-tenant hosting of DeepSeek, Qwen, Llama, Mistral and Gemma inside your VPC or isolated GPU clusters.",
+                  "url": "https://runixcloud.io/models#tiers"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Domain Models",
+                  "description": "Task-specific models fine-tuned with SFT, LoRA, QLoRA and DPO on Layer 02 domain data and evaluated against your live baseline before rollout.",
+                  "url": "https://runixcloud.io/models"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Edge Models",
+                  "description": "Compact quantised 1B–14B specialist models distilled for on-device hardware, robotics and air-gapped low-latency routing.",
+                  "url": "https://runixcloud.io/models#tiers"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Layer 02: Data",
+            "description": "Six domain datasets (Code, Science, Robotics, Cyber, Finance, Legal) with Data Lake and Pipeline",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Code Data",
+                  "description": "Repository and coding-agent datasets where every task is executed in clean containers with SPDX licence and secret checks.",
+                  "url": "https://runixcloud.io/code-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Science Data",
+                  "description": "Curated patent prior-art records, antibody and protein sequence datasets with per-record provenance and source splits.",
+                  "url": "https://runixcloud.io/ai-for-science-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Robotics Data",
+                  "description": "Multimodal sensor streams, episode trajectories and evaluation splits structured for embodied AI and robotics teams.",
+                  "url": "https://runixcloud.io/embodied-ai-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Cyber Data",
+                  "description": "Normalised vulnerability advisory corpora alongside fail-closed PII masking and credential scrubbing rules.",
+                  "url": "https://runixcloud.io/cybersecurity-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Finance Data",
+                  "description": "Structured financial filings, disclosures and numeric reconciliation sets with strict period alignment.",
+                  "url": "https://runixcloud.io/finance-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Legal Data",
+                  "description": "Jurisdiction-aware legal clauses, statutes and contract review datasets with citation provenance.",
+                  "url": "https://runixcloud.io/legal-data"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Data Lake",
+                  "description": "Versioned multimodal Parquet/JSONL lakehouse in your S3 or GCS storage mounted via Runix FS with full lineage.",
+                  "url": "https://runixcloud.io/data#lake"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Data Pipeline (Runix Pipeline)",
+                  "description": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) built with design partners.",
+                  "url": "https://runixcloud.io/pipeline"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Layer 01: Infrastructure",
+            "description": "Runix FS, Cache, Sandbox, Multi-FS, Payment and planned CDN",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix FS",
+                  "description": "High-performance POSIX file system over S3-compatible object storage (FUSE, CSI, SDKs, built on Apache 2.0 Curvine).",
+                  "url": "https://runixcloud.io/fs"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Cache",
+                  "description": "Distributed memory, SSD and HDD cache tiers in front of object storage to keep GPU training and inference jobs fed without data copies.",
+                  "url": "https://runixcloud.io/fs#how"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Sandbox",
+                  "description": "Fast-boot isolated execution environments with CPU, memory and egress caps for coding tests, scientific scripts and agent tools.",
+                  "url": "https://runixcloud.io/fs#infra-suite"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Multi-FS",
+                  "description": "Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache, sync and lifecycle policies.",
+                  "url": "https://runixcloud.io/fs#infra-suite"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Whitelist"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Runix Payment",
+                  "description": "Usage-based USD metering, per-key spend limits, itemised statements and hosted Stripe/Airwallex checkout powering Runix accounts.",
+                  "url": "https://runixcloud.io/plans"
+                },
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "availabilityTier",
+                  "value": "Early Access"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud",
+        "Runix"
+      ],
+      "foundingDate": "2026-12-11",
+      "description": "Independent Hong Kong operating entity of Runix Lab (BRN 81929192), providing enterprise AI infrastructure contracting and invoicing for Hong Kong, Asia-Pacific and international customers.",
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "publishingPrinciples": "https://runixcloud.io/resources",
+      "areaServed": [
+        "HK",
+        "APAC",
+        "Worldwide"
+      ],
+      "knowsAbout": [
+        "AI Infrastructure",
+        "LLM Gateway",
+        "AI File System",
+        "Open-Weight Models",
+        "Domain AI Training Data"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road",
+        "addressLocality": "Causeway Bay",
+        "addressRegion": "Hong Kong",
+        "addressCountry": "HK"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "contact@runixcloud.io",
+          "contactType": "customer support"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Runix AI Inc — Company Profile (US)",
+      "url": "https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2026-12",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Runix Cloud Limited — Company Profile (Hong Kong)",
+      "url": "https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2026-12",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org-hk"
+      }
+    }
+  ]
+}

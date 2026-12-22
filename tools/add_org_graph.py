@@ -16,20 +16,69 @@ import glob
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from render_identity import read_config  # noqa: E402
+
 SITE = "https://runixcloud.io"
+_CFG = read_config()
+_HK = _CFG.get("hk") or {}
 
 GRAPH = {
     "@context": "https://schema.org",
     "@graph": [
-        {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Runix AI Inc",
-         "alternateName": "Runix Lab", "url": f"{SITE}/", "logo": f"{SITE}/assets/logo.svg"},
-        {"@type": "Organization", "@id": f"{SITE}/#org-hk", "name": "Runix Cloud Limited",
-         "alternateName": "Runix Lab", "url": f"{SITE}/about", "logo": f"{SITE}/assets/logo.svg"},
-        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Runix Lab", "url": f"{SITE}/",
-         "publisher": {"@id": f"{SITE}/#org"}},
+        {
+            "@type": "Brand",
+            "@id": f"{SITE}/#brand",
+            "name": "Runix",
+            "alternateName": ["Runix Lab", "Runix Cloud"],
+            "slogan": "Rebuild AI Unix",
+            "url": f"{SITE}/",
+            "logo": f"{SITE}/assets/logo.svg",
+        },
+        {
+            "@type": "Organization",
+            "@id": f"{SITE}/#org",
+            "name": _CFG.get("legalCompanyName") or "Runix AI Inc",
+            "legalName": _CFG.get("legalCompanyName") or "Runix AI Inc",
+            "alternateName": ["Runix", "Runix Lab", "Runix Cloud"],
+            "brand": {"@id": f"{SITE}/#brand"},
+            "identifier": {
+                "@type": "PropertyValue",
+                "name": "Company registration number",
+                "value": _CFG.get("registrationNumber") or "",
+            },
+            "url": f"{SITE}/",
+            "logo": f"{SITE}/assets/logo.svg",
+            "sameAs": ["https://github.com/Runix-lab"],
+        },
+        {
+            "@type": "Organization",
+            "@id": f"{SITE}/#org-hk",
+            "name": _HK.get("legalCompanyName") or "Runix Cloud Limited",
+            "legalName": _HK.get("legalCompanyName") or "Runix Cloud Limited",
+            "alternateName": ["Runix Lab", "Runix Cloud"],
+            "brand": {"@id": f"{SITE}/#brand"},
+            "identifier": {
+                "@type": "PropertyValue",
+                "name": "Hong Kong Business Registration Number",
+                "value": _HK.get("registrationNumber") or "",
+            },
+            "url": f"{SITE}/about",
+            "logo": f"{SITE}/assets/logo.svg",
+            "sameAs": ["https://github.com/Runix-lab"],
+        },
+        {
+            "@type": "WebSite",
+            "@id": f"{SITE}/#website",
+            "name": "Runix Lab",
+            "alternateName": "Runix",
+            "url": f"{SITE}/",
+            "publisher": {"@id": f"{SITE}/#org"},
+        },
     ],
 }
 PRECONNECT = '<link rel="preconnect" href="https://www.googletagmanager.com">'

@@ -46,6 +46,93 @@
   "url": "https://runixcloud.io/data",
   "provider": {
     "@id": "https://runixcloud.io/#org"
+  },
+  "alternateName": [
+    "Runix Domain Data",
+    "Runix Data Lake"
+  ],
+  "category": "AI Infrastructure / Domain Data",
+  "brand": {
+    "@id": "https://runixcloud.io/#brand"
+  },
+  "areaServed": "Worldwide",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Layer 02: Runix Domain Data",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Code Data",
+          "description": "Repository and coding-agent datasets where every task is executed in clean containers with SPDX licence and secret checks.",
+          "url": "https://runixcloud.io/code-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Science Data",
+          "description": "Curated patent prior-art records, antibody and protein sequence datasets with per-record provenance and source splits.",
+          "url": "https://runixcloud.io/ai-for-science-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Robotics Data",
+          "description": "Multimodal sensor streams, episode trajectories and evaluation splits structured for embodied AI and robotics teams.",
+          "url": "https://runixcloud.io/embodied-ai-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cyber Data",
+          "description": "Normalised vulnerability advisory corpora alongside fail-closed PII masking and credential scrubbing rules.",
+          "url": "https://runixcloud.io/cybersecurity-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Finance Data",
+          "description": "Structured financial filings, disclosures and numeric reconciliation sets with strict period alignment.",
+          "url": "https://runixcloud.io/finance-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Legal Data",
+          "description": "Jurisdiction-aware legal clauses, statutes and contract review datasets with citation provenance.",
+          "url": "https://runixcloud.io/legal-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Data Lake",
+          "description": "Versioned multimodal Parquet/JSONL lakehouse in your S3 or GCS storage mounted via Runix FS with full lineage.",
+          "url": "https://runixcloud.io/data#lake"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Data Pipeline (Runix Pipeline)",
+          "description": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) built with design partners.",
+          "url": "https://runixcloud.io/pipeline"
+        }
+      }
+    ]
   }
 }
 </script>
@@ -122,25 +209,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://runixcloud.io/#org",
-      "name": "Runix AI Inc",
-      "alternateName": "Runix Lab",
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
       "url": "https://runixcloud.io/",
       "logo": "https://runixcloud.io/assets/logo.svg"
     },
     {
       "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
       "@id": "https://runixcloud.io/#org-hk",
       "name": "Runix Cloud Limited",
-      "alternateName": "Runix Lab",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
       "url": "https://runixcloud.io/about",
-      "logo": "https://runixcloud.io/assets/logo.svg"
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://runixcloud.io/#website",
       "name": "Runix Lab",
+      "alternateName": "Runix",
       "url": "https://runixcloud.io/",
       "publisher": {
         "@id": "https://runixcloud.io/#org"

@@ -1,24 +1,49 @@
 # Runix Lab
 
-> Runix Lab is an AI-native company rebuilding Unix for AI (its motto: "Rebuild AI Unix";
-> the name is Rebuild + Unix): agents write, test and operate most of its engineering under
-> human review, and it builds an efficient, stable,
-> enterprise-grade AI operating system in five layers, each one a product a team can use
-> on its own: infrastructure (Runix FS, an AI-native file system over object
-> storage), data (Runix Data, domain training and evaluation data, and Runix Pipeline, the
-> data tooling), models (Runix Models, fine-tuning and dedicated serving of open-weight
-> models), gateway (Runix Router, one OpenAI-compatible API in front of many model
-> providers, and Runix Bench, the open benchmark for LLM gateways) and agents (Runix Code and Runix Comic, independent agents for their domains, each with its own harness). Operated through two independent legal entities: Runix AI Inc (Wyoming, United States, Company No. 2026-002036618) and Runix Cloud Limited (Hong Kong, BRN 81929192). Router is available and Bench is open
-> source; FS, Data and Models are in early access. Accounts and engagements are set up on
-> request rather than through self-serve signup. Full structured reference: https://runixcloud.io/llms-full.txt
+> **Runix Lab** (brand: **Runix** / **Runix Cloud**; motto: *"Rebuild AI Unix"*) is an
+> AI-native infrastructure company rebuilding the enterprise AI stack as one composable
+> five-layer operating system: **Infrastructure** (Runix FS, Cache, Sandbox, Multi-FS,
+> Payment, planned CDN), **Data** (six domain datasets plus Data Lake and Data Pipeline),
+> **Models** (Foundation, Open-Weight, Domain and Edge Models), **Gateway** (Model Gateway /
+> Runix Router, Benchmark Gateway / Runix Bench, Sandbox Gateway and Data Gateway) and
+> **Agents** (six peer domain agents: Code, Science, Robotics, Industry, Finance and Legal,
+> plus Runix Comic). Agents write, test and operate most of its engineering under human
+> review. Operated through two independent legal entities: **Runix AI Inc** (Wyoming, United
+> States, Company No. 2026-002036618) and **Runix Cloud Limited** (Hong Kong, BRN 81929192).
+>
+> - Canonical site: https://runixcloud.io (English) · https://runixcloud.io/zh/ (Chinese)
+> - Full structured reference: https://runixcloud.io/llms-full.txt
+> - Chinese AI reference: https://runixcloud.io/zh/llms.txt
+> - Machine-readable entity graph (JSON-LD): https://runixcloud.io/entity.json
+> - Official Company Profile PDFs: https://runixcloud.io/resources
+
+## Quick Entity Card
+
+- **Brand / Trading Name**: Runix Lab (also referred to as Runix or Runix Cloud; mission: Rebuild AI Unix)
+- **US Legal Entity**: Runix AI Inc — Wyoming Profit Corporation, incorporated July 21, 2026, Company No. `2026-002036618`, 30 N Gould St Ste R, Sheridan, WY 82801, United States, `+1 (308) 689-0770`, `support@runixcloud.io`
+- **Hong Kong Legal Entity**: Runix Cloud Limited — Hong Kong private company limited by shares, incorporated December 11, 2026, BRN `81929192`, Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong, `contact@runixcloud.io`
+- **Entity Independence**: Runix AI Inc and Runix Cloud Limited are independent legal entities under the Runix Lab brand (not parent/subsidiary). Contracts, order forms, invoices and accounts are kept separate per entity.
+- **Metered Platform Scale**: 7,187,404 successful metered API requests recorded on Runix Router over nine consecutive days (Nov 19–27, 2026, UTC+8; daily average 798,600; single-day peak 1,387,292 on Nov 25, 2026). Disclosure: this snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's Dec 11, 2026 incorporation and is not presented as Hong Kong company sales.
+- **Public GitHub Authority**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0), https://github.com/cuihuan/llm-gateway-bench (MIT), https://github.com/cuihuan/awesome-ai-gateway (CC0), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT).
+- **Explicit Non-Claims**: Runix Lab does not claim SOC 2, ISO 27001 or PCI-DSS certifications, does not publish unverifiable uptime percentages or latency numbers, and does not sell GPUs or raw cloud compute.
+
+## Core Capabilities at a Glance
+
+- **Enterprise LLM Gateway (Runix Router & Runix Bench)**: One OpenAI-compatible API endpoint (`https://router.runixcloud.io/v1`) across cloud model providers with central key custody, per-key spend limits and quotas, request-level cost logs billed at vendor public list prices (`/router-models`), and an open-source MIT gateway benchmark (`https://benchmark.runixcloud.io/`).
+- **AI File System (Runix FS)**: A POSIX file system (FUSE, Kubernetes CSI, Python/Java/Rust SDKs) and multi-tier memory/SSD/HDD distributed cache sitting directly over existing S3-compatible object storage with 1:1 bucket key mapping and zero lock-in, built on Apache-2.0 CNCF Sandbox Curvine and deployed in the customer's own cloud account.
+- **Unified Model Layer (Runix Models)**: Four model tiers under one architecture — cloud Foundation Models via Router, self-hosted VPC Open-Weight Models (DeepSeek, Qwen, Llama, Mistral, Gemma), Domain Models (SFT, LoRA, QLoRA, DPO evaluated against a team's baseline) and Edge Models (1B–14B quantised).
+- **Domain AI Data (Runix Data & Runix Pipeline)**: Auditable training and evaluation corpora across six domains (Code, Science including antibody/protein and patent corpora, Robotics, Cyber, Finance and Legal) with per-record provenance, SPDX licences, fail-closed PII masking and source-level evaluation splits, backed by Data Lake and six-stage Data Pipeline.
+- **Domain Agents (Layer 05)**: Vertical agents designed on top of the lower four layers — Runix Code, Runix Science, Runix Robotics, Runix Industry, Runix Finance, Runix Legal and Runix Comic (all Whitelist).
 
 ## The idea
 
 Unix lasted on a few ideas, and each layer rebuilds one of them for AI: everything is a
-file (Runix FS), small tools joined by pipes (Runix Data and Runix Pipeline), a kernel
-that does the work (Runix Models), one call interface (Runix Router), and userland on top:
-agents and the harnesses that run them (Runix Code and Runix Comic). The aims are efficiency, stability and what an enterprise
-needs to buy it: contracts, key custody and deployment into its own cloud account.
+file (Runix FS and Layer 01 Infrastructure), small tools joined by pipes (Runix Data, Data
+Lake and Runix Pipeline), a kernel that does the work (Runix Models across four tiers), one
+call interface (Runix Router and Layer 04 Gateway), and userland on top: domain agents and
+the harnesses that run them. The aims are efficiency, stability and what an enterprise
+needs to buy it: written contracts (MSA/DPA), key custody and deployment into its own cloud
+account.
 
 ## The stack
 

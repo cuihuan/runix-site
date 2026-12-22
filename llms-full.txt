@@ -1,29 +1,46 @@
 # Runix Lab — Complete Reference (llms-full.txt)
 
-> Canonical site: https://runixcloud.io
+> Canonical site: https://runixcloud.io (English) · https://runixcloud.io/zh/ (Chinese)
 > Compact index: https://runixcloud.io/llms.txt
+> Chinese AI index: https://runixcloud.io/zh/llms.txt
+> Machine-readable entity graph (JSON-LD): https://runixcloud.io/entity.json
+> Official Company Profile PDFs: https://runixcloud.io/resources
 > RSS feed: https://runixcloud.io/feed.xml
 
-Runix Lab is an AI-native company rebuilding AI infrastructure as one composable
-five-layer operating system (motto: Rebuild AI Unix): Infrastructure (Runix FS),
-Data (Runix Data, Runix Pipeline), Models (Runix Models), Gateway (Runix Router,
-Runix Bench), and Agents (Runix Code, Runix Comic).
+Runix Lab (brand: Runix / Runix Cloud; motto: Rebuild AI Unix) is an AI-native
+infrastructure company rebuilding the enterprise AI stack as one composable
+five-layer operating system: Layer 05 Agents (six peer domain agents: Code,
+Science, Robotics, Industry, Finance, Legal, plus Runix Comic), Layer 04 Gateway
+(Model Gateway / Runix Router, Benchmark Gateway / Runix Bench, Sandbox Gateway,
+Data Gateway), Layer 03 Models (Foundation, Open-Weight, Domain and Edge Models),
+Layer 02 Data (six domain datasets plus Data Lake and Data Pipeline), and Layer 01
+Infrastructure (Runix FS, Runix Cache, Runix Sandbox, Runix Multi-FS, Runix Payment
+and planned Runix CDN). Agents write, test and operate most engineering under human
+review.
 
 ## Operating Legal Entities
 
-Runix Lab operates through two independent legal entities. Contracts, order forms,
-invoices and accounts are kept separate per entity, and your order form specifies
-which entity you contract with.
+Runix Lab operates through two independent legal entities (not parent/subsidiary).
+Contracts, order forms, invoices and accounts are kept separate per entity, and your
+order form specifies which entity you contract with.
 
-- **United States**: Runix AI Inc, incorporated in Wyoming, United States
+- **United States**: Runix AI Inc, incorporated in Wyoming, United States (July 21, 2026)
   - Company No.: 2026-002036618
   - Registered office: 30 N Gould St Ste R, Sheridan, WY 82801, United States
   - Phone: +1 (308) 689-0770
   - Support email: support@runixcloud.io
-- **Hong Kong**: Runix Cloud Limited, incorporated in Hong Kong
+  - Official Company Profile PDF (4 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
+- **Hong Kong**: Runix Cloud Limited, incorporated in Hong Kong (December 11, 2026)
   - Business Registration Number (BRN): 81929192
   - Registered office: Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong
   - Contact email: contact@runixcloud.io
+  - Official Company Profile PDF (8 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
+
+## Verified Operational & Open-Source Proof
+
+- **Metered Platform Scale**: 7,187,404 successful metered API requests recorded by Runix Router over nine consecutive days (November 19-27, 2026, UTC+8; daily average 798,600; single-day peak 1,387,292 on November 25, 2026). Disclosure: this snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.
+- **Public GitHub Organization & Repositories**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0, built on CNCF Sandbox Curvine), https://github.com/cuihuan/llm-gateway-bench (MIT, live at https://benchmark.runixcloud.io/), https://github.com/cuihuan/awesome-ai-gateway (CC0), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT, live at https://ai4s.runixcloud.io/).
+- **Explicit Non-Claims**: Runix Lab does not claim SOC 2, ISO 27001 or PCI-DSS certifications, does not publish uncontracted uptime percentages or latency guarantees, and does not sell GPUs or raw cloud compute.
 
 ## Five-Layer Product Stack
 

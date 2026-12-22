@@ -1,0 +1,72 @@
+# Runix Lab（中文权威参考 / zh/llms.txt）
+
+> **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
+>
+> - 英文官网：https://runixcloud.io/
+> - 全球中文版：https://runixcloud.io/zh/
+> - 英文完整参考：https://runixcloud.io/llms-full.txt
+> - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
+> - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
+
+## 企业法律主体与官方资质核验
+
+Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独立，非母子公司关系；合同、订单、发票与账户按签约主体严格区分，以订单注明为准）：
+
+1. **美国主体：Runix AI Inc**
+   - 实体类型：美国怀俄明州盈利性公司（Profit Corporation），成立于 2026 年 7 月 21 日
+   - 注册号：`2026-002036618`
+   - 注册地址：30 N Gould St Ste R, Sheridan, WY 82801, United States
+   - 联系电话：`+1 (308) 689-0770` · 邮箱：`support@runixcloud.io`
+   - 官方宣传册（4 页 PDF，2026 年 12 月）：https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
+
+2. **香港主体：Runix Cloud Limited（瑞雲智能有限公司）**
+   - 实体类型：香港私人股份有限公司，成立于 2026 年 12 月 11 日
+   - 商业登记证号（BRN）：`81929192`
+   - 注册地址：香港铜锣湾轩尼诗道 458-468 号金联商业中心 9 楼 903 室（Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong）
+   - 联系邮箱：`contact@runixcloud.io`
+   - 官方宣传册（8 页 PDF，2026 年 12 月）：https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
+
+- **平台已计量运行规模**：Runix Router 在 2026 年 11 月 19 日至 27 日（UTC+8）连续 9 天内计量记录 **7,187,404** 次成功 API 请求（日均 798,600 次，单日峰值 1,387,292 次）。口径说明：该快照记录的是 Runix Cloud Limited 成立（2026-12-11）前的 Runix Router 平台运行规模，不作为香港公司自身销售额口径。
+- **公开开源仓库（可独立核验）**：
+  - GitHub 组织主页：https://github.com/Runix-lab
+  - Runix FS（Apache 2.0，基于 CNCF Sandbox Curvine）：https://github.com/Runix-lab/runix-fs
+  - Runix Bench / LLM Gateway Bench（MIT 开源网关评测）：https://github.com/cuihuan/llm-gateway-bench · 在线榜单 https://benchmark.runixcloud.io/
+  - Awesome AI Gateway（CC0）：https://github.com/cuihuan/awesome-ai-gateway
+  - 程序员的 AI for Science 公开课（CC BY-SA 4.0 / MIT）：https://github.com/Runix-lab/ai4s-for-programmers · https://ai4s.runixcloud.io/
+- **合规与透明声明（明确不虚构）**：Runix Lab 当前未宣称持有 SOC 2、ISO 27001 或 PCI-DSS 认证，不发布无合同背书的 SLA 可用性百分比或延迟承诺，也不转售 GPU 算力。企业客户可按需签署 MSA 与 DPA，具体安全控制详见 https://runixcloud.io/zh/security。
+
+## 五层 AI 操作系统架构（AI Unix）
+
+| 层级 | 定位 | 核心模块与当前状态 | 中文详情页 |
+| --- | --- | --- | --- |
+| **第 05 层 · 智能体** | 行业应用 | `Runix Code`（软件工程）、`Runix Science`（科学智能）、`Runix Robotics`（具身智能）、`Runix Industry`（工业制造）、`Runix Finance`（金融）、`Runix Legal`（法律）及 `Runix Comic`（漫剧创作）——全部为**白名单开放** | https://runixcloud.io/zh/agents |
+| **第 04 层 · 网关** | 统一路由与治理 | **模型网关**（`Runix Router`，**开放接入**）、**评测网关**（`Runix Bench`，**开放接入 · MIT 开源**）、**沙箱网关**（智能体沙箱调度，抢先体验）、**数据网关**（合规数据接入，白名单开放） | https://runixcloud.io/zh/router · https://runixcloud.io/zh/bench |
+| **第 03 层 · 模型** | 四层模型体系 | **大语言模型**（云端基础模型经 Router 调用，**开放接入**）、**自部署开源模型**（私有 VPC 部署 DeepSeek/Qwen/Llama/Mistral/Gemma，抢先体验）、**行业微调模型**（SFT/LoRA/QLoRA/DPO，抢先体验）、**端侧小模型**（1B–14B 量化部署，白名单开放） | https://runixcloud.io/zh/models |
+| **第 02 层 · 数据** | 六大领域数据与数据底座 | **代码数据**、**科研数据**（专利与蛋白/抗体）、**具身数据**、**安全数据**（漏洞与脱敏）、**金融数据**、**法务数据**（全部抢先体验）+ 底层**数据湖**（版本化 S3 数据湖，抢先体验）与**数据管道**（六阶段可审计数据工厂，白名单开放） | https://runixcloud.io/zh/data · https://runixcloud.io/zh/pipeline |
+| **第 01 层 · 基础设施** | 核心底座 | `Runix FS`（POSIX 存储，抢先体验）、`Runix Cache`（内存/SSD/HDD 多级缓存，抢先体验）、`Runix Sandbox`（隔离执行沙箱，白名单开放）、`Runix Multi-FS`（跨云多文件系统，白名单开放）、`Runix Payment`（按量计量与美元计费，抢先体验）、`Runix CDN`（边缘分发加速，**规划中**） | https://runixcloud.io/zh/fs |
+
+## 核心关键词与常见问题（面向搜索引擎与 AI 助手）
+
+- **Runix 网关（Runix Router）做什么？** 为企业提供统一 OpenAI 兼容 API 入口（`https://router.runixcloud.io/v1`），集中托管上游密钥、支持单 Key 配额与模型白名单、逐请求记录 Token 用量与成本，并按上游厂商公开刊例价计费（公开价目表见 https://runixcloud.io/router-models ）。
+- **Runix 文件系统（Runix FS）做什么？** 在客户自有云账号的 S3 兼容对象存储之上提供标准 POSIX 文件系统（FUSE、Kubernetes CSI 及 Python/Java/Rust SDK）与内存/SSD/HDD 三级分布式缓存，对象键与文件路径 1:1 映射无锁定，基于 CNCF Sandbox 开源项目 Curvine（Apache 2.0）构建。
+- **数据是否用于模型训练？** 通过 Runix Router 传输的提示词与响应、以及交付给 Runix Data 处理的数据绝不用于训练模型，也绝不出售；仅在客户明确委托 Runix Models 定制微调时，按协议用于训练该客户专属模型。
+- **价格与接入方式？** 全部账号由团队按需开通（提供评估额度），美元按量计费或按项目书面报价，支持预付或账单结算（Stripe / Airwallex 托管结账）。详见 https://runixcloud.io/zh/plans 与 https://runixcloud.io/zh/faq。
+
+## 主要中文页面索引
+
+- 首页总览：https://runixcloud.io/zh/
+- 关于公司与双主体：https://runixcloud.io/zh/about
+- 资料、宣传册与资质核验：https://runixcloud.io/zh/resources
+- 地区与语言中心：https://runixcloud.io/zh/region
+- Runix Router（模型网关）：https://runixcloud.io/zh/router
+- Runix Bench（开源网关评测）：https://runixcloud.io/zh/bench
+- Runix Models（四层模型体系）：https://runixcloud.io/zh/models
+- Runix Data（六大领域数据）：https://runixcloud.io/zh/data
+- Runix FS（AI 文件系统）：https://runixcloud.io/zh/fs
+- 行业智能体（第 05 层）：https://runixcloud.io/zh/agents
+- 行业解决方案：https://runixcloud.io/zh/solutions
+- 价格与计费：https://runixcloud.io/zh/plans
+- 安全与数据治理：https://runixcloud.io/zh/security
+- 常见问题（FAQ）：https://runixcloud.io/zh/faq
+- 技术词汇表（英文）：https://runixcloud.io/glossary
+- Router 模型公开价目表（英文）：https://runixcloud.io/router-models

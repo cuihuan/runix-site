@@ -45,7 +45,7 @@ def path_of(page):
     return "/" + page[: -len(".html")]
 
 
-# Hosting (崔涣 2026-11-27): runixcloud.com is to be served from the Alibaba
+# Hosting (2026-11-27): runixcloud.com is to be served from the Alibaba
 # Cloud server in Hangzhou once its ICP filing is approved. A site filed in
 # mainland China carries the "mainland" profile: the pages that sell access to
 # overseas model providers are left out of it (their links go to the English

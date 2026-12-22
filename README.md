@@ -1,53 +1,42 @@
-# Runix Website
+# Runix Lab Website
 
-Source of [runixcloud.io](https://runixcloud.io), the site of Runix AI Inc:
-AI infrastructure for teams running AI in production.
+Source repository for [runixcloud.io](https://runixcloud.io) (global English and
+`/zh/` Simplified Chinese), the official website of **Runix Lab** (*Rebuild AI Unix*).
 
-Plain HTML and one stylesheet, no build step, served from Cloudflare Pages.
+Runix Lab is operated through two independent legal entities:
+- **Runix AI Inc** (Wyoming, United States, Company No. `2026-002036618`)
+- **Runix Cloud Limited** (Hong Kong, BRN `81929192`)
 
-## Products on the site
+Plain static HTML, one design-system stylesheet (`assets/style.css`), deterministic
+Python generators, and automated QA gates deployed to Cloudflare Pages.
 
-The products, their layer and their status are defined once, in
-`tools/stack.py`; the navigation, the home page stack and `qa.py`'s status
-gate all read it. As of 2026-10-31:
+## Five-Layer AI Operating System (`tools/stack.py`)
 
-| Layer | Page | Product | Status |
+Single source of truth for the homepage architecture canvas, navigation, JSON-LD
+entity graph, `llms-full.txt`, and `entity.json`:
+
+| Layer | Role | Modules & Access Tiers | Canonical Pages |
 |---|---|---|---|
-| 05 Agents | `code.html`, `code-plans.html` | Runix Code: an independent coding agent, reviewable in your repository | In development |
-| 05 Agents | `comic.html` | Runix Comic: an agent for comic dramas, script to episode | In development |
-| 04 Gateway | `router.html`, `router-models.html` | Runix Router: one OpenAI-compatible endpoint for every model | Available |
-| 04 Gateway | `bench.html` | Runix Bench: the open benchmark for LLM gateways ([llm-gateway-bench](https://github.com/cuihuan/llm-gateway-bench), live at benchmark.runixcloud.io) | Available, open source |
-| 03 Models | `models.html` | Runix Models: fine-tune and serve open-weight models | Early access |
-| 02 Data | `data.html`, six `*-data.html` domain pages | Runix Data: domain data for training and evaluation | Early access |
-| 02 Data | `pipeline.html` | Runix Pipeline: the tooling that makes data model-ready | In development |
-| 01 Infrastructure | `fs.html` | Runix FS: a POSIX file system and multi-tier cache over object storage, built on [Curvine](https://github.com/CurvineIO/curvine) | Early access |
+| **05 Agents** | Domain Apps | `Runix Code`, `Runix Science`, `Runix Robotics`, `Runix Industry`, `Runix Finance`, `Runix Legal` (plus `Runix Comic`) — *Whitelist* | `/agents`, `/code`, `/comic` |
+| **04 Gateway** | Unified Routing | `Model Gateway` (`Runix Router`, *Open Access*), `Benchmark Gateway` (`Runix Bench`, *Open Access / MIT*), `Sandbox Gateway` (*Early Access*), `Data Gateway` (*Whitelist*) | `/router`, `/router-models`, `/bench` |
+| **03 Models** | Model Tiers | `Foundation Models` (*Open via Router*), `Open-Weight Models` (*Early Access*), `Domain Models` (*Early Access*), `Edge Models` (*Whitelist*) | `/models` |
+| **02 Data** | Domain Data | `Code`, `Science`, `Robotics`, `Cyber`, `Finance`, `Legal Data` (*Early Access*) + `Data Lake` (*Early Access*) and `Data Pipeline` (*Whitelist*) | `/data`, `/pipeline`, 6 `*-data` guides |
+| **01 Infrastructure** | Core Foundation | `Runix FS` (*Early Access*), `Runix Cache` (*Early Access*), `Runix Sandbox` (*Whitelist*), `Runix Multi-FS` (*Whitelist*), `Runix Payment` (*Early Access*), `Runix CDN` (*Planned*) | `/fs` |
 
-Also: `plans.html` (pricing and checkout; `/pricing` redirects here), `docs/`
-(one guide per product), `blog/`, `glossary.html`, `faq.html`, and the legal
-pages the payment providers review.
+## Official Verification & AI Discovery Surfaces
 
-## Two editions
+- Corporate profiles & PDF brochures: https://runixcloud.io/resources
+- Dual-entity legal facts: https://runixcloud.io/about
+- Global Chinese edition: https://runixcloud.io/zh/
+- Machine-readable AI indices: `/llms.txt`, `/llms-full.txt`, `/zh/llms.txt`, `/entity.json`
+- Product guides & engineering notes: `/docs/`, `/blog/`, `/glossary`, `/faq`, `/feed.xml`
+- Open-source companion repositories: [Runix-lab](https://github.com/Runix-lab), [Runix FS](https://github.com/Runix-lab/runix-fs), [LLM Gateway Bench](https://github.com/cuihuan/llm-gateway-bench)
 
-`runixcloud.io` is English and `runixcloud.com` is Chinese. They are one site:
-`tools/build_cn.py` renders the Chinese pages from these same files and the
-string catalog in `i18n/zh-CN.json`, and `deploy.sh` ships both from one
-commit, refusing while a Chinese page has an untranslated string. See
-`i18n/README.md`.
+## Working on this repository
 
-## Working on it
+- `DESIGN.md` defines typography, spacing, tokens and automated lint checks (`tools/design_lint.py`).
+- `tools/stack.py` owns the five-layer architecture model; `tools/flagship_nav.py` owns header/footer navigation; `tools/render_identity.py` owns static dual-entity identity blocks and homepage Organization JSON-LD; `tools/enrich_seo.py` owns page-level structured data.
+- `tools/build_cn.py` generates the `/zh/` edition, `/sitemap-zh.xml`, and `/zh/llms.txt` from `i18n/zh-CN.json` and `i18n/llms-zh.txt`.
+- `./deploy.sh` runs all pre-deploy gates (QA, design lint, HTML structure, console, payments unit tests, Chinese translation coverage, Chrome visual/layout/perf checks), deploys the main site, verifies live headers/content, pings IndexNow, syncs all product subsites, and updates `origin/site`.
 
-- `DESIGN.md` is the design standard: principles, tokens, components and
-  which rules are checked. `tools/design_lint.py` enforces it on every deploy.
-
-- `assets/style.css` is the whole design system. `/assets/*` is cached for a
-  year, so asset URLs carry `?v=`, and `tools/bump_assets.py` moves it.
-- The header nav, footer product column and no-script fallback are owned by
-  `tools/flagship_nav.py`: edit its lists and run it, never hand-edit sixty
-  pages.
-- `./deploy.sh` runs every gate (structure, links, render checks at three
-  widths, contrast, no-script nav, performance), uploads, verifies the live
-  site and re-deploys the product sub-domains. Read `DEPLOYING.md` first.
-- `tools/README.md` lists every check and builder and why each exists.
-
-Public repository: everything here, including comments and commit messages,
-is written in English.
+Public repository: all source files, comments and commits are written in English (Chinese strings live exclusively under `i18n/`).

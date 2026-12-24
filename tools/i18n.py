@@ -33,6 +33,8 @@ CN_PAGES = [
     # third wave: buyer diligence, legal readiness, brochures and region hub
     "faq.html", "security.html", "access.html", "reliability.html", "roadmap.html",
     "code-data.html", "docs/router.html", "resources.html", "region.html",
+    # fourth wave (14-day SEO/GEO autopilot Cycle #1): bilingual glossary & model price catalogue
+    "glossary.html", "router-models.html",
 ]
 
 
@@ -51,7 +53,7 @@ def path_of(page):
 # overseas model providers are left out of it (their links go to the English
 # site), and Router is not offered in mainland China in any case. The
 # runix-cn.pages.dev preview carries the full edition.
-MAINLAND_EXCLUDE = ["router.html", "docs/router.html"]
+MAINLAND_EXCLUDE = ["router.html", "docs/router.html", "router-models.html"]
 # The approved ICP filing number for runixcloud.com. Empty until the filing is
 # approved; once set, deploy.sh also publishes the mainland edition to the
 # Hangzhou server (tools/deploy_cn_aliyun.sh) and every footer carries it.

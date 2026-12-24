@@ -23,6 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from i18n import CN_PAGES, EN, ZH_HREFLANG, ZH_LIVE, ZH_SUBPATH, counterpart, zh_public_base  # noqa: E402
 from page_shell import shell  # noqa: E402
 
 SITE = "https://runixcloud.io"
@@ -179,10 +180,18 @@ def main():
     for attr, prop in (("property", "og:title"), ("name", "twitter:title"), ("property", "og:image:alt"), ("name", "twitter:image:alt")):
         s = re.sub(rf'<meta {attr}="{prop}" content="[^"]*">', f'<meta {attr}="{prop}" content="{html.escape(TITLE)}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}/router-models">', s, count=1)
-    # router.html carries hreflang alternates and a /zh/router nav-lang link;
-    # router-models has no Chinese counterpart so strip alternates and point nav-lang at /zh/.
+    # Sync hreflang alternates and the header nav-lang target from tools/i18n.py
+    # so this builder stays idempotent with build_cn.py --alternates and flagship_nav.py.
     s = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", s)
-    s = re.sub(r'(<a class="nav-lang" href=")[^"]*(")', r'\1/zh/\2', s)
+    if OUT.name in CN_PAGES and (ZH_LIVE or ZH_SUBPATH):
+        zh_base = zh_public_base()
+        alts = (f'\n<link rel="alternate" hreflang="en" href="{EN}/router-models">'
+                f'\n<link rel="alternate" hreflang="{ZH_HREFLANG}" href="{zh_base}/router-models">'
+                f'\n<link rel="alternate" hreflang="x-default" href="{EN}/router-models">')
+        s = s.replace(f'<link rel="canonical" href="{SITE}/router-models">',
+                      f'<link rel="canonical" href="{SITE}/router-models">{alts}', 1)
+    zh_nav = counterpart("/router-models", "zh")
+    s = re.sub(r'(<a class="nav-lang" href=")[^"]*(")', rf'\1{zh_nav}\2', s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{SITE}/router-models">', s, count=1)
     # the page's own card; point_og.py versions it once make_og.py has drawn it
     card = f"{SITE}/assets/og/router-models.png"

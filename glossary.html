@@ -17,11 +17,14 @@
 <link rel="stylesheet" href="assets/style.css?v=97">
 <script src="assets/site-config.js?v=19" defer></script>
 <title>Runix Glossary: Gateway, Data and File System Terms | Runix</title>
-<meta name="description" content="Failover, retry budgets, prompt caching, virtual keys: the terms that come up when evaluating an LLM gateway, defined with how to verify each.">
+<meta name="description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
 <link rel="canonical" href="https://runixcloud.io/glossary">
+<link rel="alternate" hreflang="en" href="https://runixcloud.io/glossary">
+<link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/glossary">
+<link rel="alternate" hreflang="x-default" href="https://runixcloud.io/glossary">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <meta property="og:title" content="Runix Glossary: Gateway, Data and File System Terms | Runix">
-<meta property="og:description" content="Failover, retry budgets, prompt caching, virtual keys: the terms that come up when evaluating an LLM gateway, defined with how to verify each.">
+<meta property="og:description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/glossary">
 <meta property="og:site_name" content="Runix Lab">
@@ -181,6 +184,48 @@
       "description": "Moving an LLM's attention key-value cache out of GPU memory, into host memory or a shared storage tier, so a prompt prefix computed once can be reused instead of recomputed.",
       "url": "https://runixcloud.io/glossary#kv-cache-offload",
       "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "AI operating system (AI Unix)",
+      "description": "A composable five-layer architecture for enterprise AI infrastructure spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works on its own or together.",
+      "url": "https://runixcloud.io/glossary#ai-operating-system",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "LLM gateway benchmark",
+      "description": "An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity and trust, price against vendor public list, 30-day success rate, time to first token and throughput, and prompt caching.",
+      "url": "https://runixcloud.io/glossary#gateway-benchmark",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Open-weight model fine-tuning",
+      "description": "Adapting an open-weight language model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain-specific data using SFT, LoRA, QLoRA or DPO, then evaluating it against the production baseline before deployment.",
+      "url": "https://runixcloud.io/glossary#open-weight-fine-tuning",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Single-tenant model serving",
+      "description": "Running a model endpoint on dedicated compute capacity inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing and keeping prompt data inside a defined trust boundary.",
+      "url": "https://runixcloud.io/glossary#single-tenant-serving",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Training data provenance (SPDX)",
+      "description": "Per-record metadata documenting where a training sample originated, when it was retrieved, what transformations were applied and which SPDX licence identifier governs its permitted use.",
+      "url": "https://runixcloud.io/glossary#data-provenance",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Agent harness",
+      "description": "The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.",
+      "url": "https://runixcloud.io/glossary#agent-harness",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
     }
   ]
 }
@@ -283,7 +328,7 @@
 </script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Runix Glossary: Gateway, Data and File System Terms | Runix">
-<meta name="twitter:description" content="Failover, retry budgets, prompt caching, virtual keys: the terms that come up when evaluating an LLM gateway, defined with how to verify each.">
+<meta name="twitter:description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -328,7 +373,7 @@
       <a href="/docs/">Docs</a>
       <a href="/resources">Resources</a>
       <a href="/about" class="active">Company</a>
-      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-lang" href="/zh/glossary" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       <a class="nav-cta" href="/about#contact">Contact sales</a>
     </div>
   </nav>
@@ -356,7 +401,9 @@
 <nav class="doc-toc" aria-labelledby="lookup-toc">
   <p id="lookup-toc" class="toc-title">Jump to a term</p>
   <ul>
+    <li><a href="#agent-harness">Agent harness</a></li>
     <li><a href="#ai-file-system">AI file system</a></li>
+    <li><a href="#ai-operating-system">AI operating system (AI Unix)</a></li>
     <li><a href="#blast-radius">Blast radius</a></li>
     <li><a href="#circuit-breaker">Circuit breaker</a></li>
     <li><a href="#cost-attribution">Cost attribution</a></li>
@@ -365,16 +412,20 @@
     <li><a href="#failover">Failover</a></li>
     <li><a href="#kv-cache-offload">KV cache offload</a></li>
     <li><a href="#llm-gateway">LLM gateway</a></li>
+    <li><a href="#gateway-benchmark">LLM gateway benchmark</a></li>
     <li><a href="#llm-router">LLM router</a></li>
     <li><a href="#multi-tier-cache">Multi-tier cache</a></li>
     <li><a href="#observability">Observability (for LLM traffic)</a></li>
+    <li><a href="#open-weight-fine-tuning">Open-weight model fine-tuning</a></li>
     <li><a href="#pii-masking">PII masking</a></li>
     <li><a href="#posix-semantics">POSIX semantics</a></li>
     <li><a href="#prompt-caching">Prompt caching</a></li>
     <li><a href="#rate-limit">Rate limit (429)</a></li>
     <li><a href="#retry-budget">Retry budget</a></li>
+    <li><a href="#single-tenant-serving">Single-tenant model serving</a></li>
     <li><a href="#streaming">Streaming (SSE)</a></li>
     <li><a href="#ttft">Time to first token (TTFT)</a></li>
+    <li><a href="#data-provenance">Training data provenance (SPDX)</a></li>
     <li><a href="#virtual-key">Virtual key</a></li>
   </ul>
 </nav>
@@ -498,6 +549,42 @@
 <p><strong>How you would check it.</strong> Send the same long prefix to two different replicas and compare time to first token. With a shared tier, the second request should skip most of the prefill.</p>
 <p><strong>Where people go wrong.</strong> Counting only the GPU's own memory. A prefix cache that dies with one replica does not help a router that sends the next request somewhere else.</p>
 <p class="g-more"><a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">Checkpointing and KV cache offloading on object storage</a></p>
+
+<h2 id="ai-operating-system">AI operating system (AI Unix)</h2>
+<p>A composable five-layer architecture for enterprise AI infrastructure spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works on its own or together.</p>
+<p><strong>How you would check it.</strong> Adopt one layer independently (such as an LLM gateway or an S3 POSIX cache) and confirm it runs cleanly without forcing a migration of the rest of your stack.</p>
+<p><strong>Where people go wrong.</strong> Buying a closed monolith where switching model providers, storage buckets or evaluation pipelines requires rewriting the whole platform.</p>
+<p class="g-more"><a href="/blog/rebuild-ai-unix">Rebuild AI Unix: why Runix Lab is building an operating system for AI</a></p>
+
+<h2 id="gateway-benchmark">LLM gateway benchmark</h2>
+<p>An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity and trust, price against vendor public list, 30-day success rate, time to first token and throughput, and prompt caching.</p>
+<p><strong>How you would check it.</strong> Run the open-source self-test probe locally with your own API key and inspect the raw token counts, latency percentiles and model fingerprint diff against the official upstream endpoint.</p>
+<p><strong>Where people go wrong.</strong> Trusting a vendor's marketing latency chart or choosing the cheapest relay without checking for model substitution, injected prefixes or fake buffered streaming.</p>
+<p class="g-more"><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></p>
+
+<h2 id="open-weight-fine-tuning">Open-weight model fine-tuning</h2>
+<p>Adapting an open-weight language model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain-specific data using SFT, LoRA, QLoRA or DPO, then evaluating it against the production baseline before deployment.</p>
+<p><strong>How you would check it.</strong> Score the tuned checkpoint against the model your team runs today on a held-out, source-split test set plus regression tasks you did not tune on.</p>
+<p><strong>Where people go wrong.</strong> Fine-tuning before checking the base model's licence restrictions, or tuning on uncleaned data that leaks test examples across the train-eval split.</p>
+<p class="g-more"><a href="/blog/lora-qlora-and-full-fine-tuning">LoRA vs QLoRA vs full fine-tuning: what each one changes in the weights</a></p>
+
+<h2 id="single-tenant-serving">Single-tenant model serving</h2>
+<p>Running a model endpoint on dedicated compute capacity inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing and keeping prompt data inside a defined trust boundary.</p>
+<p><strong>How you would check it.</strong> Verify that inference instances run on dedicated GPU nodes under your network boundary, with predictable p95 latency under your own concurrency profile and clear data-residency terms.</p>
+<p><strong>Where people go wrong.</strong> Assuming a dedicated endpoint automatically lowers cost at low traffic; single-tenant serving pays off once sustained utilisation or compliance boundaries require isolation.</p>
+<p class="g-more"><a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained: what a dedicated LLM inference endpoint changes</a></p>
+
+<h2 id="data-provenance">Training data provenance (SPDX)</h2>
+<p>Per-record metadata documenting where a training sample originated, when it was retrieved, what transformations were applied and which SPDX licence identifier governs its permitted use.</p>
+<p><strong>How you would check it.</strong> Pull ten random records from a delivered dataset and trace each one back to its source URL, retrieval date, cleaning stage and machine-readable SPDX licence tag.</p>
+<p><strong>Where people go wrong.</strong> Treating a repository-level README as proof of licence for every file inside it, instead of detecting licences per file and holding back unverified records.</p>
+<p class="g-more"><a href="/blog/training-data-provenance-and-licence">Training data provenance: what every record should carry, and why a README is not proof</a></p>
+
+<h2 id="agent-harness">Agent harness</h2>
+<p>The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.</p>
+<p><strong>How you would check it.</strong> Trigger an out-of-scope tool call or a failing container test and verify that the harness blocks silent writes and surfaces a reviewable diff with full token attribution.</p>
+<p><strong>Where people go wrong.</strong> Treating the foundation model as the whole agent; in production, the harness determines safety, reproducibility and cost predictability far more than the model weights alone.</p>
+<p class="g-more"><a href="/blog/the-harness-what-runs-an-ai-agent">The harness: what actually runs an AI agent</a></p>
 
 <h2 id="missing">Something missing?</h2>
 <p>If a term left you guessing, tell us and it belongs here — <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->.</p>

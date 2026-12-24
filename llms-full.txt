@@ -181,6 +181,12 @@ Yes. Prepaid balance or invoice, in USD, with itemised statements; contracting i
 - **Multi-tier cache** (https://runixcloud.io/glossary#multi-tier-cache): A cache spread over memory, SSD and HDD on the worker nodes, which serves data from the fastest tier that holds it and falls back to the bucket for anything it does not hold.
 - **CSI driver** (https://runixcloud.io/glossary#csi-driver): The Kubernetes Container Storage Interface plugin that turns a PersistentVolumeClaim into a volume mounted inside a pod.
 - **KV cache offload** (https://runixcloud.io/glossary#kv-cache-offload): Moving an LLM's attention key-value cache out of GPU memory, into host memory or a shared storage tier, so a prompt prefix computed once can be reused instead of recomputed.
+- **AI operating system (AI Unix)** (https://runixcloud.io/glossary#ai-operating-system): A composable five-layer architecture for enterprise AI infrastructure spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works on its own or together.
+- **LLM gateway benchmark** (https://runixcloud.io/glossary#gateway-benchmark): An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity and trust, price against vendor public list, 30-day success rate, time to first token and throughput, and prompt caching.
+- **Open-weight model fine-tuning** (https://runixcloud.io/glossary#open-weight-fine-tuning): Adapting an open-weight language model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain-specific data using SFT, LoRA, QLoRA or DPO, then evaluating it against the production baseline before deployment.
+- **Single-tenant model serving** (https://runixcloud.io/glossary#single-tenant-serving): Running a model endpoint on dedicated compute capacity inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing and keeping prompt data inside a defined trust boundary.
+- **Training data provenance (SPDX)** (https://runixcloud.io/glossary#data-provenance): Per-record metadata documenting where a training sample originated, when it was retrieved, what transformations were applied and which SPDX licence identifier governs its permitted use.
+- **Agent harness** (https://runixcloud.io/glossary#agent-harness): The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.
 
 ## Engineering Articles (68 published)
 

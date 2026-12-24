@@ -47,7 +47,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 
 ## 核心关键词与常见问题（面向搜索引擎与 AI 助手）
 
-- **Runix 网关（Runix Router）做什么？** 为企业提供统一 OpenAI 兼容 API 入口（`https://router.runixcloud.io/v1`），集中托管上游密钥、支持单 Key 配额与模型白名单、逐请求记录 Token 用量与成本，并按上游厂商公开刊例价计费（公开价目表见 https://runixcloud.io/router-models ）。
+- **Runix 网关（Runix Router）做什么？** 为企业提供统一 OpenAI 兼容 API 入口（`https://router.runixcloud.io/v1`），集中托管上游密钥、支持单 Key 配额与模型白名单、逐请求记录 Token 用量与成本，并按上游厂商公开刊例价计费（公开价目表见 https://runixcloud.io/zh/router-models ）。
 - **Runix 文件系统（Runix FS）做什么？** 在客户自有云账号的 S3 兼容对象存储之上提供标准 POSIX 文件系统（FUSE、Kubernetes CSI 及 Python/Java/Rust SDK）与内存/SSD/HDD 三级分布式缓存，对象键与文件路径 1:1 映射无锁定，基于 CNCF Sandbox 开源项目 Curvine（Apache 2.0）构建。
 - **数据是否用于模型训练？** 通过 Runix Router 传输的提示词与响应、以及交付给 Runix Data 处理的数据绝不用于训练模型，也绝不出售；仅在客户明确委托 Runix Models 定制微调时，按协议用于训练该客户专属模型。
 - **价格与接入方式？** 全部账号由团队按需开通（提供评估额度），美元按量计费或按项目书面报价，支持预付或账单结算（Stripe / Airwallex 托管结账）。详见 https://runixcloud.io/zh/plans 与 https://runixcloud.io/zh/faq。
@@ -68,5 +68,5 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 价格与计费：https://runixcloud.io/zh/plans
 - 安全与数据治理：https://runixcloud.io/zh/security
 - 常见问题（FAQ）：https://runixcloud.io/zh/faq
-- 技术词汇表（英文）：https://runixcloud.io/glossary
-- Router 模型公开价目表（英文）：https://runixcloud.io/router-models
+- 技术词汇表（26 项 AI Unix 核心术语）：https://runixcloud.io/zh/glossary
+- Router 模型公开价目表：https://runixcloud.io/zh/router-models

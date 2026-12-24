@@ -48,6 +48,10 @@
   },
   "publisher": {
     "@id": "https://runixcloud.io/#org"
+  },
+  "inLanguage": "en",
+  "about": {
+    "@id": "https://runixcloud.io/#brand"
   }
 }
 </script>
@@ -67,6 +71,66 @@
       "position": 2,
       "name": "Security at Runix",
       "item": "https://runixcloud.io/security"
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Security at Runix — Data Handling, Keys and Access Control">
+<meta name="twitter:description" content="How Runix handles your data and credentials: content versus metadata, key custody, access control, retention, and what we do not claim to hold.">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Runix hold SOC 2, ISO 27001, or PCI certifications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Runix has not completed formal third-party certifications such as SOC 2 or ISO 27001 and does not assert SOC 2, ISO 27001 or PCI status. Teams with formal procurement reviews can request our MSA, DPA and written security questionnaire answers before starting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Runix train models on customer prompts or responses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Prompts and responses sent through Runix Router, and data delivered for Runix Data work, are processed only to serve your request, are never sold and are never used to train models. The only exception is a Runix Models fine-tuning engagement, where the data you provide trains only the model you commissioned under Section 5 of the Terms of Service and your statement of work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What metadata does Runix retain, and how is traffic encrypted in transit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Separate from prompt and response content, Runix retains operational metadata including request counts, token usage, latency and error codes to operate billing, reliability and support as set out in the Privacy Policy . The website, API and console enforce TLS 1.3 and TLS 1.2 and refuse TLS 1.0 and TLS 1.1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Runix store full payment card numbers on its servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Card payments for agreed plans or top-ups are processed on hosted pages operated by established third-party payment processors, keeping full card numbers out of Runix infrastructure and limiting PCI scope."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does Runix FS run and who controls the storage bucket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix FS deploys directly inside the customer's own cloud account next to the customer's existing object storage bucket. File paths map one-to-one to object keys, so data in the bucket remains independently readable without Runix FS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which legal entities sign a DPA, and where can reviewers download official company profiles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Lab signs separate MSAs and DPAs through Runix AI Inc in Wyoming, United States with Company No. 2026-002036618, or Runix Cloud Limited in Hong Kong with BRN 81929192, specified on your order form. Download the official December 2026 brochures directly: US Company Profile PDF and HK Company Profile PDF , or inspect the Resources page ."
+      }
     }
   ]
 }
@@ -147,10 +211,6 @@
   ]
 }
 </script>
-<meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Security at Runix — Data Handling, Keys and Access Control">
-<meta name="twitter:description" content="How Runix handles your data and credentials: content versus metadata, key custody, access control, retention, and what we do not claim to hold.">
-<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
 
@@ -206,7 +266,7 @@
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">Security</a>
     <a class="pbar-layer" href="/about">Company</a>
-    <ul class="pbar-links"><li><a href="#data-handling">Data handling</a></li><li><a href="#payments-pci">Payments & PCI</a></li><li><a href="#application-secrets">Application & secrets</a></li><li><a href="#compliance-status">Compliance status</a></li><li><a href="#responsible-disclosure">Responsible disclosure</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul class="pbar-links"><li><a href="#data-handling">Data handling</a></li><li><a href="#payments-pci">Payments & PCI</a></li><li><a href="#application-secrets">Application & secrets</a></li><li><a href="#compliance-status">Compliance status</a></li><li><a href="#responsible-disclosure">Responsible disclosure</a></li><li><a href="#contact">Contact</a></li><li><a href="#common-questions">Common questions</a></li></ul>
     
   </div>
 </nav>
@@ -224,6 +284,43 @@
 
   <div class="notice">
     <p>We describe here how we approach security today. We only state what we actually do — where we haven't completed a formal certification or capability yet, we say so rather than imply otherwise. For specifics about your use case, <!--email_off--><a data-cfg-mail="salesEmail" href="mailto:sales@runixcloud.io?subject=Security%20review">contact us</a><!--/email_off-->.</p>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Runix security posture summary">
+    <table class="data-table" aria-label="Runix security posture summary">
+      <thead>
+        <tr>
+          <th scope="col">Control area</th>
+          <th scope="col">Current posture</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Prompts &amp; outputs</th>
+          <td>Processed only to serve your request; never sold and never used to train models (only Runix Models engagements train the model you commission).</td>
+        </tr>
+        <tr>
+          <th scope="row">Operational metadata</th>
+          <td>Request counts, token usage, latency and error codes retained for billing, reliability and support per <a href="/privacy">the Privacy Policy</a>.</td>
+        </tr>
+        <tr>
+          <th scope="row">Encryption in transit</th>
+          <td>TLS&nbsp;1.3 and TLS&nbsp;1.2 enforced across web, API (<code>router.runixcloud.io:443</code>) and console; TLS&nbsp;1.0 and TLS&nbsp;1.1 refused.</td>
+        </tr>
+        <tr>
+          <th scope="row">Payment cards &amp; PCI</th>
+          <td>Handled on hosted third-party payment processor pages; full card numbers are never stored on Runix servers.</td>
+        </tr>
+        <tr>
+          <th scope="row">Runix FS boundary</th>
+          <td>Deployed inside the customer's own cloud account next to the customer's bucket with 1:1 object key mapping.</td>
+        </tr>
+        <tr>
+          <th scope="row">Certifications (not claimed)</th>
+          <td>No SOC&nbsp;2, ISO&nbsp;27001 or PCI status claimed; MSA, DPA and security questionnaires supported per engagement via Runix AI Inc (US, 2026-002036618) or Runix Cloud Limited (HK, BRN 81929192).</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <h2 id="data-handling">Data handling</h2>
@@ -253,6 +350,41 @@
   <h2 id="contact">Contact</h2>
   <p>Security questions: <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io?subject=Security">support@runixcloud.io</a><!--/email_off-->. For corporate registration details and downloadable US and Hong Kong Company Profile PDFs, see <a href="/resources">Resources &amp; Brochures</a>.</p>
 </article>
+<section class="section alt" id="security-faq">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">02 &middot; Questions</p>
+      <h2 id="common-questions">Common questions</h2>
+      <p>Direct answers on certifications, prompt training boundaries, metadata retention, encryption, and contracting entities.</p>
+    </div>
+    <div class="qas">
+      <div class="qa">
+        <h3>Does Runix hold SOC&nbsp;2, ISO&nbsp;27001, or PCI certifications?</h3>
+        <p>No. Runix has not completed formal third-party certifications such as SOC&nbsp;2 or ISO&nbsp;27001 and does not assert SOC&nbsp;2, ISO&nbsp;27001 or PCI status. Teams with formal procurement reviews can request our MSA, DPA and written security questionnaire answers before starting.</p>
+      </div>
+      <div class="qa">
+        <h3>Does Runix train models on customer prompts or responses?</h3>
+        <p>No. Prompts and responses sent through Runix Router, and data delivered for Runix Data work, are processed only to serve your request, are never sold and are never used to train models. The only exception is a Runix Models fine-tuning engagement, where the data you provide trains only the model you commissioned under Section 5 of <a href="/terms">the Terms of Service</a> and your statement of work.</p>
+      </div>
+      <div class="qa">
+        <h3>What metadata does Runix retain, and how is traffic encrypted in transit?</h3>
+        <p>Separate from prompt and response content, Runix retains operational metadata including request counts, token usage, latency and error codes to operate billing, reliability and support as set out in <a href="/privacy">the Privacy Policy</a>. The website, API and console enforce TLS&nbsp;1.3 and TLS&nbsp;1.2 and refuse TLS&nbsp;1.0 and TLS&nbsp;1.1.</p>
+      </div>
+      <div class="qa">
+        <h3>Does Runix store full payment card numbers on its servers?</h3>
+        <p>No. Card payments for agreed plans or top-ups are processed on hosted pages operated by established third-party payment processors, keeping full card numbers out of Runix infrastructure and limiting PCI scope.</p>
+      </div>
+      <div class="qa">
+        <h3>Where does Runix FS run and who controls the storage bucket?</h3>
+        <p>Runix FS deploys directly inside the customer's own cloud account next to the customer's existing object storage bucket. File paths map one-to-one to object keys, so data in the bucket remains independently readable without Runix FS.</p>
+      </div>
+      <div class="qa">
+        <h3>Which legal entities sign a DPA, and where can reviewers download official company profiles?</h3>
+        <p>Runix Lab signs separate MSAs and DPAs through Runix AI Inc in Wyoming, United States with Company No. 2026-002036618, or Runix Cloud Limited in Hong Kong with BRN 81929192, specified on your order form. Download the official December 2026 brochures directly: <a href="/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2" target="_blank" rel="noopener">US Company Profile PDF</a> and <a href="/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2" target="_blank" rel="noopener">HK Company Profile PDF</a>, or inspect <a href="/resources">the Resources page</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">

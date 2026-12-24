@@ -272,8 +272,24 @@ def enrich_entity_and_product_pages():
         d["areaServed"] = "Worldwide"
         d["hasOfferCatalog"] = layer_offer_catalog("data", "Layer 02: Runix Domain Data")
 
+    def mut_security(d, doc):
+        dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
+        if dm:
+            d["description"] = _html.unescape(dm.group(1))
+        d["inLanguage"] = "en"
+        d["about"] = {"@id": f"{SITE}/#brand"}
+
+    def mut_reliability(d, doc):
+        dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
+        if dm:
+            d["description"] = _html.unescape(dm.group(1))
+        d["inLanguage"] = "en"
+        d["about"] = {"@id": f"{SITE}/#brand"}
+
     patch_first_type("about.html", "AboutPage", mut_about)
     patch_first_type("resources.html", "CollectionPage", mut_resources)
+    patch_first_type("security.html", "WebPage", mut_security)
+    patch_first_type("reliability.html", "WebPage", mut_reliability)
     patch_first_type("router.html", "Service", mut_router)
     patch_first_type("models.html", "Service", mut_models)
     patch_first_type("fs.html", "SoftwareApplication", mut_fs)

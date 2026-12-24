@@ -159,6 +159,77 @@ For Router, list prices are public: every model on the catalogue is billed at it
 ### Can we be invoiced?
 Yes. Prepaid balance or invoice, in USD, with itemised statements; contracting is available through Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), with an MSA and DPA on request.
 
+## Company, Resources, Security & Reliability Questions
+
+### Who operates Runix Lab and which legal entity do customers contract with?
+Runix Lab operates through two independent legal entities: Runix AI Inc, a Wyoming Profit Corporation in the United States incorporated on July 21, 2026 with Company No. 2026-002036618, and Runix Cloud Limited, a Hong Kong private company limited by shares incorporated on December 11, 2026 with Business Registration Number 81929192. Each entity keeps separate contracts, invoicing and accounts, and your order form names the contracting entity.
+
+### Are Runix AI Inc and Runix Cloud Limited parent and subsidiary?
+No. Runix Cloud Limited is not a subsidiary of Runix AI Inc. Both are independent legal entities operating under the Runix Lab brand, and neither entity's financials or agreements are commingled with the other.
+
+### Where can I download official Runix Lab company profile PDFs?
+Both December 2026 brochures are downloadable directly without a form gate on the Resources page : the 4-page Runix AI Inc US Company Profile PDF and the 8-page Runix Cloud Limited Hong Kong Company Profile PDF .
+
+### Does Runix Lab claim SOC 2, ISO 27001, PCI status, or a published uptime percentage?
+No. Runix does not hold and does not assert SOC 2, ISO 27001 or PCI status, and does not publish an uncontracted uptime percentage or latency figure. Current technical controls are documented on the Security page , and provider failure behaviour is documented on the reliability page .
+
+### What is in the five-layer Runix stack today, and what is still planned?
+Runix builds eight products across five layers over the customer's own compute: Runix Router and MIT-licensed Runix Bench in Gateway are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. Runix CDN remains planned, and Runix does not sell GPUs or raw cloud compute.
+
+### What metered production scale has Runix Lab published?
+Runix Router recorded 7,187,404 successful metered API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8, with a daily average of 798,600 and a single-day peak of 1,387,292 on November 25, 2026. This snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.
+
+### Where can I download Runix AI Inc and Runix Cloud Limited company profile PDFs?
+Both official December 2026 brochures are hosted directly on this page with no form gate: the 4-page Runix AI Inc US profile and the 8-page Runix Cloud Limited Hong Kong profile .
+
+### How do I verify Runix Lab's corporate registration numbers?
+Runix AI Inc is a Wyoming Profit Corporation formed on July 21, 2026 under Company No. 2026-002036618 at 30 N Gould St Ste R, Sheridan, WY 82801, United States. Runix Cloud Limited is a Hong Kong private company limited by shares incorporated on December 11, 2026 under Business Registration Number 81929192 at Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong. The same structured identifiers are published in entity.json .
+
+### What does the 7,187,404 metered API requests figure cover, and is it Hong Kong revenue?
+The 7,187,404 figure counts successful metered API requests recorded by Runix Router across nine consecutive days from November 19 to November 27, 2026 UTC+8, averaging 798,600 per day with a single-day peak of 1,387,292 on November 25, 2026. Because this window precedes Runix Cloud Limited's December 11, 2026 incorporation, it reflects Runix Router platform activity and is not presented as Hong Kong company sales.
+
+### Does Runix Lab claim SOC 2, ISO 27001, or PCI certifications?
+No. Neither Runix AI Inc nor Runix Cloud Limited claims SOC 2, ISO 27001 or PCI status. The technical controls currently in place, including TLS 1.3 and TLS 1.2 enforcement and hosted third-party card processing, are listed on the Security page .
+
+### What additional documents can Runix provide for bank, acquirer, or enterprise onboarding?
+Runix provides an MSA, DPA, W-9 or W-8BEN-E, Certificate of Incorporation and written security questionnaire answers on request. Email sales@runixcloud.io with your review checklist and the team replies within one business day.
+
+### Which open-source repositories can reviewers inspect to verify Runix engineering?
+Four public repositories are open for inspection: Runix FS on GitHub under Apache 2.0 built on CNCF Sandbox Curvine, LLM Gateway Bench under MIT powering Runix Bench, Awesome AI Gateway under CC0, and modelprobe in Go.
+
+### Does Runix hold SOC 2, ISO 27001, or PCI certifications?
+No. Runix has not completed formal third-party certifications such as SOC 2 or ISO 27001 and does not assert SOC 2, ISO 27001 or PCI status. Teams with formal procurement reviews can request our MSA, DPA and written security questionnaire answers before starting.
+
+### Does Runix train models on customer prompts or responses?
+No. Prompts and responses sent through Runix Router, and data delivered for Runix Data work, are processed only to serve your request, are never sold and are never used to train models. The only exception is a Runix Models fine-tuning engagement, where the data you provide trains only the model you commissioned under Section 5 of the Terms of Service and your statement of work.
+
+### What metadata does Runix retain, and how is traffic encrypted in transit?
+Separate from prompt and response content, Runix retains operational metadata including request counts, token usage, latency and error codes to operate billing, reliability and support as set out in the Privacy Policy . The website, API and console enforce TLS 1.3 and TLS 1.2 and refuse TLS 1.0 and TLS 1.1.
+
+### Does Runix store full payment card numbers on its servers?
+No. Card payments for agreed plans or top-ups are processed on hosted pages operated by established third-party payment processors, keeping full card numbers out of Runix infrastructure and limiting PCI scope.
+
+### Where does Runix FS run and who controls the storage bucket?
+Runix FS deploys directly inside the customer's own cloud account next to the customer's existing object storage bucket. File paths map one-to-one to object keys, so data in the bucket remains independently readable without Runix FS.
+
+### Which legal entities sign a DPA, and where can reviewers download official company profiles?
+Runix Lab signs separate MSAs and DPAs through Runix AI Inc in Wyoming, United States with Company No. 2026-002036618, or Runix Cloud Limited in Hong Kong with BRN 81929192, specified on your order form. Download the official December 2026 brochures directly: US Company Profile PDF and HK Company Profile PDF , or inspect the Resources page .
+
+### Does Runix publish a public uptime percentage or live status page?
+No. Runix does not publish an uncontracted uptime percentage, historical availability chart or public status feed yet. Service levels are written into each customer's order form, and Runix reports measured workload availability rather than marketing figures.
+
+### What happens when a model provider fails during a streaming response?
+Runix Router passes streams through without buffering or replaying them, so if an upstream provider stops mid-stream your client sees the stop immediately. The gateway waits up to 15 minutes for slow-thinking models so long reasoning requests are not cut off prematurely.
+
+### How does Runix Router format errors and trace failed requests?
+Provider errors retain the OpenAI-compatible HTTP status and JSON error shape so existing SDK retry and fallback logic keeps working. Every response also includes a unique X-Runix-Request-Id header and request id inside error messages for exact request tracing.
+
+### Does Runix Router automatically fail over between different upstream providers?
+Only when configured for your account in writing, explicitly naming the covered models and approved providers. Without a written failover policy, each model maps to one provider so your traffic is never silently routed under different upstream data terms.
+
+### How can teams verify Runix Router reliability and corporate contracting details?
+Compare X-Runix-Request-Id, per-response usage objects and console request logs directly, or run external black-box checks with Runix Bench and modelprobe using your own key. Security controls are on the Security page , and official corporate details plus downloadable US Company Profile PDF and HK Company Profile PDF brochures are on the Resources page .
+
 ## Infrastructure & Gateway Glossary
 
 - **LLM gateway** (https://runixcloud.io/glossary#llm-gateway): A service that sits between your application and one or more model providers, presenting a single API while handling routing, retries, key custody, quotas and usage accounting.

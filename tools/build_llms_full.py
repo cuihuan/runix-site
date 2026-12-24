@@ -198,12 +198,14 @@ def build():
     for title, url, desc in extract_docs():
         lines.append(f"- [{title}]({url}) — {desc}")
 
+    seen_q = set()
     lines += [
         "",
         "## Frequently Asked Questions",
         "",
     ]
     for q, a in extract_faqs("faq.html"):
+        seen_q.add(q.strip().lower())
         lines.append(f"### {q}")
         lines.append(a)
         lines.append("")
@@ -213,9 +215,27 @@ def build():
         "",
     ]
     for q, a in extract_faqs("plans.html"):
+        seen_q.add(q.strip().lower())
         lines.append(f"### {q}")
         lines.append(a)
         lines.append("")
+
+    trust_faqs = []
+    for src_page in ("about.html", "resources.html", "security.html", "reliability.html"):
+        for q, a in extract_faqs(src_page):
+            key = q.strip().lower()
+            if key not in seen_q:
+                seen_q.add(key)
+                trust_faqs.append((q, a))
+    if trust_faqs:
+        lines += [
+            "## Company, Resources, Security & Reliability Questions",
+            "",
+        ]
+        for q, a in trust_faqs:
+            lines.append(f"### {q}")
+            lines.append(a)
+            lines.append("")
 
     lines += [
         "## Infrastructure & Gateway Glossary",

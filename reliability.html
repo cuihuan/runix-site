@@ -40,13 +40,17 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "How Runix Router handles provider failure",
-  "description": "Circuit breaking, retry budgets and mid-stream re-issue.",
+  "description": "What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.",
   "url": "https://runixcloud.io/reliability",
   "isPartOf": {
     "@id": "https://runixcloud.io/#website"
   },
   "publisher": {
     "@id": "https://runixcloud.io/#org"
+  },
+  "inLanguage": "en",
+  "about": {
+    "@id": "https://runixcloud.io/#brand"
   }
 }
 </script>
@@ -66,6 +70,58 @@
       "position": 2,
       "name": "Reliability",
       "item": "https://runixcloud.io/reliability"
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="When a Provider Fails: Runix Router Reliability | Runix">
+<meta name="twitter:description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Runix publish a public uptime percentage or live status page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Runix does not publish an uncontracted uptime percentage, historical availability chart or public status feed yet. Service levels are written into each customer's order form, and Runix reports measured workload availability rather than marketing figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a model provider fails during a streaming response?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Router passes streams through without buffering or replaying them, so if an upstream provider stops mid-stream your client sees the stop immediately. The gateway waits up to 15 minutes for slow-thinking models so long reasoning requests are not cut off prematurely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Runix Router format errors and trace failed requests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Provider errors retain the OpenAI-compatible HTTP status and JSON error shape so existing SDK retry and fallback logic keeps working. Every response also includes a unique X-Runix-Request-Id header and request id inside error messages for exact request tracing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Runix Router automatically fail over between different upstream providers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only when configured for your account in writing, explicitly naming the covered models and approved providers. Without a written failover policy, each model maps to one provider so your traffic is never silently routed under different upstream data terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can teams verify Runix Router reliability and corporate contracting details?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare X-Runix-Request-Id, per-response usage objects and console request logs directly, or run external black-box checks with Runix Bench and modelprobe using your own key. Security controls are on the Security page , and official corporate details plus downloadable US Company Profile PDF and HK Company Profile PDF brochures are on the Resources page ."
+      }
     }
   ]
 }
@@ -146,10 +202,6 @@
   ]
 }
 </script>
-<meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="When a Provider Fails: Runix Router Reliability | Runix">
-<meta name="twitter:description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
-<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -204,7 +256,7 @@
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">Reliability</a>
     <a class="pbar-layer" href="/about">Company</a>
-    <ul class="pbar-links"><li><a href="#service-levels-are-agreed-per-account">Service levels are agreed per account</a></li><li><a href="#what-router-does-when-a-provider-fails">What Router does when a provider fails</a></li><li><a href="#failover-between-providers">Failover between providers</a></li><li><a href="#what-you-can-verify-yourself">What you can verify yourself</a></li><li><a href="#what-is-not-here-yet">What is not here yet</a></li></ul>
+    <ul class="pbar-links"><li><a href="#service-levels-are-agreed-per-account">Service levels are agreed per account</a></li><li><a href="#what-router-does-when-a-provider-fails">What Router does when a provider fails</a></li><li><a href="#failover-between-providers">Failover between providers</a></li><li><a href="#what-you-can-verify-yourself">What you can verify yourself</a></li><li><a href="#what-is-not-here-yet">What is not here yet</a></li><li><a href="#common-questions">Common questions</a></li></ul>
     
   </div>
 </nav>
@@ -218,6 +270,47 @@
   </div>
 </div>
 <article class="article">
+<div class="notice">
+  <p><strong>At a glance:</strong> Runix does not publish an uncontracted uptime percentage, availability chart, or public status page. Service levels are agreed per account in the order form, every Router response carries <code>X-Runix-Request-Id</code> and standard OpenAI error codes, streams pass through unbuffered with up to a 15-minute gateway wait, and cross-provider failover is configured only in writing per account.</p>
+</div>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Runix Router failure behavior summary">
+  <table class="data-table" aria-label="Runix Router failure behavior summary">
+    <thead>
+      <tr>
+        <th scope="col">Reliability dimension</th>
+        <th scope="col">Current behavior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Published uptime figure</th>
+        <td>None published on the website; account-level SLAs are written into individual order forms.</td>
+      </tr>
+      <tr>
+        <th scope="row">Public status page</th>
+        <td>Not live yet; Runix reports measured availability for your workload rather than uncontracted figures.</td>
+      </tr>
+      <tr>
+        <th scope="row">Error envelope &amp; tracing</th>
+        <td>OpenAI-compatible HTTP status and JSON error shape, with <code>X-Runix-Request-Id</code> on every response and inside error messages.</td>
+      </tr>
+      <tr>
+        <th scope="row">Streaming &amp; timeout</th>
+        <td>Streams pass through unbuffered and stop immediately if the upstream stops; gateway waits up to 15 minutes for slow-thinking models.</td>
+      </tr>
+      <tr>
+        <th scope="row">Cross-provider failover</th>
+        <td>Opt-in per account in writing, naming covered models and approved providers; otherwise each model maps to one provider.</td>
+      </tr>
+      <tr>
+        <th scope="row">Verification &amp; entities</th>
+        <td>Inspect request IDs, response <code>usage</code> objects, console logs, or external probes via <a href="/bench">Runix Bench</a>; corporate profiles for Runix AI Inc (2026-002036618) and Runix Cloud Limited (BRN 81929192) are on <a href="/resources">the Resources page</a>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 <h2 id="service-levels-are-agreed-per-account">Service levels are agreed per account</h2>
 <p>Start with what this page is not. There is no published uptime percentage and no
 historical availability chart, because a number on a marketing page has no contract behind
@@ -258,6 +351,37 @@ your uptime" is that we will tell you what we have measured for your workload, a
 not quote a number we cannot evidence. If availability guarantees are a procurement
 requirement for you, say so in your <a href="/access">first message</a>.</p>
 </article>
+<section class="section alt" id="reliability-faq">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">02 &middot; Questions</p>
+      <h2 id="common-questions">Common questions</h2>
+      <p>Direct answers on service level agreements, streaming failures, error tracing, and per-account failover.</p>
+    </div>
+    <div class="qas">
+      <div class="qa">
+        <h3>Does Runix publish a public uptime percentage or live status page?</h3>
+        <p>No. Runix does not publish an uncontracted uptime percentage, historical availability chart or public status feed yet. Service levels are written into each customer's order form, and Runix reports measured workload availability rather than marketing figures.</p>
+      </div>
+      <div class="qa">
+        <h3>What happens when a model provider fails during a streaming response?</h3>
+        <p>Runix Router passes streams through without buffering or replaying them, so if an upstream provider stops mid-stream your client sees the stop immediately. The gateway waits up to 15 minutes for slow-thinking models so long reasoning requests are not cut off prematurely.</p>
+      </div>
+      <div class="qa">
+        <h3>How does Runix Router format errors and trace failed requests?</h3>
+        <p>Provider errors retain the OpenAI-compatible HTTP status and JSON error shape so existing SDK retry and fallback logic keeps working. Every response also includes a unique X-Runix-Request-Id header and request id inside error messages for exact request tracing.</p>
+      </div>
+      <div class="qa">
+        <h3>Does Runix Router automatically fail over between different upstream providers?</h3>
+        <p>Only when configured for your account in writing, explicitly naming the covered models and approved providers. Without a written failover policy, each model maps to one provider so your traffic is never silently routed under different upstream data terms.</p>
+      </div>
+      <div class="qa">
+        <h3>How can teams verify Runix Router reliability and corporate contracting details?</h3>
+        <p>Compare X-Runix-Request-Id, per-response usage objects and console request logs directly, or run external black-box checks with <a href="/bench">Runix Bench</a> and modelprobe using your own key. Security controls are on <a href="/security">the Security page</a>, and official corporate details plus downloadable <a href="/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2" target="_blank" rel="noopener">US Company Profile PDF</a> and <a href="/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2" target="_blank" rel="noopener">HK Company Profile PDF</a> brochures are on <a href="/resources">the Resources page</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="section">
   <div class="container">
     <div class="cta-band">

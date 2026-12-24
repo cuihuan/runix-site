@@ -35,6 +35,8 @@ CN_PAGES = [
     "code-data.html", "docs/router.html", "resources.html", "region.html",
     # fourth wave (14-day SEO/GEO autopilot Cycle #1): bilingual glossary & model price catalogue
     "glossary.html", "router-models.html",
+    # fifth wave (14-day SEO/GEO autopilot Cycle #2): flagship gateway definition & comparison posts
+    "blog/what-is-an-llm-gateway.html", "blog/llm-router-vs-llm-gateway.html",
 ]
 
 

@@ -39,6 +39,8 @@ CN_PAGES = [
     "blog/what-is-an-llm-gateway.html", "blog/llm-router-vs-llm-gateway.html",
     # sixth wave (14-day SEO/GEO autopilot Cycle #3): buyer-intent gateway comparison posts
     "blog/openrouter-alternatives.html", "blog/build-vs-buy-llm-gateway.html",
+    # seventh wave (14-day SEO/GEO autopilot Cycle #5): AI filesystem & five-layer architecture core posts
+    "blog/object-storage-is-not-a-file-system.html", "blog/why-five-layers.html",
 ]
 
 

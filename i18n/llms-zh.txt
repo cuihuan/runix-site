@@ -76,4 +76,6 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - OpenRouter 替代方案（企业大模型网关采购核对清单）：https://runixcloud.io/zh/blog/openrouter-alternatives
   - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway
+  - 对象存储不是文件系统（对象存储上的 POSIX 层补齐了什么）：https://runixcloud.io/zh/blog/object-storage-is-not-a-file-system
+  - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix

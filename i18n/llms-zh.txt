@@ -73,5 +73,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 核心技术专栏：
   - 什么是大模型网关（LLM Gateway）：https://runixcloud.io/zh/blog/what-is-an-llm-gateway
   - 大模型路由 vs 大模型网关（LLM Router vs LLM Gateway）：https://runixcloud.io/zh/blog/llm-router-vs-llm-gateway
+  - OpenRouter 替代方案（企业大模型网关采购核对清单）：https://runixcloud.io/zh/blog/openrouter-alternatives
+  - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix

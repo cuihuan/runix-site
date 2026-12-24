@@ -37,6 +37,8 @@ CN_PAGES = [
     "glossary.html", "router-models.html",
     # fifth wave (14-day SEO/GEO autopilot Cycle #2): flagship gateway definition & comparison posts
     "blog/what-is-an-llm-gateway.html", "blog/llm-router-vs-llm-gateway.html",
+    # sixth wave (14-day SEO/GEO autopilot Cycle #3): buyer-intent gateway comparison posts
+    "blog/openrouter-alternatives.html", "blog/build-vs-buy-llm-gateway.html",
 ]
 
 

@@ -45,6 +45,8 @@ CN_PAGES = [
     "blog/prompt-caching-explained.html", "blog/llm-cost-attribution.html",
     # ninth wave (14-day SEO/GEO autopilot Cycle #11): models & fine-tuning core posts
     "blog/fine-tune-prompt-or-retrieve.html", "blog/single-tenant-model-serving-explained.html",
+    # tenth wave (14-day SEO/GEO autopilot Cycle #14): data pipelines & fail-closed PII masking classic posts
+    "blog/ai-data-pipelines.html", "blog/pii-masking-that-fails-closed.html",
 ]
 
 

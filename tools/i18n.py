@@ -43,6 +43,8 @@ CN_PAGES = [
     "blog/object-storage-is-not-a-file-system.html", "blog/why-five-layers.html",
     # eighth wave (14-day SEO/GEO autopilot Cycle #9): LLM prompt caching & cost attribution classic posts
     "blog/prompt-caching-explained.html", "blog/llm-cost-attribution.html",
+    # ninth wave (14-day SEO/GEO autopilot Cycle #11): models & fine-tuning core posts
+    "blog/fine-tune-prompt-or-retrieve.html", "blog/single-tenant-model-serving-explained.html",
 ]
 
 

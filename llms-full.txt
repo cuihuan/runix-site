@@ -259,8 +259,9 @@ Compare X-Runix-Request-Id, per-response usage objects and console request logs 
 - **Training data provenance (SPDX)** (https://runixcloud.io/glossary#data-provenance): Per-record metadata documenting where a training sample originated, when it was retrieved, what transformations were applied and which SPDX licence identifier governs its permitted use.
 - **Agent harness** (https://runixcloud.io/glossary#agent-harness): The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.
 
-## Engineering Articles (68 published)
+## Engineering Articles (69 published)
 
+- [Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey](https://runixcloud.io/blog/enterprise-llm-gateways-compared) (2026-12-25 · Gateway) — Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.
 - [Tracking and capping AI agent token costs in production](https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs) (2026-12-21 · Agents) — Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.
 - [Tool calling and structured outputs across LLM providers: where compatibility breaks](https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers) (2026-12-21 · Gateway) — Why OpenAI-compatible tool calling and JSON Schema structured outputs still fail across LLM providers, and how to test and guard them at the gateway.
 - [Synthetic data for LLM training: where verification works and where collapse starts](https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse) (2026-12-21 · Data) — When synthetic data improves fine-tuning and when unverified generation causes model collapse, benchmark leakage, and licensing risk in production AI.

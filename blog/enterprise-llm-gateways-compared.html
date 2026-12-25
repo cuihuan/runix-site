@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runix Router vs OpenRouter vs LiteLLM vs Portkey | Runix</title>
+<meta name="description" content="Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.">
+<link rel="canonical" href="https://runixcloud.io/blog/enterprise-llm-gateways-compared">
+<meta property="og:title" content="Runix Router vs OpenRouter vs LiteLLM vs Portkey | Runix">
+<meta property="og:description" content="Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/enterprise-llm-gateways-compared">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-enterprise-llm-gateways-compared.png?v=139ffe6a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runix Router vs OpenRouter vs LiteLLM vs Portkey | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-enterprise-llm-gateways-compared.png?v=139ffe6a">
+<meta name="twitter:image:alt" content="Runix Router vs OpenRouter vs LiteLLM vs Portkey | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=97">
+<script src="../assets/site-config.js?v=19" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey",
+  "description": "Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/enterprise-llm-gateways-compared"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-enterprise-llm-gateways-compared.png?v=139ffe6a",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://runixcloud.io/blog/enterprise-llm-gateways-compared",
+  "inLanguage": "en",
+  "articleSection": "Gateway",
+  "wordCount": 1649
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey",
+      "item": "https://runixcloud.io/blog/enterprise-llm-gateways-compared"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the main difference between Runix Router and OpenRouter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Router is a contract-backed managed gateway billed in USD at each model's public vendor list price (prepaid or invoiced through Runix AI Inc in the US or Runix Cloud Limited in Hong Kong), with opt-in written failover per account. OpenRouter is a self-serve multi-provider marketplace that charges a 5.5% Standard or 8% Business fee on credit purchases (or a 5% BYOK fee above $25,000 per month), with custom Enterprise contracts available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is LiteLLM completely free to run in enterprise production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The core LiteLLM proxy is MIT-licensed and free to self-host, though you still pay for your own servers, PostgreSQL, Redis and engineering maintenance. Features inside the litellm/enterprise/ directory, including SSO, granular RBAC and audit logs, are governed by a separate commercial licence requiring a paid subscription for production use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Palo Alto Networks acquiring Portkey affect buyers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Portkey's core gateway repository remains MIT-licensed on GitHub, while its commercial enterprise platform is integrated into Palo Alto Networks' Prisma AIRS AI runtime security suite. That helps organisations already procuring through Palo Alto Networks, while independent teams should verify commercial packaging and roadmap fit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can we benchmark these LLM gateways objectively?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid synthetic vendor charts and test with your own prompts from your production region. An open-source probe such as Runix Bench tests any OpenAI-compatible endpoint from the outside for price accuracy against vendor list rates, streaming speed, prompt-cache hits and 30-day stability."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "alternateName": "Runix",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Runix Router vs OpenRouter vs LiteLLM vs Portkey | Runix">
+<meta name="twitter:description" content="Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<meta property="article:tag" content="Gateway">
+<meta property="article:section" content="Buyer&#x27;s guide">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance and Legal</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Foundation models, self-hosted open weights, domain fine-tuning and edge models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Code, science, robotics, cyber, finance and legal datasets with Data Lake</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/resources">Resources</a>
+      <a href="/about">Company</a>
+      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Buyer's guide</span>
+    <span class="pbar-status">December 25, 2026</span>
+    <ul class="pbar-links"><li><a href="#how-the-four-operating-models-differ">How the four operating models differ</a></li><li><a href="#runix-router-managed-gateway-at-vendor-list-prices">Runix Router: managed gateway at vendor list prices</a></li><li><a href="#openrouter-hosted-multi-provider-marketplace">OpenRouter: hosted multi-provider marketplace</a></li><li><a href="#litellm-self-hosted-open-core-proxy">LiteLLM: self-hosted open-core proxy</a></li><li><a href="#portkey-open-source-core-inside-an-enterprise-security-suite">Portkey: open-source core inside an enterprise security suite</a></li><li><a href="#how-to-choose-for-your-team">How to choose for your team</a></li><li><a href="#what-to-verify-before-you-commit">What to verify before you commit</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Buyer's guide</span><span><time datetime="2026-12-25">December 25, 2026</time></span><span>·</span><span>7 min read</span></div>
+    <h1 style="margin-top: 14px;">Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Teams shopping for an enterprise LLM gateway rarely compare four identical products. They compare four distinct operating models: a managed gateway billed at vendor list prices (<a href="/router">Runix Router</a>), a hosted multi-provider marketplace (OpenRouter), a self-hosted open-core proxy (LiteLLM), and an open-source gateway paired with an acquired enterprise security platform (Portkey). This guide compares all four on their documented architecture, pricing mechanics, licensing, contracting posture and operational trade-offs rather than synthetic latency numbers.</p>
+
+<h2 id="how-the-four-operating-models-differ">How the four operating models differ</h2>
+
+<p>Every platform in this comparison exposes an OpenAI-compatible HTTP endpoint, supports multiple model providers and offers some form of virtual key management. The differences that survive a security review and a finance review sit underneath that API surface: who holds the upstream provider keys, how fees scale with token spend, what licence governs production features, and which legal entity signs the contract.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="How the four operating models differ">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Runix Router</th><th scope="col">OpenRouter</th><th scope="col">LiteLLM</th><th scope="col">Portkey</th></tr>
+</thead>
+<tbody>
+<tr><td>Operating model</td><td>Managed multi-provider gateway operated by Runix Lab.</td><td>Hosted multi-provider marketplace and aggregator.</td><td>Self-hosted open-core Python proxy (Docker or Kubernetes).</td><td>MIT open-source TypeScript core plus commercial platform (now Palo Alto Networks Prisma AIRS).</td></tr>
+<tr><td>Provider key custody</td><td>Runix holds upstream provider relationships; customers get scoped keys.</td><td>Prepaid OpenRouter credits, or bring-your-own-key (BYOK) passthrough.</td><td>Customer holds all upstream provider keys inside its own environment.</td><td>Customer BYOK via hosted control plane or self-hosted gateway.</td></tr>
+<tr><td>Pricing structure</td><td>Usage-based in USD at each model's public vendor list price; prepaid or invoiced.</td><td>Vendor list price plus 5.5% Standard or 8% Business credit fee; BYOK free up to $25,000/month, then 5%.</td><td>MIT core free to host; commercial subscription required for enterprise directory features, plus cluster ops cost.</td><td>MIT core free to host; commercial enterprise plans routed through Palo Alto Networks.</td></tr>
+<tr><td>Licence and continuity</td><td>Commercial managed service; standard OpenAI HTTP interface keeps exit cost low.</td><td>Proprietary hosted platform.</td><td>MIT core with proprietary <code>litellm/enterprise/</code> directory carve-out.</td><td>MIT core repository; company acquired by Palo Alto Networks in 2026.</td></tr>
+<tr><td>Contracting and billing</td><td>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); MSA, DPA and USD invoicing on request.</td><td>Self-serve credits on Standard and Business; Enterprise tier adds invoicing, custom terms and DPA.</td><td>Separate contracts with each upstream model vendor, plus optional BerriAI Enterprise agreement.</td><td>Separate upstream model contracts, plus Palo Alto Networks enterprise procurement for commercial tier.</td></tr>
+<tr><td>Failover and streaming</td><td>Unbuffered streaming; 15-minute wait window; cross-provider failover opt-in in writing per account.</td><td>Automated routing and fallback across hosted providers with optional provider filters.</td><td>Configurable retries, cooldowns and fallbacks; needs PostgreSQL and Redis for shared state.</td><td>Configurable retries, fallbacks, load balancing and runtime guardrails.</td></tr>
+<tr><td>External verification</td><td>Open-source MIT probe via <a href="/bench">Runix Bench</a> plus per-response <code>usage</code> and request IDs.</td><td>Externally verifiable via OpenAI-compatible API and generation metadata endpoints.</td><td>Full source visibility in your own deployment.</td><td>Open-source core repository plus external probing against live endpoints.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="runix-router-managed-gateway-at-vendor-list-prices">Runix Router: managed gateway at vendor list prices</h2>
+
+<p><a href="/router">Runix Router</a> is built for teams that want one OpenAI-compatible control plane across foundation and self-hosted models without maintaining a distributed proxy or paying a percentage surcharge on prepaid top-ups. Models on the <a href="/router-models">public catalogue</a> are billed in USD at each vendor's published list price, prepaid or invoiced, with itemised request logs and per-key controls covering spend quotas, expiry dates, allowed model IDs and IP allowlists. We cover those governance mechanics in detail in <a href="/blog/llm-budgets-per-team-and-per-feature">per-key budgets and allowlists</a>.</p>
+
+<p>For procurement, contracting is available through two independent legal entities: Runix AI Inc in Wyoming, United States (Company No. 2026-002036618) or Runix Cloud Limited in Hong Kong (BRN 81929192), with an MSA and DPA available on request and corporate verification documents published on <a href="/resources">the Resources page</a>. The boundaries are equally explicit: Runix does not claim SOC 2, ISO 27001 or PCI status on <a href="/security">the Security page</a>, does not publish an uncontracted uptime figure on <a href="/reliability">the Reliability page</a> (service levels are written into individual order forms), and enables cross-provider failover only in writing per account so traffic never silently shifts to an unapproved sub-processor.</p>
+
+<h2 id="openrouter-hosted-multi-provider-marketplace">OpenRouter: hosted multi-provider marketplace</h2>
+
+<p>OpenRouter excels at breadth and speed of adoption. A developer can create an account, add a payment method and test dozens of frontier and open-weight models behind one endpoint within minutes. According to <a href="https://openrouter.ai/pricing" rel="noopener">OpenRouter's published pricing</a>, inference is billed at the underlying provider's list price on every plan, while OpenRouter charges a platform fee when credits are purchased: 5.5% on Standard and 8% on Business. Teams using BYOK route through their own upstream provider accounts with a $25,000 monthly list-price free allowance before a 5% platform fee applies; Enterprise contracts offer invoicing, custom fee terms and a DPA.</p>
+
+<p>The procurement questions for enterprise buyers come down to fee compounding and upstream routing control. A 5.5% to 8% credit-purchase fee is negligible during prototyping and noticeable once monthly token spend reaches tens of thousands of dollars, unless renegotiated on an annual contract. Buyers with strict data-residency or sub-processor rules also need to configure provider allowlists carefully rather than relying on default marketplace routing. Our <a href="/blog/openrouter-alternatives">OpenRouter alternatives checklist</a> walks through the full procurement questionnaire.</p>
+
+<h2 id="litellm-self-hosted-open-core-proxy">LiteLLM: self-hosted open-core proxy</h2>
+
+<p>LiteLLM is the default starting point for engineering teams that want a self-hosted Python proxy inside their own VPC. Because traffic moves directly from your cluster to your contracted model providers, prompts never cross a third-party multi-tenant hop, and your engineers can inspect every line of the open-source request path.</p>
+
+<p>Two documented facts matter before committing LiteLLM to tier-one production. First, check the licence file rather than the repository badge: <a href="https://github.com/BerriAI/litellm/blob/main/LICENSE" rel="noopener">LiteLLM's LICENSE file</a> releases core code under MIT while placing everything inside <code>litellm/enterprise/</code> under a separate commercial licence that requires a subscription for production use, covering features such as SSO, granular RBAC, audit logs and IP allowlists. Second, budget the full operating surface: <a href="https://docs.litellm.ai/docs/proxy/prod" rel="noopener">LiteLLM's production deployment guide</a> details the PostgreSQL, Redis and worker topology needed for high availability and notes candidly that at very high traffic (around 1,000+ requests per second or 10+ instances), spend tracking itself becomes a database bottleneck. Self-hosting also leaves your finance team managing separate contracts and credit lines with every upstream provider, a trade-off examined in <a href="/blog/self-hosted-vs-managed-llm-gateway">self-hosted versus managed LLM gateways</a>.</p>
+
+<h2 id="portkey-open-source-core-inside-an-enterprise-security-suite">Portkey: open-source core inside an enterprise security suite</h2>
+
+<p>Portkey built its reputation on a fast, MIT-licensed TypeScript gateway core paired with a commercial control plane for guardrails, prompt management, caching and observability. Teams can self-host the open-source gateway directly with their own provider keys or adopt the managed enterprise tier.</p>
+
+<p>The major structural change for buyers in 2026 is corporate ownership: <a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents" rel="noopener">Palo Alto Networks completed its acquisition of Portkey</a> and folded its commercial AI gateway into the Prisma AIRS security platform. For large enterprises already standardised on Palo Alto Networks for cloud security and agent governance, that acquisition simplifies vendor consolidation and runtime inspection. For product teams looking for a lightweight, usage-priced commercial gateway with an independent roadmap, it is worth confirming how commercial licensing, support tiers and open-source maintenance fit their buying cycle.</p>
+
+<h2 id="how-to-choose-for-your-team">How to choose for your team</h2>
+
+<ul>
+<li><strong>Choose LiteLLM</strong> when customer or regulatory contracts forbid any third-party proxy hop and you already have platform engineers staffed to own PostgreSQL, Redis, provider API drift and separate vendor billing.</li>
+<li><strong>Choose OpenRouter</strong> when self-serve access to the widest catalogue of hosted models matters most and percentage credit fees fit your current spend level or enterprise contract.</li>
+<li><strong>Choose Portkey</strong> when your security organisation already buys from Palo Alto Networks and wants runtime threat inspection unified with gateway routing, or when you want to self-host its MIT TypeScript core.</li>
+<li><strong>Choose Runix Router</strong> when you want a managed OpenAI-compatible gateway billed at vendor public list prices on one USD invoice, US or Hong Kong contracting entities, per-key spend caps and explicit written failover terms.</li>
+</ul>
+
+<h2 id="what-to-verify-before-you-commit">What to verify before you commit</h2>
+
+<p>Do not choose a gateway from a feature grid or a vendor-published latency chart. Before routing production traffic through any of the four options, run four checks on your own workload: measure time to first token, streaming stability and prompt-cache hits from your own region using an open probe such as <a href="/bench">Runix Bench</a> (see <a href="/blog/how-to-benchmark-an-llm-gateway">how to benchmark an LLM gateway</a>); reconcile the returned <code>usage</code> object on ten real calls against the vendor's published rate card; verify how mid-stream failures and slow reasoning requests behave; and confirm that leaving later requires changing only a base URL and an API key rather than rewriting application code.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>What is the main difference between Runix Router and OpenRouter?</h3>
+<p>Runix Router is a contract-backed managed gateway billed in USD at each model's public vendor list price (prepaid or invoiced through Runix AI Inc in the US or Runix Cloud Limited in Hong Kong), with opt-in written failover per account. OpenRouter is a self-serve multi-provider marketplace that charges a 5.5% Standard or 8% Business fee on credit purchases (or a 5% BYOK fee above $25,000 per month), with custom Enterprise contracts available.</p>
+<h3>Is LiteLLM completely free to run in enterprise production?</h3>
+<p>The core LiteLLM proxy is MIT-licensed and free to self-host, though you still pay for your own servers, PostgreSQL, Redis and engineering maintenance. Features inside the litellm/enterprise/ directory, including SSO, granular RBAC and audit logs, are governed by a separate commercial licence requiring a paid subscription for production use.</p>
+<h3>How does Palo Alto Networks acquiring Portkey affect buyers?</h3>
+<p>Portkey's core gateway repository remains MIT-licensed on GitHub, while its commercial enterprise platform is integrated into Palo Alto Networks' Prisma AIRS AI runtime security suite. That helps organisations already procuring through Palo Alto Networks, while independent teams should verify commercial packaging and roadmap fit.</p>
+<h3>How can we benchmark these LLM gateways objectively?</h3>
+<p>Avoid synthetic vendor charts and test with your own prompts from your production region. An open-source probe such as Runix Bench tests any OpenAI-compatible endpoint from the outside for price accuracy against vendor list rates, streaming speed, prompt-cache hits and 30-day stability.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Related to this post: <a href="/router">Runix Router</a>. <a href="/about#contact">Tell us what you are building</a> and we reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/openrouter-alternatives">OpenRouter Alternatives: A Buyer's Checklist</a></li>
+    <li><a href="/blog/self-hosted-vs-managed-llm-gateway">Self-hosted versus managed LLM gateways: the operating trade-offs</a></li>
+    <li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></li>
+    <li><a href="/router">Runix Router: one OpenAI-compatible endpoint across providers</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/resources">Resources &amp; Brochures</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/region">Regions &amp; Languages</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

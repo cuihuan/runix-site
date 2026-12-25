@@ -199,8 +199,9 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 ## Writing
 
-All 68 posts, newest first. Descriptions are the pages' own.
+All 69 posts, newest first. Descriptions are the pages' own.
 
+- [Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey](https://runixcloud.io/blog/enterprise-llm-gateways-compared) — Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.
 - [Checkpointing and KV cache offloading on object storage: avoiding GPU stalls](https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage) — Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.
 - [Model weight loading: why LLM inference cold starts stall and how to cut them](https://runixcloud.io/blog/fast-model-weight-loading-for-llm-inference-cold-starts) — Why fetching multi-gigabyte safetensors from object storage slows GPU autoscaling, and how distributed caches, POSIX mounts, and warming cut cold starts.
 - [GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic](https://runixcloud.io/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving) — How to calculate VRAM for LLM fine-tuning and inference serving: weights, optimizer states, gradients, LoRA vs QLoRA, and KV cache memory per concurrent user.

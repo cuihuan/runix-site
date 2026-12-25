@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://runixcloud.io/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://runixcloud.io/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
   <url><loc>https://runixcloud.io/router</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://runixcloud.io/router-models</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://runixcloud.io/bench</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
@@ -41,7 +41,8 @@
   <url><loc>https://runixcloud.io/resources</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://runixcloud.io/region</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://runixcloud.io/careers</loc><lastmod>2026-10-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://runixcloud.io/blog/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://runixcloud.io/blog/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://runixcloud.io/blog/enterprise-llm-gateways-compared</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://runixcloud.io/blog/tracking-and-capping-ai-agent-token-costs</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://runixcloud.io/blog/tool-calling-and-structured-outputs-across-providers</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://runixcloud.io/blog/synthetic-data-for-llm-training-verification-and-collapse</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>

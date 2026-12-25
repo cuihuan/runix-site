@@ -6,7 +6,15 @@
     <atom:link href="https://runixcloud.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey</title>
+      <link>https://runixcloud.io/blog/enterprise-llm-gateways-compared</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/enterprise-llm-gateways-compared</guid>
+      <description>Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.</description>
+      <category>Gateway</category>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Self-hosted versus managed LLM gateways: the operating trade-offs</title>
       <link>https://runixcloud.io/blog/self-hosted-vs-managed-llm-gateway</link>

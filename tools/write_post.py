@@ -201,6 +201,9 @@ def render(spec, batch):
     for attr in ('property="og:title"', 'name="twitter:title"'):
         page = re.sub(rf'({re.escape(attr)} content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), page, count=1)
     page = re.sub(r'(<link rel="canonical" href=")[^"]*(">)', rf"\g<1>{url}\g<2>", page, count=1)
+    # Strip any hreflang alternates inherited from TEMPLATE (which may be in CN_PAGES);
+    # build_cn.py --alternates adds alternates only for pages that actually have a /zh/ edition.
+    page = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", page)
     page = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', rf"\g<1>{url}\g<2>", page, count=1)
     # The card is rendered by make_og.py and pointed at by point_og.py; a new
     # page gets a placeholder that qa.py reports until the card exists.

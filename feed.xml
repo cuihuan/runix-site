@@ -6,7 +6,15 @@
     <atom:link href="https://runixcloud.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Dual-entity enterprise AI procurement: US and Hong Kong contracting and billing</title>
+      <link>https://runixcloud.io/blog/dual-entity-enterprise-ai-procurement</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/dual-entity-enterprise-ai-procurement</guid>
+      <description>How enterprise buyers, banks and acquirers evaluate dual-entity AI contracting: Runix AI Inc (US) and Runix Cloud Limited (HK), MSA/DPA and USD billing.</description>
+      <category>Company</category>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey</title>
       <link>https://runixcloud.io/blog/enterprise-llm-gateways-compared</link>

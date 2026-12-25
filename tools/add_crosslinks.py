@@ -49,7 +49,8 @@ FORWARD = {
     "model-failover": ["llm-retry-budget"],
     "how-long-should-an-llm-request-wait": ["llm-retry-budget"],
     "llm-api-key-management": ["llm-gateway-security-review", "per-key-llm-quotas"],
-    "where-your-prompts-actually-go": ["llm-gateway-security-review"],
+    "where-your-prompts-actually-go": ["llm-gateway-security-review",
+                                       "dual-entity-enterprise-ai-procurement"],
     "llm-cost-control": ["why-your-llm-bill-doesnt-match-the-price-list"],
     "llm-cost-attribution": ["why-your-llm-bill-doesnt-match-the-price-list",
                              "per-key-llm-quotas"],
@@ -82,6 +83,7 @@ FORWARD = {
     "ai-agents-by-domain": ["why-five-layers"],
     "training-data-provenance-and-licence": ["how-to-read-an-open-weight-model-licence"],
     "evaluate-a-coding-agent-on-your-own-repository": ["ai-agents-by-domain"],
+    "why-five-layers": ["dual-entity-enterprise-ai-procurement"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the
@@ -183,6 +185,10 @@ HUB_LINKS = {
     "comic-drama-vs-webtoon-vs-motion-comic": [
         ("/docs/comic", "Runix Comic workflow guide"),
         ("/agents", "Runix Agents by domain"),
+    ],
+    "dual-entity-enterprise-ai-procurement": [
+        ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
+        ("/security", "Runix Security: data handling, TLS posture and compliance status"),
     ],
 }
 

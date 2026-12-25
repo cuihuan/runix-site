@@ -4634,5 +4634,7 @@
  "Large enough to hold the working set an epoch touches. Because shuffled training has almost no temporal locality, a cache that holds only part of the working set can miss on most reads.": "应足够装下单个 epoch 所访问的工作集。由于乱序洗牌训练几乎没有时间局部性，只能装下部分工作集的缓存可能会导致绝大多数读取未命中。",
  "When does a cache not help a training job?": "什么情况下缓存对训练任务没有帮助？",
  "When the data is read once and never again, when the loader is CPU-bound on decoding, when the working set cannot fit, or when the data already sits on local NVMe that is large enough.": "当数据只读一次不再复用、数据加载器卡在 CPU 解码瓶颈、工作集超出缓存容量，或者数据已经完整存放在容量足够的本地 NVMe 盘上时，缓存不会带来收益。",
- "Glossary: multi-tier cache": "术语表：多级缓存"
+ "Glossary: multi-tier cache": "术语表：多级缓存",
+ "Dual-entity enterprise AI procurement: US and Hong Kong contracting and billing": "企业级 AI 双主体采购指南：美国与香港签约、MSA/DPA 与计费架构",
+ "All 4 Company posts&nbsp;&rarr;": "全部 4 篇公司文章&nbsp;&rarr;"
 }

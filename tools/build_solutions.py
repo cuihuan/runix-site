@@ -42,7 +42,8 @@ E = lambda s: html.escape(s, quote=False)  # noqa: E731
 # Naming one of these pages in prose means linking it (qa.py enforces it on
 # every non-blog page), and the copy in solutions.py is plain text.
 NAMED = [("the Security page", "/security"), ("the reliability page", "/reliability"),
-         ("the pricing page", "/plans"), ("the access page", "/access")]
+         ("the pricing page", "/plans"), ("the access page", "/access"),
+         ("the Code plans page", "/code-plans"), ("the FS page", "/fs")]
 
 
 def L(s):
@@ -191,7 +192,7 @@ def solution_main(d):
 
 <section class="section alt" id="writing">
   <div class="container">
-{head(5, "In writing", "What is in writing", "The parts a review asks for, stated once and linked to the page that holds them.", "in-writing")}
+{head(5, "In writing", "What is in writing", 'The parts a review asks for, stated once and linked to the page that holds them. Corporate brochures and dual-entity details live on <a href="/resources">Resources</a>, open gateway checks on <a href="/bench">Runix Bench</a>, and definitions in the <a href="/glossary">glossary</a>.', "in-writing")}
     <div class="grid cols-3">
 {writing}
     </div>
@@ -277,7 +278,7 @@ def hub_main():
         <a class="btn btn-primary" href="#teams">Find your team</a>
         <a class="btn btn-ghost" href="/#products">Browse by product</a>
       </div>
-      <p class="hero-note">Every product is also sold on its own; a solution page names the ones that usually fit one team.</p>
+      <p class="hero-note">Every product is also sold on its own; a solution page names the ones that usually fit one team. See the <a href="/faq">FAQ</a> for buyer questions or the <a href="/glossary">glossary</a> for stack terms.</p>
     </div>
     <div>
       <div class="glance">
@@ -309,7 +310,7 @@ def hub_main():
       </div>
       <div class="card">
         <h3>Nothing is invented</h3>
-        <p>No customer names, no uptime numbers, no certifications. What is in writing is linked to the page that holds it: <a href="/terms">the terms</a>, <a href="/privacy">the privacy policy</a>, <a href="/security">the Security page</a> and <a href="/plans">the pricing page</a>.</p>
+        <p>No customer names, no uptime numbers, no certifications. What is in writing is linked to the page that holds it: <a href="/terms">the terms</a>, <a href="/privacy">the privacy policy</a>, <a href="/security">the Security page</a>, <a href="/resources">Resources</a> and <a href="/plans">the pricing page</a>.</p>
       </div>
       <div class="card">
         <h3>One product is a fine start</h3>

@@ -28,7 +28,7 @@ GUIDES = {
     "pipeline": ("/docs/pipeline", "Engagement guide"),
     "fs": ("/docs/fs", "Quick start"),
 }
-COMPANY = [("/glossary", "Glossary"), ("/faq", "FAQ"), ("/access", "How access works")]
+COMPANY = [("/glossary", "Glossary"), ("/faq", "FAQ"), ("/access", "How access works"), ("/resources", "Resources")]
 
 
 def sidebar(current):

@@ -61,7 +61,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                'Runix Router is available, with service levels agreed in the order form and no public uptime '
                 'figure. Runix FS is in early access, per deployment, and supported '
                'under contract.']],
-  'reading': ['migrating-to-an-llm-gateway-without-downtime', 'streaming-llm-failover', 'per-key-llm-quotas'],
+  'reading': ['migrating-to-an-llm-gateway-without-downtime', 'streaming-llm-failover', 'per-key-llm-quotas',
+              'enterprise-llm-gateways-compared', 'juicefs-alluxio-mountpoint-and-runix-fs', 'why-five-layers'],
   'faq': [['Do we have to change our client code?',
            'Runix Router is OpenAI-compatible: chat completions and model listing, with server-sent events '
            'for streaming, behind an OpenAI-style error envelope with a request id on every response. You '
@@ -140,7 +141,9 @@ SOLUTIONS = [{'key': 'platform-teams',
               ['Statuses, literally',
                'Runix Data and Runix Models are in early access, by engagement, and Runix FS is in early '
                'access, per deployment. Runix Pipeline is in development with design partners.']],
-  'reading': ['ai-data-pipelines', 'did-the-model-change-make-it-worse', 'introducing-runix-fs'],
+  'reading': ['ai-data-pipelines', 'did-the-model-change-make-it-worse', 'introducing-runix-fs',
+              'gpu-memory-sizing-for-llm-fine-tuning-and-serving', 'synthetic-data-for-llm-training-verification-and-collapse',
+              'how-to-read-an-open-weight-model-licence'],
   'faq': [['Do you clean our data or build new data?',
            'Both. Runix Data cleans and structures data you provide or have the rights to use, and builds '
            'task data, such as coding tasks verified by running their tests, to a scope agreed before work '
@@ -208,7 +211,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                'Runix Code is in development and not generally available; its page describes what is being '
                'built, and waitlist cohorts are invited in order. Runix Router is available, with '
                 'service levels agreed in the order form.']],
-  'reading': ['llm-cost-attribution', 'llm-api-key-management', 'model-deprecation-without-a-redeploy'],
+  'reading': ['llm-cost-attribution', 'llm-api-key-management', 'model-deprecation-without-a-redeploy',
+              'enterprise-llm-gateways-compared', 'tracking-and-capping-ai-agent-token-costs', 'ai-agents-by-domain'],
   'faq': [['Can developers use Runix Code today?',
            'No. It is in development and not generally available; the waitlist is open and cohorts are '
            'invited in order. The product page describes what is being built, not a shipped product.'],
@@ -273,7 +277,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                'built, and the waitlist is open. Runix Router is available, with service levels agreed in the order form.']],
   'reading': ['how-to-make-a-comic-drama-with-ai',
               'comic-drama-vs-webtoon-vs-motion-comic',
-              'llm-cost-control'],
+              'llm-cost-control',
+              'ai-agents-by-domain'],
   'faq': [['Is Runix Comic an image generator?',
            'No. It is an AI studio being built around the whole job: writing and boarding the story, '
            'producing the episode, and getting it published, as an independent agent with its own harness.'],
@@ -346,7 +351,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                'No uptime figure is published; service levels are agreed per account in the order form, and '
                 'failover between providers is set up per account where it is needed. Where your procurement '
                 'requires a guarantee, say so in the first message and we will say plainly what we can commit to.']],
-  'reading': ['where-your-prompts-actually-go', 'ai-vendor-data-questions', 'llm-gateway-security-review'],
+  'reading': ['where-your-prompts-actually-go', 'ai-vendor-data-questions', 'llm-gateway-security-review',
+              'llm-data-residency-and-gateway-guardrails', 'enterprise-llm-gateways-compared'],
   'faq': [['Can we sign an MSA and a DPA?',
            'Yes, on request. Contracting is available with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), and the documents are reviewed per '
            'engagement.'],
@@ -418,7 +424,9 @@ SOLUTIONS = [{'key': 'platform-teams',
                'Runix FS is in early access, per deployment; Runix Data and Runix Models are in early '
                "access, by engagement. Performance figures on the FS page are the Curvine project's own "
                'measurements, labelled as such, not a Runix service level.']],
-  'reading': ['introducing-runix-fs', 'ai-data-pipelines', 'rebuild-ai-unix'],
+  'reading': ['introducing-runix-fs', 'ai-data-pipelines', 'rebuild-ai-unix',
+              'synthetic-data-for-llm-training-verification-and-collapse', 'why-five-layers',
+              'keeping-gpus-fed-data-loading-bottleneck'],
   'faq': [['Do we have to move the data out of the bucket?',
            'No. Paths map one-to-one to object keys, and the bucket keeps its layout and stays independently '
            'readable. In cache mode the bucket is the source of truth and writes pass through; in '

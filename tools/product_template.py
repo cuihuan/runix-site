@@ -126,7 +126,7 @@ PRODUCTS = {
             ("Data cybersecurity", "Fail-closed PII masking, credential scrubbing and normalised security advisory rules", '<a href="/cybersecurity-data">Cybersecurity data</a>'),
             ("Code tasks", "Verified in clean containers: fail-to-pass and pass-to-pass tests with zero regression", '<a href="/code-data">Code data</a>'),
             ("Deliverables", "Parquet/JSONL lake tables, databases or Data Gateway feeds; batch or continuous", "This page"),
-            ("Quality report", "Coverage, exact/near/semantic dedupe counts, extraction confidence and drop reasons", "This page"),
+            ("Quality report", "Coverage, exact/near/semantic dedupe counts, extraction confidence and drop reasons", '<a href="/docs/data">Engagement guide</a>'),
             ("Evaluation split", "Split from training data by source so near-duplicates never leak across splits", "This page"),
             ("Pricing", "Per project or by volume, quoted before any work starts", '<a href="/plans">Pricing</a>'),
         ],

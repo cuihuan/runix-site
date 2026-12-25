@@ -53,6 +53,137 @@ FORWARD = {
     "llm-cost-control": ["why-your-llm-bill-doesnt-match-the-price-list"],
     "llm-cost-attribution": ["why-your-llm-bill-doesnt-match-the-price-list",
                              "per-key-llm-quotas"],
+
+    # 2026-12-25 (C11 internal-link audit): connect low-inlink engineering posts
+    # from directly adjacent articles so no article sits isolated from its cluster.
+    "self-hosted-vs-managed-llm-gateway": ["enterprise-llm-gateways-compared"],
+    "what-openai-compatible-actually-means": ["enterprise-llm-gateways-compared"],
+    "auto-routing-versus-a-pinned-model-id": ["enterprise-llm-gateways-compared"],
+    "how-to-read-an-llm-price-list": ["enterprise-llm-gateways-compared"],
+    "llm-gateway-security-review": ["llm-data-residency-and-gateway-guardrails"],
+    "pii-masking-that-fails-closed": ["llm-data-residency-and-gateway-guardrails"],
+    "lora-qlora-and-full-fine-tuning": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving",
+                                        "how-to-read-an-open-weight-model-licence"],
+    "preference-tuning-with-dpo-explained": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
+    "fast-model-weight-loading-for-llm-inference-cold-starts": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
+    "fuse-csi-or-sdk-mounting-object-storage-for-ml": ["juicefs-alluxio-mountpoint-and-runix-fs"],
+    "small-files-problem-in-ml-training": ["juicefs-alluxio-mountpoint-and-runix-fs",
+                                           "keeping-gpus-fed-data-loading-bottleneck"],
+    "keeping-gpus-fed-data-loading-bottleneck": ["juicefs-alluxio-mountpoint-and-runix-fs"],
+    "ai-data-pipelines": ["synthetic-data-for-llm-training-verification-and-collapse"],
+    "deduplication-exact-near-semantic": ["synthetic-data-for-llm-training-verification-and-collapse"],
+    "split-by-source-not-by-row": ["synthetic-data-for-llm-training-verification-and-collapse"],
+    "what-a-data-quality-report-should-contain": ["synthetic-data-for-llm-training-verification-and-collapse"],
+    "the-harness-what-runs-an-ai-agent": ["tracking-and-capping-ai-agent-token-costs"],
+    "llm-budgets-per-team-and-per-feature": ["tracking-and-capping-ai-agent-token-costs"],
+    "per-key-llm-quotas": ["tracking-and-capping-ai-agent-token-costs"],
+    "what-is-a-coding-agent": ["tracking-and-capping-ai-agent-token-costs"],
+    "introducing-runix": ["why-five-layers"],
+    "ai-agents-by-domain": ["why-five-layers"],
+    "training-data-provenance-and-licence": ["how-to-read-an-open-weight-model-licence"],
+    "evaluate-a-coding-agent-on-your-own-repository": ["ai-agents-by-domain"],
+}
+
+# Curated hub and reference links appended into related-reading blocks where the
+# article covers the exact product, benchmark, brochure or glossary concept.
+HUB_LINKS = {
+    "llm-data-residency-and-gateway-guardrails": [
+        ("/router", "Runix Router: one OpenAI-compatible endpoint across providers"),
+        ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
+    ],
+    "llm-gateway-security-review": [
+        ("/router", "Runix Router: one OpenAI-compatible endpoint across providers"),
+    ],
+    "enterprise-llm-gateways-compared": [
+        ("/docs/bench", "Runix Bench self-test guide: probe any gateway with your own key"),
+        ("/glossary#llm-gateway", "Glossary: LLM gateway definition"),
+    ],
+    "self-hosted-vs-managed-llm-gateway": [
+        ("/glossary#llm-gateway", "Glossary: LLM gateway definition"),
+    ],
+    "what-openai-compatible-actually-means": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+    ],
+    "did-the-model-change-make-it-worse": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+        ("/glossary#gateway-benchmark", "Glossary: LLM gateway benchmark"),
+    ],
+    "llm-retry-budget": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+        ("/glossary#retry-budget", "Glossary: retry budget definition"),
+    ],
+    "how-long-should-an-llm-request-wait": [
+        ("/glossary#ttft", "Glossary: time to first token (TTFT)"),
+    ],
+    "auto-routing-versus-a-pinned-model-id": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+    ],
+    "how-to-read-an-llm-price-list": [
+        ("/glossary#cost-attribution", "Glossary: cost attribution"),
+    ],
+    "llm-feature-pre-launch-checklist": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+        ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
+    ],
+    "per-key-llm-quotas": [
+        ("/glossary#blast-radius", "Glossary: blast radius"),
+    ],
+    "llm-budgets-per-team-and-per-feature": [
+        ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
+    ],
+    "introducing-runix": [
+        ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
+    ],
+    "ai-data-pipelines": [
+        ("/data", "Runix Data: domain datasets with provenance and quality reports"),
+    ],
+    "deduplication-exact-near-semantic": [
+        ("/glossary#deduplication", "Glossary: deduplication"),
+    ],
+    "pii-masking-that-fails-closed": [
+        ("/glossary#pii-masking", "Glossary: PII masking"),
+    ],
+    "training-data-provenance-and-licence": [
+        ("/glossary#data-provenance", "Glossary: training data provenance (SPDX)"),
+    ],
+    "multi-tier-cache-for-ai-training-data": [
+        ("/glossary#multi-tier-cache", "Glossary: multi-tier cache"),
+        ("/data", "Runix Data: domain datasets with provenance and quality reports"),
+    ],
+    "checkpoint-saving-and-kv-cache-offloading-on-object-storage": [
+        ("/glossary#kv-cache-offload", "Glossary: KV cache offload"),
+        ("/models", "Runix Models: open-weight fine-tuning and single-tenant serving"),
+    ],
+    "fuse-csi-or-sdk-mounting-object-storage-for-ml": [
+        ("/glossary#csi-driver", "Glossary: CSI driver"),
+    ],
+    "keeping-gpus-fed-data-loading-bottleneck": [
+        ("/data", "Runix Data: domain datasets with provenance and quality reports"),
+    ],
+    "preference-tuning-with-dpo-explained": [
+        ("/glossary#open-weight-fine-tuning", "Glossary: open-weight model fine-tuning"),
+    ],
+    "the-harness-what-runs-an-ai-agent": [
+        ("/glossary#agent-harness", "Glossary: agent harness"),
+    ],
+    "what-is-a-coding-agent": [
+        ("/router", "Runix Router: one OpenAI-compatible endpoint across providers"),
+    ],
+    "evaluate-a-coding-agent-on-your-own-repository": [
+        ("/bench", "Runix Bench: open benchmark for gateway trust, price and latency"),
+    ],
+    "reviewable-by-default-agent-changes-as-diffs": [
+        ("/router", "Runix Router: one OpenAI-compatible endpoint across providers"),
+        ("/glossary#agent-harness", "Glossary: agent harness"),
+    ],
+    "how-to-make-a-comic-drama-with-ai": [
+        ("/docs/comic", "Runix Comic workflow guide"),
+        ("/agents", "Runix Agents by domain"),
+    ],
+    "comic-drama-vs-webtoon-vs-motion-comic": [
+        ("/docs/comic", "Runix Comic workflow guide"),
+        ("/agents", "Runix Agents by domain"),
+    ],
 }
 
 # Six, not five. Every block is N posts plus one product page, so five meant
@@ -70,7 +201,10 @@ def headline(slug):
 
 added = 0
 missing = 0
-for source, targets in FORWARD.items():
+all_sources = list(dict.fromkeys(list(FORWARD.keys()) + list(HUB_LINKS.keys())))
+for source in all_sources:
+    targets = FORWARD.get(source, [])
+    hubs = HUB_LINKS.get(source, [])
     path = pathlib.Path(f"blog/{source}.html")
     if not path.exists():
         print(f"  ! no such post: {source}")
@@ -98,15 +232,25 @@ for source, targets in FORWARD.items():
         existing += 1
         added += 1
         print(f"  {source} -> {slug}")
+    for href, label in hubs:
+        if f'href="{href}"' in items:
+            continue
+        if existing >= MAX_ITEMS:
+            print(f"  - {source}: already at {MAX_ITEMS} items, skipping {href}")
+            continue
+        items = items.rstrip() + f'\n    <li><a href="{href}">{label}</a></li>\n  '
+        existing += 1
+        added += 1
+        print(f"  {source} -> {href}")
     html = html[:block.start(2)] + items + html[block.end(2):]
     path.write_text(html)
 
 print(f"  added {added} forward link(s)")
 
-# A map of 15 sources that matches none of them is not "nothing to do", it is a
+# A map of sources that matches none of them is not "nothing to do", it is a
 # broken selector — the exact failure this script shipped with for weeks. Fail
 # loudly instead of reporting a clean run.
-if missing == len(FORWARD):
-    print(f"  !! none of the {len(FORWARD)} sources matched — the related-block "
+if missing == len(all_sources):
+    print(f"  !! none of the {len(all_sources)} sources matched — the related-block "
           f"selector no longer fits the markup")
     raise SystemExit(1)

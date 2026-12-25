@@ -132,7 +132,7 @@ def main():
   <div class="container">
     <div class="section-head center">
       <h2 id="pricing">How a request is priced</h2>
-      <p>Three rules, the same for every model on the list.</p>
+      <p>Three rules, the same for every model on the list. See <a href="/plans">pricing</a> for billing options, the <a href="/docs/router">Router quickstart</a> for API setup, <a href="/bench">Runix Bench</a> for open gateway checks, and the <a href="/glossary#prompt-caching">glossary</a> for cached-input terms.</p>
     </div>
     <div class="grid cols-3">
       <div class="card">

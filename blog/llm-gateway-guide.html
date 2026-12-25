@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/llm-gateway-guide",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 1217
+  "wordCount": 1344
 }
 </script>
 <script type="application/ld+json">
@@ -79,6 +79,38 @@
       "position": 3,
       "name": "Choosing an LLM Gateway: 7 Things That Matter",
       "item": "https://runixcloud.io/blog/llm-gateway-guide"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What breaks first when testing OpenAI-compatible LLM gateways?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Streaming and tool calling expose compatibility gaps fastest: verify SSE chunk framing, finish_reason values, final streaming usage blocks, parallel tool calls, streamed argument deltas and tool_choice behaviour end to end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do token-per-minute limits matter more than request-per-minute limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single LLM request can carry a 100k-token context, so one heavy batch job can exhaust upstream token capacity while staying under a low request-per-minute threshold. Enforcing both RPM and TPM per key prevents noisy-neighbour starvation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What error taxonomy should a production LLM gateway record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rather than collapsing failures into generic HTTP 500s, a gateway should separate upstream rate limits, upstream timeouts, content-filter refusals, malformed client requests and internal gateway errors because each requires a different response."
+      }
     }
   ]
 }
@@ -304,6 +336,14 @@
 </div>
 
 <p>Nothing on this list is unusual — it is the same bar you would set for any load balancer or API proxy in your critical path. The teams that get burned are the ones that evaluated the gateway as an AI product instead of as infrastructure. Ask any vendor for every line of it, including us: how <a href="/router">Runix Router</a> fails over is described on <a href="/reliability">the reliability page</a>, and Runix does not publish an uptime figure during early access. If you want to compare notes on your evaluation, <a href="/about#contact">get in touch</a>.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>What breaks first when testing OpenAI-compatible LLM gateways?</h3>
+<p>Streaming and tool calling expose compatibility gaps fastest: verify SSE chunk framing, finish_reason values, final streaming usage blocks, parallel tool calls, streamed argument deltas and tool_choice behaviour end to end.</p>
+<h3>Why do token-per-minute limits matter more than request-per-minute limits?</h3>
+<p>A single LLM request can carry a 100k-token context, so one heavy batch job can exhaust upstream token capacity while staying under a low request-per-minute threshold. Enforcing both RPM and TPM per key prevents noisy-neighbour starvation.</p>
+<h3>What error taxonomy should a production LLM gateway record?</h3>
+<p>Rather than collapsing failures into generic HTTP 500s, a gateway should separate upstream rate limits, upstream timeouts, content-filter refusals, malformed client requests and internal gateway errors because each requires a different response.</p>
 
   <div class="notice">
     <p><strong>Want to go deeper?</strong> Runix Lab builds the operating system for enterprise AI in five layers: <a href="/router">Runix Router</a> is the gateway this post is about, with <a href="/data">Runix Data</a> and <a href="/pipeline">Runix Pipeline</a> beneath it. <a href="/about#contact">Talk to us</a> about your use case.</p>

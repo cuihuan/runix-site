@@ -1,6 +1,6 @@
 {
  "slug": "gpu-memory-sizing-for-llm-fine-tuning-and-serving",
- "title": "GPU Memory Sizing for LLM Fine-Tuning & Serving | Runix",
+ "title": "GPU Memory Sizing for LLM Fine-Tuning and Serving | Runix",
  "h1": "GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic",
  "description": "How to calculate VRAM for LLM fine-tuning and inference serving: weights, optimizer states, gradients, LoRA vs QLoRA, and KV cache memory per concurrent user.",
  "category": "Engineering",

@@ -1,6 +1,6 @@
 {
  "slug": "tracking-and-capping-ai-agent-token-costs",
- "title": "Tracking & Capping AI Agent Token Costs | Runix",
+ "title": "Tracking and Capping AI Agent Token Costs | Runix",
  "h1": "Tracking and capping AI agent token costs in production",
  "description": "Why autonomous AI agents multiply token spend over single-turn chat, and how prefix caching, step limits, and per-key budgets keep agent costs predictable.",
  "category": "Engineering",

@@ -331,7 +331,7 @@
       <title>One key can drain a shared quota pool</title>
       <link>https://runixcloud.io/blog/per-key-llm-quotas</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/per-key-llm-quotas</guid>
-      <description>A shared quota pool with no per-key ceiling is first-come-first-served — one client's batch job empties it. Why runway beats balance as an alert threshold.</description>
+      <description>A shared quota pool with no per-key ceiling is first-come-first-served: one client batch job empties it. Why runway beats balance as an alert threshold.</description>
       <category>Gateway</category>
       <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
     </item>
@@ -347,7 +347,7 @@
       <title>The security review an LLM gateway should survive</title>
       <link>https://runixcloud.io/blog/llm-gateway-security-review</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-gateway-security-review</guid>
-      <description>Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.</description>
+      <description>Eight questions a security review should ask any LLM gateway: key custody, logging, retention, tenant isolation and egress, and what good answers look like.</description>
       <category>Gateway</category>
       <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
     </item>
@@ -403,7 +403,7 @@
       <title>How to tell whether a model change made things worse</title>
       <link>https://runixcloud.io/blog/did-the-model-change-make-it-worse</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/did-the-model-change-make-it-worse</guid>
-      <description>Output varies run to run, so a quality regression does not announce itself. Four signals that move before anyone files a ticket.</description>
+      <description>LLM outputs vary run to run, so a quality regression after a model update does not announce itself. Four signals that move before anyone files a ticket.</description>
       <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
@@ -411,7 +411,7 @@
       <title>Migrating to a gateway without a maintenance window</title>
       <link>https://runixcloud.io/blog/migrating-to-an-llm-gateway-without-downtime</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/migrating-to-an-llm-gateway-without-downtime</guid>
-      <description>Shadow, then a percentage, then a cutover you can reverse in one config change — and the three things about LLM traffic the usual playbook does not cover.</description>
+      <description>Shadow traffic, percentage rollout and a reversible cutover in one config change, plus three LLM traffic details the usual migration playbook misses.</description>
       <category>Gateway</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
     </item>
@@ -419,7 +419,7 @@
       <title>Comic Drama vs Webtoon vs Motion Comic, Explained</title>
       <link>https://runixcloud.io/blog/comic-drama-vs-webtoon-vs-motion-comic</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/comic-drama-vs-webtoon-vs-motion-comic</guid>
-      <description>Three overlapping formats for drawn stories: how webtoons, motion comics and comic dramas differ in production, distribution and audience — and which to make.</description>
+      <description>Three overlapping formats for drawn stories: how webtoons, motion comics and comic dramas differ in production, distribution and audience, and which to make.</description>
       <category>Agents</category>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
     </item>
@@ -427,7 +427,7 @@
       <title>How to Make a Comic Drama with AI: Script to Screen</title>
       <link>https://runixcloud.io/blog/how-to-make-a-comic-drama-with-ai</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/how-to-make-a-comic-drama-with-ai</guid>
-      <description>The full AI comic drama production line: script and characters, storyboards, styled panels, motion, voice and publishing — and where tools still fall short.</description>
+      <description>The full AI comic drama production line: script and characters, storyboards, styled panels, motion, voice and publishing, plus where tools still fall short.</description>
       <category>Agents</category>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
     </item>
@@ -523,7 +523,7 @@
       <title>LLM Cost Control: Tokens, Caching, and Budgets Explained</title>
       <link>https://runixcloud.io/blog/llm-cost-control</link>
       <guid isPermaLink="true">https://runixcloud.io/blog/llm-cost-control</guid>
-      <description>Token pricing asymmetry, prompt caching, model routing, budgets and kill switches — and the waste patterns that quietly inflate an LLM bill.</description>
+      <description>LLM cost control in production: token pricing asymmetry, prompt caching, model routing, budgets, kill switches and waste patterns that inflate API bills.</description>
       <category>Gateway</category>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
     </item>

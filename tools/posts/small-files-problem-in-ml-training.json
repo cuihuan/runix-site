@@ -1,6 +1,6 @@
 {
  "slug": "small-files-problem-in-ml-training",
- "title": "The small files problem in machine learning | Runix",
+ "title": "Small Files Problem in ML Training on Object Storage | Runix",
  "h1": "The small files problem in machine learning: millions of samples, one metadata bill",
  "description": "Why millions of small samples cost more than their bytes: per-object overhead, listing, metadata pressure, and packing formats versus a metadata service.",
  "category": "Engineering",

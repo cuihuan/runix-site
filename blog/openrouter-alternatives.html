@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/openrouter-alternatives",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 802
+  "wordCount": 949
 }
 </script>
 <script type="application/ld+json">
@@ -82,6 +82,38 @@
       "position": 3,
       "name": "OpenRouter Alternatives: A Buyer's Checklist",
       "item": "https://runixcloud.io/blog/openrouter-alternatives"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do enterprise teams look for OpenRouter alternatives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aggregation is easy to adopt early, but procurement and security reviews require written answers on the contracting legal entity, signable MSA and DPA terms, prompt content retention, credential custody, failover behaviour and auditable cost attribution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between prompt content and operational metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prompt content means the actual messages, completions and files sent to models, whereas operational metadata means token counts, latency, error codes and model ids needed for billing and debugging. A clear data policy states retention and access rules separately for each."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can a team avoid vendor lock-in when choosing an LLM gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a standard OpenAI-compatible API without proprietary SDKs or custom prompt formats, and keep your own copy of usage records. When the interface stays standard, leaving a gateway is a base-URL and key change rather than a rewrite."
+      }
     }
   ]
 }
@@ -282,6 +314,14 @@
 
 <h2 id="is-the-honest-answer-build-it">10. Is the honest answer "build it"?</h2>
 <p>Sometimes. One provider, one team, modest volume — a hundred lines of retry logic is genuinely cheaper than a vendor relationship. The calculus changes at the second provider, the second team, or the first compliance questionnaire, because that is when the work stops being a library and starts being an operated service.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Why do enterprise teams look for OpenRouter alternatives?</h3>
+<p>Aggregation is easy to adopt early, but procurement and security reviews require written answers on the contracting legal entity, signable MSA and DPA terms, prompt content retention, credential custody, failover behaviour and auditable cost attribution.</p>
+<h3>What is the difference between prompt content and operational metadata?</h3>
+<p>Prompt content means the actual messages, completions and files sent to models, whereas operational metadata means token counts, latency, error codes and model ids needed for billing and debugging. A clear data policy states retention and access rules separately for each.</p>
+<h3>How can a team avoid vendor lock-in when choosing an LLM gateway?</h3>
+<p>Use a standard OpenAI-compatible API without proprietary SDKs or custom prompt formats, and keep your own copy of usage records. When the interface stays standard, leaving a gateway is a base-URL and key change rather than a rewrite.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

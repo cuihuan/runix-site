@@ -13,10 +13,10 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What to Log for LLM Traffic, and What Not To | Runix</title>
+<title>LLM Observability: What to Log and What Not To | Runix</title>
 <meta name="description" content="Status codes and latency miss the failures that matter for LLM traffic. The signals worth recording, the fields to redact, and the alerts worth waking up for.">
 <link rel="canonical" href="https://runixcloud.io/blog/llm-observability">
-<meta property="og:title" content="What to Log for LLM Traffic, and What Not To | Runix">
+<meta property="og:title" content="LLM Observability: What to Log and What Not To | Runix">
 <meta property="og:description" content="Status codes and latency miss the failures that matter for LLM traffic. The signals worth recording, the fields to redact, and the alerts worth waking up for.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://runixcloud.io/blog/llm-observability">
@@ -24,10 +24,10 @@
 <meta property="og:image" content="https://runixcloud.io/assets/og/blog-llm-observability.png?v=98cba7d8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="What to Log for LLM Traffic, and What Not To | Runix">
+<meta property="og:image:alt" content="LLM Observability: What to Log and What Not To | Runix">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-llm-observability.png?v=98cba7d8">
-<meta name="twitter:image:alt" content="What to Log for LLM Traffic, and What Not To | Runix">
+<meta name="twitter:image:alt" content="LLM Observability: What to Log and What Not To | Runix">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=97">
@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/llm-observability",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 614
+  "wordCount": 751
 }
 </script>
 <script type="application/ld+json">
@@ -79,6 +79,38 @@
       "position": 3,
       "name": "What to Log for LLM Traffic, and What Not To",
       "item": "https://runixcloud.io/blog/llm-observability"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is HTTP 200 not enough to monitor LLM traffic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some of the most damaging LLM failures return HTTP 200 with normal duration while emitting truncated completions, malformed JSON, empty responses or unexpected refusals. Monitoring requires finish_reason distributions, output-token histograms and structured-output parse rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which LLM request metrics should be logged by default without storing prompts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Log time to first token, inter-token latency, separate input, output and cached-input token counts, finish_reason, attempt count, final provider and structured-output parse rate without persisting raw prompt or completion bodies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should prompt and completion logging stay off by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prompts and completions carry sensitive user and business data and can spread across general log streams and observability vendors. Content capture should be opt-in per route, time-boxed, redacted for credentials and stored under separate access and retention controls."
+      }
     }
   ]
 }
@@ -160,7 +192,7 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="What to Log for LLM Traffic, and What Not To | Runix">
+<meta name="twitter:title" content="LLM Observability: What to Log and What Not To | Runix">
 <meta name="twitter:description" content="Status codes and latency miss the failures that matter for LLM traffic. The signals worth recording, the fields to redact, and the alerts worth waking up for.">
 <meta property="article:published_time" content="2026-07-27">
 <meta property="article:modified_time" content="2026-07-27">
@@ -225,7 +257,7 @@
     <a class="pbar-name" href="/blog/">Blog</a>
     <span class="pbar-layer">Engineering</span>
     <span class="pbar-status">July 27, 2026</span>
-    <ul class="pbar-links"><li><a href="#the-signals-that-earn-their-storage">The signals that earn their storage</a></li><li><a href="#what-not-to-log">What not to log</a></li><li><a href="#aggregates-that-catch-silent-degradation">Aggregates that catch silent degradation</a></li><li><a href="#alerts-worth-being-woken-by">Alerts worth being woken by</a></li><li><a href="#where-it-belongs">Where it belongs</a></li></ul>
+    <ul class="pbar-links"><li><a href="#the-signals-that-earn-their-storage">The signals that earn their storage</a></li><li><a href="#what-not-to-log">What not to log</a></li><li><a href="#aggregates-that-catch-silent-degradation">Aggregates that catch silent degradation</a></li><li><a href="#alerts-worth-being-woken-by">Alerts worth being woken by</a></li><li><a href="#where-it-belongs">Where it belongs</a></li><li><a href="#questions">Questions this raises</a></li></ul>
     
   </div>
 </nav>
@@ -278,6 +310,14 @@
 
 <h2 id="where-it-belongs">Where it belongs</h2>
 <p>All of this is per-request instrumentation on the path every model call already takes. Implemented per service, you get four partial versions and no shared view of provider health; implemented once at the gateway, you get one dataset that answers both "is the provider healthy" and "who spent this". That is the same argument as <a href="/blog/llm-cost-attribution">cost attribution</a>, and it lands in the same place.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Why is HTTP 200 not enough to monitor LLM traffic?</h3>
+<p>Some of the most damaging LLM failures return HTTP 200 with normal duration while emitting truncated completions, malformed JSON, empty responses or unexpected refusals. Monitoring requires finish_reason distributions, output-token histograms and structured-output parse rates.</p>
+<h3>Which LLM request metrics should be logged by default without storing prompts?</h3>
+<p>Log time to first token, inter-token latency, separate input, output and cached-input token counts, finish_reason, attempt count, final provider and structured-output parse rate without persisting raw prompt or completion bodies.</p>
+<h3>Why should prompt and completion logging stay off by default?</h3>
+<p>Prompts and completions carry sensitive user and business data and can spread across general log streams and observability vendors. Content capture should be opt-in per route, time-boxed, redacted for credentials and stored under separate access and retention controls.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

@@ -14,9 +14,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LLM Gateway Security: 8 Questions for Your Review | Runix</title>
-<meta name="description" content="Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.">
+<meta name="description" content="Eight questions a security review should ask any LLM gateway: key custody, logging, retention, tenant isolation and egress, and what good answers look like.">
 <meta property="og:title" content="LLM Gateway Security: 8 Questions for Your Review | Runix">
-<meta property="og:description" content="Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.">
+<meta property="og:description" content="Eight questions a security review should ask any LLM gateway: key custody, logging, retention, tenant isolation and egress, and what good answers look like.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Runix Lab">
 <meta property="og:image" content="https://runixcloud.io/assets/og/blog-llm-gateway-security-review.png?v=7efb0283">
@@ -37,7 +37,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "The security review an LLM gateway should survive",
-  "description": "Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.",
+  "description": "Eight questions a security review should ask any LLM gateway: key custody, logging, retention, tenant isolation and egress, and what good answers look like.",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://runixcloud.io/blog/llm-gateway-security-review"
@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/llm-gateway-security-review",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 799
+  "wordCount": 943
 }
 </script>
 <script type="application/ld+json">
@@ -79,6 +79,38 @@
       "position": 3,
       "name": "The security review an LLM gateway should survive",
       "item": "https://runixcloud.io/blog/llm-gateway-security-review"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a security review check about LLM gateway key custody?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verify where provider keys are stored at rest, which staff and processes can access them, whether gateway keys can be scoped per model and revoked immediately, and test error responses to confirm provider keys never leak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does failover matter for LLM data residency compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A data-residency commitment can break silently if a primary model in an approved region fails over to an upstream target in another jurisdiction. Residency answers must cover both the primary route and every configured failover path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is stale-read quota enforcement a security risk in a gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If per-key budget and quota checks read from lagging replicas or stale state, a leaked or runaway key can continue spending past its ceiling before enforcement catches up. Controls should fail closed on errors and read authoritative state."
+      }
     }
   ]
 }
@@ -161,7 +193,7 @@
 </script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="LLM Gateway Security: 8 Questions for Your Review | Runix">
-<meta name="twitter:description" content="Eight questions a security review should ask any LLM gateway — key custody, logging, retention, tenant isolation, egress — and what good answers look like.">
+<meta name="twitter:description" content="Eight questions a security review should ask any LLM gateway: key custody, logging, retention, tenant isolation and egress, and what good answers look like.">
 <meta property="article:published_time" content="2026-08-20">
 <meta property="article:modified_time" content="2026-08-20">
 <meta property="article:tag" content="Gateway">
@@ -317,6 +349,14 @@ contact with a motivated customer — and that claim is worth more than any diag
 and the parts you can test from outside, we would rather you test. The review is the
 product working as intended: the entire argument for putting a gateway in front of your LLM
 traffic is that trust concentrated in one place can be inspected in one place.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>What should a security review check about LLM gateway key custody?</h3>
+<p>Verify where provider keys are stored at rest, which staff and processes can access them, whether gateway keys can be scoped per model and revoked immediately, and test error responses to confirm provider keys never leak.</p>
+<h3>Why does failover matter for LLM data residency compliance?</h3>
+<p>A data-residency commitment can break silently if a primary model in an approved region fails over to an upstream target in another jurisdiction. Residency answers must cover both the primary route and every configured failover path.</p>
+<h3>Why is stale-read quota enforcement a security risk in a gateway?</h3>
+<p>If per-key budget and quota checks read from lagging replicas or stale state, a leaked or runaway key can continue spending past its ceiling before enforcement catches up. Controls should fail closed on errors and read authoritative state.</p>
 
 <aside class="related" aria-labelledby="related-reading">
   <h2 id="related-reading">Related reading</h2>

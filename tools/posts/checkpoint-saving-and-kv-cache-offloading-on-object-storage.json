@@ -1,6 +1,6 @@
 {
  "slug": "checkpoint-saving-and-kv-cache-offloading-on-object-storage",
- "title": "Checkpointing & KV Cache Offloading on S3 | Runix",
+ "title": "Checkpointing and KV Cache Offloading on S3 | Runix",
  "h1": "Checkpointing and KV cache offloading on object storage: avoiding GPU stalls",
  "description": "Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.",
  "category": "Engineering",

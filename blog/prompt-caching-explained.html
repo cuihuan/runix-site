@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/prompt-caching-explained",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 632
+  "wordCount": 786
 }
 </script>
 <script type="application/ld+json">
@@ -82,6 +82,38 @@
       "position": 3,
       "name": "Prompt Caching: When It Pays and When It Bites",
       "item": "https://runixcloud.io/blog/prompt-caching-explained"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does provider-side prompt caching decide whether a request hits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Provider prompt caching matches a byte-identical prefix from the start of the request. Placing stable system instructions and fixed tool schemas first and variable user input last produces cache hits, whereas placing timestamps or user names at the top invalidates the prefix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does prompt caching cache the model output or lower output token cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Provider prompt caching reuses the encoded input prefix rather than the generated answer. The model still generates fresh completions billed at full output rates, so caching pays most on prompt-heavy, completion-light workloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When can prompt caching cost more than leaving it off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cache writes are often billed at a premium over standard input tokens and expire after minutes if not refreshed. Writing a large prefix that is only called a few times an hour can spend more on cache writes than it saves on cache reads."
+      }
     }
   ]
 }
@@ -228,7 +260,7 @@
     <a class="pbar-name" href="/blog/">Blog</a>
     <span class="pbar-layer">Engineering</span>
     <span class="pbar-status">July 27, 2026</span>
-    <ul class="pbar-links"><li><a href="#the-prefix-rule">The prefix rule</a></li><li><a href="#what-caching-does-not-do">What caching does not do</a></li><li><a href="#ways-caching-quietly-changes-behaviour">Ways caching quietly changes behaviour</a></li><li><a href="#deciding-whether-it-is-worth-it">Deciding whether it is worth it</a></li></ul>
+    <ul class="pbar-links"><li><a href="#the-prefix-rule">The prefix rule</a></li><li><a href="#what-caching-does-not-do">What caching does not do</a></li><li><a href="#ways-caching-quietly-changes-behaviour">Ways caching quietly changes behaviour</a></li><li><a href="#deciding-whether-it-is-worth-it">Deciding whether it is worth it</a></li><li><a href="#questions">Questions this raises</a></li></ul>
     
   </div>
 </nav>
@@ -269,6 +301,14 @@
 <li>Is the request rate against that prefix high enough that entries stay warm?</li>
 </ul>
 <p>Three yeses means restructure prompts and measure. Any no means spend the effort on <a href="/blog/llm-cost-control">the other levers</a> — model selection and output length usually pay more.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>How does provider-side prompt caching decide whether a request hits?</h3>
+<p>Provider prompt caching matches a byte-identical prefix from the start of the request. Placing stable system instructions and fixed tool schemas first and variable user input last produces cache hits, whereas placing timestamps or user names at the top invalidates the prefix.</p>
+<h3>Does prompt caching cache the model output or lower output token cost?</h3>
+<p>No. Provider prompt caching reuses the encoded input prefix rather than the generated answer. The model still generates fresh completions billed at full output rates, so caching pays most on prompt-heavy, completion-light workloads.</p>
+<h3>When can prompt caching cost more than leaving it off?</h3>
+<p>Cache writes are often billed at a premium over standard input tokens and expire after minutes if not refreshed. Writing a large prefix that is only called a few times an hour can spend more on cache writes than it saves on cache reads.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

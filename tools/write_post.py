@@ -82,6 +82,8 @@ def check(spec, known_slugs):
         p.append("slug must be lower-case words joined by hyphens")
     if len(spec["title"]) > 60:
         p.append(f"title is {len(spec['title'])} chars (max 60)")
+    if "&" in spec["title"]:
+        p.append("title contains '&'; spell out 'and'")
     if not (110 <= len(spec["description"]) <= 160):
         p.append(f"description is {len(spec['description'])} chars (110-160)")
     if '"' in spec["description"]:

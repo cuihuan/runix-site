@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/ai-data-pipelines",
   "inLanguage": "en",
   "articleSection": "Data",
-  "wordCount": 1270
+  "wordCount": 1406
 }
 </script>
 <script type="application/ld+json">
@@ -82,6 +82,38 @@
       "position": 3,
       "name": "Building AI Data Pipelines: Raw to Model-Ready",
       "item": "https://runixcloud.io/blog/ai-data-pipelines"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What stages belong in a production AI data pipeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A production pipeline moves data through uniform UTF-8 ingestion, deterministic cleaning and normalisation, tiered deduplication, schema-validated LLM extraction, fail-closed PII masking, threshold quality scoring with quarantine, and versioned batch plus incremental orchestration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should PII masking run in an LLM-powered data pipeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PII detection and masking must run inside your pipeline boundary before records reach any external system, including third-party LLMs used for structured extraction, and must fail closed so records that error in the PII stage do not proceed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should an AI data pipeline run in batch or incremental mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most teams start batch-only for reproducibility and add an incremental path keyed by content hash once freshness requirements demand it, while keeping periodic full batch rebuilds to flush out drift across versioned stages."
+      }
     }
   ]
 }
@@ -300,6 +332,14 @@
 </table>
 </div>
 <p>There is no magic in any of these stages. What separates working pipelines from science projects is treating each one as a real component — versioned, monitored, and allowed to say no to bad data. If you would rather not build all seven yourself, our managed data pipelines cover this stack end to end; <a href="/about#contact">get in touch</a>.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>What stages belong in a production AI data pipeline?</h3>
+<p>A production pipeline moves data through uniform UTF-8 ingestion, deterministic cleaning and normalisation, tiered deduplication, schema-validated LLM extraction, fail-closed PII masking, threshold quality scoring with quarantine, and versioned batch plus incremental orchestration.</p>
+<h3>When should PII masking run in an LLM-powered data pipeline?</h3>
+<p>PII detection and masking must run inside your pipeline boundary before records reach any external system, including third-party LLMs used for structured extraction, and must fail closed so records that error in the PII stage do not proceed.</p>
+<h3>Should an AI data pipeline run in batch or incremental mode?</h3>
+<p>Most teams start batch-only for reproducibility and add an incremental path keyed by content hash once freshness requirements demand it, while keeping periodic full batch rebuilds to flush out drift across versioned stages.</p>
 
   <div class="notice">
     <p><strong>Want to go deeper?</strong> Runix Lab builds the operating system for enterprise AI in five layers: <a href="/router">Runix Router</a> is the gateway this post is about, with <a href="/data">Runix Data</a> and <a href="/pipeline">Runix Pipeline</a> beneath it. <a href="/about#contact">Talk to us</a> about your use case.</p>

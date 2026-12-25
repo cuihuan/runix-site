@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/build-vs-buy-llm-gateway",
   "inLanguage": "en",
   "articleSection": "Gateway",
-  "wordCount": 617
+  "wordCount": 763
 }
 </script>
 <script type="application/ld+json">
@@ -82,6 +82,38 @@
       "position": 3,
       "name": "Build or Buy an LLM Gateway: An Honest Comparison",
       "item": "https://runixcloud.io/blog/build-vs-buy-llm-gateway"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is missing from a weekend home-built LLM gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A basic forwarder takes a weekend, but production gateways accumulate retry budgets, mid-stream failover semantics, silent degradation detection, reconcilable token accounting, rate-limit shaping and ongoing maintenance as providers change APIs and retire models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is building your own LLM gateway clearly the right choice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Building makes sense when strict regulatory or contractual rules keep traffic inside your perimeter and no managed in-perimeter option exists, when routing itself is your core product differentiation, or when one team calls one provider at modest volume with a simple library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a team buy a gateway first and build later if scale justifies it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided the gateway uses a standard API rather than a proprietary SDK and you retain your own usage history. Keeping the integration standard makes buying now and migrating later a reversible configuration change."
+      }
     }
   ]
 }
@@ -228,7 +260,7 @@
     <a class="pbar-name" href="/blog/">Blog</a>
     <span class="pbar-layer">Buyer's guide</span>
     <span class="pbar-status">July 27, 2026</span>
-    <ul class="pbar-links"><li><a href="#what-the-weekend-version-does-not-include">What the weekend version does not include</a></li><li><a href="#the-cost-that-is-easy-to-miss">The cost that is easy to miss</a></li><li><a href="#when-building-is-clearly-right">When building is clearly right</a></li><li><a href="#when-buying-is-clearly-right">When buying is clearly right</a></li><li><a href="#the-hybrid-nobody-mentions">The hybrid nobody mentions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#what-the-weekend-version-does-not-include">What the weekend version does not include</a></li><li><a href="#the-cost-that-is-easy-to-miss">The cost that is easy to miss</a></li><li><a href="#when-building-is-clearly-right">When building is clearly right</a></li><li><a href="#when-buying-is-clearly-right">When buying is clearly right</a></li><li><a href="#the-hybrid-nobody-mentions">The hybrid nobody mentions</a></li><li><a href="#questions">Questions this raises</a></li></ul>
     
   </div>
 </nav>
@@ -278,6 +310,14 @@
 <h2 id="the-hybrid-nobody-mentions">The hybrid nobody mentions</h2>
 <p>Buy first, keep the option to leave. If the gateway speaks a standard API, migrating away later is a base-URL change — which means "buy now, build later if the economics turn" is a real path rather than a rationalisation, provided you avoid proprietary SDKs and keep your own copy of usage history. That constraint is worth writing into the contract while you still have leverage.</p>
 <p>We would rather you ran this comparison honestly and concluded "build" than adopted <a href="/router">Runix Router</a> and resented it in a year.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>What is missing from a weekend home-built LLM gateway?</h3>
+<p>A basic forwarder takes a weekend, but production gateways accumulate retry budgets, mid-stream failover semantics, silent degradation detection, reconcilable token accounting, rate-limit shaping and ongoing maintenance as providers change APIs and retire models.</p>
+<h3>When is building your own LLM gateway clearly the right choice?</h3>
+<p>Building makes sense when strict regulatory or contractual rules keep traffic inside your perimeter and no managed in-perimeter option exists, when routing itself is your core product differentiation, or when one team calls one provider at modest volume with a simple library.</p>
+<h3>Can a team buy a gateway first and build later if scale justifies it?</h3>
+<p>Yes, provided the gateway uses a standard API rather than a proprietary SDK and you retain your own usage history. Keeping the integration standard makes buying now and migrating later a reversible configuration change.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

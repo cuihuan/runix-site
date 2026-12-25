@@ -49,6 +49,8 @@ CN_PAGES = [
     "blog/ai-data-pipelines.html", "blog/pii-masking-that-fails-closed.html",
     # eleventh wave (14-day SEO/GEO autopilot Cycle #16): GPU checkpointing, KV cache offloading & multi-tier cache posts
     "blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage.html", "blog/multi-tier-cache-for-ai-training-data.html",
+    # twelfth wave (14-day SEO/GEO autopilot Cycle #19): coding agent & agent harness runtime posts
+    "blog/what-is-a-coding-agent.html", "blog/the-harness-what-runs-an-ai-agent.html",
 ]
 
 

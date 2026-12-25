@@ -85,5 +85,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 对象存储不是文件系统（对象存储上的 POSIX 层补齐了什么）：https://runixcloud.io/zh/blog/object-storage-is-not-a-file-system
   - 对象存储上的 GPU Checkpoint 存储与 KV Cache 卸载（避免 GPU 空转）：https://runixcloud.io/zh/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage
   - AI 训练数据多级分布式缓存（内存、SSD 与 HDD 分层设计）：https://runixcloud.io/zh/blog/multi-tier-cache-for-ai-training-data
+  - 什么是编程智能体（从自动补全到 Pull Request）：https://runixcloud.io/zh/blog/what-is-a-coding-agent
+  - AI Agent Harness 运行时（工具、权限、上下文、预算与安全边界）：https://runixcloud.io/zh/blog/the-harness-what-runs-an-ai-agent
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix

@@ -47,6 +47,8 @@ CN_PAGES = [
     "blog/fine-tune-prompt-or-retrieve.html", "blog/single-tenant-model-serving-explained.html",
     # tenth wave (14-day SEO/GEO autopilot Cycle #14): data pipelines & fail-closed PII masking classic posts
     "blog/ai-data-pipelines.html", "blog/pii-masking-that-fails-closed.html",
+    # eleventh wave (14-day SEO/GEO autopilot Cycle #16): GPU checkpointing, KV cache offloading & multi-tier cache posts
+    "blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage.html", "blog/multi-tier-cache-for-ai-training-data.html",
 ]
 
 

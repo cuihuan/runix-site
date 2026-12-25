@@ -83,5 +83,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - AI 数据管道清洗实战（从原始语料到可训练数据）：https://runixcloud.io/zh/blog/ai-data-pipelines
   - 训练数据故障关闭 PII 隐私脱敏（检测、脱敏、度量与拦截）：https://runixcloud.io/zh/blog/pii-masking-that-fails-closed
   - 对象存储不是文件系统（对象存储上的 POSIX 层补齐了什么）：https://runixcloud.io/zh/blog/object-storage-is-not-a-file-system
+  - 对象存储上的 GPU Checkpoint 存储与 KV Cache 卸载（避免 GPU 空转）：https://runixcloud.io/zh/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage
+  - AI 训练数据多级分布式缓存（内存、SSD 与 HDD 分层设计）：https://runixcloud.io/zh/blog/multi-tier-cache-for-ai-training-data
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix

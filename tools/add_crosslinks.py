@@ -84,6 +84,10 @@ FORWARD = {
     "training-data-provenance-and-licence": ["how-to-read-an-open-weight-model-licence"],
     "evaluate-a-coding-agent-on-your-own-repository": ["ai-agents-by-domain"],
     "why-five-layers": ["dual-entity-enterprise-ai-procurement"],
+    "single-tenant-model-serving-explained": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "gpu-memory-sizing-for-llm-fine-tuning-and-serving": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "how-to-read-an-open-weight-model-licence": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "fine-tune-prompt-or-retrieve": ["self-hosted-open-weight-models-vs-cloud-apis"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the
@@ -189,6 +193,10 @@ HUB_LINKS = {
     "dual-entity-enterprise-ai-procurement": [
         ("/resources", "Runix Lab Resources: corporate brochures and dual-entity records"),
         ("/security", "Runix Security: data handling, TLS posture and compliance status"),
+    ],
+    "self-hosted-open-weight-models-vs-cloud-apis": [
+        ("/docs/models", "Runix Models engagement guide: licensing, tuning and dedicated serving"),
+        ("/glossary#single-tenant-serving", "Glossary: single-tenant model serving"),
     ],
 }
 

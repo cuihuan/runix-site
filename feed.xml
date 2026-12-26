@@ -7,7 +7,15 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency</title>
+      <link>https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis</guid>
+      <description>Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.</description>
+      <category>Models</category>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Dual-entity enterprise AI procurement: US and Hong Kong contracting and billing</title>
       <link>https://runixcloud.io/blog/dual-entity-enterprise-ai-procurement</link>

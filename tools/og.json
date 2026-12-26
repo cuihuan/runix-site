@@ -57,6 +57,7 @@
   "blog/prompt-caching-explained.html": "646f619b740fd1e5",
   "blog/rebuild-ai-unix.html": "115e877879be3e19",
   "blog/reviewable-by-default-agent-changes-as-diffs.html": "15059d9753bc493c",
+  "blog/self-hosted-open-weight-models-vs-cloud-apis.html": "1f1129cb538ca282",
   "blog/self-hosted-vs-managed-llm-gateway.html": "19aa26544a62e9f6",
   "blog/single-tenant-model-serving-explained.html": "9c09758ce3b29999",
   "blog/small-files-problem-in-ml-training.html": "6a617fec36ad6463",

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Hosted Open-Weight Models vs Cloud APIs | Runix</title>
+<meta name="description" content="Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.">
+<link rel="canonical" href="https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis">
+<meta property="og:title" content="Self-Hosted Open-Weight Models vs Cloud APIs | Runix">
+<meta property="og:description" content="Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-self-hosted-open-weight-models-vs-cloud-apis.png?v=e5f7518d">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Self-Hosted Open-Weight Models vs Cloud APIs | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-self-hosted-open-weight-models-vs-cloud-apis.png?v=e5f7518d">
+<meta name="twitter:image:alt" content="Self-Hosted Open-Weight Models vs Cloud APIs | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=97">
+<script src="../assets/site-config.js?v=19" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency",
+  "description": "Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-self-hosted-open-weight-models-vs-cloud-apis.png?v=e5f7518d",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "url": "https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis",
+  "inLanguage": "en",
+  "articleSection": "Models",
+  "wordCount": 1618
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency",
+      "item": "https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is self-hosting DeepSeek, Qwen or Llama cheaper than cloud foundation APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Self-hosting beats per-token cloud APIs when traffic is steady and high enough to keep reserved GPUs well utilised across the day, especially when a smaller dense or task-tuned 7B to 70B checkpoint matches your accuracy baseline. Spiky, low-volume or business-hours-only workloads usually cost less on cloud APIs because idle GPU hours are avoided."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do self-hosted open-weight models always deliver lower latency than cloud APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Dedicated serving removes noisy-neighbour variance and makes latency a predictable function of your own concurrency and KV cache headroom, but under-provisioned GPUs still queue under load and autoscaling requires loading large model weights during cold starts. Measure TTFT and p95 decode speed on your actual prompt lengths before switching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we use DeepSeek, Qwen or Llama commercially without licence restrictions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not automatically. Open weight means the parameters can be downloaded, not that every checkpoint shares the same permissive licence. Some releases use MIT or Apache 2.0, while others carry custom community licences with monthly-active-user caps, naming rules or acceptable-use policies. Always verify the exact licence file for the checkpoint you deploy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can self-hosted open-weight models and cloud foundation APIs share one API endpoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When a dedicated serving engine such as vLLM exposes an OpenAI-compatible API, a gateway such as Runix Router can present both your single-tenant open-weight deployment and hosted cloud foundation APIs behind one base URL, letting teams route by model ID with shared budgets and logging."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "alternateName": "Runix",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Self-Hosted Open-Weight Models vs Cloud APIs | Runix">
+<meta name="twitter:description" content="Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta property="article:tag" content="Models">
+<meta property="article:section" content="Buyer&#x27;s guide">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance and Legal</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Foundation models, self-hosted open weights, domain fine-tuning and edge models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Code, science, robotics, cyber, finance and legal datasets with Data Lake</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/resources">Resources</a>
+      <a href="/about">Company</a>
+      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Buyer's guide</span>
+    <span class="pbar-status">December 27, 2026</span>
+    <ul class="pbar-links"><li><a href="#side-by-side-comparison-self-hosted-open-weights-vs-cloud-fo">Side-by-side comparison: self-hosted open weights vs cloud foundation APIs</a></li><li><a href="#cost-economics-per-token-pricing-versus-gpu-utilisation-brea">Cost economics: per-token pricing versus GPU utilisation break-even</a></li><li><a href="#privacy-data-residency-and-contractual-boundaries">Privacy, data residency and contractual boundaries</a></li><li><a href="#latency-throughput-and-tail-behaviour-under-real-load">Latency, throughput and tail behaviour under real load</a></li><li><a href="#licensing-and-operational-reality-across-deepseek-qwen-and-l">Licensing and operational reality across DeepSeek, Qwen and Llama</a></li><li><a href="#the-hybrid-architecture-routing-both-behind-one-openai-compa">The hybrid architecture: routing both behind one OpenAI-compatible gateway</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Buyer's guide</span><span><time datetime="2026-12-27">December 27, 2026</time></span><span>·</span><span>7 min read</span></div>
+    <h1 style="margin-top: 14px;">Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>Engineering teams choosing between self-hosted open-weight models (such as DeepSeek, Qwen and Llama) and cloud foundation APIs rarely face a pure quality question. They face an operating-model decision across four axes that survive finance, security and reliability reviews: GPU utilisation economics, data residency and contractual boundaries, latency under real concurrency, and checkpoint licensing. This guide compares both approaches from first principles and explains why most production stacks end up routing both behind a single OpenAI-compatible gateway.</p>
+
+<h2 id="side-by-side-comparison-self-hosted-open-weights-vs-cloud-fo">Side-by-side comparison: self-hosted open weights vs cloud foundation APIs</h2>
+
+<p>Cloud foundation APIs sell elastic token inference on shared multi-tenant fleets. Self-hosted open-weight deployments reserve dedicated accelerators running specific model weights inside your VPC or an isolated single-tenant cluster. Every downstream trade-off follows from that structural split.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Side-by-side comparison: self-hosted open weights vs cloud foundation APIs">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Self-hosted open weights (DeepSeek, Qwen, Llama)</th><th scope="col">Cloud foundation APIs (direct or via gateway)</th></tr>
+</thead>
+<tbody>
+<tr><td>Billing unit</td><td>Reserved GPU-hours, networking, storage and operations engineering, billed whether busy or idle.</td><td>Per input, cached-input and output token; zero spend when idle.</td></tr>
+<tr><td>Economic sweet spot</td><td>Steady, high-utilisation workloads and narrow high-volume tasks, especially tuned 7B to 70B models.</td><td>Spiky, bursty or low-to-medium volume traffic, rapid prototyping and complex open-ended reasoning.</td></tr>
+<tr><td>Data boundary</td><td>Prompts, outputs and logs remain inside your VPC or dedicated single-tenant boundary.</td><td>Requests traverse TLS to external inference providers under Terms of Service and DPA guarantees.</td></tr>
+<tr><td>Latency profile</td><td>Deterministic function of your own concurrency and KV cache headroom; no noisy-neighbour jitter.</td><td>Absorbs sudden traffic bursts across large fleets, but tail latency reflects shared-fleet load and rate limits.</td></tr>
+<tr><td>Hardware floor</td><td>Must fit full weights plus KV cache in GPU HBM; large MoE checkpoints need multi-GPU or multi-node clusters.</td><td>No hardware provisioning, driver management or cluster floor.</td></tr>
+<tr><td>Model lifecycle</td><td>Checkpoint is pinned until you upgrade; you own evaluation, rollout and serving engine patches.</td><td>Fast access to frontier releases; vendors control deprecation windows and backend updates.</td></tr>
+<tr><td>Licensing review</td><td>Exact checkpoint licence must be checked for commercial caps, attribution and derivative clauses.</td><td>Covered by vendor commercial terms and acceptable-use policies.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="cost-economics-per-token-pricing-versus-gpu-utilisation-brea">Cost economics: per-token pricing versus GPU utilisation break-even</h2>
+
+<p>Cost comparisons often fail because teams compare a cloud model's published price per million tokens against raw peak throughput on a single benchmarked GPU. In production, self-hosting carries a fixed hourly floor: reserved accelerators, redundant replicas for failover, high-speed weight storage, observability and the engineers who keep the serving stack online. Your effective unit cost is the total hourly cluster and operations cost divided by the tokens actually served during that hour.</p>
+
+<p>That denominator is governed by average utilisation rather than peak capacity. A business-hours workload with a ten-to-one daytime-to-nighttime traffic ratio leaves reserved GPUs mostly idle overnight unless you accept slow autoscaling cold starts. Cloud APIs charge nothing for idle hours, and features such as <a href="/blog/prompt-caching-explained">prompt caching</a> cut repeated system-prompt and repository-context costs without holding idle GPUs. See <a href="/blog/how-to-read-an-llm-price-list">how to read an LLM price list</a> for how cached inputs, reasoning tokens and output ratios shape real invoices.</p>
+
+<p>Hardware architecture also separates open-weight families sharply. Dense 7B to 70B models from Qwen or Llama can fit on one GPU or a single 4-GPU to 8-GPU node depending on precision and context length. Frontier-scale Mixture-of-Experts (MoE) checkpoints such as large DeepSeek releases activate only a subset of parameters per token, which helps compute per generated token, yet every parameter still has to reside in GPU high-bandwidth memory across a multi-GPU or multi-node footprint before serving a single request. Run the exact VRAM and KV cache calculation in <a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving</a> before quoting break-even.</p>
+
+<h2 id="privacy-data-residency-and-contractual-boundaries">Privacy, data residency and contractual boundaries</h2>
+
+<p>Teams often equate self-hosting with privacy, but security reviews separate three distinct questions: network egress, training rights and sub-processor control.</p>
+
+<ul>
+<li><strong>Network egress and residency.</strong> When customer contracts, sector regulations or air-gapped deployments forbid sending prompts outside a named cloud account or region, dedicated self-hosted weights inside your VPC close the question immediately.</li>
+<li><strong>Training rights and retention.</strong> Many commercial APIs and gateways prohibit training on customer prompts by contract. On <a href="/security">Runix Security</a> and Section 5 of our <a href="/terms">Terms of Service</a>, customer content sent through <a href="/router">Runix Router</a> is never used for model training, and operational logs stay separate from prompt payloads.</li>
+<li><strong>Guardrails and sub-processor predictability.</strong> For workloads that can legally call cloud APIs once sensitive fields are removed, pairing <a href="/blog/pii-masking-that-fails-closed">fail-closed PII masking</a> with written, opt-in failover (documented on <a href="/reliability">Runix Reliability</a>) keeps prompts from silently shifting to unapproved providers.</li>
+</ul>
+
+<h2 id="latency-throughput-and-tail-behaviour-under-real-load">Latency, throughput and tail behaviour under real load</h2>
+
+<p>Self-hosted models are not automatically faster than cloud foundation APIs. End-to-end latency is the sum of network round-trip, prefill time to first token (<a href="/glossary#ttft">TTFT</a>), per-token decode speed and queueing delay once continuous batching saturates GPU memory bandwidth or KV cache capacity.</p>
+
+<p>On a shared cloud API, large provider fleets absorb unexpected traffic spikes without waiting for new GPUs to boot, though your p95 and p99 tail latency can still fluctuate with neighbouring tenants or provider rate limits. On a dedicated endpoint running engines such as <a href="https://github.com/vllm-project/vllm" rel="noopener">vLLM</a>, latency becomes a deterministic function of your own concurrency and prompt-length distribution. You can also tune tensor parallelism, prefix caching and FP8 or INT4 quantisation to fit your exact prompt profile, provided you validate the quantised weights on a held-out evaluation set first. The trade-off is operational: you must configure your own per-client backpressure (see <a href="/blog/single-tenant-model-serving-explained">single-tenant model serving explained</a>) and plan for scale-out cold starts, where pulling tens or hundreds of gigabytes of weights from object storage becomes the bottleneck unless paired with a cached layer such as <a href="/fs">Runix FS</a> (covered in <a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">fast model weight loading for LLM inference cold starts</a>).</p>
+
+<h2 id="licensing-and-operational-reality-across-deepseek-qwen-and-l">Licensing and operational reality across DeepSeek, Qwen and Llama</h2>
+
+<p>Open weight does not mean uniform licensing. Terms vary by specific checkpoint rather than by vendor brand, and legal review should inspect the exact licence file accompanying the weights you download:</p>
+
+<ul>
+<li><strong>DeepSeek:</strong> Official releases under <a href="https://github.com/deepseek-ai" rel="noopener">DeepSeek on GitHub</a> have shipped selected models under permissive MIT terms and earlier checkpoints under custom model licences with use-based restrictions.</li>
+<li><strong>Qwen:</strong> Checkpoints under <a href="https://huggingface.co/Qwen" rel="noopener">Qwen on Hugging Face</a> span Apache 2.0 on many sizes and custom community licences on specific variants.</li>
+<li><strong>Llama:</strong> Releases in <a href="https://github.com/meta-llama/llama-models" rel="noopener">Meta's llama-models repository</a> use the Llama Community Licence, which includes naming and attribution obligations, an acceptable-use policy and a monthly-active-user threshold requiring a separate commercial agreement above the cap.</li>
+</ul>
+
+<p>Review our <a href="/blog/how-to-read-an-open-weight-model-licence">open-weight model licence checklist</a> before starting fine-tuning or commercial serving. Beyond licensing, budget ongoing SRE ownership: CUDA and serving-engine upgrades, regression testing on every checkpoint swap, multi-zone redundancy and GPU procurement lead times.</p>
+
+<h2 id="the-hybrid-architecture-routing-both-behind-one-openai-compa">The hybrid architecture: routing both behind one OpenAI-compatible gateway</h2>
+
+<p>Most production engineering teams do not pick one side for every workload. They match each request class to the tier whose unit economics, capability and isolation boundary fit best, and expose both through one OpenAI-compatible endpoint so application code never hard-codes infrastructure choices.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="The hybrid architecture: routing both behind one OpenAI-compatible gateway">
+<thead>
+<tr><th scope="col">Workload pattern</th><th scope="col">Recommended tier</th><th scope="col">Primary reason</th></tr>
+</thead>
+<tbody>
+<tr><td>Open-ended reasoning, complex coding, spiky or low-volume features</td><td>Cloud foundation API via gateway</td><td>Zero idle GPU cost, immediate frontier capability and elastic burst handling.</td></tr>
+<tr><td>High-volume steady classification, extraction, summarisation or domain workflows</td><td>Self-hosted or fine-tuned open-weight model (7B to 70B)</td><td>Predictable capacity, strong unit economics at sustained utilisation and pinned behaviour.</td></tr>
+<tr><td>Strict VPC residency, regulated customer data or air-gapped environments</td><td>Single-tenant VPC open-weight or compact edge model</td><td>Prompts and outputs remain strictly inside your network and storage boundary.</td></tr>
+<tr><td>Multi-step agents mixing complex planning with high-frequency routing or formatting</td><td>Hybrid routing behind one gateway</td><td>Frontier API handles hard reasoning steps while dedicated open-weight models serve repetitive calls.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>In the Runix stack, Layer 03 <a href="/models">Runix Models</a> (early access, by engagement) scopes base-model licence checks, fine-tuning, held-out baseline evaluation and single-tenant VPC serving for DeepSeek, Qwen, Llama, Mistral and Gemma alongside <a href="/docs/models">documented engagement milestones</a>. Layer 04 <a href="/router">Runix Router</a> places those dedicated endpoints side by side with cloud foundation APIs from the <a href="/router-models">public vendor list-price catalogue</a> behind one OpenAI-compatible interface, with per-key spend caps, USD invoicing through Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), and independent external verification via <a href="/bench">Runix Bench</a>. Before committing capacity, measure both paths against your own prompts, concurrency curve and held-out accuracy bar.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>When is self-hosting DeepSeek, Qwen or Llama cheaper than cloud foundation APIs?</h3>
+<p>Self-hosting beats per-token cloud APIs when traffic is steady and high enough to keep reserved GPUs well utilised across the day, especially when a smaller dense or task-tuned 7B to 70B checkpoint matches your accuracy baseline. Spiky, low-volume or business-hours-only workloads usually cost less on cloud APIs because idle GPU hours are avoided.</p>
+<h3>Do self-hosted open-weight models always deliver lower latency than cloud APIs?</h3>
+<p>No. Dedicated serving removes noisy-neighbour variance and makes latency a predictable function of your own concurrency and KV cache headroom, but under-provisioned GPUs still queue under load and autoscaling requires loading large model weights during cold starts. Measure TTFT and p95 decode speed on your actual prompt lengths before switching.</p>
+<h3>Can we use DeepSeek, Qwen or Llama commercially without licence restrictions?</h3>
+<p>Not automatically. Open weight means the parameters can be downloaded, not that every checkpoint shares the same permissive licence. Some releases use MIT or Apache 2.0, while others carry custom community licences with monthly-active-user caps, naming rules or acceptable-use policies. Always verify the exact licence file for the checkpoint you deploy.</p>
+<h3>Can self-hosted open-weight models and cloud foundation APIs share one API endpoint?</h3>
+<p>Yes. When a dedicated serving engine such as vLLM exposes an OpenAI-compatible API, a gateway such as Runix Router can present both your single-tenant open-weight deployment and hosted cloud foundation APIs behind one base URL, letting teams route by model ID with shared budgets and logging.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Evaluating dedicated open-weight serving alongside cloud foundation APIs? Review <a href="/models">Runix Models</a> and <a href="/router">Runix Router</a>, or <a href="/about#contact">share your workload</a> for a reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained: what a dedicated LLM inference endpoint changes</a></li>
+    <li><a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving: the actual arithmetic</a></li>
+    <li><a href="/blog/how-to-read-an-open-weight-model-licence">How to read an open-weight model licence before you fine-tune it</a></li>
+    <li><a href="/models">Runix Models: fine-tune and serve open-weight models</a></li>
+    <li><a href="/docs/models">Runix Models engagement guide: licensing, tuning and dedicated serving</a></li>
+    <li><a href="/glossary#single-tenant-serving">Glossary: single-tenant model serving</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/resources">Resources &amp; Brochures</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/region">Regions &amp; Languages</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

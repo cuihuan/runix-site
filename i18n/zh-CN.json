@@ -5339,5 +5339,7 @@
  "dates": "效力日期",
  "in force, amended, repealed": "现行有效、已修订、已废止",
  "privacy": "隐私与特权",
- "privileged and personal data out": "彻底剔除律师特权与个人隐私信息"
+ "privileged and personal data out": "彻底剔除律师特权与个人隐私信息",
+ "Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency": "私有化部署 DeepSeek、Qwen、Llama 与云端基础模型 API：成本、隐私与延迟权衡",
+ "All 8 Models posts&nbsp;&rarr;": "全部 8 篇模型文章&nbsp;&rarr;"
 }

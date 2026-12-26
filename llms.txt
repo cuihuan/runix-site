@@ -199,8 +199,9 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 ## Writing
 
-All 70 posts, newest first. Descriptions are the pages' own.
+All 71 posts, newest first. Descriptions are the pages' own.
 
+- [Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency](https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis) — Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.
 - [Dual-entity enterprise AI procurement: US and Hong Kong contracting and billing](https://runixcloud.io/blog/dual-entity-enterprise-ai-procurement) — How enterprise buyers, banks and acquirers evaluate dual-entity AI contracting: Runix AI Inc (US) and Runix Cloud Limited (HK), MSA/DPA and USD billing.
 - [Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey](https://runixcloud.io/blog/enterprise-llm-gateways-compared) — Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.
 - [Checkpointing and KV cache offloading on object storage: avoiding GPU stalls](https://runixcloud.io/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage) — Why synchronous checkpoints and KV cache misses stall expensive GPUs on object storage, and how a multi-tier AI file system absorbs burst writes and reads.

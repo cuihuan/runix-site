@@ -78,6 +78,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 大模型路由 vs 大模型网关（LLM Router vs LLM Gateway）：https://runixcloud.io/zh/blog/llm-router-vs-llm-gateway
   - OpenRouter 替代方案（企业大模型网关采购核对清单）：https://runixcloud.io/zh/blog/openrouter-alternatives
   - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway
+  - 自建开源代理 vs 托管大模型网关（运维权衡与选型指南）：https://runixcloud.io/zh/blog/self-hosted-vs-managed-llm-gateway
+  - 大模型故障转移设计（重试预算、熔断器与分级降级）：https://runixcloud.io/zh/blog/model-failover
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway
   - 大模型网关安全审查（8 项核心安全核查问题）：https://runixcloud.io/zh/blog/llm-gateway-security-review
   - 大模型数据驻留与合规护栏（网关控制面边界指南）：https://runixcloud.io/zh/blog/llm-data-residency-and-gateway-guardrails

@@ -79,6 +79,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - OpenRouter 替代方案（企业大模型网关采购核对清单）：https://runixcloud.io/zh/blog/openrouter-alternatives
   - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway
+  - 大模型网关安全审查（8 项核心安全核查问题）：https://runixcloud.io/zh/blog/llm-gateway-security-review
+  - 大模型数据驻留与合规护栏（网关控制面边界指南）：https://runixcloud.io/zh/blog/llm-data-residency-and-gateway-guardrails
   - Prompt Caching 提示词缓存（何时省钱、何时反噬）：https://runixcloud.io/zh/blog/prompt-caching-explained
   - 大模型 Token 成本归因（经得起审计的分团队实践）：https://runixcloud.io/zh/blog/llm-cost-attribution
   - 模型微调 vs RAG vs 提示词（按故障模式选型的工程指南）：https://runixcloud.io/zh/blog/fine-tune-prompt-or-retrieve

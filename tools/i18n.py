@@ -53,6 +53,8 @@ CN_PAGES = [
     "blog/what-is-a-coding-agent.html", "blog/the-harness-what-runs-an-ai-agent.html",
     # thirteenth wave (14-day SEO/GEO autopilot Cycle #20): AI for Science & Finance domain data pages
     "ai-for-science-data.html", "finance-data.html",
+    # fourteenth wave (14-day SEO/GEO autopilot Cycle #21): LLM gateway security review & data residency guardrails posts
+    "blog/llm-gateway-security-review.html", "blog/llm-data-residency-and-gateway-guardrails.html",
 ]
 
 

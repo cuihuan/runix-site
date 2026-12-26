@@ -13,25 +13,25 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runix Router — Enterprise LLM Gateway and Model API</title>
-<meta name="description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
+<title>Runix Router — Runix LLM Gateway and Enterprise Model API</title>
+<meta name="description" content="Runix Router is the Runix LLM gateway: one OpenAI-compatible API with central key custody, per-key quotas, failover, and vendor list-price cost logs.">
 <link rel="canonical" href="https://runixcloud.io/router">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/router">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/router">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/router">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Router — Enterprise LLM Gateway and Model API">
-<meta property="og:description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
+<meta property="og:title" content="Runix Router — Runix LLM Gateway and Enterprise Model API">
+<meta property="og:description" content="Runix Router is the Runix LLM gateway: one OpenAI-compatible API with central key custody, per-key quotas, failover, and vendor list-price cost logs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/router">
 <meta property="og:site_name" content="Runix Lab">
 <meta property="og:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runix Router — Enterprise LLM Gateway and Model API">
+<meta property="og:image:alt" content="Runix Router — Runix LLM Gateway and Enterprise Model API">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/router.png?v=391575de">
-<meta name="twitter:image:alt" content="Runix Router — Enterprise LLM Gateway and Model API">
+<meta name="twitter:image:alt" content="Runix Router — Runix LLM Gateway and Enterprise Model API">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=97">
@@ -43,19 +43,20 @@
   "name": "Runix Router",
   "serviceType": [
     "LLM Gateway",
+    "Runix LLM Gateway",
     "AI Model Gateway",
     "OpenAI-Compatible API Router"
   ],
-  "description": "An OpenAI-compatible LLM gateway with central key custody, per-key quotas and allowlists, and per-request cost attribution.",
+  "description": "Runix Router is the Runix LLM gateway: one OpenAI-compatible API with central key custody, per-key quotas, failover, and vendor list-price cost logs.",
   "url": "https://runixcloud.io/router",
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
   "areaServed": "Worldwide",
   "alternateName": [
+    "Runix LLM Gateway",
     "Runix Model Gateway",
-    "Runix AI Gateway",
-    "Runix LLM Gateway"
+    "Runix AI Gateway"
   ],
   "category": "AI Infrastructure / Gateway",
   "brand": {
@@ -103,7 +104,8 @@
         }
       }
     ]
-  }
+  },
+  "inLanguage": "en"
 }
 </script>
 <script type="application/ld+json">
@@ -117,6 +119,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Runix Router speaks the OpenAI API. In most cases you change the base URL and the key; the SDK you already use keeps working, including streaming and tool calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Runix LLM gateway, and how does Runix Router differ from OpenRouter or LiteLLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Router is the Runix LLM gateway: a managed enterprise control plane at router.runixcloud.io/v1 with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks such as LiteLLM that your team runs and patches, Runix Router is operated for you; unlike consumer aggregators, it pairs enterprise MSA/DPA contracting with open-source external verification via Runix Bench . See Enterprise LLM Gateways Compared ."
       }
     },
     {
@@ -141,6 +151,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard Terms . USD billing with itemised statements, prepaid or invoiced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which legal entity operates the Runix LLM gateway, and where are the official company profiles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Lab operates internationally through two independent legal entities (not parent and subsidiary): Runix AI Inc (Wyoming, US, Company No. 2026-002036618, formed July 21, 2026) and Runix Cloud Limited (Hong Kong, BRN 81929192, incorporated December 11, 2026). Both December 2026 Company Profile PDFs are downloadable without a form gate on Resources , with contracting workflows detailed in our Dual-Entity Procurement Guide ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What metered scale has Runix Router published, and what compliance claims does Runix make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Router recorded 7,187,404 metered successful API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8 (daily average 798,600; single-day peak 1,387,292 on November 25, 2026), reflecting platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation rather than Hong Kong company sales. Runix does not hold and does not assert SOC 2, ISO 27001 or PCI status and does not publish an uncontracted uptime percentage; see Security and Reliability ."
       }
     },
     {
@@ -251,8 +277,8 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Router — Enterprise LLM Gateway and Model API">
-<meta name="twitter:description" content="One OpenAI-compatible endpoint across model providers: central key custody, per-key quotas and allowlists, and a log of every request with its cost.">
+<meta name="twitter:title" content="Runix Router — Runix LLM Gateway and Enterprise Model API">
+<meta name="twitter:description" content="Runix Router is the Runix LLM gateway: one OpenAI-compatible API with central key custody, per-key quotas, failover, and vendor list-price cost logs.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -320,7 +346,7 @@
       <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span>Layer 04 · Gateway<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Runix Router · Available</span></div>
       <h1><span class="line">One compliant endpoint</span>
 <span class="line">for every model</span></h1>
-      <p class="sub">The control plane between your product and the model providers: one OpenAI-compatible API and one key, with per-key quotas and allowlists, written data terms, and a log of every request with its cost.</p>
+      <p class="sub">Runix Router is the Runix LLM gateway for enterprise teams: one OpenAI-compatible API and control plane across cloud foundation models and self-hosted open weights, with central key custody, per-key quotas and allowlists, written data terms, and a log of every request with its cost.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/about#contact">Open an account</a>
         <a class="btn btn-ghost" href="/docs/router">Read the docs</a>
@@ -333,7 +359,7 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Aggregation</dt><dd>Models, agents, sandboxes and data flows under one control plane</dd></div>
+        <div><dt>Role</dt><dd>Runix LLM gateway: one control plane for models, agents, sandboxes and data</dd></div>
         <div><dt>Gateways</dt><dd>Model Gateway, Agent/Sandbox Router, Data Gateway &amp; Runix Bench</dd></div>
         <div><dt>Interface</dt><dd>OpenAI-compatible API (<a href="https://router.runixcloud.io/"><code>router.runixcloud.io</code></a><code>/v1</code>)</dd></div>
         <div><dt>Keys &amp; limits</dt><dd>Per key: quota, expiry, allowed models, sandbox &amp; IP allowlist</dd></div>
@@ -375,7 +401,7 @@
     <div class="section-head center">
       <p class="sec-no">03 &middot; Gateways</p>
       <h2>Unified gateway for models, agents, sandboxes and data</h2>
-      <p>Layer 04 sits at the centre of the stack: Runix Router aggregates models, agent sessions, sandbox execution and data ingestion under one policy and billing surface, verified externally by Runix Bench.</p>
+      <p>Layer 04 sits at the centre of the stack: Runix Router — the Runix LLM gateway — aggregates models, agent sessions, sandbox execution and data ingestion under one policy and billing surface, verified externally by Runix Bench.</p>
     </div>
     <div class="grid cols-2">
       <div class="card">
@@ -542,11 +568,29 @@
   </div>
 </section>
 
-<!--pt:specs-->
-<section class="section" id="specs">
+<section class="section" id="identity">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Specifications</p>
+      <p class="sec-no">06 &middot; Identity</p>
+      <h2>Runix LLM gateway: entity, scale and verification</h2>
+      <p>Verified corporate, scale and technical facts for engineering and procurement teams evaluating Runix Router (the Runix LLM gateway at <code>router.runixcloud.io</code>).</p>
+    </div>
+    <div class="facts">
+      <div class="facts-head">Runix LLM gateway summary</div>
+      <div class="frow"><span class="k">Product &amp; scope</span><span class="v">Runix Router &mdash; the Runix LLM gateway (Layer 04 of Runix Lab's AI Unix stack)<small>Operated at <a href="https://router.runixcloud.io/"><code>router.runixcloud.io</code></a><code>/v1</code>; unrelated to third-party Runic, RunMux or RunLLM services</small></span></div>
+      <div class="frow"><span class="k">Legal entities</span><span class="v">Runix AI Inc (US) or Runix Cloud Limited (Hong Kong)<small>Two independent operating entities (not parent and subsidiary): Wyoming Company No. 2026-002036618 (formed July 21, 2026) and Hong Kong BRN 81929192 (incorporated December 11, 2026) &middot; <a href="/about">About</a> &middot; <a href="/resources">Company Profile PDFs</a> &middot; <a href="/blog/dual-entity-enterprise-ai-procurement">Procurement Guide</a></small></span></div>
+      <div class="frow"><span class="k">Metered scale</span><span class="v">7,187,404 metered successful API requests<small>Nine consecutive days (Nov 19&ndash;27, 2026, UTC+8; daily average 798,600; peak 1,387,292 on Nov 25, 2026). Reflects Runix Router platform activity prior to Runix Cloud Limited's Dec 11, 2026 incorporation and is not Hong Kong company sales.</small></span></div>
+      <div class="frow"><span class="k">Pricing &amp; proof</span><span class="v">Vendor public list prices + MIT external benchmark<small>Full token rate card on <a href="/router-models">Models Catalogue</a>; external probes via <a href="/bench">Runix Bench</a>; side-by-side analysis in <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM Gateways Compared</a> and <a href="/blog/openrouter-alternatives">OpenRouter Alternatives</a></small></span></div>
+      <div class="frow"><span class="k">Explicit non-claims</span><span class="v">No SOC&nbsp;2, ISO&nbsp;27001 or PCI status claimed<small>No published uncontracted uptime percentage or latency guarantee; card payments offloaded to Stripe or Airwallex; MSA and DPA on request (<a href="/security">Security</a> &middot; <a href="/reliability">Reliability</a>)</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!--pt:specs-->
+<section class="section alt" id="specs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">07 &middot; Specifications</p>
       <h2>The details a review asks for</h2>
       <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
     </div>
@@ -564,6 +608,8 @@
           <tr><th scope="row">Transport</th><td>TLS 1.3 and 1.2; 1.0 and 1.1 refused</td><td><a href="/security">Security</a></td></tr>
           <tr><th scope="row">Service level</th><td>No public uptime figure; service levels agreed per account in the order form</td><td><a href="/reliability">Reliability</a></td></tr>
           <tr><th scope="row">Billing</th><td>Usage-based in USD, per token or per request by model; prepaid balance or invoice</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Verification</th><td>External MIT benchmark probing model fidelity, list-price accuracy, 30-day stability, speed and cache</td><td><a href="/bench">Runix Bench</a></td></tr>
+          <tr><th scope="row">Contracting</th><td>Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA &amp; DPA on request</td><td><a href="/about">About</a> and <a href="/resources">Resources</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -572,10 +618,10 @@
 <!--/pt:specs-->
 
 <!--pt:with-->
-<section class="section alt" id="works-with">
+<section class="section" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Works with</p>
+      <p class="sec-no">08 &middot; Works with</p>
       <h2>The layers on either side</h2>
       <p>Runix Router hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
     </div>
@@ -604,10 +650,10 @@
 <!--/pt:with-->
 
 <!--pt:start-->
-<section class="section" id="start">
+<section class="section alt" id="start">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">08 &middot; How to start</p>
+      <p class="sec-no">09 &middot; How to start</p>
       <h2>How to start</h2>
       <p>Three steps, each with a person on the other end: Runix Router is not self-serve.</p>
     </div>
@@ -629,17 +675,20 @@
 </section>
 <!--/pt:start-->
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">09 &middot; Questions</p>
+      <p class="sec-no">10 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
       <div class="qa"><h3>How much of my code has to change?</h3><p>Runix Router speaks the OpenAI API. In most cases you change the base URL and the key; the SDK you already use keeps working, including streaming and tool calls.</p></div>
+      <div class="qa"><h3>What is the Runix LLM gateway, and how does Runix Router differ from OpenRouter or LiteLLM?</h3><p>Runix Router is the Runix LLM gateway: a managed enterprise control plane at <code>router.runixcloud.io/v1</code> with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks such as LiteLLM that your team runs and patches, Runix Router is operated for you; unlike consumer aggregators, it pairs enterprise MSA/DPA contracting with open-source external verification via <a href="/bench">Runix Bench</a>. See <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM Gateways Compared</a>.</p></div>
       <div class="qa"><h3>What happens when a provider fails?</h3><p>The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed; <a href="/reliability">Reliability</a> says what Router does today.</p></div>
       <div class="qa"><h3>Is my prompt content used for training?</h3><p>No. Content is processed to serve your request, not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support. See <a href="/privacy">Privacy</a>.</p></div>
       <div class="qa"><h3>Can we sign a contract and get invoiced?</h3><p>Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard <a href="/terms">Terms</a>. USD billing with itemised statements, prepaid or invoiced.</p></div>
+      <div class="qa"><h3>Which legal entity operates the Runix LLM gateway, and where are the official company profiles?</h3><p>Runix Lab operates internationally through two independent legal entities (not parent and subsidiary): Runix AI Inc (Wyoming, US, Company No. 2026-002036618, formed July 21, 2026) and Runix Cloud Limited (Hong Kong, BRN 81929192, incorporated December 11, 2026). Both December 2026 Company Profile PDFs are downloadable without a form gate on <a href="/resources">Resources</a>, with contracting workflows detailed in our <a href="/blog/dual-entity-enterprise-ai-procurement">Dual-Entity Procurement Guide</a>.</p></div>
+      <div class="qa"><h3>What metered scale has Runix Router published, and what compliance claims does Runix make?</h3><p>Runix Router recorded 7,187,404 metered successful API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8 (daily average 798,600; single-day peak 1,387,292 on November 25, 2026), reflecting platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation rather than Hong Kong company sales. Runix does not hold and does not assert SOC&nbsp;2, ISO&nbsp;27001 or PCI status and does not publish an uncontracted uptime percentage; see <a href="/security">Security</a> and <a href="/reliability">Reliability</a>.</p></div>
       <div class="qa"><h3>How do I get access?</h3><p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. The full process is on <a href="/access">Access</a>.</p></div>
     </div>
   </div>

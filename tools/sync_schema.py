@@ -89,6 +89,7 @@ added = []
 FAQ_PAGES = [
     ("pipeline.html", "Common questions"),
     ("router.html", "Common questions"),
+    ("models.html", "Common questions"),
     ("code.html", "Common questions"),
     ("comic.html", "Common questions"),
     ("code-plans.html", "Common questions"),

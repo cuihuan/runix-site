@@ -228,9 +228,13 @@ def enrich_entity_and_product_pages():
             },
         ]
 
-    def mut_router(d, _doc):
-        d["alternateName"] = ["Runix Model Gateway", "Runix AI Gateway", "Runix LLM Gateway"]
-        d["serviceType"] = ["LLM Gateway", "AI Model Gateway", "OpenAI-Compatible API Router"]
+    def mut_router(d, doc):
+        dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
+        if dm:
+            d["description"] = _html.unescape(dm.group(1))
+        d["inLanguage"] = "en"
+        d["alternateName"] = ["Runix LLM Gateway", "Runix Model Gateway", "Runix AI Gateway"]
+        d["serviceType"] = ["LLM Gateway", "Runix LLM Gateway", "AI Model Gateway", "OpenAI-Compatible API Router"]
         d["category"] = "AI Infrastructure / Gateway"
         d["brand"] = {"@id": f"{SITE}/#brand"}
         d["termsOfService"] = f"{SITE}/terms"
@@ -240,7 +244,8 @@ def enrich_entity_and_product_pages():
         dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
         if dm:
             d["description"] = _html.unescape(dm.group(1))
-        d["alternateName"] = ["Runix Model Tiers", "Runix AI Models"]
+        d["inLanguage"] = "en"
+        d["alternateName"] = ["Runix Model Tiers", "Runix AI Models", "Runix Open-Weight Models"]
         d["serviceType"] = [
             "Foundation Model Routing",
             "Open-Weight Model Fine-Tuning",

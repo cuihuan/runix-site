@@ -67,9 +67,10 @@ Eight products at different stages. The statuses below are literal.
   result public; a self-test runs the same probe against any OpenAI-compatible gateway with
   your own key. https://runixcloud.io/bench · live table https://benchmark.runixcloud.io/
 
-- **Runix Router** — *status: available, with accounts opened by our team.* One OpenAI-compatible
+- **Runix Router (the Runix LLM gateway)** — *status: available, with accounts opened by our team.* One OpenAI-compatible
   endpoint across many providers, positioned on security, compliance and performance:
-  central key custody, per-key limits and quotas, request-level audit trail, contracts and
+  central key custody, per-key limits and quotas, request-level audit trail, contracts with
+  Runix AI Inc (US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192),
   written data terms, a log of every request with its cost, and streaming passed through unbuffered. API base https://router.runixcloud.io/v1. Hosted API, billed on usage.
   https://runixcloud.io/router
   Models catalogue, every model at its vendor's public list price: https://runixcloud.io/router-models
@@ -83,13 +84,7 @@ Eight products at different stages. The statuses below are literal.
   (Apache 2.0, a CNCF Sandbox project); Runix deploys it into the customer's own cloud
   account and supports it under contract. Priced per deployment during early access.
   https://runixcloud.io/fs
-- **Runix Models** — *status: early access, by engagement.* Fine-tuning and dedicated
-  serving of small and open-weight models (for example Qwen, Llama, Mistral, Gemma and
-  DeepSeek, with the licence checked against the use case first): supervised fine-tuning,
-  LoRA and QLoRA, preference tuning (DPO), evaluation against the model a team runs today,
-  and single-tenant serving in the customer's cloud account or on capacity arranged per
-  engagement, behind an OpenAI-compatible API that can sit behind Runix Router. Priced per
-  engagement. https://runixcloud.io/models
+- **Runix Models** — *status: early access, by engagement (cloud foundation tier open via Runix Router).* Four unified model tiers behind one OpenAI-compatible interface: Foundation Models (open via Runix Router at vendor public list prices), dedicated single-tenant Open-Weight Models (DeepSeek, Qwen, Llama, Mistral, Gemma, with commercial licence checked first), Domain Models (supervised fine-tuning, LoRA, QLoRA, and DPO evaluated on source-split held-out sets against your live baseline), and compact Edge Models (quantised 1B-14B specialists for on-device or air-gapped workloads). Customer data trains only the commissioned model. Priced per engagement (cloud tier usage-based). https://runixcloud.io/models
 - **Runix Data** — *status: early access, by engagement.* Training and evaluation data in six
   domains: code (the focus: repository and task data for code models and coding agents,
   with each task verified by running its tests in a clean container), finance,

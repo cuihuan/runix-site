@@ -44,7 +44,7 @@ PRODUCTS = {
         "glance": [
             ("Aggregation", "Models, agents, sandboxes and data flows under one control plane"),
             ("Gateways", "Model Gateway, Agent/Sandbox Router, Data Gateway &amp; Runix Bench"),
-            ("Interface", "OpenAI-compatible API (<code>router.runixcloud.io/v1</code>)"),
+            ("Interface", 'OpenAI-compatible API (<a href="https://router.runixcloud.io/"><code>router.runixcloud.io</code></a><code>/v1</code>)'),
             ("Keys &amp; limits", "Per key: quota, expiry, allowed models, sandbox &amp; IP allowlist"),
             ("Models", 'Cloud &amp; self-hosted models; public list prices <a href="/router-models">on the catalogue</a>'),
             ("Request log", "Model, tokens, cost and request id, per call"),

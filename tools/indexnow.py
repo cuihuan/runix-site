@@ -1,32 +1,23 @@
 #!/usr/bin/env python3
-"""Tell Bing, Yandex, Seznam and Naver which pages changed, on every deploy.
+"""Notify search engines (Bing, Yandex, Naver, Seznam, Yep + Google WebSub) on deploy.
 
-IndexNow was set up by hand once, in July, and never run again -- so three
-engineering posts published in August sat waiting for a crawler to notice them.
-This runs as a deploy step instead.
-
-What it submits is what update_lastmod.py decided actually changed: that script
-compares normalised page *content*, not file mtimes, and stamps today's date
-into sitemap.xml for the pages that really moved. Reading the freshly-written
-sitemap back means this never claims a page changed when only an asset version
-was bumped -- the same discipline that keeps lastmod trustworthy keeps these
-submissions trustworthy, and an endpoint that is fed noise starts ignoring the
-host.
-
-The key is public by design: IndexNow verifies ownership by fetching it from
-the site root, so it lives in the repo the same way robots.txt does.
+Submits changed URLs from both the English sitemap (`sitemap.xml`) and any
+extra sitemaps passed via `--extra-sitemap` (such as `$STAGE/sitemap-zh.xml`),
+and pings Google's WebSub (PubSubHubbub) hub for `/feed.xml`.
 
 Usage:
-    python3 tools/indexnow.py            # submit pages whose lastmod is today
-    python3 tools/indexnow.py --all      # submit every URL in the sitemap
-    python3 tools/indexnow.py --dry-run  # print what would be submitted
+    python3 tools/indexnow.py [--extra-sitemap path/to/sitemap-zh.xml]
+    python3 tools/indexnow.py --all [--extra-sitemap path/to/sitemap-zh.xml]
+    python3 tools/indexnow.py --dry-run
 """
+import argparse
 import datetime
 import json
 import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zoneinfo
 
@@ -36,73 +27,114 @@ os.chdir(ROOT)
 TZ = zoneinfo.ZoneInfo("Asia/Shanghai")
 HOST = "runixcloud.io"
 KEY = "dbac2c6ee9f40bfd3147a123d56e23c9"
-ENDPOINT = "https://api.indexnow.org/indexnow"
-# One submission reaches every participating engine; they share the feed.
-UA = "runix-site-indexnow/1.0 (+https://runixcloud.io/)"
+FEED_URL = f"https://{HOST}/feed.xml"
+PRIMARY_ENDPOINT = "https://api.indexnow.org/indexnow"
+FALLBACK_ENDPOINTS = (
+    ("Bing", "https://www.bing.com/indexnow"),
+    ("Yandex", "https://yandex.com/indexnow"),
+    ("Naver", "https://searchadvisor.naver.com/indexnow"),
+)
+WEBSUB_HUB = "https://pubsubhubbub.appspot.com/"
+UA = "runix-site-indexnow/1.1 (+https://runixcloud.io/)"
 
 
-def sitemap_entries():
-    """[(url, lastmod)] straight out of the sitemap the deploy just wrote."""
-    xml = open("sitemap.xml").read()
+def sitemap_entries(paths):
+    """[(url, lastmod)] parsed across one or more XML sitemaps, deduplicated."""
     out = []
-    for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
-        loc = re.search(r"<loc>([^<]+)</loc>", block)
-        mod = re.search(r"<lastmod>([^<]+)</lastmod>", block)
-        if loc:
-            out.append((loc.group(1).strip(), mod.group(1).strip() if mod else ""))
+    seen = set()
+    for path in paths:
+        if not path or not os.path.isfile(path):
+            continue
+        xml = open(path, encoding="utf-8").read()
+        for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+            loc = re.search(r"<loc>([^<]+)</loc>", block)
+            mod = re.search(r"<lastmod>([^<]+)</lastmod>", block)
+            if not loc:
+                continue
+            url = loc.group(1).strip()
+            if url in seen:
+                continue
+            seen.add(url)
+            out.append((url, mod.group(1).strip() if mod else ""))
     return out
 
 
-def submit(urls):
+def submit_indexnow(endpoint, urls):
     body = json.dumps({
         "host": HOST,
         "key": KEY,
         "keyLocation": f"https://{HOST}/{KEY}.txt",
         "urlList": urls,
-    }).encode()
+    }).encode("utf-8")
     req = urllib.request.Request(
-        ENDPOINT, data=body,
+        endpoint,
+        data=body,
         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": UA},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.status
 
 
-def main():
-    every = "--all" in sys.argv
-    dry = "--dry-run" in sys.argv
-    today = datetime.datetime.now(TZ).date().isoformat()
+def ping_websub():
+    """Notify Google's WebSub (PubSubHubbub) hub that /feed.xml updated."""
+    data = urllib.parse.urlencode({
+        "hub.mode": "publish",
+        "hub.url": FEED_URL,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        WEBSUB_HUB,
+        data=data,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": UA,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.status
 
-    entries = sitemap_entries()
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--all", action="store_true", help="Submit every URL across all sitemaps")
+    parser.add_argument("--dry-run", action="store_true", help="Print URLs without sending network requests")
+    parser.add_argument("--extra-sitemap", action="append", default=[], help="Additional sitemap XML path (e.g. sitemap-zh.xml)")
+    args = parser.parse_args()
+
+    today = datetime.datetime.now(TZ).date().isoformat()
+    sitemap_paths = ["sitemap.xml"] + args.extra_sitemap
+    entries = sitemap_entries(sitemap_paths)
     if not entries:
         print("  !! sitemap.xml has no URLs — not submitting")
         return 1
-    urls = [u for u, m in entries] if every else [u for u, m in entries if m == today]
+    urls = [u for u, _m in entries] if args.all else [u for u, m in entries if m == today]
 
     if not urls:
         print(f"  nothing changed today ({today}) — nothing to submit")
         return 0
-    if dry:
-        print(f"  would submit {len(urls)} URL(s):")
+    if args.dry_run:
+        print(f"  would submit {len(urls)} URL(s) to IndexNow + ping WebSub ({FEED_URL}):")
         for u in urls:
             print(f"    {u}")
         return 0
 
     try:
-        status = submit(urls)
-    except urllib.error.HTTPError as e:
-        # 422 means the key or host was rejected; 4xx here is worth seeing, but
-        # a search-engine ping is not a reason to fail a deploy that is already
-        # live, so this reports and returns success.
-        print(f"  !! IndexNow rejected the submission: HTTP {e.code} {e.reason}")
-        print(f"     body: {e.read()[:300].decode(errors='replace')}")
-        return 0
-    except urllib.error.URLError as e:
-        print(f"  !! IndexNow unreachable: {e.reason}")
-        return 0
+        status = submit_indexnow(PRIMARY_ENDPOINT, urls)
+        print(f"  submitted {len(urls)} URL(s) to IndexNow (Bing/Yandex/Naver/Seznam/Yep) — HTTP {status}")
+    except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        print(f"  !! primary IndexNow failed ({e}); trying direct engine endpoints")
+        for name, ep in FALLBACK_ENDPOINTS:
+            try:
+                st = submit_indexnow(ep, urls)
+                print(f"     {name}: HTTP {st}")
+            except Exception as exc:
+                print(f"     {name}: failed ({exc})")
 
-    # 200 = accepted, 202 = accepted, key validation pending.
-    print(f"  submitted {len(urls)} changed URL(s) to IndexNow — HTTP {status}")
+    try:
+        ws_status = ping_websub()
+        print(f"  pinged Google WebSub hub ({WEBSUB_HUB}) for {FEED_URL} — HTTP {ws_status}")
+    except Exception as exc:
+        print(f"  !! WebSub ping failed (non-fatal): {exc}")
     return 0
 
 

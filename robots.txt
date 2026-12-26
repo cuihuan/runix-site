@@ -8,6 +8,43 @@ Disallow: /cdn-cgi/
 Disallow: /*.md$
 Disallow: /.impeccable/
 
+# Global & regional search engines are explicitly welcomed across EN and /zh/.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: SeznamBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 # Assistants that cite sources are welcome here — there is a summary written
 # for them at /llms.txt, a full structured reference at /llms-full.txt, a
 # Chinese AI reference at /zh/llms.txt, a machine-readable entity graph at
@@ -67,5 +104,6 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+Sitemap: https://runixcloud.io/sitemap-index.xml
 Sitemap: https://runixcloud.io/sitemap.xml
 Sitemap: https://runixcloud.io/sitemap-zh.xml

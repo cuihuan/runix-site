@@ -64,6 +64,7 @@ open("feed.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
     <title>Runix Lab Blog</title>
     <link>{SITE}/blog/</link>
     <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(newest)}</lastBuildDate>

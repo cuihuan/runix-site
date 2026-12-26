@@ -2481,6 +2481,7 @@
  "OpenAI GPT-5.6": "OpenAI GPT-5.6",
  "OpenAI GPT-5.6 &amp; o3": "OpenAI GPT-5.6 与 o3",
  "OpenAI-compatible API": "兼容 OpenAI 的 API",
+ "OpenAI-compatible API (<a href=\"https://router.runixcloud.io/\"><code>router.runixcloud.io</code></a><code>/v1</code>)": "OpenAI 兼容 API（<a href=\"https://router.runixcloud.io/\"><code>router.runixcloud.io</code></a><code>/v1</code>）",
  "OpenAI-compatible API (<code>router.runixcloud.io/v1</code>)": "OpenAI 兼容 API（<code>router.runixcloud.io/v1</code>）",
  "OpenAI-compatible API; can sit behind Runix Router next to hosted providers": "兼容 OpenAI 的 API；可与托管的模型厂商一起放在 Runix Router 之后",
  "OpenAI-style error envelope, with a request id on every response": "OpenAI 风格的错误结构，每个响应都带有请求 ID",

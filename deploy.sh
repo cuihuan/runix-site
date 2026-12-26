@@ -296,7 +296,7 @@ for path in /payments/money.js /package.json; do
   [ "$code" = "404" ] || fail=1
 done
 # in-place Chinese subpath, AI discovery files and official PDF brochures must return direct HTTP 200 (with edge retry, no -L masking redirects)
-for path in /zh/ /zh/about /zh/resources /zh/region /zh/llms.txt /entity.json /sitemap-zh.xml \
+for path in /zh/ /zh/about /zh/resources /zh/region /zh/llms.txt /entity.json /sitemap-index.xml /sitemap-zh.xml \
   /assets/brochures/Runix-AI-Inc-Company-Profile.pdf \
   /assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf; do
   code=""
@@ -316,7 +316,7 @@ echo "==> Tell the search engines what changed"
 # Submits what update_lastmod.py dated today, which it decides by content hash
 # rather than mtime. Exit status is swallowed: the site is already live at this
 # point, and a search-engine ping failing is not worth a red run.
-python3 "$SRC/tools/indexnow.py" || true
+python3 "$SRC/tools/indexnow.py" --extra-sitemap "$STAGE/sitemap-zh.xml" || true
 
 echo "==> Keep the product sub-domains in step"
 # They embed their own copy of assets/, so every stylesheet change here leaves

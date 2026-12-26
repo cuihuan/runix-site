@@ -57,6 +57,8 @@ CN_PAGES = [
     "blog/llm-gateway-security-review.html", "blog/llm-data-residency-and-gateway-guardrails.html",
     # fifteenth wave (14-day SEO/GEO autopilot Cycle #23): LLM model failover & self-hosted vs managed gateway posts
     "blog/model-failover.html", "blog/self-hosted-vs-managed-llm-gateway.html",
+    # sixteenth wave (14-day SEO/GEO autopilot Cycle #25): Cybersecurity & Legal domain data pages
+    "cybersecurity-data.html", "legal-data.html",
 ]
 
 

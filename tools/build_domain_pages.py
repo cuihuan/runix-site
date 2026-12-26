@@ -59,6 +59,10 @@ def main_html(d):
         f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n'
         f'        <h3>{title}</h3>\n        <p>{t}</p>\n        <p class="basis"><b>Follows</b> {basis}</p>\n      </div>'
         for i, (title, t, basis) in enumerate(d["rules"], 1))
+    spec_rows = "\n".join(
+        f'          <tr>\n            <th scope="row">{dim}</th>\n            <td>{std}</td>\n'
+        f'            <td>{chk}</td>\n            <td>{art}</td>\n          </tr>'
+        for dim, std, chk, art in d["spec_rows"])
     refs = "\n".join(
         f'      <li><a href="{url}" rel="noopener">{n}</a><span>{what}</span></li>' for n, url, what in d["refs"])
     delivery = "\n".join(
@@ -72,7 +76,7 @@ def main_html(d):
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">{name}</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">{name}</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject={subject}">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -125,10 +129,35 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every {name} engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{name} data standards and verification matrix">
+      <table class="data-table" aria-label="{name} data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+{spec_rows}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -138,10 +167,10 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -151,10 +180,10 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
@@ -177,24 +206,107 @@ def main_html(d):
 
 def structured(d):
     url = f"{SITE}/{d['slug']}"
+    ds = d["dataset"]
     faqs = [(q, a) for q, a in d["faq"]] + [(q.format(name=d["name"]), a) for q, a in SHARED_FAQ]
+    offer_items = [
+        {
+            "@type": "Offer",
+            "itemOffered": {
+                "@type": "Service",
+                "name": text(k),
+                "description": text(t),
+                "url": url,
+            },
+        }
+        for k, t in d["kinds"]
+    ]
+    variables = [
+        {
+            "@type": "PropertyValue",
+            "name": text(k),
+            "description": text(v),
+        }
+        for k, v in d["panel"]
+    ]
+    citations = [
+        {
+            "@type": "CreativeWork",
+            "name": text(n),
+            "url": ref_url,
+        }
+        for n, ref_url, _what in d["refs"]
+    ]
     blocks = [
-        {"@context": "https://schema.org", "@type": "Service",
-         "name": f"Runix Data: {d['name']}",
-         "serviceType": f"{d['name']} data preparation for AI training and evaluation",
-         "category": "AI Training and Evaluation Data",
-         "areaServed": "Worldwide",
-         "brand": {"@id": f"{SITE}/#brand"},
-         "description": text(d["sub"]),
-         "provider": {"@id": f"{SITE}/#org"}, "url": url},
-        {"@context": "https://schema.org", "@type": "FAQPage",
-         "mainEntity": [{"@type": "Question", "name": text(q),
-                         "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in faqs]},
-        {"@context": "https://schema.org", "@type": "BreadcrumbList",
-         "itemListElement": [
-             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-             {"@type": "ListItem", "position": 2, "name": "Runix Data", "item": f"{SITE}/data"},
-             {"@type": "ListItem", "position": 3, "name": d["name"], "item": url}]},
+        {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": f"{url}#service",
+            "name": f"Runix Data: {d['name']}",
+            "serviceType": f"{d['name']} data preparation for AI training and evaluation",
+            "category": "AI Training and Evaluation Data",
+            "inLanguage": "en",
+            "areaServed": "Worldwide",
+            "brand": {"@id": f"{SITE}/#brand"},
+            "description": text(d["sub"]),
+            "provider": {"@id": f"{SITE}/#org"},
+            "url": url,
+            "termsOfService": f"{SITE}/terms",
+            "audience": {
+                "@type": "Audience",
+                "name": text(ds["audience"]),
+            },
+            "serviceOutput": {"@id": f"{url}#dataset"},
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": f"Runix Data: {d['name']} deliverables",
+                "itemListElement": offer_items,
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "@id": f"{url}#dataset",
+            "name": text(ds["name"]),
+            "alternateName": [text(a) for a in ds["alternateName"]],
+            "description": text(ds["description"]),
+            "url": url,
+            "inLanguage": "en",
+            "creator": {"@id": f"{SITE}/#org"},
+            "publisher": {"@id": f"{SITE}/#org"},
+            "isAccessibleForFree": False,
+            "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+            "includedInDataCatalog": {
+                "@type": "DataCatalog",
+                "name": "Runix Data",
+                "url": f"{SITE}/data",
+            },
+            "encodingFormat": ds["encodingFormat"],
+            "measurementTechnique": text(ds["measurementTechnique"]),
+            "keywords": ds["keywords"],
+            "variableMeasured": variables,
+            "citation": citations,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": text(q),
+                    "acceptedAnswer": {"@type": "Answer", "text": text(a)},
+                }
+                for q, a in faqs
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": "Runix Data", "item": f"{SITE}/data"},
+                {"@type": "ListItem", "position": 3, "name": d["name"], "item": url},
+            ],
+        },
     ]
     return "\n".join('<script type="application/ld+json">\n' + json.dumps(b, ensure_ascii=False, indent=2)
                      + "\n</script>" for b in blocks)

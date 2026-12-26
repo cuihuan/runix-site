@@ -62,6 +62,9 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - Runix Bench（开源网关评测）：https://runixcloud.io/zh/bench
 - Runix Models（四层模型体系）：https://runixcloud.io/zh/models
 - Runix Data（六大领域数据）：https://runixcloud.io/zh/data
+  - 代码数据规范（SPDX / MinHash / SWE-bench 实测）：https://runixcloud.io/zh/code-data
+  - AI for Science 科研数据规范（抗体、蛋白与 WIPO ST.26 生物专利）：https://runixcloud.io/zh/ai-for-science-data
+  - 金融数据规范（XBRL / US GAAP 与 IFRS / LEI / 重述谱系）：https://runixcloud.io/zh/finance-data
 - Runix FS（AI 文件系统）：https://runixcloud.io/zh/fs
 - 行业智能体（第 05 层）：https://runixcloud.io/zh/agents
 - 行业解决方案：https://runixcloud.io/zh/solutions

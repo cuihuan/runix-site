@@ -14,11 +14,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI for Science Data: Antibodies and Proteins — Runix Data</title>
-<meta name="description" content="Antibody and protein sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled, measurements kept apart.">
+<meta name="description" content="Antibody, protein and bio-patent sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled.">
 <link rel="canonical" href="https://runixcloud.io/ai-for-science-data">
+<link rel="alternate" hreflang="en" href="https://runixcloud.io/ai-for-science-data">
+<link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/ai-for-science-data">
+<link rel="alternate" hreflang="x-default" href="https://runixcloud.io/ai-for-science-data">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <meta property="og:title" content="AI for Science Data: Antibodies and Proteins — Runix Data">
-<meta property="og:description" content="Antibody and protein sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled, measurements kept apart.">
+<meta property="og:description" content="Antibody, protein and bio-patent sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/ai-for-science-data">
 <meta property="og:site_name" content="Runix Lab">
@@ -37,18 +40,202 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://runixcloud.io/ai-for-science-data#service",
   "name": "Runix Data: AI for Science",
   "serviceType": "AI for Science data preparation for AI training and evaluation",
   "category": "AI Training and Evaluation Data",
+  "inLanguage": "en",
   "areaServed": "Worldwide",
   "brand": {
     "@id": "https://runixcloud.io/#brand"
   },
-  "description": "Sequence and structure records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions reconciled, and measured values kept apart from computed ones. Our scope here is biological data.",
+  "description": "Sequence, structure and bio-patent records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions and patent families reconciled, and measured values kept apart from computed ones. Our scope here is biological and bio-patent data.",
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "url": "https://runixcloud.io/ai-for-science-data"
+  "url": "https://runixcloud.io/ai-for-science-data",
+  "termsOfService": "https://runixcloud.io/terms",
+  "audience": {
+    "@type": "Audience",
+    "name": "Biotechnology, antibody discovery and AI for Science research teams"
+  },
+  "serviceOutput": {
+    "@id": "https://runixcloud.io/ai-for-science-data#dataset"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Runix Data: AI for Science deliverables",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Antibody sequences",
+          "description": "Heavy and light chains, paired where the source pairs them, numbered under one scheme.",
+          "url": "https://runixcloud.io/ai-for-science-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Protein sequences and structures",
+          "description": "Sequences with accession, organism and evidence, alongside experimental structures with chains mapped to sequences.",
+          "url": "https://runixcloud.io/ai-for-science-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Assay measurements",
+          "description": "Binding and activity values with their units and method, never mixed with predictions.",
+          "url": "https://runixcloud.io/ai-for-science-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bio-patent and prior-art corpora",
+          "description": "Patent filings, claims, WIPO ST.26 sequence listings and IPC/CPC classifications structured with family deduplication.",
+          "url": "https://runixcloud.io/ai-for-science-data"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://runixcloud.io/ai-for-science-data#dataset",
+  "name": "Runix Data: AI for Science Antibody, Protein and Bio-Patent Dataset Specification",
+  "alternateName": [
+    "Antibody and Protein Sequence Dataset",
+    "Bio-Patent and Scientific AI Training Data"
+  ],
+  "description": "Custom-specified antibody sequences, protein structures, experimental assay measurements and bio-patent prior-art corpora built to written specification, with FASTA and mmCIF validation, unified IMGT, Kabat or Chothia numbering, UniProt accession reconciliation and WIPO ST.26 patent family deduplication.",
+  "url": "https://runixcloud.io/ai-for-science-data",
+  "inLanguage": "en",
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "isAccessibleForFree": false,
+  "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "Runix Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "encodingFormat": [
+    "Parquet",
+    "JSONL",
+    "FASTA",
+    "mmCIF"
+  ],
+  "measurementTechnique": "Sequence alphabet and truncation validation, unified ANARCI and IMGT antibody numbering, UniProt-PDB accession reconciliation, experimental-vs-computed separation, and WIPO ST.26 and IPC/CPC patent family deduplication.",
+  "keywords": [
+    "AI for Science data",
+    "antibody sequence dataset",
+    "protein structure data",
+    "bio-patent corpus",
+    "FASTA",
+    "PDB mmCIF",
+    "IMGT",
+    "Kabat",
+    "Chothia",
+    "ANARCI",
+    "UniProt",
+    "SAbDab",
+    "Observed Antibody Space",
+    "AIRR Community",
+    "WIPO ST.26",
+    "CPC patent classification"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "sequences",
+      "description": "FASTA; alphabet and length checked"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "numbering",
+      "description": "one scheme: IMGT, Kabat, Chothia"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "structures",
+      "description": "PDB mmCIF, chains mapped"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "identity",
+      "description": "UniProt accessions reconciled"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "antibodies",
+      "description": "SAbDab, OAS and AIRR standards"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "bio-patents",
+      "description": "WIPO ST.26; IPC/CPC family dedup"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "UniProt",
+      "url": "https://www.uniprot.org/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "RCSB Protein Data Bank",
+      "url": "https://www.rcsb.org/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "IMGT",
+      "url": "https://www.imgt.org/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ANARCI",
+      "url": "https://github.com/oxpig/ANARCI"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "SAbDab",
+      "url": "https://sabdab.opig.stats.ox.ac.uk/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Observed Antibody Space",
+      "url": "https://opig.stats.ox.ac.uk/webapps/oas/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "AIRR Community",
+      "url": "https://docs.airr-community.org/en/stable/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "WIPO Standards (ST.26)",
+      "url": "https://www.wipo.int/standards/en/part_03_standards.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Cooperative Patent Classification (CPC)",
+      "url": "https://www.cooperativepatentclassification.org/home"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -61,7 +248,7 @@
       "name": "Do you work on materials or chemistry data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Our scope here is biological data: antibody and protein records."
+        "text": "No. Our scope here is biological and bio-patent data: antibody, protein and biological patent records."
       }
     },
     {
@@ -195,7 +382,7 @@
 </script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="AI for Science Data: Antibodies and Proteins — Runix Data">
-<meta name="twitter:description" content="Antibody and protein sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled, measurements kept apart.">
+<meta name="twitter:description" content="Antibody, protein and bio-patent sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -240,7 +427,7 @@
       <a href="/docs/">Docs</a>
       <a href="/resources">Resources</a>
       <a href="/about">Company</a>
-      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-lang" href="/zh/ai-for-science-data" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       <a class="nav-cta" href="/about#contact">Contact sales</a>
     </div>
   </nav>
@@ -251,7 +438,7 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">AI for Science</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">AI for Science</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20AI%20for%20Science">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -261,7 +448,7 @@
       <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i></span>Layer 02 · Data<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Runix Data · Early access</span></div>
       <h1><span class="line">Antibody and protein data,</span>
 <span class="line">where a bad merge changes the answer</span></h1>
-      <p class="sub">Sequence and structure records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions reconciled, and measured values kept apart from computed ones. Our scope here is biological data.</p>
+      <p class="sub">Sequence, structure and bio-patent records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions and patent families reconciled, and measured values kept apart from computed ones. Our scope here is biological and bio-patent data.</p>
       <div class="actions">
         <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20AI%20for%20Science">Request early access</a><!--/email_off-->
         <a class="btn btn-ghost" href="/data#domains">All six domains</a>
@@ -275,8 +462,8 @@
 <span class="a">numbering    </span>one scheme: IMGT, Kabat, Chothia
 <span class="a">structures   </span>PDB mmCIF, chains mapped
 <span class="a">identity     </span>UniProt accessions reconciled
-<span class="a">antibodies   </span>SAbDab and OAS conventions
-<span class="a">repertoires  </span>AIRR Community standards</pre>
+<span class="a">antibodies   </span>SAbDab, OAS and AIRR standards
+<span class="a">bio-patents  </span>WIPO ST.26; IPC/CPC family dedup</pre>
       </div>
       <p class="term-cap">A reference card. Each line names a public standard or convention; the rules below say how it is applied.</p>
     </div>
@@ -296,16 +483,16 @@
         <p>Heavy and light chains, paired where the source pairs them, numbered under one scheme.</p>
       </div>
       <div class="card">
-        <h3>Protein sequences</h3>
-        <p>Sequences with their accession, organism and the evidence behind them.</p>
-      </div>
-      <div class="card">
-        <h3>Structures</h3>
-        <p>Experimental structures with their chains mapped to the sequences they contain.</p>
+        <h3>Protein sequences and structures</h3>
+        <p>Sequences with accession, organism and evidence, alongside experimental structures with chains mapped to sequences.</p>
       </div>
       <div class="card">
         <h3>Assay measurements</h3>
         <p>Binding and activity values with their units and method, never mixed with predictions.</p>
+      </div>
+      <div class="card">
+        <h3>Bio-patent and prior-art corpora</h3>
+        <p>Patent filings, claims, WIPO ST.26 sequence listings and IPC/CPC classifications structured with family deduplication.</p>
       </div>
     </div>
   </div>
@@ -345,18 +532,84 @@
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">05</span>
+        <h3>Patent families deduplicated</h3>
+        <p>Bio-patent filings, sequence listings and claims are grouped by patent family, tagged with IPC and CPC classifications and cross-referenced to biological accessions, so duplicate regional filings do not skew training or evaluation.</p>
+        <p class="basis"><b>Follows</b> WIPO ST.26 sequence listing standards and Cooperative Patent Classification (CPC) hierarchies.</p>
+      </div>
+      <div class="fcell">
+        <span class="fno" aria-hidden="true">06</span>
         <h3>Scope stated</h3>
-        <p>Our work in this domain is limited to biological data: antibody and protein records. Materials, climate and chemistry data are outside it.</p>
+        <p>Our work in this domain is limited to biological and bio-patent data: antibody, protein and biological patent records. Materials, climate and general chemistry data are outside it.</p>
         <p class="basis"><b>Follows</b> A stated scope, so what is outside it is clear.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every AI for Science engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="AI for Science data standards and verification matrix">
+      <table class="data-table" aria-label="AI for Science data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sequence validation</th>
+            <td>FASTA; IUPAC amino-acid and nucleotide alphabets</td>
+            <td>Alphabet, sequence length, ambiguous residues and truncations validated rather than merely parsed</td>
+            <td>Validated sequence records and malformed-record rejection log</td>
+          </tr>
+          <tr>
+            <th scope="row">Antibody numbering</th>
+            <td>IMGT, Kabat or Chothia via ANARCI</td>
+            <td>One numbering scheme applied consistently across all sources so CDR loops and positions align everywhere</td>
+            <td>Unified residue-position alignment and chain-pairing metadata</td>
+          </tr>
+          <tr>
+            <th scope="row">Structure mapping</th>
+            <td>PDB mmCIF; SAbDab conventions</td>
+            <td>Experimental structures mapped chain by chain to canonical sequences with resolution and experimental method preserved</td>
+            <td>Chain-to-sequence crosswalk with experimental method tags</td>
+          </tr>
+          <tr>
+            <th scope="row">Accession identity</th>
+            <td>UniProt accessions; PDB cross-references; OAS and AIRR</td>
+            <td>Identifiers reconciled across sequence archives, structure files and literature; conflicts flagged rather than silently merged</td>
+            <td>Canonical entity map and explicit identifier-conflict log</td>
+          </tr>
+          <tr>
+            <th scope="row">Experimental vs computed</th>
+            <td>SAbDab curated affinity; assay units and method tags</td>
+            <td>Measured binding and activity values keep units and protocol; predicted structures and scores stay labelled as computed</td>
+            <td>Separated experimental and computed measurement columns</td>
+          </tr>
+          <tr>
+            <th scope="row">Bio-patent prior art</th>
+            <td>WIPO ST.26 sequence listings; IPC and CPC classifications</td>
+            <td>Patent filings, claims and embedded biological sequences grouped by patent family and reconciled against biological accessions</td>
+            <td>Deduplicated patent family records with IPC/CPC and provenance tags</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -368,14 +621,16 @@
       <li><a href="https://sabdab.opig.stats.ox.ac.uk/" rel="noopener">SAbDab</a><span>The Structural Antibody Database (now SAbDab2), from Oxford's OPIG.</span></li>
       <li><a href="https://opig.stats.ox.ac.uk/webapps/oas/" rel="noopener">Observed Antibody Space</a><span>A database of antibody repertoire sequences.</span></li>
       <li><a href="https://docs.airr-community.org/en/stable/" rel="noopener">AIRR Community</a><span>Standards for adaptive immune receptor repertoire data.</span></li>
+      <li><a href="https://www.wipo.int/standards/en/part_03_standards.html" rel="noopener">WIPO Standards (ST.26)</a><span>World Intellectual Property Organization standards, including ST.26 XML sequence listings for patent applications.</span></li>
+      <li><a href="https://www.cooperativepatentclassification.org/home" rel="noopener">Cooperative Patent Classification (CPC)</a><span>Joint EPO and USPTO patent classification scheme used for prior-art and family indexing.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -396,16 +651,16 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
       <div class="qa">
         <h3>Do you work on materials or chemistry data?</h3>
-        <p>No. Our scope here is biological data: antibody and protein records.</p>
+        <p>No. Our scope here is biological and bio-patent data: antibody, protein and biological patent records.</p>
       </div>
       <div class="qa">
         <h3>Where can we see how you approach this data?</h3>

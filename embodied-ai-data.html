@@ -37,9 +37,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://runixcloud.io/embodied-ai-data#service",
   "name": "Runix Data: Embodied AI",
   "serviceType": "Embodied AI data preparation for AI training and evaluation",
   "category": "AI Training and Evaluation Data",
+  "inLanguage": "en",
   "areaServed": "Worldwide",
   "brand": {
     "@id": "https://runixcloud.io/#brand"
@@ -48,7 +50,168 @@
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "url": "https://runixcloud.io/embodied-ai-data"
+  "url": "https://runixcloud.io/embodied-ai-data",
+  "termsOfService": "https://runixcloud.io/terms",
+  "audience": {
+    "@type": "Audience",
+    "name": "Robotics, manipulation policy and embodied AI research teams"
+  },
+  "serviceOutput": {
+    "@id": "https://runixcloud.io/embodied-ai-data#dataset"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Runix Data: Embodied AI deliverables",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Teleoperation demonstrations",
+          "description": "Episodes recorded by an operator driving the robot, with the instruction that was given.",
+          "url": "https://runixcloud.io/embodied-ai-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Autonomous rollouts",
+          "description": "Episodes the policy ran itself, successes and failures both, labelled as such.",
+          "url": "https://runixcloud.io/embodied-ai-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Multi-sensor recordings",
+          "description": "Cameras, depth, joint states and force-torque readings from the same run.",
+          "url": "https://runixcloud.io/embodied-ai-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Language-annotated episodes",
+          "description": "Episodes paired with the task description, for policies that take instructions.",
+          "url": "https://runixcloud.io/embodied-ai-data"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://runixcloud.io/embodied-ai-data#dataset",
+  "name": "Runix Data: Embodied AI Robot Demonstration Dataset Specification",
+  "alternateName": [
+    "Robot Trajectory and Teleoperation Dataset",
+    "Aligned Multi-Sensor Robotics AI Dataset"
+  ],
+  "description": "Custom-specified teleoperation demonstrations, autonomous rollouts, multi-sensor streams and language-annotated robot episodes built to written specification, reading ROS 2 bags and MCAP losslessly with single-clock alignment, per-episode URDF calibration and RLDS or LeRobot delivery.",
+  "url": "https://runixcloud.io/embodied-ai-data",
+  "inLanguage": "en",
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "isAccessibleForFree": false,
+  "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "Runix Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "encodingFormat": [
+    "RLDS",
+    "LeRobot",
+    "MCAP",
+    "Parquet"
+  ],
+  "measurementTechnique": "Lossless ROS 2 bag and MCAP ingestion, multi-sensor single-clock alignment with drift and drop reporting, per-episode URDF and camera calibration bundling, episode outcome labelling and action-space normalisation.",
+  "keywords": [
+    "embodied AI dataset",
+    "robot demonstration data",
+    "ROS 2 rosbag2",
+    "MCAP",
+    "URDF",
+    "RLDS",
+    "LeRobot",
+    "Open X-Embodiment",
+    "teleoperation trajectories",
+    "multi-sensor alignment"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "containers",
+      "description": "ROS 2 bags and MCAP, read losslessly"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "robot",
+      "description": "URDF kept with the episode"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "time",
+      "description": "one clock; drift and drops reported"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "episodes",
+      "description": "start, end, outcome, instruction"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "actions",
+      "description": "units, frames and rates normalised"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "delivery",
+      "description": "RLDS or LeRobot format"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "MCAP",
+      "url": "https://mcap.dev/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "rosbag2",
+      "url": "https://github.com/ros2/rosbag2"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "URDF",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "RLDS",
+      "url": "https://github.com/google-research/rlds"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Open X-Embodiment",
+      "url": "https://robotics-transformer-x.github.io/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "LeRobot",
+      "url": "https://github.com/huggingface/lerobot"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -251,7 +414,7 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Embodied AI</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">Embodied AI</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Embodied%20AI">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -353,10 +516,70 @@
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every Embodied AI engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Embodied AI data standards and verification matrix">
+      <table class="data-table" aria-label="Embodied AI data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Raw containers</th>
+            <td>ROS 2 bags (rosbag2) and MCAP</td>
+            <td>Multi-topic sensor recordings read losslessly without re-encoding or dropping message metadata</td>
+            <td>Verified container ingest manifest and topic inventory</td>
+          </tr>
+          <tr>
+            <th scope="row">Time alignment</th>
+            <td>Single reference clock across camera, depth, joint and force streams</td>
+            <td>Streams aligned to one clock; timestamp drift and dropped frames measured and reported rather than silently interpolated</td>
+            <td>Per-episode clock-drift and frame-drop telemetry log</td>
+          </tr>
+          <tr>
+            <th scope="row">Calibration and kinematics</th>
+            <td>URDF robot description; camera intrinsics and extrinsics</td>
+            <td>Kinematic tree and sensor calibration bundled inside every episode rather than detached in separate files</td>
+            <td>Self-contained episode metadata with URDF and calibration tensors</td>
+          </tr>
+          <tr>
+            <th scope="row">Episode segmentation</th>
+            <td>RLDS and LeRobot episode schema; DROID failure labelling</td>
+            <td>Continuous recordings split into discrete episodes with start, end, task instruction and outcome; unsafe runs removed</td>
+            <td>Outcome-labelled episode index plus unsafe-exclusion log</td>
+          </tr>
+          <tr>
+            <th scope="row">Action normalisation</th>
+            <td>Cross-embodiment units, coordinate frames and control rates</td>
+            <td>SI units, explicit coordinate frames and control frequencies documented and aligned across robots and controllers</td>
+            <td>Normalised action specification and frame-transform table</td>
+          </tr>
+          <tr>
+            <th scope="row">Training delivery</th>
+            <td>RLDS or LeRobot dataset bundles over S3 / Runix FS</td>
+            <td>Delivered in training-ready episode format with train and eval splits separated by session or scene</td>
+            <td>Training-ready dataset package and per-delivery quality report</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -371,10 +594,10 @@
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -395,10 +618,10 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

@@ -40,9 +40,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://runixcloud.io/code-data#service",
   "name": "Runix Data: Code",
   "serviceType": "Code data preparation for AI training and evaluation",
   "category": "AI Training and Evaluation Data",
+  "inLanguage": "en",
   "areaServed": "Worldwide",
   "brand": {
     "@id": "https://runixcloud.io/#brand"
@@ -51,7 +53,165 @@
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "url": "https://runixcloud.io/code-data"
+  "url": "https://runixcloud.io/code-data",
+  "termsOfService": "https://runixcloud.io/terms",
+  "audience": {
+    "@type": "Audience",
+    "name": "Code model and coding agent engineering teams"
+  },
+  "serviceOutput": {
+    "@id": "https://runixcloud.io/code-data#dataset"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Runix Data: Code deliverables",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Source code corpora",
+          "description": "Files with their repository, commit and licence, for pre-training and continued training of code models.",
+          "url": "https://runixcloud.io/code-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Repository tasks",
+          "description": "An issue, the patch that resolves it and the tests that prove it, for training and evaluating coding agents.",
+          "url": "https://runixcloud.io/code-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Review pairs",
+          "description": "A diff and the review comments it drew, for models that review code rather than write it.",
+          "url": "https://runixcloud.io/code-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Evaluation sets",
+          "description": "Tasks held back from training and checked against public benchmarks, so a score measures ability rather than memory.",
+          "url": "https://runixcloud.io/code-data"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://runixcloud.io/code-data#dataset",
+  "name": "Runix Data: Code Training and Evaluation Dataset Specification",
+  "alternateName": [
+    "Verified Code Repository Dataset",
+    "Execution-Verified Coding Agent Tasks"
+  ],
+  "description": "Custom-specified source code corpora, repository tasks, review pairs and decontaminated evaluation sets built from customer-provided or permissively licensed repositories, with per-file SPDX provenance, MinHash deduplication, secret scrubbing and container-verified fail-to-pass tests.",
+  "url": "https://runixcloud.io/code-data",
+  "inLanguage": "en",
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "isAccessibleForFree": false,
+  "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "Runix Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "encodingFormat": [
+    "Parquet",
+    "JSONL"
+  ],
+  "measurementTechnique": "Per-file SPDX licence scanning, exact and MinHash near-deduplication, pattern and entropy secret scrubbing, and clean-container fail-to-pass and pass-to-pass test execution.",
+  "keywords": [
+    "code training data",
+    "coding agent evaluation",
+    "SPDX",
+    "ScanCode",
+    "MinHash deduplication",
+    "SWE-bench",
+    "secret scanning",
+    "gitleaks",
+    "benchmark decontamination"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "licence",
+      "description": "SPDX identifier, detected per file"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "provenance",
+      "description": "repository, commit, path"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "secrets",
+      "description": "key and token patterns, entropy"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "duplicates",
+      "description": "exact hash + MinHash near-dup"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "tasks",
+      "description": "fail-to-pass, pass-to-pass"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "evaluation",
+      "description": "split by repository, decontaminated"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "SPDX License List",
+      "url": "https://spdx.org/licenses/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ScanCode Toolkit",
+      "url": "https://github.com/aboutcode-org/scancode-toolkit"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "The Stack (BigCode)",
+      "url": "https://huggingface.co/datasets/bigcode/the-stack"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "SWE-bench",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "detect-secrets",
+      "url": "https://github.com/Yelp/detect-secrets"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -254,7 +414,7 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Code</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">Code</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Code">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -362,10 +522,70 @@
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every Code engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Code data standards and verification matrix">
+      <table class="data-table" aria-label="Code data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Licence and provenance</th>
+            <td>SPDX License List; ScanCode Toolkit</td>
+            <td>Licence detected per file rather than inferred from a README; repository, commit hash and file path preserved</td>
+            <td>Per-record SPDX identifier and commit provenance fields</td>
+          </tr>
+          <tr>
+            <th scope="row">Deduplication</th>
+            <td>Exact SHA-256 hashing; MinHash near-dedup</td>
+            <td>Forks, vendored dependencies, generated and minified files removed across repositories</td>
+            <td>Deduplication summary and cluster retention counts</td>
+          </tr>
+          <tr>
+            <th scope="row">Secret scrubbing</th>
+            <td>gitleaks and detect-secrets rule sets</td>
+            <td>API keys, tokens, private keys and high-entropy credentials detected and redacted before delivery</td>
+            <td>Zero-secret gate log with redacted-pattern summary</td>
+          </tr>
+          <tr>
+            <th scope="row">Task execution</th>
+            <td>SWE-bench fail-to-pass and pass-to-pass</td>
+            <td>Run in a clean container: unpatched repo fails target tests, reference patch passes target and regression suite</td>
+            <td>Container execution logs and per-task verification status</td>
+          </tr>
+          <tr>
+            <th scope="row">Evaluation hygiene</th>
+            <td>Repository-level split; benchmark overlap check</td>
+            <td>Training and evaluation sets split by repository rather than row and screened against public benchmarks</td>
+            <td>Decontamination report and source-split manifest</td>
+          </tr>
+          <tr>
+            <th scope="row">Delivery format</th>
+            <td>Versioned Parquet or JSONL over S3 / Runix FS</td>
+            <td>Schema-validated output paired with dropped-record reasons and quality report</td>
+            <td>Auditable quality report and immutable dataset manifest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -380,10 +600,10 @@
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -404,10 +624,10 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

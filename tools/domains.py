@@ -22,6 +22,9 @@ Fields:
   kinds                  (name, text): the data the domain covers
   rules                  (title, text, basis): a cleaning rule, and the public
                          practice or standard it follows
+  spec_rows              (dimension, standard, check, artefact): rich citation
+                         table rows for engineering and procurement review
+  dataset                dict for Schema.org Dataset and Service enrichment
   refs                   (name, url, what it is)
   faq                    (question, answer); answers are plain text
   cta                    closing heading
@@ -62,6 +65,23 @@ DOMAINS = [
             ("Evaluation kept clean", "Evaluation tasks are split from training data by repository, not by row, and checked for overlap with public benchmarks.",
              "Standard decontamination practice for code benchmarks."),
         ],
+        "spec_rows": [
+            ("Licence and provenance", "SPDX License List; ScanCode Toolkit", "Licence detected per file rather than inferred from a README; repository, commit hash and file path preserved", "Per-record SPDX identifier and commit provenance fields"),
+            ("Deduplication", "Exact SHA-256 hashing; MinHash near-dedup", "Forks, vendored dependencies, generated and minified files removed across repositories", "Deduplication summary and cluster retention counts"),
+            ("Secret scrubbing", "gitleaks and detect-secrets rule sets", "API keys, tokens, private keys and high-entropy credentials detected and redacted before delivery", "Zero-secret gate log with redacted-pattern summary"),
+            ("Task execution", "SWE-bench fail-to-pass and pass-to-pass", "Run in a clean container: unpatched repo fails target tests, reference patch passes target and regression suite", "Container execution logs and per-task verification status"),
+            ("Evaluation hygiene", "Repository-level split; benchmark overlap check", "Training and evaluation sets split by repository rather than row and screened against public benchmarks", "Decontamination report and source-split manifest"),
+            ("Delivery format", "Versioned Parquet or JSONL over S3 / Runix FS", "Schema-validated output paired with dropped-record reasons and quality report", "Auditable quality report and immutable dataset manifest"),
+        ],
+        "dataset": {
+            "name": "Runix Data: Code Training and Evaluation Dataset Specification",
+            "alternateName": ["Verified Code Repository Dataset", "Execution-Verified Coding Agent Tasks"],
+            "description": "Custom-specified source code corpora, repository tasks, review pairs and decontaminated evaluation sets built from customer-provided or permissively licensed repositories, with per-file SPDX provenance, MinHash deduplication, secret scrubbing and container-verified fail-to-pass tests.",
+            "audience": "Code model and coding agent engineering teams",
+            "encodingFormat": ["Parquet", "JSONL"],
+            "measurementTechnique": "Per-file SPDX licence scanning, exact and MinHash near-deduplication, pattern and entropy secret scrubbing, and clean-container fail-to-pass and pass-to-pass test execution.",
+            "keywords": ["code training data", "coding agent evaluation", "SPDX", "ScanCode", "MinHash deduplication", "SWE-bench", "secret scanning", "gitleaks", "benchmark decontamination"],
+        },
         "refs": [
             ("SPDX License List", "https://spdx.org/licenses/", "Standard short identifiers for licences used in open-source and other shared software and data."),
             ("ScanCode Toolkit", "https://github.com/aboutcode-org/scancode-toolkit", "Open-source licence and copyright detection."),
@@ -110,6 +130,23 @@ DOMAINS = [
             ("Account data masked", "Account and card numbers and personal data are masked before a record reaches a training set. A record that cannot be cleared is held back, not passed through.",
              "The long-standing convention of showing only the last digits of an account or card number."),
         ],
+        "spec_rows": [
+            ("Filings and taxonomy", "XBRL: US GAAP and IFRS taxonomies; SEC EDGAR", "Accounting frameworks kept separate and combined only through an inspectable mapping table", "Taxonomy-tagged financial facts with framework identifier"),
+            ("Units and currency", "XBRL decimals attribute; ISO 4217 currency codes", "Scale, currency and accounting sign normalised before any cross-filing comparison", "Normalised numeric values paired with as-filed scale and sign"),
+            ("Reporting periods", "XBRL instant and duration contexts", "Fiscal year-end dates preserved; point-in-time balance items kept separate from period flows", "Explicit fiscal period start, end and context type per fact"),
+            ("Restatement lineage", "SEC 10-K/A, 10-Q/A and revised comparatives", "Amended and superseded figures retained and linked to their replacements so stale numbers are not served as current", "Supersession chain marking current vs restated figures"),
+            ("Entity and instrument IDs", "LEI (ISO 17442), SEC CIK, ISIN (ISO 6166), FIGI, MIC (ISO 10383)", "Companies, securities and trading venues resolved across renames, mergers and ticker changes", "Canonical entity and instrument crosswalk per record"),
+            ("Account privacy", "Fail-closed account, card and PII masking", "Account numbers, payment cards and personal identifiers masked; unverified records held back rather than passed through", "Masking audit log, held-back counts and quality report"),
+        ],
+        "dataset": {
+            "name": "Runix Data: Finance Filings and Statements Dataset Specification",
+            "alternateName": ["XBRL Financial Filings AI Dataset", "Normalized Financial Statements Training Data"],
+            "description": "Custom-specified regulatory filings, financial statements, market reference records and masked transaction data built to written specification, with XBRL US GAAP and IFRS separation, ISO 4217 unit normalisation, restatement lineage and LEI, CIK and ISIN entity resolution.",
+            "audience": "Quantitative research, financial analysis and enterprise AI teams",
+            "encodingFormat": ["Parquet", "JSONL", "XBRL"],
+            "measurementTechnique": "XBRL taxonomy validation, scale, currency and sign normalisation, amendment restatement linking, LEI, CIK, ISIN and FIGI entity resolution, and fail-closed account masking.",
+            "keywords": ["finance AI training data", "XBRL dataset", "US GAAP", "IFRS", "SEC EDGAR", "LEI ISO 17442", "SEC CIK", "ISIN ISO 6166", "OpenFIGI", "MIC ISO 10383", "ISO 4217", "financial restatements"],
+        },
         "refs": [
             ("XBRL International", "https://www.xbrl.org/", "The not-for-profit consortium behind XBRL, the open standard for tagged business reporting."),
             ("SEC EDGAR", "https://www.sec.gov/edgar/search/", "US public company filings, including their XBRL data."),
@@ -158,6 +195,23 @@ DOMAINS = [
             ("Labels you can trace", "Every detection label records the rule or analyst decision that assigned it, so a disputed label can be checked rather than argued about.",
              "Detection rules with stable identifiers, as in the open Sigma rule format."),
         ],
+        "spec_rows": [
+            ("Vulnerability merge", "CVE Program; NVD; OSV aliases schema", "Duplicate advisories across NVD, vendors and ecosystems merged into one canonical record with all sources kept", "Unified vulnerability record with full source provenance list"),
+            ("Affected versions", "OSV affected ranges; CPE product names", "Free-text version strings converted into machine-comparable version ranges per package ecosystem", "Normalised affected and fixed version range tuples"),
+            ("Weakness and severity", "CWE weakness IDs; FIRST CVSS v3.1 and v4.0", "Specific CWE IDs assigned; CVSS vectors stored with explicit schema version and never mixed across versions", "Versioned CVSS vector strings and CWE identifiers"),
+            ("Adversary behaviour", "MITRE ATT&amp;CK techniques; STIX 2.1 objects", "Tactics, techniques and structured threat objects labelled with stable IDs across multi-source reports", "ATT&amp;CK-tagged records and valid STIX 2.1 bundles"),
+            ("Safe handling", "Indicator defanging (hxxp, example[.]com); hash-only malware refs", "Live URLs, domains and IPs defanged; malware binaries replaced by hashes and exploit code excluded", "Zero-live-artifact verification log and exclusion summary"),
+            ("Detection provenance", "Sigma rule identifiers; fail-closed log PII masking", "Personal data and secrets scrubbed from logs; every detection label linked to the exact rule or analyst decision", "Rule-traced label manifest and per-delivery quality report"),
+        ],
+        "dataset": {
+            "name": "Runix Data: Cybersecurity Advisories and Intelligence Dataset Specification",
+            "alternateName": ["CVE Vulnerability and Threat Intelligence Dataset", "Defanged Cybersecurity AI Training Data"],
+            "description": "Custom-specified vulnerability advisories, masked security logs, defanged threat intelligence and detection rules built to written specification, merging NVD, CVE and OSV records with normalised version ranges, CVSS version preservation, MITRE ATT&CK tags and traceable Sigma rule labels.",
+            "audience": "Security operations, vulnerability triage and detection engineering teams",
+            "encodingFormat": ["Parquet", "JSONL", "STIX 2.1"],
+            "measurementTechnique": "CVE and OSV alias merging, ecosystem version-range normalisation, CVSS version isolation, indicator defanging, exploit exclusion and rule-level label provenance.",
+            "keywords": ["cybersecurity AI data", "CVE", "NVD", "OSV", "CWE", "CVSS", "MITRE ATT&CK", "STIX 2.1", "Sigma rules", "defanged threat intelligence"],
+        },
         "refs": [
             ("CVE Program", "https://www.cve.org/", "Identifiers for publicly disclosed vulnerabilities."),
             ("National Vulnerability Database", "https://nvd.nist.gov/", "NIST's analysis of CVE records, with CVSS and CPE data."),
@@ -206,6 +260,23 @@ DOMAINS = [
             ("The text's own licence", "Much legislation and many judgments can be reused freely; commercial databases and commentary usually cannot, and stay out unless they are licensed for your use.",
              "The reuse terms published by each source."),
         ],
+        "spec_rows": [
+            ("Document structure", "Akoma Ntoso (OASIS LegalDocML); CUAD clause taxonomy", "Contracts and statutes segmented into clauses keeping headings, numbering and internal cross-references", "Clause-indexed records with parent section and cross-reference links"),
+            ("Case citations", "ECLI; national neutral citations; CourtListener and CAP", "Parallel citations linked and normalised to one canonical authority identifier per judgment", "Normalised citation graph with parallel-citation mapping"),
+            ("Point-in-time law", "ELI; CELEX; EUR-Lex consolidation conventions", "Jurisdiction, effective date, amendment and repeal status tagged on every version without collapsing history", "Temporal validity range (in-force, amended, repealed) per text"),
+            ("Privilege and privacy", "Court anonymisation rules; fail-closed PII redaction", "Privileged material and personal data redacted before processing; court anonymisations preserved", "Redaction audit summary and held-back record report"),
+            ("Reuse licensing", "Per-source statutory and publisher reuse terms", "Public legislation and open judgments separated from commercial commentary requiring explicit licence", "Per-document reuse permission and source attribution tag"),
+            ("Evaluation hygiene", "Matter- and jurisdiction-level splits", "Drafting and review evaluation splits isolated by source matter and jurisdiction to prevent leakage", "Source-split manifest and per-delivery quality report"),
+        ],
+        "dataset": {
+            "name": "Runix Data: Legal Contracts, Case Law and Legislation Dataset Specification",
+            "alternateName": ["Clause-Segmented Legal AI Dataset", "Point-in-Time Case Law and Legislation Dataset"],
+            "description": "Custom-specified contracts, judicial decisions, point-in-time legislation and drafting review tasks built to written specification, with Akoma Ntoso clause segmentation, ECLI and ELI citation normalisation, effective-date tracking and privilege and PII redaction.",
+            "audience": "Legal AI, contract review and regulatory compliance engineering teams",
+            "encodingFormat": ["Parquet", "JSONL", "Akoma Ntoso XML"],
+            "measurementTechnique": "Clause-level structural segmentation, parallel citation canonicalisation, point-in-time legislative versioning, privilege and personal-data redaction, and source reuse-licence screening.",
+            "keywords": ["legal AI training data", "Akoma Ntoso", "CUAD", "ECLI", "ELI", "CELEX", "EUR-Lex", "contract clause segmentation", "point-in-time legislation", "legal citation normalisation"],
+        },
         "refs": [
             ("EUR-Lex", "https://eur-lex.europa.eu/", "EU law, with consolidated versions and CELEX numbers."),
             ("European Legislation Identifier", "https://eur-lex.europa.eu/eli-register/about.html", "Stable identifiers for legislation."),
@@ -252,6 +323,23 @@ DOMAINS = [
             ("Actions comparable across robots", "Units, coordinate frames and control rates are normalised, so data from different robots and controllers can be trained on together.",
              "The gap Open X-Embodiment documented: its cross-robot data shares a 7-DoF end-effector action normalised per dataset, but leaves coordinate frames unaligned."),
         ],
+        "spec_rows": [
+            ("Raw containers", "ROS 2 bags (rosbag2) and MCAP", "Multi-topic sensor recordings read losslessly without re-encoding or dropping message metadata", "Verified container ingest manifest and topic inventory"),
+            ("Time alignment", "Single reference clock across camera, depth, joint and force streams", "Streams aligned to one clock; timestamp drift and dropped frames measured and reported rather than silently interpolated", "Per-episode clock-drift and frame-drop telemetry log"),
+            ("Calibration and kinematics", "URDF robot description; camera intrinsics and extrinsics", "Kinematic tree and sensor calibration bundled inside every episode rather than detached in separate files", "Self-contained episode metadata with URDF and calibration tensors"),
+            ("Episode segmentation", "RLDS and LeRobot episode schema; DROID failure labelling", "Continuous recordings split into discrete episodes with start, end, task instruction and outcome; unsafe runs removed", "Outcome-labelled episode index plus unsafe-exclusion log"),
+            ("Action normalisation", "Cross-embodiment units, coordinate frames and control rates", "SI units, explicit coordinate frames and control frequencies documented and aligned across robots and controllers", "Normalised action specification and frame-transform table"),
+            ("Training delivery", "RLDS or LeRobot dataset bundles over S3 / Runix FS", "Delivered in training-ready episode format with train and eval splits separated by session or scene", "Training-ready dataset package and per-delivery quality report"),
+        ],
+        "dataset": {
+            "name": "Runix Data: Embodied AI Robot Demonstration Dataset Specification",
+            "alternateName": ["Robot Trajectory and Teleoperation Dataset", "Aligned Multi-Sensor Robotics AI Dataset"],
+            "description": "Custom-specified teleoperation demonstrations, autonomous rollouts, multi-sensor streams and language-annotated robot episodes built to written specification, reading ROS 2 bags and MCAP losslessly with single-clock alignment, per-episode URDF calibration and RLDS or LeRobot delivery.",
+            "audience": "Robotics, manipulation policy and embodied AI research teams",
+            "encodingFormat": ["RLDS", "LeRobot", "MCAP", "Parquet"],
+            "measurementTechnique": "Lossless ROS 2 bag and MCAP ingestion, multi-sensor single-clock alignment with drift and drop reporting, per-episode URDF and camera calibration bundling, episode outcome labelling and action-space normalisation.",
+            "keywords": ["embodied AI dataset", "robot demonstration data", "ROS 2 rosbag2", "MCAP", "URDF", "RLDS", "LeRobot", "Open X-Embodiment", "teleoperation trajectories", "multi-sensor alignment"],
+        },
         "refs": [
             ("MCAP", "https://mcap.dev/", "An open container format for timestamped robotics data."),
             ("rosbag2", "https://github.com/ros2/rosbag2", "The ROS 2 recording tool; its default storage format has been MCAP since ROS 2 Iron."),
@@ -269,22 +357,22 @@ DOMAINS = [
     {
         "key": "ai-for-science", "slug": "ai-for-science-data", "name": "AI for Science",
         "title": "AI for Science Data: Antibodies and Proteins — Runix Data",
-        "description": "Antibody and protein sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled, measurements kept apart.",
+        "description": "Antibody, protein and bio-patent sequence and structure data for scientific models: formats validated, one numbering scheme, accessions reconciled.",
         "h1": ("Antibody and protein data,", "where a bad merge changes the answer"),
-        "sub": "Sequence and structure records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions reconciled, and measured values kept apart from computed ones. Our scope here is biological data.",
+        "sub": "Sequence, structure and bio-patent records for models in antibody and protein work: formats validated, one numbering scheme applied across sources, accessions and patent families reconciled, and measured values kept apart from computed ones. Our scope here is biological and bio-patent data.",
         "panel": [
             ("sequences", "FASTA; alphabet and length checked"),
             ("numbering", "one scheme: IMGT, Kabat, Chothia"),
             ("structures", "PDB mmCIF, chains mapped"),
             ("identity", "UniProt accessions reconciled"),
-            ("antibodies", "SAbDab and OAS conventions"),
-            ("repertoires", "AIRR Community standards"),
+            ("antibodies", "SAbDab, OAS and AIRR standards"),
+            ("bio-patents", "WIPO ST.26; IPC/CPC family dedup"),
         ],
         "kinds": [
             ("Antibody sequences", "Heavy and light chains, paired where the source pairs them, numbered under one scheme."),
-            ("Protein sequences", "Sequences with their accession, organism and the evidence behind them."),
-            ("Structures", "Experimental structures with their chains mapped to the sequences they contain."),
+            ("Protein sequences and structures", "Sequences with accession, organism and evidence, alongside experimental structures with chains mapped to sequences."),
             ("Assay measurements", "Binding and activity values with their units and method, never mixed with predictions."),
+            ("Bio-patent and prior-art corpora", "Patent filings, claims, WIPO ST.26 sequence listings and IPC/CPC classifications structured with family deduplication."),
         ],
         "rules": [
             ("Formats validated, not just parsed", "Sequences are checked for their alphabet, length and truncation, not only read. A file that parses is not necessarily a sequence that makes sense.",
@@ -295,9 +383,28 @@ DOMAINS = [
              "UniProt accessions; cross-references between UniProt and the PDB."),
             ("Measured, not asserted", "Measured values keep their units and method, and computed properties are labelled as computed. A binding site that was predicted is not recorded as one that was observed.",
              "Structural antibody databases such as SAbDab, which record each structure's experimental method and resolution and, where available, a curated binding affinity."),
-            ("Scope stated", "Our work in this domain is limited to biological data: antibody and protein records. Materials, climate and chemistry data are outside it.",
+            ("Patent families deduplicated", "Bio-patent filings, sequence listings and claims are grouped by patent family, tagged with IPC and CPC classifications and cross-referenced to biological accessions, so duplicate regional filings do not skew training or evaluation.",
+             "WIPO ST.26 sequence listing standards and Cooperative Patent Classification (CPC) hierarchies."),
+            ("Scope stated", "Our work in this domain is limited to biological and bio-patent data: antibody, protein and biological patent records. Materials, climate and general chemistry data are outside it.",
              "A stated scope, so what is outside it is clear."),
         ],
+        "spec_rows": [
+            ("Sequence validation", "FASTA; IUPAC amino-acid and nucleotide alphabets", "Alphabet, sequence length, ambiguous residues and truncations validated rather than merely parsed", "Validated sequence records and malformed-record rejection log"),
+            ("Antibody numbering", "IMGT, Kabat or Chothia via ANARCI", "One numbering scheme applied consistently across all sources so CDR loops and positions align everywhere", "Unified residue-position alignment and chain-pairing metadata"),
+            ("Structure mapping", "PDB mmCIF; SAbDab conventions", "Experimental structures mapped chain by chain to canonical sequences with resolution and experimental method preserved", "Chain-to-sequence crosswalk with experimental method tags"),
+            ("Accession identity", "UniProt accessions; PDB cross-references; OAS and AIRR", "Identifiers reconciled across sequence archives, structure files and literature; conflicts flagged rather than silently merged", "Canonical entity map and explicit identifier-conflict log"),
+            ("Experimental vs computed", "SAbDab curated affinity; assay units and method tags", "Measured binding and activity values keep units and protocol; predicted structures and scores stay labelled as computed", "Separated experimental and computed measurement columns"),
+            ("Bio-patent prior art", "WIPO ST.26 sequence listings; IPC and CPC classifications", "Patent filings, claims and embedded biological sequences grouped by patent family and reconciled against biological accessions", "Deduplicated patent family records with IPC/CPC and provenance tags"),
+        ],
+        "dataset": {
+            "name": "Runix Data: AI for Science Antibody, Protein and Bio-Patent Dataset Specification",
+            "alternateName": ["Antibody and Protein Sequence Dataset", "Bio-Patent and Scientific AI Training Data"],
+            "description": "Custom-specified antibody sequences, protein structures, experimental assay measurements and bio-patent prior-art corpora built to written specification, with FASTA and mmCIF validation, unified IMGT, Kabat or Chothia numbering, UniProt accession reconciliation and WIPO ST.26 patent family deduplication.",
+            "audience": "Biotechnology, antibody discovery and AI for Science research teams",
+            "encodingFormat": ["Parquet", "JSONL", "FASTA", "mmCIF"],
+            "measurementTechnique": "Sequence alphabet and truncation validation, unified ANARCI and IMGT antibody numbering, UniProt-PDB accession reconciliation, experimental-vs-computed separation, and WIPO ST.26 and IPC/CPC patent family deduplication.",
+            "keywords": ["AI for Science data", "antibody sequence dataset", "protein structure data", "bio-patent corpus", "FASTA", "PDB mmCIF", "IMGT", "Kabat", "Chothia", "ANARCI", "UniProt", "SAbDab", "Observed Antibody Space", "AIRR Community", "WIPO ST.26", "CPC patent classification"],
+        },
         "refs": [
             ("UniProt", "https://www.uniprot.org/", "The reference database of protein sequences and function."),
             ("RCSB Protein Data Bank", "https://www.rcsb.org/", "The US data centre of the PDB archive of experimentally determined structures; computed models on the site are labelled as such."),
@@ -306,9 +413,11 @@ DOMAINS = [
             ("SAbDab", "https://sabdab.opig.stats.ox.ac.uk/", "The Structural Antibody Database (now SAbDab2), from Oxford's OPIG."),
             ("Observed Antibody Space", "https://opig.stats.ox.ac.uk/webapps/oas/", "A database of antibody repertoire sequences."),
             ("AIRR Community", "https://docs.airr-community.org/en/stable/", "Standards for adaptive immune receptor repertoire data."),
+            ("WIPO Standards (ST.26)", "https://www.wipo.int/standards/en/part_03_standards.html", "World Intellectual Property Organization standards, including ST.26 XML sequence listings for patent applications."),
+            ("Cooperative Patent Classification (CPC)", "https://www.cooperativepatentclassification.org/home", "Joint EPO and USPTO patent classification scheme used for prior-art and family indexing."),
         ],
         "faq": [
-            ("Do you work on materials or chemistry data?", "No. Our scope here is biological data: antibody and protein records."),
+            ("Do you work on materials or chemistry data?", "No. Our scope here is biological and bio-patent data: antibody, protein and biological patent records."),
             ("Where can we see how you approach this data?", "We teach it in a free course, released under CC BY-SA 4.0 and taught in Chinese, with <a href=\"https://ai4s.runixcloud.io/en/\" target=\"_blank\" rel=\"noopener\">an English overview</a> on ai4s.runixcloud.io."),
         ],
         "cta": "Send us a sample of your antibody or protein data",

@@ -51,6 +51,8 @@ CN_PAGES = [
     "blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage.html", "blog/multi-tier-cache-for-ai-training-data.html",
     # twelfth wave (14-day SEO/GEO autopilot Cycle #19): coding agent & agent harness runtime posts
     "blog/what-is-a-coding-agent.html", "blog/the-harness-what-runs-an-ai-agent.html",
+    # thirteenth wave (14-day SEO/GEO autopilot Cycle #20): AI for Science & Finance domain data pages
+    "ai-for-science-data.html", "finance-data.html",
 ]
 
 

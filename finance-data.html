@@ -16,6 +16,9 @@
 <title>Finance Data for AI Training and Evaluation — Runix Data</title>
 <meta name="description" content="Filings, statements, market and transaction data for models that must get the numbers right: units normalised, restatements kept apart, entities resolved.">
 <link rel="canonical" href="https://runixcloud.io/finance-data">
+<link rel="alternate" hreflang="en" href="https://runixcloud.io/finance-data">
+<link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/finance-data">
+<link rel="alternate" hreflang="x-default" href="https://runixcloud.io/finance-data">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <meta property="og:title" content="Finance Data for AI Training and Evaluation — Runix Data">
 <meta property="og:description" content="Filings, statements, market and transaction data for models that must get the numbers right: units normalised, restatements kept apart, entities resolved.">
@@ -37,9 +40,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://runixcloud.io/finance-data#service",
   "name": "Runix Data: Finance",
   "serviceType": "Finance data preparation for AI training and evaluation",
   "category": "AI Training and Evaluation Data",
+  "inLanguage": "en",
   "areaServed": "Worldwide",
   "brand": {
     "@id": "https://runixcloud.io/#brand"
@@ -48,7 +53,169 @@
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "url": "https://runixcloud.io/finance-data"
+  "url": "https://runixcloud.io/finance-data",
+  "termsOfService": "https://runixcloud.io/terms",
+  "audience": {
+    "@type": "Audience",
+    "name": "Quantitative research, financial analysis and enterprise AI teams"
+  },
+  "serviceOutput": {
+    "@id": "https://runixcloud.io/finance-data#dataset"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Runix Data: Finance deliverables",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Regulatory filings",
+          "description": "Annual and quarterly reports and their amendments, with the tagged financial facts inside them.",
+          "url": "https://runixcloud.io/finance-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Financial statements",
+          "description": "Income statements, balance sheets and cash-flow statements, figure by figure, with the period each belongs to.",
+          "url": "https://runixcloud.io/finance-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Market and reference data",
+          "description": "Instruments, venues and prices, tied to the identifiers the market already uses.",
+          "url": "https://runixcloud.io/finance-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Transaction records",
+          "description": "Ledgers and payment records, with account data masked before anything else happens.",
+          "url": "https://runixcloud.io/finance-data"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://runixcloud.io/finance-data#dataset",
+  "name": "Runix Data: Finance Filings and Statements Dataset Specification",
+  "alternateName": [
+    "XBRL Financial Filings AI Dataset",
+    "Normalized Financial Statements Training Data"
+  ],
+  "description": "Custom-specified regulatory filings, financial statements, market reference records and masked transaction data built to written specification, with XBRL US GAAP and IFRS separation, ISO 4217 unit normalisation, restatement lineage and LEI, CIK and ISIN entity resolution.",
+  "url": "https://runixcloud.io/finance-data",
+  "inLanguage": "en",
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "isAccessibleForFree": false,
+  "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "Runix Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "encodingFormat": [
+    "Parquet",
+    "JSONL",
+    "XBRL"
+  ],
+  "measurementTechnique": "XBRL taxonomy validation, scale, currency and sign normalisation, amendment restatement linking, LEI, CIK, ISIN and FIGI entity resolution, and fail-closed account masking.",
+  "keywords": [
+    "finance AI training data",
+    "XBRL dataset",
+    "US GAAP",
+    "IFRS",
+    "SEC EDGAR",
+    "LEI ISO 17442",
+    "SEC CIK",
+    "ISIN ISO 6166",
+    "OpenFIGI",
+    "MIC ISO 10383",
+    "ISO 4217",
+    "financial restatements"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "filings",
+      "description": "XBRL: US GAAP and IFRS taxonomies"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "entities",
+      "description": "LEI (ISO 17442), SEC CIK"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "instruments",
+      "description": "ISIN (ISO 6166), FIGI"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "venues",
+      "description": "MIC (ISO 10383)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "currency",
+      "description": "ISO 4217, with scale and sign"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "periods",
+      "description": "fiscal period, as filed"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "XBRL International",
+      "url": "https://www.xbrl.org/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "SEC EDGAR",
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "IFRS Accounting Taxonomy",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-taxonomy/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GLEIF",
+      "url": "https://www.gleif.org/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "OpenFIGI",
+      "url": "https://www.openfigi.com/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ISO 4217 currency codes",
+      "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -240,7 +407,7 @@
       <a href="/docs/">Docs</a>
       <a href="/resources">Resources</a>
       <a href="/about">Company</a>
-      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-lang" href="/zh/finance-data" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       <a class="nav-cta" href="/about#contact">Contact sales</a>
     </div>
   </nav>
@@ -251,7 +418,7 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Finance</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">Finance</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Finance">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -359,10 +526,70 @@
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every Finance engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Finance data standards and verification matrix">
+      <table class="data-table" aria-label="Finance data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Filings and taxonomy</th>
+            <td>XBRL: US GAAP and IFRS taxonomies; SEC EDGAR</td>
+            <td>Accounting frameworks kept separate and combined only through an inspectable mapping table</td>
+            <td>Taxonomy-tagged financial facts with framework identifier</td>
+          </tr>
+          <tr>
+            <th scope="row">Units and currency</th>
+            <td>XBRL decimals attribute; ISO 4217 currency codes</td>
+            <td>Scale, currency and accounting sign normalised before any cross-filing comparison</td>
+            <td>Normalised numeric values paired with as-filed scale and sign</td>
+          </tr>
+          <tr>
+            <th scope="row">Reporting periods</th>
+            <td>XBRL instant and duration contexts</td>
+            <td>Fiscal year-end dates preserved; point-in-time balance items kept separate from period flows</td>
+            <td>Explicit fiscal period start, end and context type per fact</td>
+          </tr>
+          <tr>
+            <th scope="row">Restatement lineage</th>
+            <td>SEC 10-K/A, 10-Q/A and revised comparatives</td>
+            <td>Amended and superseded figures retained and linked to their replacements so stale numbers are not served as current</td>
+            <td>Supersession chain marking current vs restated figures</td>
+          </tr>
+          <tr>
+            <th scope="row">Entity and instrument IDs</th>
+            <td>LEI (ISO 17442), SEC CIK, ISIN (ISO 6166), FIGI, MIC (ISO 10383)</td>
+            <td>Companies, securities and trading venues resolved across renames, mergers and ticker changes</td>
+            <td>Canonical entity and instrument crosswalk per record</td>
+          </tr>
+          <tr>
+            <th scope="row">Account privacy</th>
+            <td>Fail-closed account, card and PII masking</td>
+            <td>Account numbers, payment cards and personal identifiers masked; unverified records held back rather than passed through</td>
+            <td>Masking audit log, held-back counts and quality report</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -377,10 +604,10 @@
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -401,10 +628,10 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

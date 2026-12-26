@@ -37,9 +37,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://runixcloud.io/legal-data#service",
   "name": "Runix Data: Legal",
   "serviceType": "Legal data preparation for AI training and evaluation",
   "category": "AI Training and Evaluation Data",
+  "inLanguage": "en",
   "areaServed": "Worldwide",
   "brand": {
     "@id": "https://runixcloud.io/#brand"
@@ -48,7 +50,167 @@
   "provider": {
     "@id": "https://runixcloud.io/#org"
   },
-  "url": "https://runixcloud.io/legal-data"
+  "url": "https://runixcloud.io/legal-data",
+  "termsOfService": "https://runixcloud.io/terms",
+  "audience": {
+    "@type": "Audience",
+    "name": "Legal AI, contract review and regulatory compliance engineering teams"
+  },
+  "serviceOutput": {
+    "@id": "https://runixcloud.io/legal-data#dataset"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Runix Data: Legal deliverables",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Contracts",
+          "description": "Agreements and templates, segmented into clauses with their headings and cross-references.",
+          "url": "https://runixcloud.io/legal-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Judgments",
+          "description": "Decisions with their court, date and citations, linked to the authorities they rely on.",
+          "url": "https://runixcloud.io/legal-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Legislation and regulation",
+          "description": "Statutes and rules as in force on a given date, with their amendments.",
+          "url": "https://runixcloud.io/legal-data"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Drafting and review tasks",
+          "description": "A clause, the issue with it and the revision, for models that draft and review.",
+          "url": "https://runixcloud.io/legal-data"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://runixcloud.io/legal-data#dataset",
+  "name": "Runix Data: Legal Contracts, Case Law and Legislation Dataset Specification",
+  "alternateName": [
+    "Clause-Segmented Legal AI Dataset",
+    "Point-in-Time Case Law and Legislation Dataset"
+  ],
+  "description": "Custom-specified contracts, judicial decisions, point-in-time legislation and drafting review tasks built to written specification, with Akoma Ntoso clause segmentation, ECLI and ELI citation normalisation, effective-date tracking and privilege and PII redaction.",
+  "url": "https://runixcloud.io/legal-data",
+  "inLanguage": "en",
+  "creator": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "isAccessibleForFree": false,
+  "conditionsOfAccess": "Custom-built to written specification under written agreement; customer-provided data is processed only for the commissioned delivery and never reused to train models.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "Runix Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "encodingFormat": [
+    "Parquet",
+    "JSONL",
+    "Akoma Ntoso XML"
+  ],
+  "measurementTechnique": "Clause-level structural segmentation, parallel citation canonicalisation, point-in-time legislative versioning, privilege and personal-data redaction, and source reuse-licence screening.",
+  "keywords": [
+    "legal AI training data",
+    "Akoma Ntoso",
+    "CUAD",
+    "ECLI",
+    "ELI",
+    "CELEX",
+    "EUR-Lex",
+    "contract clause segmentation",
+    "point-in-time legislation",
+    "legal citation normalisation"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "case law",
+      "description": "ECLI where issued; court, date"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "legislation",
+      "description": "ELI and CELEX for EU texts"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "structure",
+      "description": "Akoma Ntoso sections, clauses"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "citations",
+      "description": "one normalised form each"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "dates",
+      "description": "in force, amended, repealed"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "privacy",
+      "description": "privileged and personal data out"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "European Legislation Identifier",
+      "url": "https://eur-lex.europa.eu/eli-register/about.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Akoma Ntoso",
+      "url": "https://www.oasis-open.org/standard/akn-v1-0/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "CUAD",
+      "url": "https://www.atticusprojectai.org/cuad"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "CourtListener",
+      "url": "https://www.courtlistener.com/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Caselaw Access Project",
+      "url": "https://case.law/"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -251,7 +413,7 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Legal</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#covers">Legal</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Legal">Request early access</a><!--/email_off-->
   </div>
 </nav>
@@ -353,10 +515,70 @@
   </div>
 </section>
 
-<section class="section" id="refs">
+<section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; References</p>
+      <p class="sec-no">04 &middot; Specifications</p>
+      <h2>Standards and verification matrix</h2>
+      <p>Public formats, validation checks and auditable artefacts produced for every Legal engagement, compiled for engineering and procurement review.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Legal data standards and verification matrix">
+      <table class="data-table" aria-label="Legal data standards and verification matrix">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Standard / format</th>
+            <th scope="col">Verification check</th>
+            <th scope="col">Delivery artefact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Document structure</th>
+            <td>Akoma Ntoso (OASIS LegalDocML); CUAD clause taxonomy</td>
+            <td>Contracts and statutes segmented into clauses keeping headings, numbering and internal cross-references</td>
+            <td>Clause-indexed records with parent section and cross-reference links</td>
+          </tr>
+          <tr>
+            <th scope="row">Case citations</th>
+            <td>ECLI; national neutral citations; CourtListener and CAP</td>
+            <td>Parallel citations linked and normalised to one canonical authority identifier per judgment</td>
+            <td>Normalised citation graph with parallel-citation mapping</td>
+          </tr>
+          <tr>
+            <th scope="row">Point-in-time law</th>
+            <td>ELI; CELEX; EUR-Lex consolidation conventions</td>
+            <td>Jurisdiction, effective date, amendment and repeal status tagged on every version without collapsing history</td>
+            <td>Temporal validity range (in-force, amended, repealed) per text</td>
+          </tr>
+          <tr>
+            <th scope="row">Privilege and privacy</th>
+            <td>Court anonymisation rules; fail-closed PII redaction</td>
+            <td>Privileged material and personal data redacted before processing; court anonymisations preserved</td>
+            <td>Redaction audit summary and held-back record report</td>
+          </tr>
+          <tr>
+            <th scope="row">Reuse licensing</th>
+            <td>Per-source statutory and publisher reuse terms</td>
+            <td>Public legislation and open judgments separated from commercial commentary requiring explicit licence</td>
+            <td>Per-document reuse permission and source attribution tag</td>
+          </tr>
+          <tr>
+            <th scope="row">Evaluation hygiene</th>
+            <td>Matter- and jurisdiction-level splits</td>
+            <td>Drafting and review evaluation splits isolated by source matter and jurisdiction to prevent leakage</td>
+            <td>Source-split manifest and per-delivery quality report</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="refs">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; References</p>
       <h2>Public references</h2>
       <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
     </div>
@@ -371,10 +593,10 @@
   </div>
 </section>
 
-<section class="section alt" id="delivery">
+<section class="section" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Delivery</p>
+      <p class="sec-no">06 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
       <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
@@ -395,10 +617,10 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Questions</p>
+      <p class="sec-no">07 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">

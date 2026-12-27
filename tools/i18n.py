@@ -67,6 +67,8 @@ CN_PAGES = [
     "embodied-ai-data.html", "for-platform-teams.html",
     # twentieth wave (14-day SEO/GEO autopilot Cycle #34): model teams & regulated industries solution hubs
     "for-model-teams.html", "for-regulated-industries.html",
+    # twenty-first wave (14-day SEO/GEO autopilot Cycle #35): engineering orgs & research labs solution hubs
+    "for-engineering-orgs.html", "for-research-labs.html",
 ]
 
 

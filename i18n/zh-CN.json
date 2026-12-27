@@ -6118,5 +6118,7 @@
  "Decide per class of traffic before launch: fail closed with a distinguishable error for batch work, degrade visibly or fail closed with a clear message for interactive traffic, and never queue interactive requests without a bound.": "请在上线前按流量类别分别拍板：批处理任务采用故障关闭并返回可区分的错误码；交互式流量采用显式降级或附带清晰提示的故障关闭；切忌对交互式请求做无界排队。",
  "Do retries count against the budget?": "重试请求会计入预算吗？",
  "Yes. Every attempt is billed by the provider, so the budget must count attempts, including failover to another provider and streams that died after producing output.": "会。上游厂商会对每一次实际尝试计费，因此预算必须按尝试次数计入，包括故障转移至其他厂商的请求以及输出部分内容后中断的流式响应。",
- "Auto routing versus a pinned model id: choosing an LLM routing policy": "自动路由 vs 固定模型 ID：如何选择大模型路由策略"
+ "Auto routing versus a pinned model id: choosing an LLM routing policy": "自动路由 vs 固定模型 ID：如何选择大模型路由策略",
+ "Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation": "校验大模型网关诚实度：检测模型替换、隐形提示词注入与 Token 虚报",
+ "All 33 Gateway posts&nbsp;&rarr;": "全部 33 篇网关文章&nbsp;&rarr;"
 }

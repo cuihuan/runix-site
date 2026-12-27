@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4X1KF9Y1MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4X1KF9Y1MW');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifying LLM Gateway Honesty: Practical Checks | Runix</title>
+<meta name="description" content="How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.">
+<link rel="canonical" href="https://runixcloud.io/blog/verifying-llm-gateway-honesty">
+<meta property="og:title" content="Verifying LLM Gateway Honesty: Practical Checks | Runix">
+<meta property="og:description" content="How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runixcloud.io/blog/verifying-llm-gateway-honesty">
+<meta property="og:site_name" content="Runix Lab">
+<meta property="og:image" content="https://runixcloud.io/assets/og/blog-verifying-llm-gateway-honesty.png?v=d707ff66">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verifying LLM Gateway Honesty: Practical Checks | Runix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/blog-verifying-llm-gateway-honesty.png?v=d707ff66">
+<meta name="twitter:image:alt" content="Verifying LLM Gateway Honesty: Practical Checks | Runix">
+<link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=97">
+<script src="../assets/site-config.js?v=19" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation",
+  "description": "How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://runixcloud.io/blog/verifying-llm-gateway-honesty"
+  },
+  "image": "https://runixcloud.io/assets/og/blog-verifying-llm-gateway-honesty.png?v=d707ff66",
+  "author": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://runixcloud.io/blog/verifying-llm-gateway-honesty",
+  "inLanguage": "en",
+  "articleSection": "Gateway",
+  "wordCount": 1727
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runixcloud.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://runixcloud.io/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation",
+      "item": "https://runixcloud.io/blog/verifying-llm-gateway-honesty"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is asking a model to identify itself not enough to detect model substitution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A proxy can easily inject a system prompt instructing a cheaper model to claim a flagship model name, and authentic models occasionally misstate their own version identifiers. Detecting model substitution reliably requires paired A/B differential tests against the official vendor API covering tool-calling schema compliance, structured outputs and reasoning accuracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can you prove an LLM gateway is injecting a hidden system prompt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send a minimal five-word user message with no system prompt and no tool definitions to both the gateway and the official vendor API on the same model ID, then compare usage.prompt_tokens. Chat framing adds only a handful of tokens, so a consistent excess of hundreds or thousands of input tokens is direct evidence of an injected prefix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you tell legitimate token-count differences from token inflation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First account for documented billing mechanics: different model families use different tokenisers, reasoning models bill thinking tokens, and prompt-cache writes carry explicit vendor multipliers. Then recount visible completion text locally on a standard non-reasoning call and reconcile one isolated billed request against the official vendor price list; persistent unexplained excess indicates inflation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Runix Bench test gateway honesty without exposing your API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runix Bench is open source under the MIT licence and runs locally on your own host via npm run compare with your key passed through the PROBE_KEY environment variable. The probe calls your target endpoint directly from your machine, never transmits your key to Runix, and omits the key from the generated report."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      "@id": "https://runixcloud.io/#brand",
+      "name": "Runix",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "slogan": "Rebuild AI Unix",
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org",
+      "name": "Runix AI Inc",
+      "legalName": "Runix AI Inc",
+      "alternateName": [
+        "Runix",
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Company registration number",
+        "value": "2026-002036618"
+      },
+      "url": "https://runixcloud.io/",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://runixcloud.io/#org-hk",
+      "name": "Runix Cloud Limited",
+      "legalName": "Runix Cloud Limited",
+      "alternateName": [
+        "Runix Lab",
+        "Runix Cloud"
+      ],
+      "brand": {
+        "@id": "https://runixcloud.io/#brand"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Hong Kong Business Registration Number",
+        "value": "81929192"
+      },
+      "url": "https://runixcloud.io/about",
+      "logo": "https://runixcloud.io/assets/logo.svg",
+      "sameAs": [
+        "https://github.com/Runix-lab"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "alternateName": "Runix",
+      "url": "https://runixcloud.io/",
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Verifying LLM Gateway Honesty: Practical Checks | Runix">
+<meta name="twitter:description" content="How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:tag" content="Gateway">
+<meta property="article:section" content="Engineering">
+<link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
+<noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="nav-links">
+      <div class="nav-menu">
+        <a class="nav-menu-top" href="/#products">Products</a>
+        <div class="nav-panel">
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>05</span>Agents</p>
+            <a class="nav-prod" href="/code"><b>Runix Code</b><span>Repository-grounded coding agent with reviewable diffs and team controls</span></a>
+            <a class="nav-prod" href="/comic"><b>Runix Comic</b><span>Studio agent for serialised comic dramas, script to episode</span></a>
+            <a class="nav-prod nav-hub" href="/agents"><b>Agents by domain <span aria-hidden="true">&rarr;</span></b><span>Code, Science, Robotics, Industry, Finance and Legal</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>04</span>Gateway</p>
+            <a class="nav-prod" href="/router"><b>Runix Router</b><span>Unified gateway aggregating models, agents, sandboxes and data flows</span></a>
+            <a class="nav-prod" href="/bench"><b>Runix Bench <i>New</i></b><span>Open benchmark gateway for LLM trust, price, latency and caching</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>03</span>Models</p>
+            <a class="nav-prod" href="/models"><b>Runix Models <i>New</i></b><span>Foundation models, self-hosted open weights, domain fine-tuning and edge models</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>02</span>Data</p>
+            <a class="nav-prod" href="/data"><b>Runix Data <i>New</i></b><span>Code, science, robotics, cyber, finance and legal datasets with Data Lake</span></a>
+            <a class="nav-prod" href="/pipeline"><b>Runix Pipeline</b><span>Six-stage auditable data pipeline, lakehouse ingestion and PII masking</span></a>
+          </div>
+          <div class="nav-layer">
+            <p class="nav-layer-name"><span>01</span>Infrastructure</p>
+            <a class="nav-prod" href="/fs"><b>Runix FS</b><span>Cached AI file system, Runix Sandbox and multi-filesystem federation</span></a>
+          </div>
+          <a class="nav-prod nav-stack-link" href="/#platform"><b>The whole stack <span aria-hidden="true">&rarr;</span></b><span>How the five layers fit together</span></a>
+        </div>
+      </div>
+      <a href="/solutions">Solutions</a>
+      <a href="/plans">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/resources">Resources</a>
+      <a href="/about">Company</a>
+      <a class="nav-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a class="nav-cta" href="/about#contact">Contact sales</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="has-pbar">
+<!--ps:bar-->
+<nav class="pbar pbar-page" aria-label="This post">
+  <div class="container pbar-inner">
+    <a class="pbar-name" href="/blog/">Blog</a>
+    <span class="pbar-layer">Engineering</span>
+    <span class="pbar-status">December 28, 2026</span>
+    <ul class="pbar-links"><li><a href="#why-gateway-integrity-failures-stay-invisible">Why gateway integrity failures stay invisible</a></li><li><a href="#detecting-model-substitution-and-quantisation-drift">Detecting model substitution and quantisation drift</a></li><li><a href="#detecting-hidden-prompt-injection-and-context-trimming">Detecting hidden prompt injection and context trimming</a></li><li><a href="#detecting-token-inflation-billing-drift-and-fake-streaming">Detecting token inflation, billing drift and fake streaming</a></li><li><a href="#a-repeatable-verification-workflow-before-production">A repeatable verification workflow before production</a></li><li><a href="#how-runix-router-and-runix-bench-separate-claims-from-proof">How Runix Router and Runix Bench separate claims from proof</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    
+  </div>
+</nav>
+<!--/ps:bar-->
+
+<div class="page-hero" id="overview">
+  <div class="container">
+    <div class="post-meta"><span class="cat">Engineering</span><span><time datetime="2026-12-28">December 28, 2026</time></span><span>·</span><span>7 min read</span></div>
+    <h1 style="margin-top: 14px;">Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation</h1>
+  </div>
+</div>
+
+<article class="article">
+
+<p>An OpenAI-compatible LLM gateway sits between your application and the model weights. When a gateway fails loudly with HTTP 500 or 429, alerting catches it within seconds. When a gateway is dishonest or misconfigured while still returning HTTP 200 and fluent text, application error handlers stay silent: accuracy drops, tool calls fail more often, or monthly invoices drift above the published rate card. This guide explains how to verify gateway honesty from the outside, using an ordinary API key and a reproducible test suite.</p>
+
+<h2 id="why-gateway-integrity-failures-stay-invisible">Why gateway integrity failures stay invisible</h2>
+
+<p>Standard observability tracks status codes, total latency and spend. None of those catch a proxy that routes a frontier model ID to a smaller or heavily quantised checkpoint, prepends hidden system instructions from a wrapped consumer channel, trims long context windows, replays buffered replies as fake streams, or pads the <code>usage</code> object. Because language models are stochastic, a single weak answer looks like normal variance unless you test systematically against a known baseline.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Why gateway integrity failures stay invisible">
+<thead>
+<tr><th scope="col">Failure mode</th><th scope="col">What happens behind the proxy</th><th scope="col">External signal to watch</th><th scope="col">How to confirm</th></tr>
+</thead>
+<tbody>
+<tr><td>Model substitution</td><td>Requests for a flagship model ID route to a cheaper model or older snapshot.</td><td>Lower tool-schema compliance, weaker reasoning or off-distribution style.</td><td>Paired A/B diff against the official vendor API on fixed prompts and tool schemas.</td></tr>
+<tr><td>Silent quantisation or backend drift</td><td>Weights run at aggressive low-bit quantisation or on a mismatched serving stack.</td><td>Higher JSON parse errors, multilingual degradation and inconsistent tool arguments.</td><td>Compare structured output validity and multi-turn task pass rates against the vendor baseline.</td></tr>
+<tr><td>Hidden system prompt injection</td><td>A relay or wrapped client channel prepends an undisclosed system prompt or tool preamble.</td><td><code>usage.prompt_tokens</code> exceeds the direct API count by a steady offset on minimal prompts.</td><td>Send a five-word user message with no system prompt and diff prompt token counts directly.</td></tr>
+<tr><td>Silent context truncation</td><td>Long histories are clipped to save upstream tokens without raising a context-length error.</td><td>Facts near the start or middle of long prompts vanish while HTTP 200 still succeeds.</td><td>Place verifiable markers at multiple offsets across growing context lengths and test recall.</td></tr>
+<tr><td>Token inflation and fake caching</td><td>Reported token counts exceed actual text or advertised cache hits bill at full input price.</td><td>Recounted completion tokens diverge from <code>usage</code>, or repeat prefixes do not lower the bill.</td><td>Recount visible output locally and reconcile one isolated billed request against list price.</td></tr>
+<tr><td>Fake streaming</td><td>The proxy buffers the full reply upstream and replays SSE chunks in one burst.</td><td>Long wait before the first chunk, followed by near-zero inter-chunk arrival gaps.</td><td>Record per-chunk timestamps on <code>stream: true</code> and check chunk-arrival cadence.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="detecting-model-substitution-and-quantisation-drift">Detecting model substitution and quantisation drift</h2>
+
+<p>Asking a model "which model are you?" is only a coarse smoke test. A trivial system prompt can make any small model repeat a flagship name, and genuine checkpoints occasionally misstate their own version string. Reliable verification requires behavioural differentials against the official provider endpoint.</p>
+
+<p>Build a fixed probe set of twenty to thirty requests covering three areas where substituted or over-quantised checkpoints diverge quickly: strict multi-argument tool calling, nested JSON schema compliance and multi-step reasoning or non-English instruction following. Send the identical payload, sampling parameters and tool definitions to both the candidate gateway and the official vendor API. For tool calling, open suites such as the <a href="https://github.com/MoonshotAI/K2-Vendor-Verifier" rel="noopener">K2 Vendor Verifier</a> measure trigger frequency and argument schema validity across repeated runs so a degraded backend stands out statistically. Our guide on <a href="/blog/tool-calling-and-structured-outputs-across-providers">tool calling and structured outputs across providers</a> covers the schema edge cases that surface first.</p>
+
+<p>Read price beside behavioural integrity. As <a href="/blog/how-to-benchmark-an-llm-gateway">how to benchmark an LLM gateway</a> notes, a relay pricing a frontier model far below half of list price warrants deeper provenance checks, though low price alone is never proof. Never mark a channel verified without attached evidence.</p>
+
+<h2 id="detecting-hidden-prompt-injection-and-context-trimming">Detecting hidden prompt injection and context trimming</h2>
+
+<p>Hidden prompt injection occurs most often on reverse-engineered or consumer-account relay channels that wrap your payload inside another product's system instructions. Even when injected instructions do not break an answer outright, they distort persona, collide with your system rules, leak unexpected tool names and inflate every input bill.</p>
+
+<p>The cleanest external test is a minimal-prompt token diff. Send a single user message containing five common words, omit any system message and tool list, and inspect <code>usage.prompt_tokens</code> against the official vendor API on the same model ID. Chat-template framing accounts for a handful of tokens; a steady excess of hundreds or thousands of prompt tokens on a five-word input is direct evidence of an undisclosed prefix.</p>
+
+<p>Pair that token diff with two behavioural probes:</p>
+
+<ul>
+<li><strong>Strict format constraint probe.</strong> Ask the model to reply with one exact token or JSON object. Injected wrapper prompts often add conversational boilerplate, refuse benign developer syntax or skew output away from your schema.</li>
+<li><strong>Long-context boundary recall probe.</strong> Insert distinct lookup tokens near the start, middle and end of prompts at stepped lengths (such as 8k, 32k and 64k tokens). A gateway that silently trims older messages returns HTTP 200 while systematically dropping early markers.</li>
+</ul>
+
+<h2 id="detecting-token-inflation-billing-drift-and-fake-streaming">Detecting token inflation, billing drift and fake streaming</h2>
+
+<p>Billing dishonesty hides easily behind monthly totals and surfaces quickly on one isolated call. First separate legitimate billing mechanics from inflation: model families use different tokenisers, thinking models bill reasoning tokens at output rates, and prompt-cache writes carry explicit vendor multipliers. See <a href="/blog/why-your-llm-bill-doesnt-match-the-price-list">why your LLM bill does not match the price list</a> for those baseline rules.</p>
+
+<p>Once baseline mechanics are accounted for, run three concrete checks:</p>
+
+<ol>
+<li><strong>Output token recount.</strong> On a non-reasoning model with <code>stream: true</code> and usage reporting enabled, concatenate all streamed delta text and run the model's documented tokeniser (or a direct vendor call) on the same text. Persistent double-digit excess in <code>completion_tokens</code> indicates padded accounting or misattributed fields.</li>
+<li><strong>Live prompt-cache verification.</strong> Send two identical long prompts back to back within the provider's cache TTL. Verify both that the second response reports cached tokens in <code>usage</code> and that the gateway ledger bills that slice at the discounted read rate rather than full input price (see <a href="/blog/prompt-caching-explained">prompt caching explained</a>).</li>
+<li><strong>SSE chunk cadence check.</strong> Log the arrival timestamp of every server-sent event chunk (see <a href="/glossary#streaming">SSE streaming</a> and <a href="/glossary#ttft">time to first token</a>). Genuine streaming spreads chunks across the decode phase; fake streaming holds the reply until upstream completion and flushes all chunks in one burst.</li>
+</ol>
+
+<h2 id="a-repeatable-verification-workflow-before-production">A repeatable verification workflow before production</h2>
+
+<p>Upstream routes inside a multi-provider relay can change overnight. Turn integrity verification into a five-step loop:</p>
+
+<ol>
+<li><strong>Run an open black-box probe from your own region.</strong> Clone <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">LLM Gateway Bench</a> (MIT licence) and run <code>npm run compare</code> against your endpoint with your key in <code>PROBE_KEY</code>. The key stays local and never enters the report.</li>
+<li><strong>Execute an official-API baseline diff.</strong> Run your minimal-prompt token diff, tool-call validity set and long-context boundary probe against both the gateway and the direct vendor endpoint.</li>
+<li><strong>Hand-reconcile one billed request.</strong> Multiply returned input, cached and output tokens by the vendor's published rates in the <a href="/router-models">Router models catalogue</a> and verify the cent-level charge on the gateway statement.</li>
+<li><strong>Benchmark multi-turn agent stability with A/A noise baselines.</strong> Run identical <a href="https://github.com/harbor-framework/terminal-bench" rel="noopener">Terminal-Bench</a> agent tasks across two baseline runs (A/A) before comparing against a candidate gateway (A/B), as documented in the <a href="/docs/bench">Runix Bench self-test guide</a>.</li>
+<li><strong>Verify legal and routing governance.</strong> Confirm the named legal entity, written retention and non-training terms, and whether cross-provider failover can shift traffic without written approval.</li>
+</ol>
+
+<h2 id="how-runix-router-and-runix-bench-separate-claims-from-proof">How Runix Router and Runix Bench separate claims from proof</h2>
+
+<p>In the Runix Gateway layer, the hosted service and the verification tool stay deliberately separate. <a href="/router">Runix Router</a> (the Runix LLM gateway) exposes one OpenAI-compatible API billed in USD at published vendor list prices (<a href="/router-models">models catalogue</a>), streams responses without buffering, returns per-response <code>usage</code> blocks and request IDs for independent reconciliation, and keeps cross-provider failover opt-in in writing per account (<a href="/reliability">Runix Reliability</a>). Contracting is backed by Runix AI Inc (Wyoming, US, Company No. 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192), with company profiles on <a href="/resources">Resources</a> and explicit non-claims on <a href="/security">Security</a>: Runix does not assert SOC 2, ISO 27001 or PCI status and publishes no uncontracted uptime figure.</p>
+
+<p><a href="/bench">Runix Bench</a> exists so no team takes those statements on faith. Its probe scripts, prompts, exclusion rules and raw JSON outputs are public under MIT, any endpoint can be tested locally with your own key, and channel-origin ratings never grant verified status without a public evidence link. The automated probe checks behavioural fingerprints, streaming honesty, price against list, 30-day stability and live prompt caching while building toward official-API diff verification. Measure every gateway, including ours, from the outside before it carries production traffic.</p>
+
+<h2 id="questions">Questions this raises</h2>
+<h3>Why is asking a model to identify itself not enough to detect model substitution?</h3>
+<p>A proxy can easily inject a system prompt instructing a cheaper model to claim a flagship model name, and authentic models occasionally misstate their own version identifiers. Detecting model substitution reliably requires paired A/B differential tests against the official vendor API covering tool-calling schema compliance, structured outputs and reasoning accuracy.</p>
+<h3>How can you prove an LLM gateway is injecting a hidden system prompt?</h3>
+<p>Send a minimal five-word user message with no system prompt and no tool definitions to both the gateway and the official vendor API on the same model ID, then compare usage.prompt_tokens. Chat framing adds only a handful of tokens, so a consistent excess of hundreds or thousands of input tokens is direct evidence of an injected prefix.</p>
+<h3>How do you tell legitimate token-count differences from token inflation?</h3>
+<p>First account for documented billing mechanics: different model families use different tokenisers, reasoning models bill thinking tokens, and prompt-cache writes carry explicit vendor multipliers. Then recount visible completion text locally on a standard non-reasoning call and reconcile one isolated billed request against the official vendor price list; persistent unexplained excess indicates inflation.</p>
+<h3>How does Runix Bench test gateway honesty without exposing your API key?</h3>
+<p>Runix Bench is open source under the MIT licence and runs locally on your own host via npm run compare with your key passed through the PROBE_KEY environment variable. The probe calls your target endpoint directly from your machine, never transmits your key to Runix, and omits the key from the generated report.</p>
+
+<div class="callout" style="margin-top:40px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span>Want to run these checks against the endpoint you already use? Test it locally with <a href="/bench">Runix Bench</a>, review <a href="/router">Runix Router</a> and the <a href="/router-models">public list-price catalogue</a>, or <a href="/about#contact">contact our team</a> for a reply within one business day.</span>
+</div>
+
+<aside class="related" aria-labelledby="related-reading">
+  <h2 id="related-reading">Related reading</h2>
+  <ul>
+    <li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway before it carries production traffic</a></li>
+    <li><a href="/blog/why-your-llm-bill-doesnt-match-the-price-list">Why your LLM bill doesn't match the price list</a></li>
+    <li><a href="/blog/tool-calling-and-structured-outputs-across-providers">Tool calling and structured outputs across LLM providers: where compatibility breaks</a></li>
+    <li><a href="/bench">Runix Bench: the open benchmark for LLM gateways</a></li>
+    <li><a href="/docs/bench">Runix Bench self-test guide: probe any gateway with your own key</a></li>
+    <li><a href="/glossary#gateway-benchmark">Glossary: LLM gateway benchmark</a></li>
+  </ul>
+</aside>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-4">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>Runix <span class="brand-lab">Lab</span></a>
+        <p class="desc">Rebuild AI Unix: an efficient, stable, enterprise-grade AI operating system, in five layers from storage to agents.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Product</p>
+        <a href="/solutions">Solutions</a>
+        <span class="footer-sub">Agents</span>
+        <a href="/agents">Agents by domain</a>
+        <a href="/code">Runix Code</a>
+        <a href="/code-plans">Code plans</a>
+        <a href="/comic">Runix Comic</a>
+        <span class="footer-sub">Gateway</span>
+        <a href="/router">Runix Router</a>
+        <a href="/bench">Runix Bench</a>
+        <span class="footer-sub">Models</span>
+        <a href="/models">Runix Models</a>
+        <span class="footer-sub">Data</span>
+        <a href="/data">Runix Data</a>
+        <a href="/pipeline">Runix Pipeline</a>
+        <span class="footer-sub">Infrastructure</span>
+        <a href="/fs">Runix FS</a>
+        <a href="/plans">Pricing</a>
+      </div>
+      <div>
+        <p class="footer-heading">Company</p>
+        <a href="/about">About</a>
+        <a href="/resources">Resources &amp; Brochures</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/about#contact">Contact</a>
+        <a href="/security">Security</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/faq">FAQ</a>
+        <a href="/glossary">Glossary</a>
+        <a href="/access">Access</a>
+        <a href="/region">Regions &amp; Languages</a>
+        <a href="/careers">Careers</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/cancellation">Cancellation Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+      </div>
+    </div>
+    <!--identity-->
+    <address class="footer-identity">
+      <p><strong>Runix AI Inc</strong> &middot; Registered in Wyoming, United States &middot; Company No. 2026-002036618 &middot; 30 N Gould St Ste R, Sheridan, WY 82801, United States &middot; <a href="tel:+13086890770">+1 (308) 689-0770</a> &middot; <!--email_off--><a href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--></p>
+      <p><strong>Runix Cloud Limited</strong> &middot; Registered in Hong Kong &middot; BRN 81929192 &middot; Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong &middot; <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off--></p>
+    </address>
+    <!--/identity-->
+    <div class="footer-bottom">
+      <span>&copy; 2026 <span data-cfg="legalCompanyName">Runix AI Inc</span></span>
+      <span>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <!--email_off--><a data-cfg-mail="supportEmail" href="mailto:support@runixcloud.io">support@runixcloud.io</a><!--/email_off--> <span aria-hidden="true">&middot;</span> <!--email_off--><a data-cfg-mail="contactEmail" href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

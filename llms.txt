@@ -194,8 +194,9 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 ## Writing
 
-All 71 posts, newest first. Descriptions are the pages' own.
+All 72 posts, newest first. Descriptions are the pages' own.
 
+- [Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation](https://runixcloud.io/blog/verifying-llm-gateway-honesty) — How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.
 - [Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency](https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis) — Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.
 - [Dual-entity enterprise AI procurement: US and Hong Kong contracting and billing](https://runixcloud.io/blog/dual-entity-enterprise-ai-procurement) — How enterprise buyers, banks and acquirers evaluate dual-entity AI contracting: Runix AI Inc (US) and Runix Cloud Limited (HK), MSA/DPA and USD billing.
 - [Enterprise LLM gateways compared: Runix Router, OpenRouter, LiteLLM and Portkey](https://runixcloud.io/blog/enterprise-llm-gateways-compared) — Compare Runix Router, OpenRouter, LiteLLM and Portkey on deployment model, pricing, key custody, licensing, contracting and verification.

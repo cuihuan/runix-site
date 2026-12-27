@@ -7,7 +7,15 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation</title>
+      <link>https://runixcloud.io/blog/verifying-llm-gateway-honesty</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/verifying-llm-gateway-honesty</guid>
+      <description>How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.</description>
+      <category>Gateway</category>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency</title>
       <link>https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis</link>

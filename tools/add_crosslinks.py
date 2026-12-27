@@ -88,6 +88,9 @@ FORWARD = {
     "gpu-memory-sizing-for-llm-fine-tuning-and-serving": ["self-hosted-open-weight-models-vs-cloud-apis"],
     "how-to-read-an-open-weight-model-licence": ["self-hosted-open-weight-models-vs-cloud-apis"],
     "fine-tune-prompt-or-retrieve": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "how-to-benchmark-an-llm-gateway": ["verifying-llm-gateway-honesty"],
+    "why-your-llm-bill-doesnt-match-the-price-list": ["verifying-llm-gateway-honesty"],
+    "tool-calling-and-structured-outputs-across-providers": ["verifying-llm-gateway-honesty"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the
@@ -197,6 +200,10 @@ HUB_LINKS = {
     "self-hosted-open-weight-models-vs-cloud-apis": [
         ("/docs/models", "Runix Models engagement guide: licensing, tuning and dedicated serving"),
         ("/glossary#single-tenant-serving", "Glossary: single-tenant model serving"),
+    ],
+    "verifying-llm-gateway-honesty": [
+        ("/docs/bench", "Runix Bench self-test guide: probe any gateway with your own key"),
+        ("/glossary#gateway-benchmark", "Glossary: LLM gateway benchmark"),
     ],
 }
 

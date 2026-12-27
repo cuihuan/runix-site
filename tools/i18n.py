@@ -63,6 +63,8 @@ CN_PAGES = [
     "blog/enterprise-llm-gateways-compared.html", "blog/dual-entity-enterprise-ai-procurement.html",
     # eighteenth wave (14-day SEO/GEO autopilot Cycle #31): open-weight fine-tuning & GPU VRAM sizing guides
     "blog/lora-qlora-and-full-fine-tuning.html", "blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving.html",
+    # nineteenth wave (14-day SEO/GEO autopilot Cycle #33): embodied AI data & platform teams solution hub
+    "embodied-ai-data.html", "for-platform-teams.html",
 ]
 
 

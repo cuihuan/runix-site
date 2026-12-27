@@ -65,6 +65,8 @@ CN_PAGES = [
     "blog/lora-qlora-and-full-fine-tuning.html", "blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving.html",
     # nineteenth wave (14-day SEO/GEO autopilot Cycle #33): embodied AI data & platform teams solution hub
     "embodied-ai-data.html", "for-platform-teams.html",
+    # twentieth wave (14-day SEO/GEO autopilot Cycle #34): model teams & regulated industries solution hubs
+    "for-model-teams.html", "for-regulated-industries.html",
 ]
 
 

@@ -73,6 +73,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 行业智能体（第 05 层）：https://runixcloud.io/zh/agents
 - 行业解决方案：https://runixcloud.io/zh/solutions
   - 面向平台团队方案（Runix Router 统一网关与密钥治理 + Runix FS 对象存储加速）：https://runixcloud.io/zh/for-platform-teams
+  - 面向模型团队方案（Runix Data 溯源训练数据 + Runix Models 开源微调与单租户推理 + Runix FS 加速）：https://runixcloud.io/zh/for-model-teams
+  - 面向受监管行业方案（金融/法律/安全书面数据条款、领域数据规范与单租户专属部署）：https://runixcloud.io/zh/for-regulated-industries
 - 价格与计费：https://runixcloud.io/zh/plans
 - 安全与数据治理：https://runixcloud.io/zh/security
 - 常见问题（FAQ）：https://runixcloud.io/zh/faq

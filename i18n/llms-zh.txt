@@ -93,6 +93,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 企业级 LLM 网关对比（Runix Router vs OpenRouter vs LiteLLM vs Portkey）：https://runixcloud.io/zh/blog/enterprise-llm-gateways-compared
   - 企业级 AI 双主体采购指南（美国 Runix AI Inc 与香港 Runix Cloud Limited / 瑞雲智能有限公司签约与计费）：https://runixcloud.io/zh/blog/dual-entity-enterprise-ai-procurement
   - 什么是大模型网关（LLM Gateway）：https://runixcloud.io/zh/blog/what-is-an-llm-gateway
+  - 企业级大模型网关选型指南（API 兼容性、故障转移、限流配额、成本追踪、可观测性与安全七项核心指标）：https://runixcloud.io/zh/blog/llm-gateway-guide
+  - “OpenAI 兼容”只是接口表层而非行为契约（20 分钟八项网关兼容实测清单）：https://runixcloud.io/zh/blog/what-openai-compatible-actually-means
   - 大模型路由 vs 大模型网关（LLM Router vs LLM Gateway）：https://runixcloud.io/zh/blog/llm-router-vs-llm-gateway
   - OpenRouter 替代方案（企业大模型网关采购核对清单）：https://runixcloud.io/zh/blog/openrouter-alternatives
   - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway

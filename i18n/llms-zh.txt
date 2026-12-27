@@ -102,7 +102,9 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 大模型网关安全审查（8 项核心安全核查问题）：https://runixcloud.io/zh/blog/llm-gateway-security-review
   - 大模型数据驻留与合规护栏（网关控制面边界指南）：https://runixcloud.io/zh/blog/llm-data-residency-and-gateway-guardrails
   - Prompt Caching 提示词缓存（何时省钱、何时反噬）：https://runixcloud.io/zh/blog/prompt-caching-explained
+  - 大模型 Token 账单对账（为什么你的 LLM 账单与价格表对不上：缓存倍率、注入上下文、分词器换代与阶梯定价）：https://runixcloud.io/zh/blog/why-your-llm-bill-doesnt-match-the-price-list
   - 大模型 Token 成本归因（经得起审计的分团队实践）：https://runixcloud.io/zh/blog/llm-cost-attribution
+  - 按团队与按功能设置大模型预算（单 Key 配额、模型白名单、故障关闭硬熔断与重试计费）：https://runixcloud.io/zh/blog/llm-budgets-per-team-and-per-feature
   - 模型微调 vs RAG vs 提示词（按故障模式选型的工程指南）：https://runixcloud.io/zh/blog/fine-tune-prompt-or-retrieve
   - LoRA、QLoRA 与全量微调（权重变化、显存与效果权衡及适配场景）：https://runixcloud.io/zh/blog/lora-qlora-and-full-fine-tuning
   - 开源大模型微调与私有化推理 GPU 显存测算（权重、优化器、激活与并发 KV 缓存公式）：https://runixcloud.io/zh/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving

@@ -69,6 +69,8 @@ CN_PAGES = [
     "for-model-teams.html", "for-regulated-industries.html",
     # twenty-first wave (14-day SEO/GEO autopilot Cycle #35): engineering orgs & research labs solution hubs
     "for-engineering-orgs.html", "for-research-labs.html",
+    # twenty-second wave (14-day SEO/GEO autopilot Cycle #37): LLM token billing reconciliation & team/feature budget guides
+    "blog/why-your-llm-bill-doesnt-match-the-price-list.html", "blog/llm-budgets-per-team-and-per-feature.html",
 ]
 
 

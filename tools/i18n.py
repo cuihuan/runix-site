@@ -71,6 +71,8 @@ CN_PAGES = [
     "for-engineering-orgs.html", "for-research-labs.html",
     # twenty-second wave (14-day SEO/GEO autopilot Cycle #37): LLM token billing reconciliation & team/feature budget guides
     "blog/why-your-llm-bill-doesnt-match-the-price-list.html", "blog/llm-budgets-per-team-and-per-feature.html",
+    # twenty-third wave (14-day SEO/GEO autopilot Cycle #39): AI agent token cost control & cross-provider tool-calling compatibility guides
+    "blog/tracking-and-capping-ai-agent-token-costs.html", "blog/tool-calling-and-structured-outputs-across-providers.html",
 ]
 
 

@@ -99,6 +99,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 自建开源代理 vs 托管大模型网关（运维权衡与选型指南）：https://runixcloud.io/zh/blog/self-hosted-vs-managed-llm-gateway
   - 大模型故障转移设计（重试预算、熔断器与分级降级）：https://runixcloud.io/zh/blog/model-failover
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway
+  - 跨模型厂商工具调用与结构化输出兼容性指南（JSON Schema 差异、流式拼接与跨厂商故障转移测试）：https://runixcloud.io/zh/blog/tool-calling-and-structured-outputs-across-providers
   - 大模型网关安全审查（8 项核心安全核查问题）：https://runixcloud.io/zh/blog/llm-gateway-security-review
   - 大模型数据驻留与合规护栏（网关控制面边界指南）：https://runixcloud.io/zh/blog/llm-data-residency-and-gateway-guardrails
   - Prompt Caching 提示词缓存（何时省钱、何时反噬）：https://runixcloud.io/zh/blog/prompt-caching-explained
@@ -116,5 +117,6 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - AI 训练数据多级分布式缓存（内存、SSD 与 HDD 分层设计）：https://runixcloud.io/zh/blog/multi-tier-cache-for-ai-training-data
   - 什么是编程智能体（从自动补全到 Pull Request）：https://runixcloud.io/zh/blog/what-is-a-coding-agent
   - AI Agent Harness 运行时（工具、权限、上下文、预算与安全边界）：https://runixcloud.io/zh/blog/the-harness-what-runs-an-ai-agent
+  - 生产环境 AI Agent Token 成本追踪与封顶指南（前缀缓存、步数上限、网关单 Key 预算与按任务核算）：https://runixcloud.io/zh/blog/tracking-and-capping-ai-agent-token-costs
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix

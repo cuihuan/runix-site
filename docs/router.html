@@ -13,25 +13,25 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runix Router Docs — OpenAI-Compatible API Quickstart</title>
-<meta name="description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
+<title>Runix Router Docs — Runix LLM Gateway Quickstart</title>
+<meta name="description" content="Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.">
 <link rel="canonical" href="https://runixcloud.io/docs/router">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/docs/router">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/docs/router">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/docs/router">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
-<meta property="og:description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
+<meta property="og:title" content="Runix Router Docs — Runix LLM Gateway Quickstart">
+<meta property="og:description" content="Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://runixcloud.io/docs/router">
 <meta property="og:site_name" content="Runix Lab">
-<meta property="og:image" content="https://runixcloud.io/assets/og/docs-router.png?v=e09c88f1">
+<meta property="og:image" content="https://runixcloud.io/assets/og/docs-router.png?v=2cb68245">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
+<meta property="og:image:alt" content="Runix Router Docs — Runix LLM Gateway Quickstart">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-router.png?v=e09c88f1">
-<meta name="twitter:image:alt" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
+<meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-router.png?v=2cb68245">
+<meta name="twitter:image:alt" content="Runix Router Docs — Runix LLM Gateway Quickstart">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=97">
@@ -40,13 +40,13 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Router quickstart & integration guide",
-  "description": "Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.",
+  "headline": "Runix Router: Runix LLM gateway quickstart and integration guide",
+  "description": "Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://runixcloud.io/docs/router"
   },
-  "image": "https://runixcloud.io/assets/og/docs-router.png?v=e09c88f1",
+  "image": "https://runixcloud.io/assets/og/docs-router.png?v=2cb68245",
   "author": {
     "@id": "https://runixcloud.io/#org"
   },
@@ -54,10 +54,92 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-08-02",
-  "dateModified": "2026-10-07",
+  "dateModified": "2026-12-27",
   "url": "https://runixcloud.io/docs/router",
   "inLanguage": "en",
-  "wordCount": 1268
+  "wordCount": 1317,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Beginner",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Router",
+    "alternateName": "Runix LLM gateway",
+    "url": "https://runixcloud.io/router"
+  },
+  "keywords": "Runix Router, Runix LLM gateway, OpenAI-compatible API gateway, LLM router, model failover, prompt caching, list-price token billing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to integrate Runix Router (Runix LLM gateway)",
+  "description": "Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.",
+  "url": "https://runixcloud.io/docs/router",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. Quickstart",
+      "text": "Set your client's base URL to https://router.runixcloud.io/v1 and use a key from the Tokens page of the console. Everything else about your existing integration stays the same.",
+      "url": "https://runixcloud.io/docs/router#quickstart"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Model selection",
+      "text": "Every request names its model in the model field, and the Runix LLM gateway routes it as an LLM router to the provider or dedicated Runix Models deployment that serves that model.",
+      "url": "https://runixcloud.io/docs/router#model-selection"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Streaming",
+      "text": "Pass \"stream\": true and responses arrive as standard server-sent events (SSE), exactly as your SDK already expects.",
+      "url": "https://runixcloud.io/docs/router#streaming"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. When a provider fails",
+      "text": "Each model is served by one provider today, so a provider's failure reaches you, in a form your client already handles.",
+      "url": "https://runixcloud.io/docs/router#when-a-provider-fails"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. Limits, usage and cost",
+      "text": "Per-key limits: each virtual key can carry a spending quota, an expiry date, a list of allowed models and an IP allowlist, set on the Tokens page of the console and changed without a redeploy.",
+      "url": "https://runixcloud.io/docs/router#limits-usage-and-cost"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "6. Errors and request ids",
+      "text": "Errors come back as JSON in the shape your OpenAI-compatible client already parses: an error object carrying message, type and code.",
+      "url": "https://runixcloud.io/docs/router#errors-and-request-ids"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "7. Data handling",
+      "text": "Prompt and response content is processed to serve your request; it is not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support.",
+      "url": "https://runixcloud.io/docs/router#data-handling"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 8,
+      "name": "8. Getting a key",
+      "text": "Accounts are opened by our team: tell us what you are building — models, expected volume, latency needs — or email sales@runixcloud.io, and we reply within one business day and set the account up for you.",
+      "url": "https://runixcloud.io/docs/router#getting-a-key"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -163,8 +245,8 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Router Docs — OpenAI-Compatible API Quickstart">
-<meta name="twitter:description" content="Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.">
+<meta name="twitter:title" content="Runix Router Docs — Runix LLM Gateway Quickstart">
+<meta name="twitter:description" content="Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -220,8 +302,8 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Router <span class="doc-crumb-date">Updated October 7, 2026</span></p><!--/ds:crumb-->
-    <h1 style="margin-top: 14px;">Router quickstart &amp; integration guide</h1>
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Router <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
+    <h1 style="margin-top: 14px;">Runix Router: Runix LLM gateway quickstart</h1>
   </div>
 </div>
 
@@ -276,7 +358,7 @@
 
 <article class="article">
 
-<p>Runix Router is an OpenAI-compatible endpoint in front of many model providers. If your code already calls an OpenAI-compatible API, integration is a configuration change: point the client at Runix and swap the key. This guide covers the quickstart, model selection, streaming, what happens when a provider fails, and the operational details teams ask about. Router is <a href="/router">available</a>, with accounts opened by our team, and support comes directly from the engineers.</p>
+<p><a href="/router">Runix Router</a> — the <strong>Runix LLM gateway</strong> — is an OpenAI-compatible endpoint in front of frontier and self-hosted model providers. If your code already calls an OpenAI-compatible API, integration is a configuration change: point the client at Runix and swap the key. This guide covers the quickstart, model selection across <a href="/models">Runix Models</a> tiers, streaming, what happens when a provider fails, and the operational details teams ask about. Router is available today, with accounts opened by our team and support directly from the engineers; see the <a href="/glossary#llm-gateway">LLM gateway definition</a> for baseline terminology.</p>
 
 <h2 id="quickstart">1. Quickstart</h2>
 <p>Set your client's base URL to <code>https://router.runixcloud.io/v1</code> and use a key from the <b>Tokens</b> page of the <a href="https://router.runixcloud.io/console">console</a>. Everything else about your existing integration stays the same.</p>
@@ -303,7 +385,7 @@ resp = client.chat.completions.create(
 <p>The same base-URL swap works for any tool that speaks the OpenAI API: LangChain, LlamaIndex, the Vercel AI SDK, or plain HTTP. Replace <code>your-model-id</code> with an id from <code>GET /v1/models</code> or the <a href="/router-models">models catalogue</a>. The Responses API is served at the same base URL, under <code>/v1/responses</code>.</p>
 
 <h2 id="model-selection">2. Model selection</h2>
-<p>Every request names its model in the <code>model</code> field, and Router sends it to the provider that serves that model.</p>
+<p>Every request names its model in the <code>model</code> field, and the Runix LLM gateway routes it as an <a href="/glossary#llm-router">LLM router</a> to the provider or dedicated <a href="/models">Runix Models</a> deployment that serves that model.</p>
 <ul>
 <li><strong>Model ids are the vendors' own.</strong> Anthropic models answer to their official hyphenated ids (<code>claude-opus-5</code>, <code>claude-sonnet-5</code>), and other vendors' models keep their catalogue names: there is no Runix-specific alias table to maintain, so an id copied from a vendor's announcement works as-is.</li>
 <li><strong>Discover what a key can call</strong>: <code>GET /v1/models</code> with your key returns the model ids that key is allowed to use, so you can list them from code instead of asking us. A request for a model outside that list is refused before it reaches a provider.</li>
@@ -311,7 +393,7 @@ resp = client.chat.completions.create(
 </ul>
 
 <h2 id="streaming">3. Streaming</h2>
-<p>Pass <code>"stream": true</code> and responses arrive as standard server-sent events, exactly as your SDK already expects. Streaming passes through the router rather than being buffered and replayed, including tool-call deltas (see <a href="/blog/tool-calling-and-structured-outputs-across-providers">tool calling and structured outputs across LLM providers</a> for cross-provider schema pitfalls), so the first token is forwarded as soon as the provider emits it rather than after the response completes. That is a statement about the mechanism, not a performance claim: measure time to first token against the provider directly and you will see what the router costs you.</p>
+<p>Pass <code>"stream": true</code> and responses arrive as standard <a href="/glossary#streaming">server-sent events (SSE)</a>, exactly as your SDK already expects. Streaming passes through the router rather than being buffered and replayed, including tool-call deltas (see <a href="/blog/tool-calling-and-structured-outputs-across-providers">tool calling and structured outputs across LLM providers</a> for cross-provider schema pitfalls), so the first token is forwarded as soon as the provider emits it rather than after the response completes. That is a statement about the mechanism, not a performance claim: measure <a href="/glossary#ttft">time to first token (TTFT)</a> against the provider directly and you will see what the router costs you.</p>
 
 <h2 id="when-a-provider-fails">4. When a provider fails</h2>
 <p>Each model is served by one provider today, so a provider's failure reaches you, in a form your client already handles:</p>
@@ -319,15 +401,15 @@ resp = client.chat.completions.create(
 <li><strong>The error keeps the OpenAI shape and HTTP status</strong>, so the retry and fallback logic in your SDK keeps working unchanged.</li>
 <li><strong>Every response carries a request id</strong> (section 6), so a failed call can be traced to that exact request.</li>
 <li><strong>Long answers are not cut off at the gateway</strong>: Router waits up to 15 minutes for a response, and a stream that stops at the provider stops for you at the same moment.</li>
-<li><strong>Failover to a second provider</strong> is set up per account where it is needed, with the models it covers and the providers it may use named in writing. Without it, keep your own retries.</li>
+<li><strong>Failover to a second provider</strong> is set up per account where it is needed, with the models it covers and the providers it may use named in writing (see <a href="/glossary#failover">failover</a> and <a href="/glossary#retry-budget">retry budget</a> in the glossary). Without it, keep your own retries.</li>
 </ul>
 <p>For the background on failure taxonomy, read <a href="/blog/model-failover">Model failover for production LLM traffic</a>; why retries should be a spend budget rather than a count (and which errors deserve one at all) is covered in <a href="/blog/llm-retry-budget">Retry budgets for LLM APIs</a>. How Router behaves today is on <a href="/reliability">Reliability</a>.</p>
 
 <h2 id="limits-usage-and-cost">5. Limits, usage and cost</h2>
 <ul>
-<li><strong>Per-key limits</strong>: each key can carry a spending quota, an expiry date, a list of allowed models and an IP allowlist, set on the <b>Tokens</b> page of the console and changed without a redeploy. A call outside them is refused before it reaches a provider.</li>
+<li><strong>Per-key limits</strong>: each <a href="/glossary#virtual-key">virtual key</a> can carry a spending quota, an expiry date, a list of allowed models and an IP allowlist, set on the <b>Tokens</b> page of the console and changed without a redeploy. A call outside them is refused before it reaches a provider.</li>
 <li><strong>List-price metering</strong> (requests are metered per token at the upstream
-    vendors' published rates, with input, output, cached-read and cache-write tokens priced
+    vendors' published rates, with input, output, <a href="/glossary#prompt-caching">prompt caching</a> read and cache-write tokens priced
     separately) the same structure the vendors themselves publish. We audit the rate table
     against the vendors' own pricing pages; the mechanics of why token bills diverge from
     price lists, and how to check one by hand, are in
@@ -338,7 +420,7 @@ resp = client.chat.completions.create(
     the rate card without asking us. Billing is usage-based in USD with itemised statements;
     see <a href="/plans">Pricing</a> for how quotes work.</li>
 <li><strong>The request log</strong>: every call is listed on the <b>Logs</b> page of the console with its key, model, tokens and cost.</li>
-<li><strong>Attribution</strong>: issue separate keys per team or product to get cost attribution along the lines your finance team actually asks about; the reasoning is covered in <a href="/blog/llm-cost-attribution">LLM cost attribution</a>.</li>
+<li><strong>Attribution</strong>: issue separate keys per team or product to get <a href="/glossary#cost-attribution">cost attribution</a> along the lines your finance team actually asks about; the reasoning is covered in <a href="/blog/llm-cost-attribution">LLM cost attribution</a>.</li>
 </ul>
 
 <h2 id="errors-and-request-ids">6. Errors and request ids</h2>
@@ -366,7 +448,7 @@ rather than on <code>error.type</code>: the status is what the OpenAI SDKs alrea
 their own exception classes, and it is the part that will not surprise you. Second, every
 response carries its request id in the <code>X-Runix-Request-Id</code> header, and an error
 repeats it inside <code>message</code>; quote it when you contact us and we can trace that
-exact call.</p>
+exact call (see <a href="/glossary#observability">LLM observability</a>).</p>
 <p>Paths outside <code>/v1</code> on this host are not part of the API surface and do not
 return this envelope. A call refused by a key's limits (section 5) and a call a provider
 failed (section 4) both arrive in this shape.</p>
@@ -387,6 +469,8 @@ failed (section 4) both arrive in this shape.</p>
   <p id="more-docs" class="toc-title">More documentation</p>
   <ul>
     <li><a href="/docs/bench">Bench documentation</a></li>
+    <li><a href="/docs/models">Models documentation</a></li>
+    <li><a href="/docs/data">Data documentation</a></li>
     <li><a href="/docs/fs">FS documentation</a></li>
     <li><a href="/docs/pipeline">Pipeline documentation</a></li>
     <li><a href="/docs/code">Code documentation</a></li>

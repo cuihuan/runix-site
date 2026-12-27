@@ -106,9 +106,9 @@ Statuses below are literal and match tools/stack.py.
 - [Runix Comic Docs — Production Workflow Guide](https://runixcloud.io/docs/comic) — How working with Runix Comic is designed: the three production stages, what you bring versus what the studio generates, and how waitlist cohorts run.
 - [Runix Data Docs — Specifications, Provenance and Delivery](https://runixcloud.io/docs/data) — How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.
 - [Runix FS Docs — Quick Start on Object Storage](https://runixcloud.io/docs/fs) — Try Runix FS in minutes: start a cluster, attach an S3 bucket, mount it with FUSE, give Kubernetes pods volumes and manage the cache on its own.
-- [Runix Models Docs — Fine-Tuning, Eval and Serving](https://runixcloud.io/docs/models) — How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.
+- [Runix Models Docs — Four Tiers, Fine-Tuning and Serving](https://runixcloud.io/docs/models) — Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.
 - [Runix Pipeline Docs — How an Engagement Works](https://runixcloud.io/docs/pipeline) — How a Runix Pipeline data preparation engagement runs: scoping, the six stages, delivery formats and the quality report that ships with every batch.
-- [Runix Router Docs — OpenAI-Compatible API Quickstart](https://runixcloud.io/docs/router) — Integrate Runix Router in minutes: base URL and key, model selection, streaming, provider errors, limits and data handling. OpenAI-compatible.
+- [Runix Router Docs — Runix LLM Gateway Quickstart](https://runixcloud.io/docs/router) — Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.
 
 ## Frequently Asked Questions
 

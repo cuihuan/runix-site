@@ -51,10 +51,64 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-08-02",
-  "dateModified": "2026-08-02",
+  "dateModified": "2026-12-27",
   "url": "https://runixcloud.io/docs/pipeline",
   "inLanguage": "en",
-  "wordCount": 393
+  "wordCount": 404,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Intermediate",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Pipeline",
+    "alternateName": "Runix AI Data Pipeline",
+    "url": "https://runixcloud.io/pipeline"
+  },
+  "keywords": "Runix Pipeline, AI data pipeline, deduplication, fail-closed PII masking, schema extraction, data quality report"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How a Runix Pipeline six-stage data preparation engagement runs",
+  "description": "How a Runix Pipeline data preparation engagement runs: scoping, the six stages, delivery formats and the quality report that ships with every batch.",
+  "url": "https://runixcloud.io/docs/pipeline",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. Scoping",
+      "text": "Every engagement starts with your data and your goal. You describe the sources (documents, exports, crawls, databases), roughly how much there is, and what the output feeds: analytics, retrieval, or model training.",
+      "url": "https://runixcloud.io/docs/pipeline#scoping"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. The six stages",
+      "text": "Ingest: pulling from your sources into a working store, with training data provenance (SPDX) kept per record.",
+      "url": "https://runixcloud.io/docs/pipeline#the-six-stages"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Delivery",
+      "text": "The last two stages above are what you actually receive: the processed dataset in the agreed format — dataset files, database tables or an API handoff — and the quality report that goes with it, covering what was ingested, what was dropped.",
+      "url": "https://runixcloud.io/docs/pipeline#delivery"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Starting a project",
+      "text": "Tell us about your data — sources, volume, and what it needs to feed. We reply within one business day; if the fit is right, the next step is a written scope.",
+      "url": "https://runixcloud.io/docs/pipeline#starting-a-project"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -217,7 +271,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 02 Data <span aria-hidden="true">/</span> Runix Pipeline <span class="doc-crumb-date">Updated August 2, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 02 Data <span aria-hidden="true">/</span> Runix Pipeline <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Pipeline: how an engagement works</h1>
   </div>
 </div>
@@ -269,17 +323,17 @@
 
 <article class="article">
 
-<p><a href="/pipeline">Runix Pipeline</a> is managed data preparation: we turn raw, duplicated, half-structured source material into something a model can read. It is delivered as an engagement, not self-serve software: this page explains what an engagement looks like so you know what to expect before you write to us. Pipeline is being built with design partners, so early projects get direct engineering attention.</p>
+<p><a href="/pipeline">Runix Pipeline</a> is managed data preparation beneath <a href="/data">Runix Data</a> and <a href="/models">Runix Models</a>: we turn raw, duplicated, half-structured source material into something a model can read. It is delivered as an engagement, not self-serve software: this page explains what an engagement looks like so you know what to expect before you write to us. Pipeline is being built with design partners, so early projects get direct engineering attention.</p>
 
 <h2 id="scoping">1. Scoping</h2>
 <p>Every engagement starts with your data and your goal. You describe the sources (documents, exports, crawls, databases), roughly how much there is, and what the output feeds: analytics, retrieval, or model training. We come back with a written scope: stages to run, delivery format, timeline and price. Scope is agreed before work starts and changes are agreed in writing.</p>
 
 <h2 id="the-six-stages">2. The six stages</h2>
 <ul>
-<li><strong>Ingest</strong>: pulling from your sources into a working store, with provenance kept per record.</li>
-<li><strong>Clean &amp; dedupe</strong>: format normalisation and noise reduction, then deduplication at exact, near-duplicate and semantic tiers, applied to the depth the use case needs.</li>
+<li><strong>Ingest</strong>: pulling from your sources into a working store, with <a href="/glossary#data-provenance">training data provenance (SPDX)</a> kept per record.</li>
+<li><strong>Clean &amp; dedupe</strong>: format normalisation and noise reduction, then <a href="/glossary#deduplication">deduplication</a> at exact, near-duplicate and semantic tiers, applied to the depth the use case needs.</li>
 <li><strong>Structure</strong>: schema-validated extraction from unstructured text, so downstream code gets fields, not prose.</li>
-<li><strong>Mask</strong>: personal information identified and masked before data travels; the masking step fails closed.</li>
+<li><strong>Mask</strong>: personal information identified and redacted before data travels; the <a href="/glossary#pii-masking">PII masking</a> step fails closed.</li>
 <li><strong>Report</strong>: coverage, duplication rates, extraction confidence, and what was dropped and why. Part of the deliverable, not an extra.</li>
 <li><strong>Deliver</strong>: dataset files, database tables or an endpoint, batch or continuous, whichever your downstream actually consumes.</li>
 </ul>

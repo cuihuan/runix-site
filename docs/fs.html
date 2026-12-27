@@ -54,10 +54,85 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-09-29",
-  "dateModified": "2026-09-29",
+  "dateModified": "2026-12-27",
   "url": "https://runixcloud.io/docs/fs",
   "inLanguage": "en",
-  "wordCount": 998
+  "wordCount": 1007,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Beginner",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix FS",
+    "alternateName": "Runix AI File System",
+    "url": "https://runixcloud.io/fs"
+  },
+  "keywords": "Runix FS, AI file system, POSIX FUSE mount, S3 multi-tier cache, Kubernetes CSI driver, Curvine, KV cache offload"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to deploy and mount Runix FS over S3-compatible object storage",
+  "description": "Try Runix FS in minutes: start a cluster, attach an S3 bucket, mount it with FUSE, give Kubernetes pods volumes and manage the cache on its own.",
+  "url": "https://runixcloud.io/docs/fs",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. What you deploy",
+      "text": "Masters hold the metadata: the namespace, the mount table and scheduling. They replicate it with Raft, so a highly available cluster runs several; the Kubernetes examples use three.",
+      "url": "https://runixcloud.io/docs/fs#what-you-deploy"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Try it on one machine",
+      "text": "For Runix FS, build from source using the fork README. To evaluate the upstream engine instead, choose a package compatible with your Linux system from the Curvine releases page; those are upstream Curvine packages, not Runix FS releases.",
+      "url": "https://runixcloud.io/docs/fs#try-it-on-one-machine"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Attach a bucket",
+      "text": "A mount attaches a bucket prefix to a path in the namespace, in one of two modes.",
+      "url": "https://runixcloud.io/docs/fs#attach-a-bucket"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Mount it",
+      "text": "The single-machine start in step 2 already launched the FUSE daemon, mounted at /curvine-fuse, so existing code can read files by path straight away.",
+      "url": "https://runixcloud.io/docs/fs#mount-it"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. Kubernetes volumes",
+      "text": "The CSI driver provisions a volume by creating a directory in the namespace, so claims bind without calling a cloud API.",
+      "url": "https://runixcloud.io/docs/fs#kubernetes"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "6. Managing the cache",
+      "text": "List the mounts, check that the buckets behind them are reachable, and release cache space without touching the bucket.",
+      "url": "https://runixcloud.io/docs/fs#managing-the-cache"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "7. Early access with Runix",
+      "text": "The steps above are enough to evaluate the engine. A production cluster is a sizing question: how much of the working set the cache should hold, which tiers the workers get, and where the masters run.",
+      "url": "https://runixcloud.io/docs/fs#early-access"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -220,7 +295,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 01 Infrastructure <span aria-hidden="true">/</span> Runix FS <span class="doc-crumb-date">Updated September 29, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 01 Infrastructure <span aria-hidden="true">/</span> Runix FS <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Runix FS: quick start</h1>
   </div>
 </div>
@@ -275,7 +350,7 @@
 
 <article class="article">
 
-<p><a href="/fs">Runix FS</a> is a POSIX file system and a multi-tier distributed cache over object storage, developed in the public <a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Runix FS repository</a>, an Apache 2.0 fork of <a href="https://github.com/CurvineIO/curvine" rel="noopener">Curvine</a>. Source build instructions and development notes are in the <a href="https://github.com/Runix-lab/runix-fs#readme" rel="noopener">fork README</a>. The engine commands below follow the Curvine documentation and retain the upstream binary names. In early access, we deploy and size the production cluster with you.</p>
+<p><a href="/fs">Runix FS</a> is an <a href="/glossary#ai-file-system">AI file system</a> providing <a href="/glossary#posix-semantics">POSIX semantics</a> and a <a href="/glossary#multi-tier-cache">multi-tier cache</a> over object storage, developed in the public <a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Runix FS repository</a>, an Apache 2.0 fork of <a href="https://github.com/CurvineIO/curvine" rel="noopener">Curvine</a>. Source build instructions and development notes are in the <a href="https://github.com/Runix-lab/runix-fs#readme" rel="noopener">fork README</a>. The engine commands below follow the Curvine documentation and retain the upstream binary names. In early access, we deploy and size the production cluster with you alongside <a href="/models">Runix Models</a> and <a href="/data">Runix Data</a>.</p>
 
 <h2 id="what-you-deploy">1. What you deploy</h2>
 <ul>
@@ -315,7 +390,7 @@ bin/curvine-fuse.sh start --mnt-path /mnt/curvine</code></pre>
 <p>In <code>fs_mode</code>, and on paths that are not mounted from a bucket, standard file operations work, including rename, permissions, symbolic links and extended attributes. In <code>cache_mode</code> they depend on what the bucket itself supports; symbolic links and file locks, for example, may fail. FUSE 2 and FUSE 3 are both supported.</p>
 
 <h2 id="kubernetes">5. Kubernetes volumes</h2>
-<p>The CSI driver provisions a volume by creating a directory in the namespace, so claims bind without calling a cloud API. A StorageClass points the driver at the masters and names the directory new volumes are created under:</p>
+<p>The <a href="/glossary#csi-driver">CSI driver</a> provisions a volume by creating a directory in the namespace, so claims bind without calling a cloud API. A StorageClass points the driver at the masters and names the directory new volumes are created under:</p>
 <pre><code>apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -334,7 +409,7 @@ parameters:
 <pre><code>bin/cv mount
 bin/cv mount --check
 bin/cv fs free -r /training-data/imagenet</code></pre>
-<p><code>free</code> only releases data that also exists in the bucket; anything not yet synchronised to it is skipped. For sizing cache tiers across training checkpoints, KV cache offloading and inference weight loading, see <a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">checkpointing and KV cache offloading on object storage</a> and <a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">model weight loading and inference cold starts</a>.</p>
+<p><code>free</code> only releases data that also exists in the bucket; anything not yet synchronised to it is skipped. For sizing cache tiers across training checkpoints, <a href="/glossary#kv-cache-offload">KV cache offload</a> and inference weight loading, see <a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">checkpointing and KV cache offloading on object storage</a> and <a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">model weight loading and inference cold starts</a>.</p>
 
 <h2 id="early-access">7. Early access with Runix</h2>
 <p>The steps above are enough to evaluate the engine. A production cluster is a sizing question: how much of the working set the cache should hold, which tiers the workers get, and where the masters run. In early access we answer it with you, deploy the cluster into your own cloud account, and support it afterwards under a contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong).</p>

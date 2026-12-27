@@ -56,8 +56,76 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
-  "wordCount": 842
+  "dateModified": "2026-12-27",
+  "wordCount": 856,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Beginner",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Bench",
+    "alternateName": "Runix LLM gateway benchmark",
+    "url": "https://runixcloud.io/bench"
+  },
+  "keywords": "Runix Bench, LLM gateway benchmark, Runix LLM gateway, TTFT, prompt caching probe, OpenAI-compatible gateway testing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to benchmark an OpenAI-compatible LLM gateway with Runix Bench",
+  "description": "Run Runix Bench against any OpenAI-compatible LLM gateway with your own key, read the five benchmark dimensions, and verify how every metric is collected.",
+  "url": "https://runixcloud.io/docs/bench",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. What Bench tests",
+      "text": "Every probe stands outside the gateway and calls its public endpoint the way your application does. No special access or operator cooperation is required.",
+      "url": "https://runixcloud.io/docs/bench#what-bench-tests"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Install and run locally",
+      "text": "Clone the repository and install dependencies with Node.js.",
+      "url": "https://runixcloud.io/docs/bench#install-and-run"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Reading the five dimensions",
+      "text": "Measurements that cannot be collected remain explicitly blank rather than being reported as zero. Every figure records the probe region, and runs from different regions are never blended into one average.",
+      "url": "https://runixcloud.io/docs/bench#reading-the-five-dimensions"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Scheduled probes and windows",
+      "text": "The public leaderboard runs a scheduled probe job configured every six hours (currently delivered about twice a day by GitHub Actions).",
+      "url": "https://runixcloud.io/docs/bench#scheduled-probes-and-windows"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. Agent evaluations on Terminal-Bench",
+      "text": "Single-turn chat probes catch transport and pricing issues, but production agents stress multi-turn tool loops, long context stability and mid-stream reliability.",
+      "url": "https://runixcloud.io/docs/bench#agent-evaluations"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "6. Adding a gateway or correction",
+      "text": "Because the methodology and annotations are open source under MIT, anyone can propose a gateway or correct an annotation via pull request on the repository. A gateway enters live scheduled probing once a key is available to probe it.",
+      "url": "https://runixcloud.io/docs/bench#contributing-gateways"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -220,7 +288,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Bench <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Bench <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Runix Bench: self-test guide</h1>
   </div>
 </div>
@@ -274,7 +342,7 @@
 
 <article class="article">
 
-<p><a href="/bench">Runix Bench</a> is the open-source benchmark for OpenAI-compatible LLM gateways and relay APIs, published under the MIT licence at <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">llm-gateway-bench</a> with a live table at <a href="https://benchmark.runixcloud.io/" rel="noopener">benchmark.runixcloud.io</a>. You can run the exact same probe locally against any gateway you are evaluating, with your own API key kept on your own machine.</p>
+<p><a href="/bench">Runix Bench</a> is the open-source <a href="/glossary#gateway-benchmark">LLM gateway benchmark</a> for OpenAI-compatible gateways and relay APIs, published under the MIT licence at <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">llm-gateway-bench</a> with a live table at <a href="https://benchmark.runixcloud.io/" rel="noopener">benchmark.runixcloud.io</a>. You can run the exact same probe locally against <a href="/router">Runix Router</a> (the Runix LLM gateway) or any other gateway you are evaluating, with your own API key kept on your own machine.</p>
 
 <h2 id="what-bench-tests">1. What Bench tests</h2>
 <p>Every probe stands outside the gateway and calls its public endpoint the way your application does. No special access or operator cooperation is required. The suite evaluates five areas in order of operational risk: trust and behavioural integrity, price relative to official vendor list prices, rolling 30-day stability, streaming latency and decode throughput, and whether repeated prefixes actually trigger prompt caching.</p>
@@ -302,11 +370,11 @@ npm run compare -- \
     <tr><th scope="col">Dimension</th><th scope="col">What is measured</th><th scope="col">How to interpret it</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Trust &amp; integrity</th><td>Model self-identification, tool-calling fidelity, multilingual handling, real SSE streaming vs buffered dumps, and usage token recounting.</td><td>Always read price next to trust. A relay priced far below official list price warrants extra scrutiny on model substitution or channel origin.</td></tr>
+    <tr><th scope="row">Trust &amp; integrity</th><td>Model self-identification, tool-calling fidelity, multilingual handling, real <a href="/glossary#streaming">SSE streaming</a> vs buffered dumps, and usage token recounting.</td><td>Always read price next to trust. A relay priced far below official list price warrants extra scrutiny on model substitution or channel origin.</td></tr>
     <tr><th scope="row">Price against list</th><td>Gateway input and output rates divided by the official vendor list price, alongside cache read/write multipliers.</td><td>Compare against your own baseline from <a href="/blog/how-to-read-an-llm-price-list">how to read an LLM price list</a> and check for hidden multipliers.</td></tr>
     <tr><th scope="row">30-day stability</th><td>Success rate from scheduled runs over a rolling 30-day window, with 7-day figures alongside.</td><td>HTTP 429 rate limits, 5xx errors and timeouts are counted separately; probe-caused 401, 403 and other non-429 4xx errors are excluded and shown apart.</td></tr>
-    <tr><th scope="row">Speed</th><td>Time to first token (p50, plus p95 when at least five samples exist) and post-first-token decode throughput.</td><td>Decode throughput excludes first-token wait, so figures read higher than whole-request tools. Fake buffered streaming is flagged explicitly.</td></tr>
-    <tr><th scope="row">Prompt cache</th><td>Whether the second of two identical long prompts reports cached input tokens in the usage block.</td><td>Measured directly rather than copied from a pricing page. See <a href="/blog/prompt-caching-explained">Prompt caching: when it pays and when it bites</a>.</td></tr>
+    <tr><th scope="row">Speed</th><td><a href="/glossary#ttft">Time to first token (TTFT)</a> (p50, plus p95 when at least five samples exist) and post-first-token decode throughput.</td><td>Decode throughput excludes first-token wait, so figures read higher than whole-request tools. Fake buffered streaming is flagged explicitly.</td></tr>
+    <tr><th scope="row">Prompt cache</th><td>Whether the second of two identical long prompts reports cached input tokens in the usage block (see <a href="/glossary#prompt-caching">prompt caching</a>).</td><td>Measured directly rather than copied from a pricing page. See <a href="/blog/prompt-caching-explained">Prompt caching: when it pays and when it bites</a>.</td></tr>
   </tbody>
 </table>
 </div>

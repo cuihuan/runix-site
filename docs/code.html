@@ -51,10 +51,71 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-08-02",
-  "dateModified": "2026-08-02",
+  "dateModified": "2026-12-27",
   "url": "https://runixcloud.io/docs/code",
   "inLanguage": "en",
-  "wordCount": 507
+  "wordCount": 524,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Intermediate",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Code",
+    "alternateName": "Runix AI Coding Agent",
+    "url": "https://runixcloud.io/code"
+  },
+  "keywords": "Runix Code, AI coding agent, agent harness, reviewable diffs, seat credit budgets, Runix LLM gateway"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to roll out Runix Code for an engineering team",
+  "description": "How a team adopts Runix Code: what waitlist cohorts get, how seats and policies are configured, and what the review-gated agent workflow looks like.",
+  "url": "https://runixcloud.io/docs/code",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. Joining a cohort",
+      "text": "We onboard from the waitlist in small cohorts. When your team's turn comes we set up together: your stack, your repositories, and which policies you want enforced from day one.",
+      "url": "https://runixcloud.io/docs/code#joining-a-cohort"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Seats and policies",
+      "text": "Seats: access is per developer, with usage tracked via cost attribution per seat so you can see where the value lands.",
+      "url": "https://runixcloud.io/docs/code#seats-and-policies"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. The working loop",
+      "text": "Day to day, Runix Code runs inside an agent harness in two modes. Assist: completion and chat in the editor and terminal, grounded in your repository rather than generic patterns.",
+      "url": "https://runixcloud.io/docs/code#the-working-loop"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Credits, and what one buys",
+      "text": "Seats carry credits, and credits are what everything is metered in — no per-model price list to reason about. One credit is $0.01.",
+      "url": "https://runixcloud.io/docs/code#credits-and-what-one-buys"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. What to tell us",
+      "text": "When you write in, include your language stack, repository scale, team size, and the first workflow you would hand to an agent. We reply within one business day with where the product is and when your cohort would start.",
+      "url": "https://runixcloud.io/docs/code#what-to-tell-us"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -217,7 +278,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 05 Agents <span aria-hidden="true">/</span> Runix Code <span class="doc-crumb-date">Updated August 2, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 05 Agents <span aria-hidden="true">/</span> Runix Code <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Code: team rollout guide</h1>
   </div>
 </div>
@@ -277,13 +338,13 @@
 
 <h2 id="seats-and-policies">2. Seats and policies</h2>
 <ul>
-<li><strong>Seats</strong>: access is per developer, with usage attributed per seat so you can see where the value lands.</li>
-<li><strong>Model routing</strong>: policies decide which models serve which repositories; sensitive code can be held to a stricter boundary than experiments.</li>
+<li><strong>Seats</strong>: access is per developer, with usage tracked via <a href="/glossary#cost-attribution">cost attribution</a> per seat so you can see where the value lands.</li>
+<li><strong>Model routing</strong>: policies route requests through <a href="/router">Runix Router</a> (the Runix LLM gateway) and <a href="/models">Runix Models</a> to decide which models serve which repositories; sensitive code can be held to a stricter boundary than experiments.</li>
 <li><strong>Data boundary</strong>: where prompts may travel is configured, and code is never training data. The posture is written down in <a href="/privacy">Privacy</a>.</li>
 </ul>
 
 <h2 id="the-working-loop">3. The working loop</h2>
-<p>Day to day, Runix Code is designed to work in two modes. <strong>Assist</strong>: completion and chat in the editor and terminal, grounded in your repository rather than generic patterns. <strong>Agent</strong>: hand it a task — implement, refactor, add tests — and it works across files, validating against your test suite, and lands the result as a reviewable diff. Nothing merges without a human decision; the review gate is the product's spine, not an option.</p>
+<p>Day to day, Runix Code runs inside an <a href="/glossary#agent-harness">agent harness</a> in two modes. <strong>Assist</strong>: completion and chat in the editor and terminal, grounded in your repository rather than generic patterns. <strong>Agent</strong>: hand it a task — implement, refactor, add tests — and it works across files, validating against your test suite, and lands the result as a reviewable diff. Nothing merges without a human decision; the review gate is the product's spine, not an option.</p>
 
 <h2 id="credits-and-what-one-buys">4. Credits, and what one buys</h2>
 <p>Seats carry credits, and credits are what everything is metered in — no per-model price list to reason about. <strong>One credit is $0.01.</strong> A request's cost is derived from the tokens it reads and writes, weighted by the model: a frontier model spends more credits per token than a lighter one, and tool calls such as search or fetch are metered the same way.</p>

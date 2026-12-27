@@ -13,25 +13,25 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runix Models Docs — Fine-Tuning, Eval and Serving</title>
-<meta name="description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<title>Runix Models Docs — Four Tiers, Fine-Tuning and Serving</title>
+<meta name="description" content="Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.">
 <link rel="canonical" href="https://runixcloud.io/docs/models">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/docs/models">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/docs/models">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/docs/models">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
-<meta property="og:title" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
-<meta property="og:description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<meta property="og:title" content="Runix Models Docs — Four Tiers, Fine-Tuning and Serving">
+<meta property="og:description" content="Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://runixcloud.io/docs/models">
 <meta property="og:site_name" content="Runix Lab">
 <meta property="og:image" content="https://runixcloud.io/assets/og/docs-models.png?v=13ea399f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<meta property="og:image:alt" content="Runix Models Docs — Four Tiers, Fine-Tuning and Serving">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://runixcloud.io/assets/og/docs-models.png?v=13ea399f">
-<meta name="twitter:image:alt" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
+<meta name="twitter:image:alt" content="Runix Models Docs — Four Tiers, Fine-Tuning and Serving">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=97">
@@ -40,8 +40,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Runix Models: engagement guide",
-  "description": "How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.",
+  "headline": "Runix Models: four-tier and engagement guide",
+  "description": "Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.",
   "url": "https://runixcloud.io/docs/models",
   "inLanguage": "en",
   "mainEntityOfPage": {
@@ -56,8 +56,83 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
-  "wordCount": 644
+  "dateModified": "2026-12-27",
+  "wordCount": 797,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Intermediate",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Models",
+    "alternateName": "Runix Model Tiers",
+    "url": "https://runixcloud.io/models"
+  },
+  "keywords": "Runix Models, foundation models, open-weight model fine-tuning, LoRA, QLoRA, DPO, single-tenant LLM serving, edge small models"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How a Runix Models four-tier, fine-tuning and single-tenant serving engagement works",
+  "description": "Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.",
+  "url": "https://runixcloud.io/docs/models",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. Four Runix Models tiers",
+      "text": "Teams choose the lightest model tier that clears their accuracy, latency and data-boundary bar, and route across tiers behind one OpenAI-compatible API via the Runix LLM gateway guide.",
+      "url": "https://runixcloud.io/docs/models#four-model-tiers"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Decide whether fine-tuning fits",
+      "text": "Fine-tuning is worth the engineering cost when you have a repeatable task with clear success criteria and a real gap in latency, unit cost, format adherence or domain behaviour.",
+      "url": "https://runixcloud.io/docs/models#when-to-fine-tune"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Base model selection and licence review",
+      "text": "We work with open-weight families whose licences permit your commercial deployment, including Qwen, Llama, Mistral, Gemma and DeepSeek.",
+      "url": "https://runixcloud.io/docs/models#base-model-and-licence"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Choosing a tuning method",
+      "text": "Training datasets can come from your own cleaned logs or from Runix Data, mounted directly over your object storage with Runix FS.",
+      "url": "https://runixcloud.io/docs/models#tuning-methods"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. Evaluation against your baseline",
+      "text": "No tuned checkpoint ships on leaderboard numbers alone. Every engagement starts by freezing a held-out evaluation set split by source (never overlapping with training records) and scoring the model you run today on that exact set.",
+      "url": "https://runixcloud.io/docs/models#baseline-evaluation"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "6. Single-tenant serving and Router",
+      "text": "Approved checkpoints deploy onto dedicated, single-tenant capacity in your own cloud account or on isolated capacity arranged per engagement, behind an OpenAI-compatible API. See Single-tenant model serving explained and the glossary entry.",
+      "url": "https://runixcloud.io/docs/models#single-tenant-serving"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "7. Weights, data rights and contracting",
+      "text": "Ownership of trained weights, adapter delivery and ongoing operations are agreed in the statement of work before training begins.",
+      "url": "https://runixcloud.io/docs/models#weights-data-and-contracting"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -163,8 +238,8 @@
 }
 </script>
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="Runix Models Docs — Fine-Tuning, Eval and Serving">
-<meta name="twitter:description" content="How a Runix Models engagement works: open-weight licence review, SFT, LoRA, QLoRA and DPO tuning, baseline evaluation, and single-tenant serving.">
+<meta name="twitter:title" content="Runix Models Docs — Four Tiers, Fine-Tuning and Serving">
+<meta name="twitter:description" content="Runix Models engagement guide: foundation, open-weight, domain fine-tuning (SFT, LoRA, QLoRA, DPO) and edge tiers, baseline eval and single-tenant serving.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -220,7 +295,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 03 Models <span aria-hidden="true">/</span> Runix Models <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 03 Models <span aria-hidden="true">/</span> Runix Models <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Runix Models: engagement guide</h1>
   </div>
 </div>
@@ -263,26 +338,43 @@
 <nav class="doc-toc" aria-labelledby="toc-heading">
   <p id="toc-heading" class="toc-title">On this page</p>
   <ul>
-    <li><a href="#when-to-fine-tune">1. Decide whether fine-tuning fits</a></li>
-    <li><a href="#base-model-and-licence">2. Base model selection and licence review</a></li>
-    <li><a href="#tuning-methods">3. Choosing a tuning method</a></li>
-    <li><a href="#baseline-evaluation">4. Evaluation against your baseline</a></li>
-    <li><a href="#single-tenant-serving">5. Single-tenant serving and Router</a></li>
-    <li><a href="#weights-data-and-contracting">6. Weights, data rights and contracting</a></li>
+    <li><a href="#four-model-tiers">1. Four Runix Models tiers</a></li>
+    <li><a href="#when-to-fine-tune">2. Decide whether fine-tuning fits</a></li>
+    <li><a href="#base-model-and-licence">3. Base model selection and licence review</a></li>
+    <li><a href="#tuning-methods">4. Choosing a tuning method</a></li>
+    <li><a href="#baseline-evaluation">5. Evaluation against your baseline</a></li>
+    <li><a href="#single-tenant-serving">6. Single-tenant serving and Router</a></li>
+    <li><a href="#weights-data-and-contracting">7. Weights, data rights and contracting</a></li>
   </ul>
 </nav>
 
 <article class="article">
 
-<p><a href="/models">Runix Models</a> covers fine-tuning and dedicated serving of small and open-weight models. It is in early access by engagement: before any GPU hour is spent, we confirm that fine-tuning beats prompting or retrieval on your actual task, verify the base model licence, and define the held-out evaluation bar in writing.</p>
+<p><a href="/models">Runix Models</a> is Layer 03 of the Runix stack, spanning four model tiers: hosted Foundation Models routed through <a href="/router">Runix Router</a> (the Runix LLM gateway), self-hosted Open-Weight Models, Domain Fine-Tuned Models, and Edge Small Models (1B–14B). Custom tuning and dedicated serving run in early access by engagement: before any GPU hour is spent, we confirm that fine-tuning beats prompting or retrieval on your actual task, verify the base model licence, and define the held-out evaluation bar in writing.</p>
 
-<h2 id="when-to-fine-tune">1. Decide whether fine-tuning fits</h2>
-<p>Fine-tuning is worth the engineering cost when you have a repeatable task with clear success criteria and a real gap in latency, unit cost, format adherence or domain behaviour. When the failure is stale knowledge or missing documents, retrieval fixes it faster. See <a href="/blog/fine-tune-prompt-or-retrieve">Fine-tuning vs RAG vs prompting: a decision guide by failure mode</a>.</p>
+<h2 id="four-model-tiers">1. Four Runix Models tiers</h2>
+<p>Teams choose the lightest model tier that clears their accuracy, latency and data-boundary bar, and route across tiers behind one OpenAI-compatible API via the <a href="/docs/router">Runix LLM gateway guide</a>:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
+<table aria-label="Four Runix Models tiers and deployment paths">
+  <thead>
+    <tr><th scope="col">Tier</th><th scope="col">Scope and deployment path</th><th scope="col">Reference</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Foundation Models</th><td>Frontier vendor models routed at public list price through <a href="/router">Runix Router</a> without switching SDKs.</td><td><a href="/router-models">Models catalogue</a></td></tr>
+    <tr><th scope="row">Open-Weight Models</th><td>Self-hosted DeepSeek, Qwen, Llama, Mistral and Gemma endpoints on isolated single-tenant GPUs.</td><td><a href="/glossary#single-tenant-serving">Single-tenant serving</a></td></tr>
+    <tr><th scope="row">Domain Models</th><td>Task-specialised checkpoints tuned with SFT, LoRA, QLoRA or DPO against held-out baselines.</td><td><a href="/glossary#open-weight-fine-tuning">Open-weight fine-tuning</a></td></tr>
+    <tr><th scope="row">Edge Models</th><td>Distilled and quantised 1B–14B small models for VPC or on-device execution with optional cloud fallback.</td><td><a href="/models">Runix Models overview</a></td></tr>
+  </tbody>
+</table>
+</div>
 
-<h2 id="base-model-and-licence">2. Base model selection and licence review</h2>
+<h2 id="when-to-fine-tune">2. Decide whether fine-tuning fits</h2>
+<p>Fine-tuning is worth the engineering cost when you have a repeatable task with clear success criteria and a real gap in latency, unit cost, format adherence or domain behaviour. When the failure is stale knowledge or missing documents, retrieval fixes it faster. See <a href="/blog/fine-tune-prompt-or-retrieve">Fine-tuning vs RAG vs prompting: a decision guide by failure mode</a> and <a href="/blog/self-hosted-open-weight-models-vs-cloud-apis">Self-hosted open-weight models vs cloud foundation APIs</a>.</p>
+
+<h2 id="base-model-and-licence">3. Base model selection and licence review</h2>
 <p>We work with open-weight families whose licences permit your commercial deployment, including Qwen, Llama, Mistral, Gemma and DeepSeek. Before selecting a base checkpoint, we review active-user caps, redistribution terms, attribution requirements and acceptable-use clauses against your product. See <a href="/blog/how-to-read-an-open-weight-model-licence">How to read an open-weight model licence before you fine-tune it</a>.</p>
 
-<h2 id="tuning-methods">3. Choosing a tuning method</h2>
+<h2 id="tuning-methods">4. Choosing a tuning method</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
 <table aria-label="Fine-tuning methods supported by Runix Models">
   <thead>
@@ -297,11 +389,11 @@
 </div>
 <p>Training datasets can come from your own cleaned logs or from <a href="/data">Runix Data</a>, mounted directly over your object storage with <a href="/fs">Runix FS</a>. Before reserving compute, calculate exact training and serving VRAM with <a href="/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving">GPU memory sizing for LLM fine-tuning and serving</a>, and plan weight distribution with <a href="/blog/fast-model-weight-loading-for-llm-inference-cold-starts">model weight loading for LLM inference cold starts</a>.</p>
 
-<h2 id="baseline-evaluation">4. Evaluation against your baseline</h2>
+<h2 id="baseline-evaluation">5. Evaluation against your baseline</h2>
 <p>No tuned checkpoint ships on leaderboard numbers alone. Every engagement starts by freezing a held-out evaluation set split by source (never overlapping with training records) and scoring the model you run today on that exact set. The tuned candidate must clear your target metrics on the task and pass regression checks on capabilities you did not want to alter. Quantised serving variants are only adopted when the same evaluation confirms quality holds. See <a href="/blog/evaluate-the-tuned-model-against-your-baseline">How to evaluate a fine-tuned LLM against the model you run today</a>.</p>
 
-<h2 id="single-tenant-serving">5. Single-tenant serving and Router</h2>
-<p>Approved checkpoints deploy onto dedicated, single-tenant capacity in your own cloud account or on isolated capacity arranged per engagement, behind an OpenAI-compatible API. See <a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained</a>. Because the interface matches standard chat completions, the dedicated model can sit behind <a href="/router">Runix Router</a> alongside hosted frontier models so your application switches traffic with a model id change rather than a code rewrite. An illustrative engagement summary (not a live API payload) agreed before training starts:</p>
+<h2 id="single-tenant-serving">6. Single-tenant serving and Router</h2>
+<p>Approved checkpoints deploy onto dedicated, single-tenant capacity in your own cloud account or on isolated capacity arranged per engagement, behind an OpenAI-compatible API. See <a href="/blog/single-tenant-model-serving-explained">Single-tenant model serving explained</a> and the <a href="/glossary#single-tenant-serving">glossary entry</a>. Because the interface matches standard chat completions, the dedicated model can sit behind <a href="/router">Runix Router</a> (the Runix LLM gateway) alongside hosted frontier models so your application switches traffic with a model id change rather than a code rewrite. An illustrative engagement summary (not a live API payload) agreed before training starts:</p>
 <pre><code>{
   "engagement": "support-classifier-v1",
   "base_model": "open-weight-candidate",
@@ -311,7 +403,7 @@
   "gateway": "behind-runix-router"
 }</code></pre>
 
-<h2 id="weights-data-and-contracting">6. Weights, data rights and contracting</h2>
+<h2 id="weights-data-and-contracting">7. Weights, data rights and contracting</h2>
 <p>Ownership of trained weights, adapter delivery and ongoing operations are agreed in the statement of work before training begins. As stated in Section 5 of our <a href="/terms">Terms of Service</a>, data you supply for a Runix Models engagement is used exclusively to train and evaluate the model you commissioned, and never for any other model or customer.</p>
 <p>Contracting is available through Runix AI Inc (United States) or Runix Cloud Limited (Hong Kong), with an MSA and DPA on request. <a href="/about#contact">Share your task, current model and latency or cost target</a>, and we reply within one business day.</p>
 

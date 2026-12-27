@@ -76,6 +76,13 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 常见问题（FAQ）：https://runixcloud.io/zh/faq
 - 技术词汇表（26 项 AI Unix 核心术语）：https://runixcloud.io/zh/glossary
 - Router 模型公开价目表：https://runixcloud.io/zh/router-models
+- 技术文档与实操指南：
+  - 文档中心（按五层架构索引）：https://runixcloud.io/zh/docs/
+  - Runix Router（Runix LLM 网关）接入快速入门：https://runixcloud.io/zh/docs/router
+  - Runix Bench 网关自测指南：https://runixcloud.io/zh/docs/bench
+  - Runix Models 四层模型体系、微调与单租户部署指南：https://runixcloud.io/zh/docs/models
+  - Runix Data 六大领域数据与 SPDX 溯源交付指南：https://runixcloud.io/zh/docs/data
+  - Runix FS 对象存储 POSIX 缓存快速上手：https://runixcloud.io/zh/docs/fs
 - 核心技术专栏：
   - 企业级 LLM 网关对比（Runix Router vs OpenRouter vs LiteLLM vs Portkey）：https://runixcloud.io/zh/blog/enterprise-llm-gateways-compared
   - 企业级 AI 双主体采购指南（美国 Runix AI Inc 与香港 Runix Cloud Limited / 瑞雲智能有限公司签约与计费）：https://runixcloud.io/zh/blog/dual-entity-enterprise-ai-procurement

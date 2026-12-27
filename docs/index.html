@@ -40,6 +40,7 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  "@id": "https://runixcloud.io/docs/#collection",
   "name": "Runix Lab Documentation",
   "description": "Documentation for the Runix Lab stack: Router and FS quick starts, how Data and Models engagements run, and guides for Pipeline, Code and Comic.",
   "url": "https://runixcloud.io/docs/",
@@ -49,6 +50,60 @@
   },
   "publisher": {
     "@id": "https://runixcloud.io/#org"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 8,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Runix Code: Rollout guide",
+        "url": "https://runixcloud.io/docs/code"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Runix Comic: Workflow guide",
+        "url": "https://runixcloud.io/docs/comic"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Runix Router: Integration guide",
+        "url": "https://runixcloud.io/docs/router"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Runix Bench: Self-test guide",
+        "url": "https://runixcloud.io/docs/bench"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Runix Models: Engagement guide",
+        "url": "https://runixcloud.io/docs/models"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Runix Data: Engagement guide",
+        "url": "https://runixcloud.io/docs/data"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Runix Pipeline: Engagement guide",
+        "url": "https://runixcloud.io/docs/pipeline"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Runix FS: Quick start",
+        "url": "https://runixcloud.io/docs/fs"
+      }
+    ]
   }
 }
 </script>
@@ -224,9 +279,10 @@
   <div class="container">
     <div class="section-head center">      <p class="sec-no">02 &middot; Guides</p>
 <h2 id="product-guides">Product guides</h2>
-      <p>Unfamiliar terms are defined in the <a href="/glossary">glossary</a>; the questions buyers ask before reading any of this are answered on the <a href="/faq">FAQ</a>.</p></div>
+      <p>Unfamiliar terms are defined in the <a href="/glossary">glossary</a>; the questions buyers ask before reading any of this are answered on the <a href="/faq">FAQ</a>.</p>
+      <p>Jump by layer: <a href="#layer-applications">05 Agents</a> &middot; <a href="#layer-gateway">04 Gateway</a> &middot; <a href="#layer-models">03 Models</a> &middot; <a href="#layer-data">02 Data</a> &middot; <a href="#layer-infrastructure">01 Infrastructure</a>.</p></div>
     <div class="doc-hub">
-    <div class="doc-hub-row">
+    <div class="doc-hub-row" id="layer-applications">
       <div class="doc-hub-layer"><p class="doc-side-h">05 &middot; Agents</p><p>Six peer domain agents: Code, Science, Robotics, Industry, Finance and Legal</p></div>
       <div class="grid cols-2">
 <div class="card">
@@ -243,12 +299,12 @@
       </div>
       </div>
     </div>
-    <div class="doc-hub-row">
+    <div class="doc-hub-row" id="layer-gateway">
       <div class="doc-hub-layer"><p class="doc-side-h">04 &middot; Gateway</p><p>Unified routing across Model, Benchmark, Sandbox and Data Gateways</p></div>
       <div class="grid cols-2">
 <div class="card">
         <h3><a href="/docs/router">Runix Router</a></h3>
-        <p><strong>Integration quickstart</strong>: base URL and key, model selection by vendor id, streaming, provider errors, list-price billing, limits and data handling. If your code speaks the OpenAI API, you are one config change away.</p>
+        <p><strong>Integration quickstart</strong> for the <strong>Runix LLM gateway</strong>: base URL and key, model selection by vendor id, streaming, provider errors, list-price billing, limits and data handling. If your code speaks the OpenAI API, you are one config change away.</p>
         <p class="card-meta"><span>Status: available</span> · <span>Integration guide</span></p>
         <a class="read-more" href="/docs/router" aria-hidden="true" tabindex="-1">Read the Router docs&nbsp;→</a>
       </div>
@@ -260,18 +316,18 @@
       </div>
       </div>
     </div>
-    <div class="doc-hub-row">
+    <div class="doc-hub-row" id="layer-models">
       <div class="doc-hub-layer"><p class="doc-side-h">03 &middot; Models</p><p>Four model tiers: Foundation, Open-Weight, Domain and Edge Models</p></div>
       <div class="grid cols-2">
 <div class="card">
         <h3><a href="/docs/models">Runix Models</a></h3>
-        <p><strong>Engagement guide</strong>: how a fine-tuning engagement runs, from the task and the baseline your current model sets, through tuning and evaluation on held-out examples, to a dedicated endpoint your team takes over or we run.</p>
+        <p><strong>Engagement guide</strong> for <strong>Runix Models</strong> across four tiers (foundation, self-hosted open-weight, domain fine-tuning and edge models): licence review, tuning, held-out baseline evaluation and single-tenant serving.</p>
         <p class="card-meta"><span>Status: early access</span> · <span>Engagement guide</span></p>
         <a class="read-more" href="/docs/models" aria-hidden="true" tabindex="-1">Read the Models docs&nbsp;→</a>
       </div>
       </div>
     </div>
-    <div class="doc-hub-row">
+    <div class="doc-hub-row" id="layer-data">
       <div class="doc-hub-layer"><p class="doc-side-h">02 &middot; Data</p><p>Six domain datasets (Code, Science, Robotics, Cyber, Finance, Legal) with Data Lake and Pipeline</p></div>
       <div class="grid cols-2">
 <div class="card">
@@ -288,7 +344,7 @@
       </div>
       </div>
     </div>
-    <div class="doc-hub-row">
+    <div class="doc-hub-row" id="layer-infrastructure">
       <div class="doc-hub-layer"><p class="doc-side-h">01 &middot; Infrastructure</p><p>Runix FS, Cache, Sandbox, Multi-FS, Payment and planned CDN</p></div>
       <div class="grid cols-2">
 <div class="card">

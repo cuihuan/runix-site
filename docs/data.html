@@ -56,8 +56,76 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
-  "wordCount": 689
+  "dateModified": "2026-12-27",
+  "wordCount": 700,
+  "isPartOf": {
+    "@id": "https://runixcloud.io/docs/#collection"
+  },
+  "proficiencyLevel": "Intermediate",
+  "about": {
+    "@type": "Thing",
+    "name": "Runix Data",
+    "alternateName": "Runix Domain Data",
+    "url": "https://runixcloud.io/data"
+  },
+  "keywords": "Runix Data, AI training datasets, SPDX training data provenance, fail-closed PII masking, source-level train-eval splits"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How a Runix Data domain dataset engagement runs",
+  "description": "How a Runix Data engagement runs: six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits, and quality reports.",
+  "url": "https://runixcloud.io/docs/data",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://runixcloud.io/#org"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "1. The six supported domains",
+      "text": "Generic web crawls fail domain evaluations because each field has its own validity rules, citation structures and privacy boundaries.",
+      "url": "https://runixcloud.io/docs/data#six-domains"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "2. Scoping and sample intake",
+      "text": "An engagement starts with a representative slice of your raw sources (or target task specification) and the downstream schema your training or evaluation harness expects.",
+      "url": "https://runixcloud.io/docs/data#scoping-and-sample"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "3. Per-record provenance and licence",
+      "text": "A dataset README cannot survive a legal or procurement audit when records come from hundreds of sources.",
+      "url": "https://runixcloud.io/docs/data#provenance-and-licence"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "4. Verification, PII masking and splits",
+      "text": "Executable verification for code tasks: Coding tasks are only admitted when the repository builds in a clean container, the target test fails before the patch, passes after the patch, and existing regression tests stay green.",
+      "url": "https://runixcloud.io/docs/data#verification-and-splits"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "5. Delivery formats and quality report",
+      "text": "Datasets are delivered in standard formats such as Parquet or JSONL directly to your S3-compatible object storage (or mounted through Runix FS for training clusters).",
+      "url": "https://runixcloud.io/docs/data#delivery-and-quality-report"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "6. Starting an engagement",
+      "text": "Contracting is available through Runix AI Inc (United States) or Runix Cloud Limited (Hong Kong), with an MSA and DPA on request. Send us your domain, target task and expected volume, and we reply within one business day.",
+      "url": "https://runixcloud.io/docs/data#starting-an-engagement"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -220,7 +288,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 02 Data <span aria-hidden="true">/</span> Runix Data <span class="doc-crumb-date">Updated December 21, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 02 Data <span aria-hidden="true">/</span> Runix Data <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Runix Data: engagement guide</h1>
   </div>
 </div>
@@ -274,7 +342,7 @@
 
 <article class="article">
 
-<p><a href="/data">Runix Data</a> delivers training and evaluation datasets in six domains, built on top of <a href="/pipeline">Runix Pipeline</a>. It is currently in early access by engagement: every dataset is scoped in writing before work begins, and every delivery ships with per-record provenance, licence tags and a quantitative quality report.</p>
+<p><a href="/data">Runix Data</a> delivers training and evaluation datasets in six domains, built on top of <a href="/pipeline">Runix Pipeline</a> and ready for fine-tuning with <a href="/models">Runix Models</a>. It is currently in early access by engagement: every dataset is scoped in writing before work begins, and every delivery ships with per-record <a href="/glossary#data-provenance">training data provenance (SPDX)</a>, licence tags and a quantitative quality report.</p>
 
 <h2 id="six-domains">1. The six supported domains</h2>
 <p>Generic web crawls fail domain evaluations because each field has its own validity rules, citation structures and privacy boundaries. Runix Data maintains domain-specific cleaning and verification rules across six areas, with code as the primary focus:</p>
@@ -298,8 +366,8 @@
 <p>An engagement starts with a representative slice of your raw sources (or target task specification) and the downstream schema your training or evaluation harness expects. Our engineers return a written scope covering:</p>
 <ul>
   <li>Target schema, record structure and required metadata fields;</li>
-  <li>Deduplication tiers (exact hashing, MinHash near-duplicate removal, and semantic similarity thresholds; see <a href="/blog/deduplication-exact-near-semantic">Exact, near and semantic deduplication</a>);</li>
-  <li>PII masking policy and categories treated as fail-closed drops;</li>
+  <li><a href="/glossary#deduplication">Deduplication</a> tiers (exact hashing, MinHash near-duplicate removal, and semantic similarity thresholds; see <a href="/blog/deduplication-exact-near-semantic">Exact, near and semantic deduplication</a>);</li>
+  <li><a href="/glossary#pii-masking">PII masking</a> policy and categories treated as fail-closed drops;</li>
   <li>Licence allowlist and excluded repositories or sources;</li>
   <li>Delivery schedule, storage destination and fixed or volume-based price.</li>
 </ul>

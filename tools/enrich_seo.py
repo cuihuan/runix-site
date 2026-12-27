@@ -24,10 +24,102 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
-from stack import OS_MODULES  # noqa: E402
+from stack import LAYERS, OS_MODULES, PRODUCTS, products_in  # noqa: E402
+from docs_shell import GUIDES  # noqa: E402
 from render_identity import brochure_url  # noqa: E402
 SITE = "https://runixcloud.io"
 LD_RE = re.compile(r'(<script type="application/ld\+json">\n?)(\s*\{.*?\})(\n?</script>)', re.S)
+
+DOC_GUIDE_META = {
+    "router": {
+        "howto_name": "How to integrate Runix Router (Runix LLM gateway)",
+        "proficiency": "Beginner",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Router",
+            "alternateName": "Runix LLM gateway",
+            "url": f"{SITE}/router",
+        },
+        "keywords": "Runix Router, Runix LLM gateway, OpenAI-compatible API gateway, LLM router, model failover, prompt caching, list-price token billing",
+    },
+    "bench": {
+        "howto_name": "How to benchmark an OpenAI-compatible LLM gateway with Runix Bench",
+        "proficiency": "Beginner",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Bench",
+            "alternateName": "Runix LLM gateway benchmark",
+            "url": f"{SITE}/bench",
+        },
+        "keywords": "Runix Bench, LLM gateway benchmark, Runix LLM gateway, TTFT, prompt caching probe, OpenAI-compatible gateway testing",
+    },
+    "models": {
+        "howto_name": "How a Runix Models four-tier, fine-tuning and single-tenant serving engagement works",
+        "proficiency": "Intermediate",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Models",
+            "alternateName": "Runix Model Tiers",
+            "url": f"{SITE}/models",
+        },
+        "keywords": "Runix Models, foundation models, open-weight model fine-tuning, LoRA, QLoRA, DPO, single-tenant LLM serving, edge small models",
+    },
+    "data": {
+        "howto_name": "How a Runix Data domain dataset engagement runs",
+        "proficiency": "Intermediate",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Data",
+            "alternateName": "Runix Domain Data",
+            "url": f"{SITE}/data",
+        },
+        "keywords": "Runix Data, AI training datasets, SPDX training data provenance, fail-closed PII masking, source-level train-eval splits",
+    },
+    "fs": {
+        "howto_name": "How to deploy and mount Runix FS over S3-compatible object storage",
+        "proficiency": "Beginner",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix FS",
+            "alternateName": "Runix AI File System",
+            "url": f"{SITE}/fs",
+        },
+        "keywords": "Runix FS, AI file system, POSIX FUSE mount, S3 multi-tier cache, Kubernetes CSI driver, Curvine, KV cache offload",
+    },
+    "pipeline": {
+        "howto_name": "How a Runix Pipeline six-stage data preparation engagement runs",
+        "proficiency": "Intermediate",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Pipeline",
+            "alternateName": "Runix AI Data Pipeline",
+            "url": f"{SITE}/pipeline",
+        },
+        "keywords": "Runix Pipeline, AI data pipeline, deduplication, fail-closed PII masking, schema extraction, data quality report",
+    },
+    "code": {
+        "howto_name": "How to roll out Runix Code for an engineering team",
+        "proficiency": "Intermediate",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Code",
+            "alternateName": "Runix AI Coding Agent",
+            "url": f"{SITE}/code",
+        },
+        "keywords": "Runix Code, AI coding agent, agent harness, reviewable diffs, seat credit budgets, Runix LLM gateway",
+    },
+    "comic": {
+        "howto_name": "How to produce a serialised comic drama with Runix Comic",
+        "proficiency": "Beginner",
+        "about": {
+            "@type": "Thing",
+            "name": "Runix Comic",
+            "alternateName": "Runix AI Comic Studio",
+            "url": f"{SITE}/comic",
+        },
+        "keywords": "Runix Comic, AI comic drama studio, pre-production storyboard, character consistency, Runix Lab",
+    },
+}
 
 
 def article_word_count(doc):
@@ -96,11 +188,83 @@ def enrich_blog(path):
     return False
 
 
+def _clean_text(fragment):
+    s = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+    s = re.sub(r"\s+([.,;:!?])", r"\1", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    return s
+
+
+def _trim_sentence(text, limit=240):
+    text = text.strip()
+    if text.endswith(":"):
+        prev = text.rfind(". ")
+        if prev >= 60:
+            text = text[: prev + 1].strip()
+        else:
+            text = text[:-1].rstrip() + "."
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    m = list(re.finditer(r"[.!?](?:\s|$)", cut))
+    if m and m[-1].end() >= 80:
+        return cut[: m[-1].end()].strip()
+    return cut.rsplit(" ", 1)[0].rstrip(" ,;:") + "."
+
+
+def extract_doc_steps(doc, url):
+    art = re.search(r'<article\b[^>]*>(.*?)</article>', doc, re.S)
+    if not art:
+        return []
+    body = art.group(1)
+    # Stop before closing callout / sibling navigation
+    for marker in ('<div class="callout"', '<nav class="doc-next"'):
+        idx = body.find(marker)
+        if idx >= 0:
+            body = body[:idx]
+    headings = list(re.finditer(r'<h2\b[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S))
+    steps = []
+    for i, m in enumerate(headings):
+        anchor = m.group(1)
+        name = _clean_text(m.group(2))
+        sec_end = headings[i + 1].start() if i + 1 < len(headings) else len(body)
+        chunk = body[m.end() : sec_end]
+        chunk = re.sub(r"<(pre|script|style|nav)\b.*?</\1>", " ", chunk, flags=re.S)
+        # Prefer the first substantive paragraph or list in document order
+        first_p = re.search(r"<p\b[^>]*>(.*?)</p>", chunk, re.S)
+        first_ul = re.search(r"<ul\b[^>]*>(.*?)</ul>", chunk, re.S)
+        summary = ""
+        if first_p and (not first_ul or first_p.start() < first_ul.start()):
+            summary = _clean_text(first_p.group(1))
+        elif first_ul:
+            lis = [_clean_text(li) for li in re.findall(r"<li\b[^>]*>(.*?)</li>", first_ul.group(1), re.S)]
+            summary = " ".join(x for x in lis[:2] if x)
+        elif first_p:
+            summary = _clean_text(first_p.group(1))
+        if not summary:
+            summary = _clean_text(chunk)
+        summary = _trim_sentence(summary, limit=240)
+        if name and summary:
+            steps.append({
+                "@type": "HowToStep",
+                "position": len(steps) + 1,
+                "name": name,
+                "text": summary,
+                "url": f"{url}#{anchor}",
+            })
+    return steps
+
+
 def enrich_doc_guide(path):
     p = pathlib.Path(path)
     doc = orig = p.read_text(encoding="utf-8")
     url = canonical_of(doc, path)
     wc = article_word_count(doc)
+    slug = p.stem
+    meta = DOC_GUIDE_META.get(slug)
+    dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
+    desc = _html.unescape(dm.group(1)) if dm else ""
 
     def patch_ld(m):
         try:
@@ -113,9 +277,56 @@ def enrich_doc_guide(path):
         d["inLanguage"] = "en"
         if wc:
             d["wordCount"] = wc
+        d["isPartOf"] = {"@id": f"{SITE}/docs/#collection"}
+        if meta:
+            d["proficiencyLevel"] = meta["proficiency"]
+            d["about"] = meta["about"]
+            d["keywords"] = meta["keywords"]
         return m.group(1) + json.dumps(d, ensure_ascii=False, indent=2) + m.group(3)
 
     doc = LD_RE.sub(patch_ld, doc)
+
+    steps = extract_doc_steps(doc, url)
+    if meta and steps:
+        howto = {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            "name": meta["howto_name"],
+            "description": desc,
+            "url": url,
+            "inLanguage": "en",
+            "publisher": {"@id": f"{SITE}/#org"},
+            "step": steps,
+        }
+        howto_block = '<script type="application/ld+json">\n' + json.dumps(howto, ensure_ascii=False, indent=2) + "\n</script>\n"
+        found_howto = False
+
+        def patch_howto(m):
+            nonlocal found_howto
+            try:
+                d = json.loads(m.group(2))
+            except Exception:
+                return m.group(0)
+            if isinstance(d, dict) and d.get("@type") == "HowTo":
+                found_howto = True
+                return m.group(1) + json.dumps(howto, ensure_ascii=False, indent=2) + m.group(3)
+            return m.group(0)
+
+        doc = LD_RE.sub(patch_howto, doc)
+        if not found_howto:
+            # Insert right after the TechArticle JSON-LD block
+            for m in LD_RE.finditer(doc):
+                try:
+                    d = json.loads(m.group(2))
+                except Exception:
+                    continue
+                if isinstance(d, dict) and d.get("@type") == "TechArticle":
+                    ins = m.end()
+                    if doc[ins : ins + 1] == "\n":
+                        ins += 1
+                    doc = doc[:ins] + howto_block + doc[ins:]
+                    break
+
     if doc != orig:
         p.write_text(doc, encoding="utf-8")
         return True
@@ -306,16 +517,35 @@ def enrich_docs_hub():
     p = pathlib.Path("docs/index.html")
     doc = orig = p.read_text(encoding="utf-8")
     dm = re.search(r'<meta name="description" content="([^"]*)"', doc)
-    desc = dm.group(1) if dm else ""
+    desc = _html.unescape(dm.group(1)) if dm else ""
+    guide_items = []
+    pos = 0
+    for key, _num, _name, _role in LAYERS:
+        for pk in products_in(key):
+            href, gname = GUIDES[pk]
+            pname = PRODUCTS[pk][2]
+            pos += 1
+            guide_items.append({
+                "@type": "ListItem",
+                "position": pos,
+                "name": f"{pname}: {gname}",
+                "url": f"{SITE}{href}",
+            })
     col = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
+        "@id": f"{SITE}/docs/#collection",
         "name": "Runix Lab Documentation",
         "description": desc,
         "url": f"{SITE}/docs/",
         "inLanguage": "en",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "publisher": {"@id": f"{SITE}/#org"},
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(guide_items),
+            "itemListElement": guide_items,
+        },
     }
     col_block = '<script type="application/ld+json">\n' + json.dumps(col, ensure_ascii=False, indent=2) + "\n</script>\n"
 

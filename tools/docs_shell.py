@@ -72,6 +72,36 @@ def strip(doc):
     return doc
 
 
+def sync_toc(doc):
+    """Keep the right-rail 'On this page' anchor TOC in 1:1 sync with every
+    <h2 id="..."> inside <article class="article">."""
+    art = re.search(r'<article\b[^>]*>(.*?)</article>', doc, re.S)
+    if not art:
+        return doc
+    items = re.findall(r'<h2\b[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', art.group(1), re.S)
+    if not items:
+        return doc
+    links = "\n".join(
+        f'    <li><a href="#{anchor}">{" ".join(re.sub(r"<[^>]+>", " ", heading).split())}</a></li>'
+        for anchor, heading in items
+    )
+    toc = (
+        '<nav class="doc-toc" aria-labelledby="toc-heading">\n'
+        '  <p id="toc-heading" class="toc-title">On this page</p>\n'
+        '  <ul>\n'
+        f'{links}\n'
+        '  </ul>\n'
+        '</nav>'
+    )
+    return re.sub(
+        r'<nav class="doc-toc" aria-labelledby="toc-heading">.*?</nav>',
+        toc,
+        doc,
+        count=1,
+        flags=re.S,
+    )
+
+
 def guide_pages():
     changed = 0
     for key, (href, _g) in GUIDES.items():
@@ -92,6 +122,7 @@ def guide_pages():
         # sidebar: first child of the doc wrap
         w = doc.index('<div class="doc-wrap">')
         doc = doc[:w] + '<div class="doc-wrap has-side">\n' + sidebar(href) + doc[w + len('<div class="doc-wrap">'):]
+        doc = sync_toc(doc)
         doc = re.sub(r"\n{3,}", "\n\n", doc)
         if doc != orig:
             p.write_text(doc, encoding="utf-8")
@@ -121,7 +152,7 @@ def hub():
         ks = [k for k in products_in(key) if k in cards]
         if not ks:
             continue
-        rows.append(f'''    <div class="doc-hub-row">
+        rows.append(f'''    <div class="doc-hub-row" id="layer-{key}">
       <div class="doc-hub-layer"><p class="doc-side-h">{num:02d} &middot; {name}</p><p>{role}</p></div>
       <div class="grid cols-2">
 {chr(10).join(cards[k] for k in ks)}

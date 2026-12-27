@@ -138,10 +138,10 @@ for anything forward-looking. https://runixcloud.io/roadmap
 
 - [Blog feed](https://runixcloud.io/feed.xml): RSS of the engineering notes.
 - [Docs hub](https://runixcloud.io/docs/): guides for every product, honest about status.
-- [Router quickstart](https://runixcloud.io/docs/router): base URL and key, model selection, streaming, provider errors, limits.
+- [Router quickstart (Runix LLM gateway)](https://runixcloud.io/docs/router): base URL and key, model selection across frontier and Runix Models tiers, streaming, provider errors, limits and data handling.
 - [Router models catalogue](https://runixcloud.io/router-models): every model Router routes to, at the vendor's public list price per million tokens, with context window and source.
 - [Bench self-test guide](https://runixcloud.io/docs/bench): run the open gateway benchmark locally with your own key and read all five dimensions.
-- [Models engagement guide](https://runixcloud.io/docs/models): licence review, SFT/LoRA/QLoRA/DPO, baseline evaluation, and single-tenant serving.
+- [Models four-tier and engagement guide](https://runixcloud.io/docs/models): foundation, open-weight, domain fine-tuning (SFT/LoRA/QLoRA/DPO) and edge tiers, licence review, baseline evaluation and single-tenant serving.
 - [Data engagement guide](https://runixcloud.io/docs/data): six domains, per-record provenance and SPDX licences, fail-closed PII masking, source splits and quality reports.
 - [FS quick start](https://runixcloud.io/docs/fs): start a cluster, attach an S3 bucket, FUSE mount, Kubernetes CSI volumes, cache management.
 - [Pipeline engagement guide](https://runixcloud.io/docs/pipeline): scoping, the six stages, delivery and the quality report.

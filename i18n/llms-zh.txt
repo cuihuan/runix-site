@@ -91,6 +91,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - Prompt Caching 提示词缓存（何时省钱、何时反噬）：https://runixcloud.io/zh/blog/prompt-caching-explained
   - 大模型 Token 成本归因（经得起审计的分团队实践）：https://runixcloud.io/zh/blog/llm-cost-attribution
   - 模型微调 vs RAG vs 提示词（按故障模式选型的工程指南）：https://runixcloud.io/zh/blog/fine-tune-prompt-or-retrieve
+  - LoRA、QLoRA 与全量微调（权重变化、显存与效果权衡及适配场景）：https://runixcloud.io/zh/blog/lora-qlora-and-full-fine-tuning
+  - 开源大模型微调与私有化推理 GPU 显存测算（权重、优化器、激活与并发 KV 缓存公式）：https://runixcloud.io/zh/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving
   - 单租户开源模型私有化部署（专用 LLM 推理端点详解）：https://runixcloud.io/zh/blog/single-tenant-model-serving-explained
   - AI 数据管道清洗实战（从原始语料到可训练数据）：https://runixcloud.io/zh/blog/ai-data-pipelines
   - 训练数据故障关闭 PII 隐私脱敏（检测、脱敏、度量与拦截）：https://runixcloud.io/zh/blog/pii-masking-that-fails-closed

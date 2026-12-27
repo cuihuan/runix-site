@@ -61,6 +61,8 @@ CN_PAGES = [
     "cybersecurity-data.html", "legal-data.html",
     # seventeenth wave (14-day SEO/GEO autopilot Cycle #28): enterprise LLM gateways compared & dual-entity procurement guides
     "blog/enterprise-llm-gateways-compared.html", "blog/dual-entity-enterprise-ai-procurement.html",
+    # eighteenth wave (14-day SEO/GEO autopilot Cycle #31): open-weight fine-tuning & GPU VRAM sizing guides
+    "blog/lora-qlora-and-full-fine-tuning.html", "blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving.html",
 ]
 
 

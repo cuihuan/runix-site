@@ -79,6 +79,8 @@ CN_PAGES = [
     "blog/self-hosted-open-weight-models-vs-cloud-apis.html", "blog/verifying-llm-gateway-honesty.html",
     # twenty-sixth wave (14-day SEO/GEO autopilot Cycle #45): Chinese blog index hub & Runix brand introduction
     "blog/index.html", "blog/introducing-runix.html",
+    # twenty-seventh wave (14-day SEO/GEO autopilot Cycle #46): enterprise LLM API key custody & per-key quota governance
+    "blog/llm-api-key-management.html", "blog/per-key-llm-quotas.html",
 ]
 
 

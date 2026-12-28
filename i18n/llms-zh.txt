@@ -3,7 +3,7 @@
 > **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
 >
 > - 英文官网：https://runixcloud.io/
-> - 全球中文版（77 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
+> - 全球中文版（79 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
 > - 英文完整参考：https://runixcloud.io/llms-full.txt
 > - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
 > - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
@@ -112,6 +112,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 校验大模型网关诚实度（检测模型替换、隐形提示词注入、假流式输出与 Token 虚报）：https://runixcloud.io/zh/blog/verifying-llm-gateway-honesty
   - 跨模型厂商工具调用与结构化输出兼容性指南（JSON Schema 差异、流式拼接与跨厂商故障转移测试）：https://runixcloud.io/zh/blog/tool-calling-and-structured-outputs-across-providers
   - 大模型网关安全审查（8 项核心安全核查问题）：https://runixcloud.io/zh/blog/llm-gateway-security-review
+  - 大模型供应商密钥治理（作用域、轮换、爆炸半径与虚拟密钥托管）：https://runixcloud.io/zh/blog/llm-api-key-management
+  - 大模型单 Key 配额与共享配额池治理（速率限制 vs 累计配额、失败请求计费与剩余可用时长告警）：https://runixcloud.io/zh/blog/per-key-llm-quotas
   - 大模型数据驻留与合规护栏（网关控制面边界指南）：https://runixcloud.io/zh/blog/llm-data-residency-and-gateway-guardrails
   - Prompt Caching 提示词缓存（何时省钱、何时反噬）：https://runixcloud.io/zh/blog/prompt-caching-explained
   - 大模型 Token 账单对账（为什么你的 LLM 账单与价格表对不上：缓存倍率、注入上下文、分词器换代与阶梯定价）：https://runixcloud.io/zh/blog/why-your-llm-bill-doesnt-match-the-price-list

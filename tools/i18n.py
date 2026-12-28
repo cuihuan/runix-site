@@ -75,6 +75,8 @@ CN_PAGES = [
     "blog/tracking-and-capping-ai-agent-token-costs.html", "blog/tool-calling-and-structured-outputs-across-providers.html",
     # twenty-fourth wave (14-day SEO/GEO autopilot Cycle #40): LLM gateway selection & OpenAI-compatible contract guides
     "blog/llm-gateway-guide.html", "blog/what-openai-compatible-actually-means.html",
+    # twenty-fifth wave (14-day SEO/GEO autopilot Cycle #44): self-hosted open-weight vs cloud APIs & gateway honesty verification guides
+    "blog/self-hosted-open-weight-models-vs-cloud-apis.html", "blog/verifying-llm-gateway-honesty.html",
 ]
 
 

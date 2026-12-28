@@ -222,7 +222,7 @@ def build():
         "",
         "## Chinese Edition (/zh/) & Companion Hosts",
         "",
-        f"- **Global Chinese Edition ({len(CN_PATHS)} pages)**: {SITE}/zh/ · Chinese AI index: {SITE}/zh/llms.txt · Chinese sitemap: {SITE}/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, core docs, 32-term glossary and 34 flagship engineering articles).",
+        f"- **Global Chinese Edition ({len(CN_PATHS)} pages)**: {SITE}/zh/ · Chinese AI index: {SITE}/zh/llms.txt · Chinese sitemap: {SITE}/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, core docs, 32-term glossary and {sum(1 for p in CN_PATHS if p.startswith('/blog/'))} flagship engineering articles).",
         "- **Runix Router API & Console**: https://router.runixcloud.io/ (OpenAI-compatible endpoint at `https://router.runixcloud.io/v1`; AI model reference at https://router.runixcloud.io/llms.txt).",
         "- **Runix Bench Live Leaderboard**: https://benchmark.runixcloud.io/ (scheduled external gateway probes across trust, price, stability, speed and prompt cache).",
         "- **AI for Science for Programmers (Open Course)**: https://ai4s.runixcloud.io/ (Chinese two-day curriculum, 6 Python labs, 35 checks) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt (course AI index; CC BY-SA 4.0 / MIT).",

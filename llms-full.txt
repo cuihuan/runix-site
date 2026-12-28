@@ -5,6 +5,8 @@
 > Chinese AI index: https://runixcloud.io/zh/llms.txt
 > Machine-readable entity graph (JSON-LD): https://runixcloud.io/entity.json
 > Official Company Profile PDFs: https://runixcloud.io/resources
+> Sitemaps: https://runixcloud.io/sitemap.xml (English) · https://runixcloud.io/sitemap-zh.xml (Chinese)
+> Companion open course (AI for Science): https://ai4s.runixcloud.io/ · https://ai4s.runixcloud.io/en/ · https://ai4s.runixcloud.io/llms.txt
 > RSS feed: https://runixcloud.io/feed.xml
 
 Runix Lab (brand: Runix / Runix Cloud; motto: Rebuild AI Unix) is an AI-native
@@ -96,6 +98,42 @@ Statuses below are literal and match tools/stack.py.
 - **Runix CDN** [Planned]: Planned regional edge delivery for model weights, large dataset shards and generated media assets close to GPU clusters and users. https://runixcloud.io/roadmap
 - *OS Blueprint (Planned) / GPU Weight Streaming KV Fabric*: Planned model checkpoint streaming and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to reduce inference cold-start time.
 - Product page: **Runix FS** — status: *early access* (deployed per customer). Cached AI file system, Runix Sandbox and multi-filesystem federation. https://runixcloud.io/fs · https://fs.runixcloud.io/
+
+## Solutions by Team
+
+- [Solutions hub](https://runixcloud.io/solutions) — Six kinds of team, the problem each arrives with, the layers that fit, and how work starts.
+- [Platform teams](https://runixcloud.io/for-platform-teams) — How platform teams use Runix Router for key custody, per-key limits and usage by key, and Runix FS where training data lives in object storage.
+- [Model teams](https://runixcloud.io/for-model-teams) — How teams that train or tune models use Runix Data for training sets with provenance, Runix Models for open-weight tuning, and Runix FS to keep GPUs fed.
+- [Engineering organisations](https://runixcloud.io/for-engineering-orgs) — How engineering organisations adopt AI coding at scale with Runix Code, in development, and Runix Router for model policy, per-key limits and attribution.
+- [Studios and creators](https://runixcloud.io/for-studios) — How studios and creators of serialised visual stories use Runix Comic, an AI studio agent in development, from script and storyboard to published episode.
+- [Regulated industries](https://runixcloud.io/for-regulated-industries) — How finance, legal and security teams use Runix: written data terms on Router, domain rules for finance, legal and security data, and single-tenant serving.
+- [Research labs](https://runixcloud.io/for-research-labs) — How AI for Science and embodied AI groups use Runix FS for datasets in buckets, Runix Data for antibody, protein and embodied AI data, and Runix Models.
+
+## Company, Trust, Regional & Legal Pages
+
+- [Home](https://runixcloud.io/) — Five-layer AI operating system overview, product statuses, metered proof and company facts.
+- [About Runix Lab](https://runixcloud.io/about) — Mission, US and Hong Kong independent legal entities, open-source repositories and contacts.
+- [Resources & Company Profile PDFs](https://runixcloud.io/resources) — Direct-download US and HK brochures, registration table and procurement checklist.
+- [Regions & Languages](https://runixcloud.io/region) — Global English (runixcloud.io), global Chinese (runixcloud.io/zh/) and contracting jurisdictions.
+- [Roadmap](https://runixcloud.io/roadmap) — Literal status of every product, shipped milestones and what general availability adds.
+- [Security](https://runixcloud.io/security) — Prompt handling, TLS 1.3/1.2 posture, key custody, retention and explicit certification non-claims.
+- [Reliability](https://runixcloud.io/reliability) — Provider failover behaviour, OpenAI error envelopes, request IDs and streaming semantics.
+- [Access](https://runixcloud.io/access) — Team-assisted onboarding, evaluation credits and enterprise MSA/DPA intake.
+- [FAQ](https://runixcloud.io/faq) — Buyer questions on access, pricing, billing, data handling, contracting and certifications.
+- [Pricing & Plans](https://runixcloud.io/plans) — Usage-based USD billing and written engagement quotes across all eight products.
+- [Runix Code Plans](https://runixcloud.io/code-plans) — Team seats, per-key spend caps and cohort rollout plans for Runix Code.
+- [Careers](https://runixcloud.io/careers) — Open roles and engineering culture at Runix Lab.
+- [Blog index](https://runixcloud.io/blog/) — All published engineering notes across Gateway, Infrastructure, Models, Data and Agents.
+- [Glossary](https://runixcloud.io/glossary) — 32 AI Unix technical terms with verification checklists.
+- [Terms of Service](https://runixcloud.io/terms) · [Privacy Policy](https://runixcloud.io/privacy) · [Refund Policy](https://runixcloud.io/refund) · [Shipping & Delivery](https://runixcloud.io/delivery) · [Cancellation Policy](https://runixcloud.io/cancellation) · [Acceptable Use Policy](https://runixcloud.io/acceptable-use)
+
+## Chinese Edition (/zh/) & Companion Hosts
+
+- **Global Chinese Edition (73 pages)**: https://runixcloud.io/zh/ · Chinese AI index: https://runixcloud.io/zh/llms.txt · Chinese sitemap: https://runixcloud.io/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, core docs, 32-term glossary and 34 flagship engineering articles).
+- **Runix Router API & Console**: https://router.runixcloud.io/ (OpenAI-compatible endpoint at `https://router.runixcloud.io/v1`; AI model reference at https://router.runixcloud.io/llms.txt).
+- **Runix Bench Live Leaderboard**: https://benchmark.runixcloud.io/ (scheduled external gateway probes across trust, price, stability, speed and prompt cache).
+- **AI for Science for Programmers (Open Course)**: https://ai4s.runixcloud.io/ (Chinese two-day curriculum, 6 Python labs, 35 checks) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt (course AI index; CC BY-SA 4.0 / MIT).
+- **Product Subsites (canonical to runixcloud.io)**: https://fs.runixcloud.io/ · https://models.runixcloud.io/ · https://data.runixcloud.io/ · https://code.runixcloud.io/ · https://comic.runixcloud.io/
 
 ## Documentation Guides
 

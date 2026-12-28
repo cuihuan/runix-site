@@ -43,14 +43,16 @@ E = lambda s: html.escape(s, quote=False)  # noqa: E731
 # every non-blog page), and the copy in solutions.py is plain text.
 NAMED = [("the Security page", "/security"), ("the reliability page", "/reliability"),
          ("the pricing page", "/plans"), ("the access page", "/access"),
-         ("the Code plans page", "/code-plans"), ("the FS page", "/fs")]
+         ("the Code plans page", "/code-plans"), ("the FS page", "/fs"),
+         ("the open AI for Science course", "https://ai4s.runixcloud.io/en/")]
 
 
 def L(s):
     """Escaped prose with the named pages linked."""
     out = E(s)
     for phrase, href in NAMED:
-        out = re.sub(re.escape(phrase), lambda m: f'<a href="{href}">{m.group(0)}</a>', out, flags=re.I)
+        ext = ' target="_blank" rel="noopener"' if href.startswith("https://") else ""
+        out = re.sub(re.escape(phrase), lambda m, h=href, e=ext: f'<a href="{h}"{e}>{m.group(0)}</a>', out, flags=re.I)
     return out
 
 

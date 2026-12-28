@@ -67,11 +67,15 @@
         "AI Operating System",
         "LLM Gateway",
         "AI Gateway",
+        "LLM Gateway Benchmarking",
         "OpenAI-Compatible API Router",
+        "Prompt Caching",
         "AI File System",
         "POSIX Object Storage Cache",
+        "KV Cache Offloading",
         "Open-Weight Model Fine-Tuning",
         "Domain AI Training Data",
+        "AI for Science",
         "AI Agents"
       ],
       "sameAs": [
@@ -79,7 +83,9 @@
         "https://github.com/Runix-lab/runix-fs",
         "https://github.com/Runix-lab/ai4s-for-programmers",
         "https://github.com/cuihuan/llm-gateway-bench",
-        "https://github.com/cuihuan/awesome-ai-gateway"
+        "https://github.com/cuihuan/awesome-ai-gateway",
+        "https://benchmark.runixcloud.io/",
+        "https://ai4s.runixcloud.io/"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -565,7 +571,48 @@
         }
       ],
       "sameAs": [
-        "https://github.com/Runix-lab"
+        "https://github.com/Runix-lab",
+        "https://runixcloud.io/zh/about"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://runixcloud.io/#website",
+      "name": "Runix Lab",
+      "alternateName": [
+        "Runix",
+        "Runix Cloud"
+      ],
+      "url": "https://runixcloud.io/",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://ai4s.runixcloud.io/study/#course",
+      "name": "AI for Science for Programmers",
+      "description": "Free open-source two-day course teaching antibody, protein sequence, structure and biological data engineering to programmers, released under CC BY-SA 4.0 and MIT.",
+      "url": "https://ai4s.runixcloud.io/en/",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "provider": {
+        "@id": "https://runixcloud.io/#org"
+      },
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      },
+      "sameAs": [
+        "https://ai4s.runixcloud.io/",
+        "https://github.com/Runix-lab/ai4s-for-programmers"
       ]
     },
     {

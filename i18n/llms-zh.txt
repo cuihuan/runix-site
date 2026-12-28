@@ -3,10 +3,11 @@
 > **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
 >
 > - 英文官网：https://runixcloud.io/
-> - 全球中文版：https://runixcloud.io/zh/
+> - 全球中文版（73 页双语站点）：https://runixcloud.io/zh/
 > - 英文完整参考：https://runixcloud.io/llms-full.txt
 > - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
 > - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
+> - AI for Science 开源公开课：https://ai4s.runixcloud.io/ · https://ai4s.runixcloud.io/llms.txt
 
 ## 企业法律主体与官方资质核验
 
@@ -70,7 +71,10 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 网络安全数据规范（CVE / NVD / OSV 合并、指标无害化与 MITRE ATT&CK）：https://runixcloud.io/zh/cybersecurity-data
   - 法律数据规范（Akoma Ntoso 条款切分、ECLI/ELI 规范引用与时点法规）：https://runixcloud.io/zh/legal-data
 - Runix FS（AI 文件系统）：https://runixcloud.io/zh/fs
+- Runix Pipeline（六阶段数据管道）：https://runixcloud.io/zh/pipeline
 - 行业智能体（第 05 层）：https://runixcloud.io/zh/agents
+  - Runix Code（仓库级编程智能体，白名单开放）：https://runixcloud.io/zh/code
+  - Runix Comic（AI 漫剧工作室，白名单开放）：https://runixcloud.io/zh/comic
 - 行业解决方案：https://runixcloud.io/zh/solutions
   - 面向平台团队方案（Runix Router 统一网关与密钥治理 + Runix FS 对象存储加速）：https://runixcloud.io/zh/for-platform-teams
   - 面向模型团队方案（Runix Data 溯源训练数据 + Runix Models 开源微调与单租户推理 + Runix FS 加速）：https://runixcloud.io/zh/for-model-teams
@@ -78,7 +82,10 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 面向研究实验室方案（AI for Science 抗体/蛋白与具身智能数据 + Runix FS 对象存储加速 + Runix Models 开源微调与单租户部署）：https://runixcloud.io/zh/for-research-labs
   - 面向受监管行业方案（金融/法律/安全书面数据条款、领域数据规范与单租户专属部署）：https://runixcloud.io/zh/for-regulated-industries
 - 价格与计费：https://runixcloud.io/zh/plans
+- 开通与接入流程：https://runixcloud.io/zh/access
+- 产品路线图（逐产品当前状态与已发布里程碑）：https://runixcloud.io/zh/roadmap
 - 安全与数据治理：https://runixcloud.io/zh/security
+- 可靠性与故障转移：https://runixcloud.io/zh/reliability
 - 常见问题（FAQ）：https://runixcloud.io/zh/faq
 - 技术词汇表（32 项 AI Unix 核心术语）：https://runixcloud.io/zh/glossary
 - Router 模型公开价目表：https://runixcloud.io/zh/router-models
@@ -115,6 +122,8 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - AI 数据管道清洗实战（从原始语料到可训练数据）：https://runixcloud.io/zh/blog/ai-data-pipelines
   - 训练数据故障关闭 PII 隐私脱敏（检测、脱敏、度量与拦截）：https://runixcloud.io/zh/blog/pii-masking-that-fails-closed
   - 对象存储不是文件系统（对象存储上的 POSIX 层补齐了什么）：https://runixcloud.io/zh/blog/object-storage-is-not-a-file-system
+  - Runix FS 发布介绍（面向对象存储的 AI 文件系统与多级缓存）：https://runixcloud.io/zh/blog/introducing-runix-fs
+  - JuiceFS、Alluxio、Mountpoint 与 Runix FS 对比（AI 数据文件层选型）：https://runixcloud.io/zh/blog/juicefs-alluxio-mountpoint-and-runix-fs
   - 对象存储上的 GPU Checkpoint 存储与 KV Cache 卸载（避免 GPU 空转）：https://runixcloud.io/zh/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage
   - AI 训练数据多级分布式缓存（内存、SSD 与 HDD 分层设计）：https://runixcloud.io/zh/blog/multi-tier-cache-for-ai-training-data
   - 什么是编程智能体（从自动补全到 Pull Request）：https://runixcloud.io/zh/blog/what-is-a-coding-agent
@@ -122,3 +131,9 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 生产环境 AI Agent Token 成本追踪与封顶指南（前缀缓存、步数上限、网关单 Key 预算与按任务核算）：https://runixcloud.io/zh/blog/tracking-and-capping-ai-agent-token-costs
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix
+
+## 伴随站点与开源生态
+
+- **程序员的 AI for Science 公开课（抗体与蛋白数据两天速成营）**：https://ai4s.runixcloud.io/ · 英文总览 https://ai4s.runixcloud.io/en/ · 课程 AI 索引 https://ai4s.runixcloud.io/llms.txt（CC BY-SA 4.0 / MIT，与 Runix AI for Science 科研数据规范双向联动）
+- **Runix Bench 网关在线评测榜单**：https://benchmark.runixcloud.io/（MIT 开源，定时探测可信度、标价、30 天稳定性、首字延迟与缓存）
+- **Runix Router API 与控制台**：https://router.runixcloud.io/（OpenAI 兼容接口 `https://router.runixcloud.io/v1` · 模型调用说明 https://router.runixcloud.io/llms.txt）

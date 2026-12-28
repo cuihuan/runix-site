@@ -415,6 +415,7 @@ DOMAINS = [
             ("AIRR Community", "https://docs.airr-community.org/en/stable/", "Standards for adaptive immune receptor repertoire data."),
             ("WIPO Standards (ST.26)", "https://www.wipo.int/standards/en/part_03_standards.html", "World Intellectual Property Organization standards, including ST.26 XML sequence listings for patent applications."),
             ("Cooperative Patent Classification (CPC)", "https://www.cooperativepatentclassification.org/home", "Joint EPO and USPTO patent classification scheme used for prior-art and family indexing."),
+            ("AI for Science for Programmers (Runix open course)", "https://ai4s.runixcloud.io/en/", "Free two-day CC BY-SA 4.0 / MIT course by Runix Lab covering antibody numbering, UniProt reconciliation, PDB structures and biological data falsification labs."),
         ],
         "faq": [
             ("Do you work on materials or chemistry data?", "No. Our scope here is biological and bio-patent data: antibody, protein and biological patent records."),

@@ -352,7 +352,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                 'failover between providers is set up per account where it is needed. Where your procurement '
                 'requires a guarantee, say so in the first message and we will say plainly what we can commit to.']],
   'reading': ['where-your-prompts-actually-go', 'ai-vendor-data-questions', 'llm-gateway-security-review',
-              'llm-data-residency-and-gateway-guardrails', 'enterprise-llm-gateways-compared'],
+              'llm-data-residency-and-gateway-guardrails', 'enterprise-llm-gateways-compared',
+              'dual-entity-enterprise-ai-procurement'],
   'faq': [['Can we sign an MSA and a DPA?',
            'Yes, on request. Contracting is available with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), and the documents are reviewed per '
            'engagement.'],
@@ -433,7 +434,7 @@ SOLUTIONS = [{'key': 'platform-teams',
            'file-system mode operations complete in the cluster and then sync to the bucket.'],
           ['Which scientific data do you handle?',
            'Within AI for Science, biological data: antibody and protein records. Embodied AI is a separate '
-           'domain with its own rules. For anything else, describe the data and we will say plainly whether '
+           'domain with its own rules. We publish our biological data methodology in the open AI for Science course on ai4s.runixcloud.io. For anything else, describe the data and we will say plainly whether '
            'we have the judgement for it.'],
           ['Can the tuned model run on our own cluster?',
            'Serving is dedicated and single-tenant, in your cloud account or on capacity arranged per '
@@ -465,7 +466,7 @@ AGENTS_HUB = {'title': 'Domain Agents: Code, Science, Robotics, Enterprise | Run
             'href': '/ai-for-science-data',
             'cta': 'AI for Science data rules',
             'subject': 'Runix%20Science%20waitlist',
-            'summary': 'Scientific research agent built for biological and patent-heavy R&D: antibody and protein sequence analysis, patent prior-art synthesis, assay pipeline execution and provenance-cited research briefs over Runix FS buckets.',
+            'summary': 'Scientific research agent built for biological and patent-heavy R&D: antibody and protein sequence analysis, patent prior-art synthesis, assay pipeline execution and provenance-cited research briefs over Runix FS buckets — grounded in the data rules taught in the open AI for Science course on ai4s.runixcloud.io.',
             'specs': ['Antibody, protein & patent corpora', 'Verifiable literature & sequence citations', 'Direct S3/POSIX mounts via Runix FS']},
            {'key': 'robotics',
             'name': 'Runix Robotics',

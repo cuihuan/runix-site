@@ -36,7 +36,8 @@ FORWARD = {
     "streaming-llm-failover": ["how-long-should-an-llm-request-wait"],
     "prompt-caching-explained": ["did-the-model-change-make-it-worse",
                                  "why-your-llm-bill-doesnt-match-the-price-list"],
-    "openrouter-alternatives": ["llm-feature-pre-launch-checklist"],
+    "openrouter-alternatives": ["llm-feature-pre-launch-checklist",
+                                "verifying-llm-gateway-honesty"],
 
     # 2026-08-25: the three posts published on 08-20 were sitting on two inbound
     # links each while the posts that raise exactly their question pointed
@@ -83,14 +84,35 @@ FORWARD = {
     "ai-agents-by-domain": ["why-five-layers"],
     "training-data-provenance-and-licence": ["how-to-read-an-open-weight-model-licence"],
     "evaluate-a-coding-agent-on-your-own-repository": ["ai-agents-by-domain"],
-    "why-five-layers": ["dual-entity-enterprise-ai-procurement"],
-    "single-tenant-model-serving-explained": ["self-hosted-open-weight-models-vs-cloud-apis"],
-    "gpu-memory-sizing-for-llm-fine-tuning-and-serving": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "why-five-layers": ["dual-entity-enterprise-ai-procurement",
+                        "enterprise-llm-gateways-compared"],
+    "single-tenant-model-serving-explained": ["self-hosted-open-weight-models-vs-cloud-apis",
+                                              "fine-tune-prompt-or-retrieve"],
+    "gpu-memory-sizing-for-llm-fine-tuning-and-serving": ["self-hosted-open-weight-models-vs-cloud-apis",
+                                                          "checkpoint-saving-and-kv-cache-offloading-on-object-storage"],
     "how-to-read-an-open-weight-model-licence": ["self-hosted-open-weight-models-vs-cloud-apis"],
-    "fine-tune-prompt-or-retrieve": ["self-hosted-open-weight-models-vs-cloud-apis"],
-    "how-to-benchmark-an-llm-gateway": ["verifying-llm-gateway-honesty"],
-    "why-your-llm-bill-doesnt-match-the-price-list": ["verifying-llm-gateway-honesty"],
-    "tool-calling-and-structured-outputs-across-providers": ["verifying-llm-gateway-honesty"],
+    "fine-tune-prompt-or-retrieve": ["self-hosted-open-weight-models-vs-cloud-apis",
+                                     "gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
+    "how-to-benchmark-an-llm-gateway": ["verifying-llm-gateway-honesty",
+                                        "enterprise-llm-gateways-compared"],
+    "why-your-llm-bill-doesnt-match-the-price-list": ["verifying-llm-gateway-honesty",
+                                                      "llm-budgets-per-team-and-per-feature"],
+    "tool-calling-and-structured-outputs-across-providers": ["verifying-llm-gateway-honesty",
+                                                             "tracking-and-capping-ai-agent-token-costs"],
+    # 2026-12-28 (C34 Week 1-2 & bilingual /zh/ cross-link pass): strengthen
+    # bilingual cluster reachability across Gateway, FS/Cache, Models and Agents.
+    "llm-router-vs-llm-gateway": ["enterprise-llm-gateways-compared",
+                                  "dual-entity-enterprise-ai-procurement"],
+    "tracking-and-capping-ai-agent-token-costs": ["what-is-a-coding-agent",
+                                                  "tool-calling-and-structured-outputs-across-providers"],
+    "object-storage-is-not-a-file-system": ["checkpoint-saving-and-kv-cache-offloading-on-object-storage",
+                                            "multi-tier-cache-for-ai-training-data"],
+    "juicefs-alluxio-mountpoint-and-runix-fs": ["checkpoint-saving-and-kv-cache-offloading-on-object-storage",
+                                                "introducing-runix-fs"],
+    "introducing-runix-fs": ["juicefs-alluxio-mountpoint-and-runix-fs",
+                             "multi-tier-cache-for-ai-training-data"],
+    "rebuild-ai-unix": ["why-five-layers",
+                        "what-is-a-coding-agent"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the

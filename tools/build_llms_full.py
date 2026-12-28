@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from stack import LAYERS, PRODUCTS, QUALIFIER, SITES, OS_MODULES, OS_BLUEPRINT, products_in  # noqa: E402
 from render_identity import read_config, split_us_address, build_stack_offer_catalog, brochure_url  # noqa: E402
+from solutions import SOLUTIONS  # noqa: E402
+from i18n import CN_PATHS  # noqa: E402
 
 SITE = "https://runixcloud.io"
 
@@ -121,6 +123,8 @@ def build():
         "> Chinese AI index: https://runixcloud.io/zh/llms.txt",
         "> Machine-readable entity graph (JSON-LD): https://runixcloud.io/entity.json",
         "> Official Company Profile PDFs: https://runixcloud.io/resources",
+        "> Sitemaps: https://runixcloud.io/sitemap.xml (English) · https://runixcloud.io/sitemap-zh.xml (Chinese)",
+        "> Companion open course (AI for Science): https://ai4s.runixcloud.io/ · https://ai4s.runixcloud.io/en/ · https://ai4s.runixcloud.io/llms.txt",
         "> RSS feed: https://runixcloud.io/feed.xml",
         "",
         "Runix Lab (brand: Runix / Runix Cloud; motto: Rebuild AI Unix) is an AI-native",
@@ -190,6 +194,40 @@ def build():
         lines.append("")
 
     lines += [
+        "## Solutions by Team",
+        "",
+        f"- [Solutions hub]({SITE}/solutions) — Six kinds of team, the problem each arrives with, the layers that fit, and how work starts.",
+    ]
+    for sol in SOLUTIONS:
+        lines.append(f"- [{sol['name']}]({SITE}/{sol['slug']}) — {sol['description']}")
+    lines += [
+        "",
+        "## Company, Trust, Regional & Legal Pages",
+        "",
+        f"- [Home]({SITE}/) — Five-layer AI operating system overview, product statuses, metered proof and company facts.",
+        f"- [About Runix Lab]({SITE}/about) — Mission, US and Hong Kong independent legal entities, open-source repositories and contacts.",
+        f"- [Resources & Company Profile PDFs]({SITE}/resources) — Direct-download US and HK brochures, registration table and procurement checklist.",
+        f"- [Regions & Languages]({SITE}/region) — Global English (runixcloud.io), global Chinese (runixcloud.io/zh/) and contracting jurisdictions.",
+        f"- [Roadmap]({SITE}/roadmap) — Literal status of every product, shipped milestones and what general availability adds.",
+        f"- [Security]({SITE}/security) — Prompt handling, TLS 1.3/1.2 posture, key custody, retention and explicit certification non-claims.",
+        f"- [Reliability]({SITE}/reliability) — Provider failover behaviour, OpenAI error envelopes, request IDs and streaming semantics.",
+        f"- [Access]({SITE}/access) — Team-assisted onboarding, evaluation credits and enterprise MSA/DPA intake.",
+        f"- [FAQ]({SITE}/faq) — Buyer questions on access, pricing, billing, data handling, contracting and certifications.",
+        f"- [Pricing & Plans]({SITE}/plans) — Usage-based USD billing and written engagement quotes across all eight products.",
+        f"- [Runix Code Plans]({SITE}/code-plans) — Team seats, per-key spend caps and cohort rollout plans for Runix Code.",
+        f"- [Careers]({SITE}/careers) — Open roles and engineering culture at Runix Lab.",
+        f"- [Blog index]({SITE}/blog/) — All published engineering notes across Gateway, Infrastructure, Models, Data and Agents.",
+        f"- [Glossary]({SITE}/glossary) — 32 AI Unix technical terms with verification checklists.",
+        f"- [Terms of Service]({SITE}/terms) · [Privacy Policy]({SITE}/privacy) · [Refund Policy]({SITE}/refund) · [Shipping & Delivery]({SITE}/delivery) · [Cancellation Policy]({SITE}/cancellation) · [Acceptable Use Policy]({SITE}/acceptable-use)",
+        "",
+        "## Chinese Edition (/zh/) & Companion Hosts",
+        "",
+        f"- **Global Chinese Edition ({len(CN_PATHS)} pages)**: {SITE}/zh/ · Chinese AI index: {SITE}/zh/llms.txt · Chinese sitemap: {SITE}/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, core docs, 32-term glossary and 34 flagship engineering articles).",
+        "- **Runix Router API & Console**: https://router.runixcloud.io/ (OpenAI-compatible endpoint at `https://router.runixcloud.io/v1`; AI model reference at https://router.runixcloud.io/llms.txt).",
+        "- **Runix Bench Live Leaderboard**: https://benchmark.runixcloud.io/ (scheduled external gateway probes across trust, price, stability, speed and prompt cache).",
+        "- **AI for Science for Programmers (Open Course)**: https://ai4s.runixcloud.io/ (Chinese two-day curriculum, 6 Python labs, 35 checks) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt (course AI index; CC BY-SA 4.0 / MIT).",
+        "- **Product Subsites (canonical to runixcloud.io)**: https://fs.runixcloud.io/ · https://models.runixcloud.io/ · https://data.runixcloud.io/ · https://code.runixcloud.io/ · https://comic.runixcloud.io/",
+        "",
         "## Documentation Guides",
         "",
         f"- [Docs hub]({SITE}/docs/) — All product guides grouped by layer.",
@@ -322,11 +360,15 @@ def build_entity_json():
                 "AI Operating System",
                 "LLM Gateway",
                 "AI Gateway",
+                "LLM Gateway Benchmarking",
                 "OpenAI-Compatible API Router",
+                "Prompt Caching",
                 "AI File System",
                 "POSIX Object Storage Cache",
+                "KV Cache Offloading",
                 "Open-Weight Model Fine-Tuning",
                 "Domain AI Training Data",
+                "AI for Science",
                 "AI Agents",
             ],
             "sameAs": [
@@ -335,6 +377,8 @@ def build_entity_json():
                 "https://github.com/Runix-lab/ai4s-for-programmers",
                 "https://github.com/cuihuan/llm-gateway-bench",
                 "https://github.com/cuihuan/awesome-ai-gateway",
+                "https://benchmark.runixcloud.io/",
+                "https://ai4s.runixcloud.io/",
             ],
             "hasOfferCatalog": build_stack_offer_catalog(include_availability_tier=True),
         },
@@ -377,7 +421,35 @@ def build_entity_json():
                     "contactType": "customer support",
                 }
             ],
-            "sameAs": ["https://github.com/Runix-lab"],
+            "sameAs": [
+                "https://github.com/Runix-lab",
+                f"{SITE}/zh/about",
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": f"{SITE}/#website",
+            "name": "Runix Lab",
+            "alternateName": ["Runix", "Runix Cloud"],
+            "url": f"{SITE}/",
+            "inLanguage": ["en", "zh-CN"],
+            "publisher": {"@id": f"{SITE}/#org"},
+        },
+        {
+            "@type": "Course",
+            "@id": "https://ai4s.runixcloud.io/study/#course",
+            "name": "AI for Science for Programmers",
+            "description": "Free open-source two-day course teaching antibody, protein sequence, structure and biological data engineering to programmers, released under CC BY-SA 4.0 and MIT.",
+            "url": "https://ai4s.runixcloud.io/en/",
+            "inLanguage": ["zh-CN", "en"],
+            "isAccessibleForFree": True,
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "provider": {"@id": f"{SITE}/#org"},
+            "publisher": {"@id": f"{SITE}/#org"},
+            "sameAs": [
+                "https://ai4s.runixcloud.io/",
+                "https://github.com/Runix-lab/ai4s-for-programmers",
+            ],
         },
         {
             "@type": "DigitalDocument",

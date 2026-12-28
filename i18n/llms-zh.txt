@@ -3,7 +3,7 @@
 > **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
 >
 > - 英文官网：https://runixcloud.io/
-> - 全球中文版（75 页双语站点）：https://runixcloud.io/zh/
+> - 全球中文版（77 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
 > - 英文完整参考：https://runixcloud.io/llms-full.txt
 > - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
 > - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
@@ -97,7 +97,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - Runix Models 四层模型体系、微调与单租户部署指南：https://runixcloud.io/zh/docs/models
   - Runix Data 六大领域数据与 SPDX 溯源交付指南：https://runixcloud.io/zh/docs/data
   - Runix FS 对象存储 POSIX 缓存快速上手：https://runixcloud.io/zh/docs/fs
-- 核心技术专栏：
+- 核心技术专栏（中文博客总览：https://runixcloud.io/zh/blog/）：
   - 企业级 LLM 网关对比（Runix Router vs OpenRouter vs LiteLLM vs Portkey）：https://runixcloud.io/zh/blog/enterprise-llm-gateways-compared
   - 企业级 AI 双主体采购指南（美国 Runix AI Inc 与香港 Runix Cloud Limited / 瑞雲智能有限公司签约与计费）：https://runixcloud.io/zh/blog/dual-entity-enterprise-ai-procurement
   - 什么是大模型网关（LLM Gateway）：https://runixcloud.io/zh/blog/what-is-an-llm-gateway
@@ -134,6 +134,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 生产环境 AI Agent Token 成本追踪与封顶指南（前缀缓存、步数上限、网关单 Key 预算与按任务核算）：https://runixcloud.io/zh/blog/tracking-and-capping-ai-agent-token-costs
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers
   - 重构 AI Unix（五层架构宣言）：https://runixcloud.io/zh/blog/rebuild-ai-unix
+  - Runix 介绍（为何创立 Runix、大模型网关与 AI 数据基础设施原则）：https://runixcloud.io/zh/blog/introducing-runix
 
 ## 伴随站点与开源生态
 

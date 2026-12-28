@@ -77,6 +77,8 @@ CN_PAGES = [
     "blog/llm-gateway-guide.html", "blog/what-openai-compatible-actually-means.html",
     # twenty-fifth wave (14-day SEO/GEO autopilot Cycle #44): self-hosted open-weight vs cloud APIs & gateway honesty verification guides
     "blog/self-hosted-open-weight-models-vs-cloud-apis.html", "blog/verifying-llm-gateway-honesty.html",
+    # twenty-sixth wave (14-day SEO/GEO autopilot Cycle #45): Chinese blog index hub & Runix brand introduction
+    "blog/index.html", "blog/introducing-runix.html",
 ]
 
 

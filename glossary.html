@@ -17,14 +17,14 @@
 <link rel="stylesheet" href="assets/style.css?v=97">
 <script src="assets/site-config.js?v=19" defer></script>
 <title>Runix Glossary: Gateway, Data and File System Terms | Runix</title>
-<meta name="description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
+<meta name="description" content="32 AI Unix terms: LLM gateway, multi-FS, sandbox isolation, semantic cache, model distillation, data provenance and compliance, with how to verify each.">
 <link rel="canonical" href="https://runixcloud.io/glossary">
 <link rel="alternate" hreflang="en" href="https://runixcloud.io/glossary">
 <link rel="alternate" hreflang="zh-Hans" href="https://runixcloud.io/zh/glossary">
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/glossary">
 <link rel="alternate" type="application/rss+xml" title="Runix Blog" href="https://runixcloud.io/feed.xml">
 <meta property="og:title" content="Runix Glossary: Gateway, Data and File System Terms | Runix">
-<meta property="og:description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
+<meta property="og:description" content="32 AI Unix terms: LLM gateway, multi-FS, sandbox isolation, semantic cache, model distillation, data provenance and compliance, with how to verify each.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runixcloud.io/glossary">
 <meta property="og:site_name" content="Runix Lab">
@@ -226,6 +226,48 @@
       "description": "The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.",
       "url": "https://runixcloud.io/glossary#agent-harness",
       "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Multi-filesystem federation (Multi-FS)",
+      "description": "Combining multiple object stores and file backends — such as Amazon S3, Google Cloud Storage, Azure Blob, MinIO and HDFS — under one unified namespace with per-mount caching, sync and lifecycle policies.",
+      "url": "https://runixcloud.io/glossary#multi-filesystem-federation",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Sandbox isolation",
+      "description": "Executing model-generated code, scientific scripts or untrusted agent tool calls inside fast-boot, resource-capped and network-restricted containers so a faulty command cannot reach host credentials, sibling tenants or production systems.",
+      "url": "https://runixcloud.io/glossary#sandbox-isolation",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Semantic cache",
+      "description": "A gateway-layer cache that matches incoming requests by meaning (embedding similarity) rather than exact byte-for-byte prefix equality, returning a stored response when a new query falls within a configured similarity threshold.",
+      "url": "https://runixcloud.io/glossary#semantic-cache",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Model distillation",
+      "description": "Training a smaller, lower-cost student model (often 1B to 14B parameters) to match a larger teacher model on a narrow task using verified teacher outputs, curated labels or preference pairs, then quantising it for low-latency or on-device serving.",
+      "url": "https://runixcloud.io/glossary#model-distillation",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Data residency",
+      "description": "Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, training corpora and operational logs across an AI stack.",
+      "url": "https://runixcloud.io/glossary#data-residency",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Fail-closed guardrail",
+      "description": "A privacy, quota or compliance control that blocks, masks or holds back a request or training record whenever a check is uncertain, times out or errors, rather than letting unverified data pass through.",
+      "url": "https://runixcloud.io/glossary#fail-closed-guardrail",
+      "inDefinedTermSet": "https://runixcloud.io/glossary"
     }
   ]
 }
@@ -328,7 +370,7 @@
 </script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Runix Glossary: Gateway, Data and File System Terms | Runix">
-<meta name="twitter:description" content="LLM gateway, AI file system, open-weight models, training data provenance, agent harness and AI Unix terms, each defined with how to verify it.">
+<meta name="twitter:description" content="32 AI Unix terms: LLM gateway, multi-FS, sandbox isolation, semantic cache, model distillation, data provenance and compliance, with how to verify each.">
 <noscript><style>@media (max-width:920px){.nav{flex-wrap:wrap}.nav-links{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;background:none;padding:8px 0 0;border:none;gap:12px 18px;width:100%}.nav-toggle{display:none!important}.nav-panel{display:none!important}.nav-menu{width:auto}}</style></noscript>
 </head>
 <body>
@@ -408,12 +450,16 @@
     <li><a href="#circuit-breaker">Circuit breaker</a></li>
     <li><a href="#cost-attribution">Cost attribution</a></li>
     <li><a href="#csi-driver">CSI driver</a></li>
+    <li><a href="#data-residency">Data residency</a></li>
     <li><a href="#deduplication">Deduplication</a></li>
+    <li><a href="#fail-closed-guardrail">Fail-closed guardrail</a></li>
     <li><a href="#failover">Failover</a></li>
     <li><a href="#kv-cache-offload">KV cache offload</a></li>
     <li><a href="#llm-gateway">LLM gateway</a></li>
     <li><a href="#gateway-benchmark">LLM gateway benchmark</a></li>
     <li><a href="#llm-router">LLM router</a></li>
+    <li><a href="#model-distillation">Model distillation</a></li>
+    <li><a href="#multi-filesystem-federation">Multi-filesystem federation (Multi-FS)</a></li>
     <li><a href="#multi-tier-cache">Multi-tier cache</a></li>
     <li><a href="#observability">Observability (for LLM traffic)</a></li>
     <li><a href="#open-weight-fine-tuning">Open-weight model fine-tuning</a></li>
@@ -422,6 +468,8 @@
     <li><a href="#prompt-caching">Prompt caching</a></li>
     <li><a href="#rate-limit">Rate limit (429)</a></li>
     <li><a href="#retry-budget">Retry budget</a></li>
+    <li><a href="#sandbox-isolation">Sandbox isolation</a></li>
+    <li><a href="#semantic-cache">Semantic cache</a></li>
     <li><a href="#single-tenant-serving">Single-tenant model serving</a></li>
     <li><a href="#streaming">Streaming (SSE)</a></li>
     <li><a href="#ttft">Time to first token (TTFT)</a></li>
@@ -429,7 +477,7 @@
     <li><a href="#virtual-key">Virtual key</a></li>
   </ul>
 </nav>
-<p>Terms that come up while evaluating a gateway, defined plainly. Each one says what the thing is, how you would verify it yourself, and the mistake that is easy to make. Where the interesting part would be a number, this page tells you how to measure it rather than quoting one.</p>
+<p>Terms across the five-layer AI Unix stack — gateway, AI file system, open-weight models, training data, agents and compliance — defined plainly. Each one says what the thing is, how you would verify it yourself, and the mistake that is easy to make. Where the interesting part would be a number, this page tells you how to measure it rather than quoting one.</p>
 
 <h2 id="llm-gateway">LLM gateway</h2>
 <p>A service that sits between your application and one or more model providers, presenting a single API while handling routing, retries, key custody, quotas and usage accounting.</p>
@@ -586,6 +634,42 @@
 <p><strong>How you would check it.</strong> Trigger an out-of-scope tool call or a failing container test and verify that the harness blocks silent writes and surfaces a reviewable diff with full token attribution.</p>
 <p><strong>Where people go wrong.</strong> Treating the foundation model as the whole agent; in production, the harness determines safety, reproducibility and cost predictability far more than the model weights alone.</p>
 <p class="g-more"><a href="/blog/the-harness-what-runs-an-ai-agent">The harness: what actually runs an AI agent</a> &middot; <a href="/docs/code">Runix Code: team rollout guide</a> &middot; <a href="/code">Runix Code</a></p>
+
+<h2 id="multi-filesystem-federation">Multi-filesystem federation (Multi-FS)</h2>
+<p>Combining multiple object stores and file backends — such as Amazon S3, Google Cloud Storage, Azure Blob, MinIO and HDFS — under one unified namespace with per-mount caching, sync and lifecycle policies.</p>
+<p><strong>How you would check it.</strong> Mount two buckets from different storage backends under one root path, read across both without changing application paths, and verify that each mount enforces its own cache mode and access policy.</p>
+<p><strong>Where people go wrong.</strong> Copying entire datasets across clouds before jobs can read them, instead of federating the namespace and caching only the active working set near the GPUs.</p>
+<p class="g-more"><a href="/fs#infra-suite">Runix Multi-FS in Layer 01 infrastructure</a> &middot; <a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">When the bucket is the truth: cache mode versus file-system mode</a></p>
+
+<h2 id="sandbox-isolation">Sandbox isolation</h2>
+<p>Executing model-generated code, scientific scripts or untrusted agent tool calls inside fast-boot, resource-capped and network-restricted containers so a faulty command cannot reach host credentials, sibling tenants or production systems.</p>
+<p><strong>How you would check it.</strong> Attempt to read host environment variables, exceed CPU or memory caps and open an unauthorised outbound connection from inside a sandbox run; every attempt should be blocked and logged cleanly.</p>
+<p><strong>Where people go wrong.</strong> Running agent shell commands in a shared application container with ambient cloud credentials, treating prompt instructions as a security boundary instead of OS-level isolation.</p>
+<p class="g-more"><a href="/fs#infra-suite">Runix Sandbox in Layer 01 infrastructure</a> &middot; <a href="/router#gateways">Sandbox Gateway on Runix Router</a> &middot; <a href="/blog/verified-coding-tasks-fail-to-pass">Fail-to-pass and pass-to-pass tests in clean containers</a></p>
+
+<h2 id="semantic-cache">Semantic cache</h2>
+<p>A gateway-layer cache that matches incoming requests by meaning (embedding similarity) rather than exact byte-for-byte prefix equality, returning a stored response when a new query falls within a configured similarity threshold.</p>
+<p><strong>How you would check it.</strong> Replay a labelled set of real user queries with known ground-truth answers, and measure false-hit rate (wrong cached answer returned) alongside hit rate and latency savings.</p>
+<p><strong>Where people go wrong.</strong> Enabling semantic caching on stateful, personalised or tool-calling workloads without scoping the cache key by tenant, permission boundary and prompt version, causing cross-user data leaks or stale answers.</p>
+<p class="g-more"><a href="/router#gateways">Cross-provider caching roadmap on Runix Router</a> &middot; <a href="/blog/prompt-caching-explained">Prompt Caching: When It Pays and When It Bites</a></p>
+
+<h2 id="model-distillation">Model distillation</h2>
+<p>Training a smaller, lower-cost student model (often 1B to 14B parameters) to match a larger teacher model on a narrow task using verified teacher outputs, curated labels or preference pairs, then quantising it for low-latency or on-device serving.</p>
+<p><strong>How you would check it.</strong> Evaluate the distilled student against the teacher on a source-split held-out test set and compare accuracy, schema adherence and cost per thousand requests under real concurrency.</p>
+<p><strong>Where people go wrong.</strong> Distilling unverified synthetic outputs from a frontier model without checking teacher licence terms or filtering hallucinated labels, which bakes teacher errors permanently into the smaller weights.</p>
+<p class="g-more"><a href="/models#tiers">Edge Models and distillation in Runix Models</a> &middot; <a href="/blog/synthetic-data-for-llm-training-verification-and-collapse">Synthetic data for LLM training: verification and collapse</a></p>
+
+<h2 id="data-residency">Data residency</h2>
+<p>Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, training corpora and operational logs across an AI stack.</p>
+<p><strong>How you would check it.</strong> Trace every hop of a request — client, gateway, upstream model endpoint and log sink — and confirm each hop's region, contractual data-processing terms and retention window in writing.</p>
+<p><strong>Where people go wrong.</strong> Assuming hosting your application in one region guarantees residency when the gateway silently routes inference to an upstream provider outside that jurisdiction or logs full prompt bodies to a central bucket.</p>
+<p class="g-more"><a href="/blog/llm-data-residency-and-gateway-guardrails">LLM data residency and gateway guardrails</a> &middot; <a href="/blog/dual-entity-enterprise-ai-procurement">Dual-entity enterprise AI procurement: US and Hong Kong contracting</a> &middot; <a href="/security">Runix Security and data handling</a></p>
+
+<h2 id="fail-closed-guardrail">Fail-closed guardrail</h2>
+<p>A privacy, quota or compliance control that blocks, masks or holds back a request or training record whenever a check is uncertain, times out or errors, rather than letting unverified data pass through.</p>
+<p><strong>How you would check it.</strong> Inject a malformed payload, an ambiguous PII field or a simulated policy-engine timeout and confirm the pipeline rejects or redacts the item instead of silently forwarding it.</p>
+<p><strong>Where people go wrong.</strong> Defaulting privacy and budget controls to fail open to avoid false positives, which turns any detector outage or edge-case input into an undetected compliance breach or runaway bill.</p>
+<p class="g-more"><a href="/blog/pii-masking-that-fails-closed">PII masking for training data that fails closed</a> &middot; <a href="/blog/llm-budgets-per-team-and-per-feature">Turning an LLM bill into a policy: budgets per team and per feature</a> &middot; <a href="/security#data-handling">Data handling controls on Runix Security</a></p>
 
 <h2 id="missing">Something missing?</h2>
 <p>If a term left you guessing, tell us and it belongs here — <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->.</p>

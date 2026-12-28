@@ -80,7 +80,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 价格与计费：https://runixcloud.io/zh/plans
 - 安全与数据治理：https://runixcloud.io/zh/security
 - 常见问题（FAQ）：https://runixcloud.io/zh/faq
-- 技术词汇表（26 项 AI Unix 核心术语）：https://runixcloud.io/zh/glossary
+- 技术词汇表（32 项 AI Unix 核心术语）：https://runixcloud.io/zh/glossary
 - Router 模型公开价目表：https://runixcloud.io/zh/router-models
 - 技术文档与实操指南：
   - 文档中心（按五层架构索引）：https://runixcloud.io/zh/docs/

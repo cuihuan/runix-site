@@ -81,7 +81,8 @@ FORWARD = {
     "per-key-llm-quotas": ["tracking-and-capping-ai-agent-token-costs"],
     "what-is-a-coding-agent": ["tracking-and-capping-ai-agent-token-costs"],
     "introducing-runix": ["why-five-layers"],
-    "ai-agents-by-domain": ["why-five-layers"],
+    "ai-agents-by-domain": ["why-five-layers",
+                            "ai-operating-system-architecture"],
     "training-data-provenance-and-licence": ["how-to-read-an-open-weight-model-licence"],
     "evaluate-a-coding-agent-on-your-own-repository": ["ai-agents-by-domain"],
     "why-five-layers": ["dual-entity-enterprise-ai-procurement",
@@ -113,6 +114,10 @@ FORWARD = {
                              "multi-tier-cache-for-ai-training-data"],
     "rebuild-ai-unix": ["why-five-layers",
                         "what-is-a-coding-agent"],
+    # 2026-12-29 (C26 flagship AI operating system architecture guide)
+    "when-the-bucket-is-the-truth-two-mount-modes": ["ai-operating-system-architecture"],
+    "evaluate-the-tuned-model-against-your-baseline": ["ai-operating-system-architecture"],
+    "migrating-to-an-llm-gateway-without-downtime": ["ai-operating-system-architecture"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the
@@ -226,6 +231,10 @@ HUB_LINKS = {
     "verifying-llm-gateway-honesty": [
         ("/docs/bench", "Runix Bench self-test guide: probe any gateway with your own key"),
         ("/glossary#gateway-benchmark", "Glossary: LLM gateway benchmark"),
+    ],
+    "ai-operating-system-architecture": [
+        ("/glossary#ai-operating-system", "Glossary: AI operating system (AI Unix)"),
+        ("/docs/", "Runix Docs: guides across all five layers"),
     ],
 }
 

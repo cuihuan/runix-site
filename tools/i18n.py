@@ -83,6 +83,8 @@ CN_PAGES = [
     "blog/llm-api-key-management.html", "blog/per-key-llm-quotas.html",
     # twenty-eighth wave (14-day SEO/GEO autopilot Cycle #47): gateway observability & streaming LLM failover guides
     "blog/llm-observability.html", "blog/streaming-llm-failover.html",
+    # twenty-ninth wave (14-day SEO/GEO autopilot Cycle #50): zero-downtime LLM gateway migration & AI vendor data procurement checklist
+    "blog/migrating-to-an-llm-gateway-without-downtime.html", "blog/ai-vendor-data-questions.html",
 ]
 
 

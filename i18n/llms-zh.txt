@@ -3,7 +3,7 @@
 > **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
 >
 > - 英文官网：https://runixcloud.io/
-> - 全球中文版（81 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
+> - 全球中文版（83 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
 > - 英文完整参考：https://runixcloud.io/llms-full.txt
 > - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
 > - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
@@ -100,6 +100,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - 核心技术专栏（中文博客总览：https://runixcloud.io/zh/blog/）：
   - 企业级 LLM 网关对比（Runix Router vs OpenRouter vs LiteLLM vs Portkey）：https://runixcloud.io/zh/blog/enterprise-llm-gateways-compared
   - 企业级 AI 双主体采购指南（美国 Runix AI Inc 与香港 Runix Cloud Limited / 瑞雲智能有限公司签约与计费）：https://runixcloud.io/zh/blog/dual-entity-enterprise-ai-procurement
+  - 采购 AI 供应商必问的 12 个数据问题（内容留存、子处理方、真实认证、书面条款与退出路径）：https://runixcloud.io/zh/blog/ai-vendor-data-questions
   - 什么是大模型网关（LLM Gateway）：https://runixcloud.io/zh/blog/what-is-an-llm-gateway
   - 企业级大模型网关选型指南（API 兼容性、故障转移、限流配额、成本追踪、可观测性与安全七项核心指标）：https://runixcloud.io/zh/blog/llm-gateway-guide
   - “OpenAI 兼容”只是接口表层而非行为契约（20 分钟八项网关兼容实测清单）：https://runixcloud.io/zh/blog/what-openai-compatible-actually-means
@@ -108,6 +109,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 自建 vs 采购大模型网关（工程与成本坦诚对比）：https://runixcloud.io/zh/blog/build-vs-buy-llm-gateway
   - 自建开源代理 vs 托管大模型网关（运维权衡与选型指南）：https://runixcloud.io/zh/blog/self-hosted-vs-managed-llm-gateway
   - 大模型故障转移设计（重试预算、熔断器与分级降级）：https://runixcloud.io/zh/blog/model-failover
+  - 无停机迁移至大模型网关指南（影子流量、按爆炸半径放量、流式独立验证、计费防双算与可逆回滚）：https://runixcloud.io/zh/blog/migrating-to-an-llm-gateway-without-downtime
   - 流式大模型响应与故障转移（首字前后失败模式、Token 速率下限、代理保真与无损降级）：https://runixcloud.io/zh/blog/streaming-llm-failover
   - 大模型可观测性日志指南（HTTP 200 隐性失败、核心必录指标、内容脱敏红线与有效告警）：https://runixcloud.io/zh/blog/llm-observability
   - 如何评测大模型网关（Runix Bench 五项实测检查）：https://runixcloud.io/zh/blog/how-to-benchmark-an-llm-gateway

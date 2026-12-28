@@ -81,6 +81,8 @@ CN_PAGES = [
     "blog/index.html", "blog/introducing-runix.html",
     # twenty-seventh wave (14-day SEO/GEO autopilot Cycle #46): enterprise LLM API key custody & per-key quota governance
     "blog/llm-api-key-management.html", "blog/per-key-llm-quotas.html",
+    # twenty-eighth wave (14-day SEO/GEO autopilot Cycle #47): gateway observability & streaming LLM failover guides
+    "blog/llm-observability.html", "blog/streaming-llm-failover.html",
 ]
 
 

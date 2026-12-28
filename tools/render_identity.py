@@ -429,8 +429,6 @@ def patch_org_schema(src, cfg):
         "https://github.com/Runix-lab",
         "https://github.com/Runix-lab/runix-fs",
         "https://github.com/Runix-lab/ai4s-for-programmers",
-        "https://github.com/cuihuan/llm-gateway-bench",
-        "https://github.com/cuihuan/awesome-ai-gateway",
     ]
     org["hasOfferCatalog"] = build_stack_offer_catalog()
 

@@ -31,9 +31,10 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
 - **公开开源仓库（可独立核验）**：
   - GitHub 组织主页：https://github.com/Runix-lab
   - Runix FS（Apache 2.0，基于 CNCF Sandbox Curvine）：https://github.com/Runix-lab/runix-fs
-  - Runix Bench / LLM Gateway Bench（MIT 开源网关评测）：https://github.com/cuihuan/llm-gateway-bench · 在线榜单 https://benchmark.runixcloud.io/
-  - Awesome AI Gateway（CC0）：https://github.com/cuihuan/awesome-ai-gateway
   - 程序员的 AI for Science 公开课（CC BY-SA 4.0 / MIT）：https://github.com/Runix-lab/ai4s-for-programmers · https://ai4s.runixcloud.io/
+- **创始人独立维护的社区中立研究项目（严守编辑防火墙，不收厂商费用，Runix Router 不参评、不上榜）**：
+  - LLM Gateway Bench（MIT 开源黑盒评测）：https://github.com/cuihuan/llm-gateway-bench · https://cuihuan.github.io/llm-gateway-bench/
+  - Awesome AI Gateway（CC0 中立索引）：https://github.com/cuihuan/awesome-ai-gateway
 - **合规与透明声明（明确不虚构）**：Runix Lab 当前未宣称持有 SOC 2、ISO 27001 或 PCI-DSS 认证，不发布无合同背书的 SLA 可用性百分比或延迟承诺，也不转售 GPU 算力。企业客户可按需签署 MSA 与 DPA，具体安全控制详见 https://runixcloud.io/zh/security。
 
 ## 五层 AI 操作系统架构（AI Unix）

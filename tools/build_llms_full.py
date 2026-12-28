@@ -165,7 +165,7 @@ def build():
         "## Verified Operational & Open-Source Proof",
         "",
         "- **Metered Platform Scale**: 7,187,404 successful metered API requests recorded by Runix Router over nine consecutive days (November 19-27, 2026, UTC+8; daily average 798,600; single-day peak 1,387,292 on November 25, 2026). Disclosure: this snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.",
-        "- **Public GitHub Organization & Repositories**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0, built on CNCF Sandbox Curvine), https://github.com/cuihuan/llm-gateway-bench (MIT, live at https://benchmark.runixcloud.io/), https://github.com/cuihuan/awesome-ai-gateway (CC0), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT, live at https://ai4s.runixcloud.io/).",
+        "- **Public GitHub Organization & Repositories**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0, built on CNCF Sandbox Curvine), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT, live at https://ai4s.runixcloud.io/). Independent founder-maintained community benchmarks and lists (strict editorial firewall; no vendor money; Runix Router excluded from rankings): https://github.com/cuihuan/llm-gateway-bench (MIT, canonical https://cuihuan.github.io/llm-gateway-bench/), https://github.com/cuihuan/awesome-ai-gateway (CC0).",
         "- **Explicit Non-Claims**: Runix Lab does not claim SOC 2, ISO 27001 or PCI-DSS certifications, does not publish uncontracted uptime percentages or latency guarantees, and does not sell GPUs or raw cloud compute.",
     ]
 
@@ -375,8 +375,6 @@ def build_entity_json():
                 "https://github.com/Runix-lab",
                 "https://github.com/Runix-lab/runix-fs",
                 "https://github.com/Runix-lab/ai4s-for-programmers",
-                "https://github.com/cuihuan/llm-gateway-bench",
-                "https://github.com/cuihuan/awesome-ai-gateway",
                 "https://benchmark.runixcloud.io/",
                 "https://ai4s.runixcloud.io/",
             ],

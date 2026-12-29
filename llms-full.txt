@@ -303,8 +303,9 @@ Compare X-Runix-Request-Id, per-response usage objects and console request logs 
 - **Data residency** (https://runixcloud.io/glossary#data-residency): Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, training corpora and operational logs across an AI stack.
 - **Fail-closed guardrail** (https://runixcloud.io/glossary#fail-closed-guardrail): A privacy, quota or compliance control that blocks, masks or holds back a request or training record whenever a check is uncertain, times out or errors, rather than letting unverified data pass through.
 
-## Engineering Articles (73 published)
+## Engineering Articles (74 published)
 
+- [Edge small models (1B-14B) in production: distillation, quantisation and hybrid cloud-edge routing](https://runixcloud.io/blog/edge-small-models-in-production) (2026-12-30 · Models) — How to run 1B-14B edge small models in production: frontier-to-small distillation, INT4 and FP8 quantisation, eval gates and hybrid cloud-edge routing.
 - [AI operating system architecture: why storage, data, models, gateway and agents belong on one stack](https://runixcloud.io/blog/ai-operating-system-architecture) (2026-12-29 · Company) — How an AI operating system (AI Unix) unifies cached storage, auditable data, model tiers, gateway control and domain agents over your own compute.
 - [Verifying LLM gateway honesty: detecting model substitution, prompt injection and token inflation](https://runixcloud.io/blog/verifying-llm-gateway-honesty) (2026-12-28 · Gateway) — How to test any OpenAI-compatible LLM gateway from the outside to detect model substitution, injected system prompts, fake streaming and token inflation.
 - [Self-hosted DeepSeek, Qwen and Llama vs cloud APIs: cost, privacy and latency](https://runixcloud.io/blog/self-hosted-open-weight-models-vs-cloud-apis) (2026-12-27 · Models) — Compare self-hosted open-weight models (DeepSeek, Qwen, Llama) against cloud foundation APIs on unit cost, data privacy, latency, licences and hybrid routing.

@@ -132,6 +132,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 开源大模型微调与私有化推理 GPU 显存测算（权重、优化器、激活与并发 KV 缓存公式）：https://runixcloud.io/zh/blog/gpu-memory-sizing-for-llm-fine-tuning-and-serving
   - 单租户开源模型私有化部署（专用 LLM 推理端点详解）：https://runixcloud.io/zh/blog/single-tenant-model-serving-explained
   - 私有化部署 DeepSeek、Qwen、Llama 与云端基础模型 API（成本、隐私、延迟、许可证与混合路由对比）：https://runixcloud.io/zh/blog/self-hosted-open-weight-models-vs-cloud-apis
+  - 生产环境端侧小模型（1B–14B：蒸馏、量化与云边混合路由，英文原版）：https://runixcloud.io/blog/edge-small-models-in-production
   - AI 数据管道清洗实战（从原始语料到可训练数据）：https://runixcloud.io/zh/blog/ai-data-pipelines
   - 训练数据溯源与 SPDX 许可证合规（每条记录必备元数据与文件级自动检测）：https://runixcloud.io/zh/blog/training-data-provenance-and-licence
   - 训练数据三层去重实战（精确哈希、MinHash+LSH 与向量嵌入及评测防虚高）：https://runixcloud.io/zh/blog/deduplication-exact-near-semantic

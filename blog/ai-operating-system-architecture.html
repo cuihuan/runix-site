@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/ai-operating-system-architecture",
   "inLanguage": "en",
   "articleSection": "Company",
-  "wordCount": 1693
+  "wordCount": 1694
 }
 </script>
 <script type="application/ld+json">
@@ -317,7 +317,7 @@
 <p>A static layer diagram only shows ownership. Putting all five layers on one operating architecture pays off in runtime behaviour because every enterprise AI workload moves along two orthogonal paths that meet at Layer 03 (Models).</p>
 
 <ol>
-<li><strong>The top-down request path (inference and execution).</strong> An application or domain agent in Layer 05 sends requests through Layer 04 (<a href="/router">Runix Router</a>), where virtual keys enforce per-team USD quotas, opt-in failover rules and sandbox egress limits. The gateway dispatches to whichever Layer 03 tier fits the task: a cloud foundation model, a dedicated single-tenant open-weight model in your VPC, or a distilled edge model. Underneath, Layer 01 keeps model weights and shared caches close to GPUs so serving stays responsive, while every response returns a request ID and token usage block that <a href="/bench">Runix Bench</a> can verify externally.</li>
+<li><strong>The top-down request path (inference and execution).</strong> An application or domain agent in Layer 05 sends requests through Layer 04 (<a href="/router">Runix Router</a>), where virtual keys enforce per-team USD quotas, opt-in failover rules and sandbox egress limits. The gateway dispatches to whichever Layer 03 tier fits the task: a cloud foundation model, a dedicated single-tenant open-weight model in your VPC, or a <a href="/blog/edge-small-models-in-production">distilled edge model</a>. Underneath, Layer 01 keeps model weights and shared caches close to GPUs so serving stays responsive, while every response returns a request ID and token usage block that <a href="/bench">Runix Bench</a> can verify externally.</li>
 <li><strong>The bottom-up data path (training and evaluation).</strong> Raw files across S3, GCS, Azure Blob or HDFS mount through Layer 01 (<a href="/fs">Runix FS</a>) without manual copies. Layer 02 processes them through inspectable stages with exact, near and semantic deduplication, fail-closed PII masking and quality reports, producing versioned Parquet or JSONL datasets in the customer's own bucket. Layer 03 fine-tunes open-weight models using SFT, LoRA, QLoRA or DPO and benchmarks them on held-out sets against the team's current baseline before exposing the winning checkpoint behind Layer 04 without changing application code.</li>
 </ol>
 

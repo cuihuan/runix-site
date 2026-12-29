@@ -7,7 +7,15 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <description>Engineering notes on AI file systems, training data, model fine-tuning, LLM gateways, gateway benchmarks and domain agents from Runix Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Edge small models (1B-14B) in production: distillation, quantisation and hybrid cloud-edge routing</title>
+      <link>https://runixcloud.io/blog/edge-small-models-in-production</link>
+      <guid isPermaLink="true">https://runixcloud.io/blog/edge-small-models-in-production</guid>
+      <description>How to run 1B-14B edge small models in production: frontier-to-small distillation, INT4 and FP8 quantisation, eval gates and hybrid cloud-edge routing.</description>
+      <category>Models</category>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>AI operating system architecture: why storage, data, models, gateway and agents belong on one stack</title>
       <link>https://runixcloud.io/blog/ai-operating-system-architecture</link>

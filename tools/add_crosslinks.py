@@ -256,6 +256,10 @@ HUB_LINKS = {
     "what-a-data-quality-report-should-contain": [
         ("/docs/pipeline", "Runix Pipeline engagement guide: scoping, six stages and quality reports"),
     ],
+    "edge-small-models-in-production": [
+        ("/glossary#model-distillation", "Glossary: model distillation"),
+        ("/docs/models", "Runix Models engagement guide: licensing, tuning and dedicated serving"),
+    ],
 }
 
 # Six, not five. Every block is N posts plus one product page, so five meant

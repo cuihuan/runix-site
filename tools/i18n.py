@@ -91,6 +91,8 @@ CN_PAGES = [
     "blog/training-data-provenance-and-licence.html", "blog/deduplication-exact-near-semantic.html",
     # thirty-second wave (14-day SEO/GEO autopilot Cycle #53): domain-specific AI agents post & Runix Pipeline engagement docs
     "blog/ai-agents-by-domain.html", "docs/pipeline.html",
+    # thirty-third wave (14-day SEO/GEO autopilot Cycle #55): LLM rate limits & prompt data-flow tracing guides
+    "blog/llm-rate-limits.html", "blog/where-your-prompts-actually-go.html",
 ]
 
 

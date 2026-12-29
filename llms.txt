@@ -134,7 +134,7 @@ for anything forward-looking. https://runixcloud.io/roadmap
   - Runix AI Inc (US) Company Profile PDF (4 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
   - Runix Cloud Limited (Hong Kong) Company Profile PDF (8 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
 - Regions & languages hub (global English `runixcloud.io`, global Chinese `runixcloud.io/zh/`, separate China mainland website `runixcloud.com` awaiting ICP filing): https://runixcloud.io/region
-- Chinese edition (89 bilingual pages across products, domain data, solutions, docs, 32-term glossary, blog hub and 48 engineering guides): https://runixcloud.io/zh/ · https://runixcloud.io/zh/blog/ · https://runixcloud.io/zh/llms.txt · https://runixcloud.io/sitemap-zh.xml
+- Chinese edition (91 bilingual pages across products, domain data, solutions, docs, 32-term glossary, blog hub and 50 engineering guides): https://runixcloud.io/zh/ · https://runixcloud.io/zh/blog/ · https://runixcloud.io/zh/llms.txt · https://runixcloud.io/sitemap-zh.xml
 - AI for Science for Programmers (free CC BY-SA 4.0 / MIT two-day course on antibody and protein data engineering): https://ai4s.runixcloud.io/ (Chinese full curriculum) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt
 - Runix Bench live gateway benchmark table: https://benchmark.runixcloud.io/
 

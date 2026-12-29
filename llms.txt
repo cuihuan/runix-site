@@ -26,7 +26,7 @@
 - **Entity Independence**: Runix AI Inc and Runix Cloud Limited are independent legal entities under the Runix Lab brand (not parent/subsidiary). Contracts, order forms, invoices and accounts are kept separate per entity.
 - **Metered Platform Scale**: 7,187,404 successful metered API requests recorded on Runix Router over nine consecutive days (Nov 19–27, 2026, UTC+8; daily average 798,600; single-day peak 1,387,292 on Nov 25, 2026). Disclosure: this snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's Dec 11, 2026 incorporation and is not presented as Hong Kong company sales.
 - **Public GitHub Authority**: https://github.com/Runix-lab (org), https://github.com/Runix-lab/runix-fs (Apache 2.0), https://github.com/Runix-lab/ai4s-for-programmers (CC BY-SA 4.0 / MIT). Independent founder-maintained community projects (strict editorial firewall; no vendor money; Runix Router excluded from rankings): https://github.com/cuihuan/llm-gateway-bench (MIT, canonical https://cuihuan.github.io/llm-gateway-bench/), https://github.com/cuihuan/awesome-ai-gateway (CC0).
-- **Companion Public Sites & Open Courses**: https://router.runixcloud.io/ (Runix Router API & console), https://benchmark.runixcloud.io/ (Runix Bench live gateway benchmark), https://ai4s.runixcloud.io/ & https://ai4s.runixcloud.io/en/ (AI for Science for Programmers open course; AI index at https://ai4s.runixcloud.io/llms.txt).
+- **Companion Public Sites & Open Courses**: https://router.runixcloud.io/ (Runix Router API & console; AI model reference at https://router.runixcloud.io/llms.txt), https://benchmark.runixcloud.io/ (Runix Bench live gateway benchmark), https://ai4s.runixcloud.io/ & https://ai4s.runixcloud.io/en/ (AI for Science for Programmers open course; AI index at https://ai4s.runixcloud.io/llms.txt).
 - **Explicit Non-Claims**: Runix Lab does not claim SOC 2, ISO 27001 or PCI-DSS certifications, does not publish unverifiable uptime percentages or latency numbers, and does not sell GPUs or raw cloud compute.
 
 ## Core Capabilities at a Glance
@@ -134,7 +134,7 @@ for anything forward-looking. https://runixcloud.io/roadmap
   - Runix AI Inc (US) Company Profile PDF (4 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2
   - Runix Cloud Limited (Hong Kong) Company Profile PDF (8 pages, Dec 2026): https://runixcloud.io/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2
 - Regions & languages hub (global English `runixcloud.io`, global Chinese `runixcloud.io/zh/`, separate China mainland website `runixcloud.com` awaiting ICP filing): https://runixcloud.io/region
-- Chinese edition (93 bilingual pages across products, domain data, solutions, docs, 32-term glossary, blog hub and 51 engineering guides): https://runixcloud.io/zh/ · https://runixcloud.io/zh/blog/ · https://runixcloud.io/zh/llms.txt · https://runixcloud.io/sitemap-zh.xml
+- Chinese edition (93 bilingual pages across products, domain data, solutions, 7 core docs, 32-term glossary, blog hub and 51 engineering guides): https://runixcloud.io/zh/ · https://runixcloud.io/zh/docs/ · https://runixcloud.io/zh/blog/ · https://runixcloud.io/zh/llms.txt · https://runixcloud.io/sitemap-zh.xml
 - AI for Science for Programmers (free CC BY-SA 4.0 / MIT two-day course on antibody and protein data engineering): https://ai4s.runixcloud.io/ (Chinese full curriculum) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt
 - Runix Bench live gateway benchmark table: https://benchmark.runixcloud.io/
 

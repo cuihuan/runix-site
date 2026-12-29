@@ -26,14 +26,16 @@ FORWARD = {
                                "migrating-to-an-llm-gateway-without-downtime"],
     "ai-vendor-data-questions": ["where-your-prompts-actually-go",
                                  "llm-gateway-security-review"],
-    "llm-observability": ["where-your-prompts-actually-go"],
+    "llm-observability": ["where-your-prompts-actually-go",
+                          "verifying-llm-gateway-honesty"],
     # per-key-llm-quotas (2026-08-25) answers the tenancy question this post and
     # the key-management one raise and leave open: rate limits are the provider
     # throttling you, key scope is one consumer's blast radius, and neither
     # covers several consumers sharing one pool.
     "llm-rate-limits": ["how-long-should-an-llm-request-wait",
                         "llm-retry-budget", "per-key-llm-quotas"],
-    "streaming-llm-failover": ["how-long-should-an-llm-request-wait"],
+    "streaming-llm-failover": ["how-long-should-an-llm-request-wait",
+                               "migrating-to-an-llm-gateway-without-downtime"],
     "prompt-caching-explained": ["did-the-model-change-make-it-worse",
                                  "why-your-llm-bill-doesnt-match-the-price-list"],
     "openrouter-alternatives": ["llm-feature-pre-launch-checklist",
@@ -52,7 +54,8 @@ FORWARD = {
     "llm-api-key-management": ["llm-gateway-security-review", "per-key-llm-quotas"],
     "where-your-prompts-actually-go": ["llm-gateway-security-review",
                                        "dual-entity-enterprise-ai-procurement"],
-    "llm-cost-control": ["why-your-llm-bill-doesnt-match-the-price-list"],
+    "llm-cost-control": ["why-your-llm-bill-doesnt-match-the-price-list",
+                         "per-key-llm-quotas"],
     "llm-cost-attribution": ["why-your-llm-bill-doesnt-match-the-price-list",
                              "per-key-llm-quotas"],
 
@@ -67,7 +70,8 @@ FORWARD = {
     "lora-qlora-and-full-fine-tuning": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving",
                                         "how-to-read-an-open-weight-model-licence"],
     "preference-tuning-with-dpo-explained": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
-    "fast-model-weight-loading-for-llm-inference-cold-starts": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
+    "fast-model-weight-loading-for-llm-inference-cold-starts": ["gpu-memory-sizing-for-llm-fine-tuning-and-serving",
+                                                              "keeping-gpus-fed-data-loading-bottleneck"],
     "fuse-csi-or-sdk-mounting-object-storage-for-ml": ["juicefs-alluxio-mountpoint-and-runix-fs"],
     "small-files-problem-in-ml-training": ["juicefs-alluxio-mountpoint-and-runix-fs",
                                            "keeping-gpus-fed-data-loading-bottleneck"],
@@ -91,7 +95,8 @@ FORWARD = {
                                               "fine-tune-prompt-or-retrieve"],
     "gpu-memory-sizing-for-llm-fine-tuning-and-serving": ["self-hosted-open-weight-models-vs-cloud-apis",
                                                           "checkpoint-saving-and-kv-cache-offloading-on-object-storage"],
-    "how-to-read-an-open-weight-model-licence": ["self-hosted-open-weight-models-vs-cloud-apis"],
+    "how-to-read-an-open-weight-model-licence": ["self-hosted-open-weight-models-vs-cloud-apis",
+                                                 "training-data-provenance-and-licence"],
     "fine-tune-prompt-or-retrieve": ["self-hosted-open-weight-models-vs-cloud-apis",
                                      "gpu-memory-sizing-for-llm-fine-tuning-and-serving"],
     "how-to-benchmark-an-llm-gateway": ["verifying-llm-gateway-honesty",
@@ -114,10 +119,16 @@ FORWARD = {
                              "multi-tier-cache-for-ai-training-data"],
     "rebuild-ai-unix": ["why-five-layers",
                         "what-is-a-coding-agent"],
-    # 2026-12-29 (C26 flagship AI operating system architecture guide)
-    "when-the-bucket-is-the-truth-two-mount-modes": ["ai-operating-system-architecture"],
-    "evaluate-the-tuned-model-against-your-baseline": ["ai-operating-system-architecture"],
-    "migrating-to-an-llm-gateway-without-downtime": ["ai-operating-system-architecture"],
+    # 2026-12-29 (C26 flagship AI operating system architecture guide & C52 Week-2 cross-link pass)
+    "when-the-bucket-is-the-truth-two-mount-modes": ["ai-operating-system-architecture",
+                                                     "fuse-csi-or-sdk-mounting-object-storage-for-ml"],
+    "evaluate-the-tuned-model-against-your-baseline": ["ai-operating-system-architecture",
+                                                       "self-hosted-open-weight-models-vs-cloud-apis"],
+    "migrating-to-an-llm-gateway-without-downtime": ["ai-operating-system-architecture",
+                                                     "llm-router-vs-llm-gateway"],
+    "synthetic-data-for-llm-training-verification-and-collapse": ["deduplication-exact-near-semantic",
+                                                                  "ai-operating-system-architecture"],
+    "verified-coding-tasks-fail-to-pass": ["ai-agents-by-domain"],
 }
 
 # Curated hub and reference links appended into related-reading blocks where the
@@ -235,6 +246,15 @@ HUB_LINKS = {
     "ai-operating-system-architecture": [
         ("/glossary#ai-operating-system", "Glossary: AI operating system (AI Unix)"),
         ("/docs/", "Runix Docs: guides across all five layers"),
+    ],
+    "verified-coding-tasks-fail-to-pass": [
+        ("/docs/code", "Runix Code rollout guide: cohorts, seats and review-gated workflows"),
+    ],
+    "split-by-source-not-by-row": [
+        ("/docs/pipeline", "Runix Pipeline engagement guide: scoping, six stages and quality reports"),
+    ],
+    "what-a-data-quality-report-should-contain": [
+        ("/docs/pipeline", "Runix Pipeline engagement guide: scoping, six stages and quality reports"),
     ],
 }
 

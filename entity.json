@@ -68,6 +68,7 @@
         "LLM Gateway",
         "AI Gateway",
         "LLM Gateway Benchmarking",
+        "LLM Observability",
         "OpenAI-Compatible API Router",
         "Prompt Caching",
         "AI File System",
@@ -75,13 +76,16 @@
         "KV Cache Offloading",
         "Open-Weight Model Fine-Tuning",
         "Domain AI Training Data",
+        "Training Data Provenance",
         "AI for Science",
-        "AI Agents"
+        "AI Agents",
+        "Agent Harness"
       ],
       "sameAs": [
         "https://github.com/Runix-lab",
         "https://github.com/Runix-lab/runix-fs",
         "https://github.com/Runix-lab/ai4s-for-programmers",
+        "https://router.runixcloud.io/",
         "https://benchmark.runixcloud.io/",
         "https://ai4s.runixcloud.io/"
       ],
@@ -591,11 +595,28 @@
       }
     },
     {
+      "@type": "Blog",
+      "@id": "https://runixcloud.io/blog/#blog",
+      "name": "Runix Lab Engineering Blog",
+      "description": "Engineering guides on enterprise LLM gateways, AI file systems, open-weight model serving, auditable training data and domain agents.",
+      "url": "https://runixcloud.io/blog/",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://runixcloud.io/#org"
+      },
+      "sameAs": [
+        "https://runixcloud.io/zh/blog/"
+      ]
+    },
+    {
       "@type": "Course",
-      "@id": "https://ai4s.runixcloud.io/study/#course",
+      "@id": "https://ai4s.runixcloud.io/#course",
       "name": "AI for Science for Programmers",
       "description": "Free open-source two-day course teaching antibody, protein sequence, structure and biological data engineering to programmers, released under CC BY-SA 4.0 and MIT.",
-      "url": "https://ai4s.runixcloud.io/en/",
+      "url": "https://ai4s.runixcloud.io/",
       "inLanguage": [
         "zh-CN",
         "en"
@@ -609,7 +630,7 @@
         "@id": "https://runixcloud.io/#org"
       },
       "sameAs": [
-        "https://ai4s.runixcloud.io/",
+        "https://ai4s.runixcloud.io/en/",
         "https://github.com/Runix-lab/ai4s-for-programmers"
       ]
     },

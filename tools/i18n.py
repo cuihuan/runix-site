@@ -89,6 +89,8 @@ CN_PAGES = [
     "blog/fuse-csi-or-sdk-mounting-object-storage-for-ml.html", "blog/fast-model-weight-loading-for-llm-inference-cold-starts.html",
     # thirty-first wave (14-day SEO/GEO autopilot Cycle #52): training data provenance (SPDX) & three-tier deduplication guides
     "blog/training-data-provenance-and-licence.html", "blog/deduplication-exact-near-semantic.html",
+    # thirty-second wave (14-day SEO/GEO autopilot Cycle #53): domain-specific AI agents post & Runix Pipeline engagement docs
+    "blog/ai-agents-by-domain.html", "docs/pipeline.html",
 ]
 
 

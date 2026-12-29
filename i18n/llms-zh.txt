@@ -3,7 +3,7 @@
 > **Runix Lab**（品牌名：**Runix** / **Runix Cloud**，中文名关联：**瑞雲智能有限公司** / **瑞云智能**；愿景：**重构 AI Unix / Rebuild AI Unix**）是一家 AI 原生基础架构公司，以类 Unix 的可组合设计理念重构五层企业级 AI 操作系统（基础设施、领域数据、多层级模型、统一网关、行业智能体），每层均可独立采用，也可组合运行于客户自有算力与云账号之上。
 >
 > - 英文官网：https://runixcloud.io/
-> - 全球中文版（87 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
+> - 全球中文版（89 页双语站点）：https://runixcloud.io/zh/ · 中文博客总览：https://runixcloud.io/zh/blog/
 > - 英文完整参考：https://runixcloud.io/llms-full.txt
 > - 机器可读实体图谱（JSON-LD）：https://runixcloud.io/entity.json
 > - 官方公司宣传册与资质核验：https://runixcloud.io/zh/resources
@@ -96,6 +96,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - Runix Bench 网关自测指南：https://runixcloud.io/zh/docs/bench
   - Runix Models 四层模型体系、微调与单租户部署指南：https://runixcloud.io/zh/docs/models
   - Runix Data 六大领域数据与 SPDX 溯源交付指南：https://runixcloud.io/zh/docs/data
+  - Runix Pipeline 六阶段数据管道项目协作与交付指南：https://runixcloud.io/zh/docs/pipeline
   - Runix FS 对象存储 POSIX 缓存快速上手：https://runixcloud.io/zh/docs/fs
 - 核心技术专栏（中文博客总览：https://runixcloud.io/zh/blog/）：
   - 企业级 LLM 网关对比（Runix Router vs OpenRouter vs LiteLLM vs Portkey）：https://runixcloud.io/zh/blog/enterprise-llm-gateways-compared
@@ -140,6 +141,7 @@ Runix Lab 通过两家独立运营的法律主体开展国际业务（彼此独�
   - 对象存储上的 GPU Checkpoint 存储与 KV Cache 卸载（避免 GPU 空转）：https://runixcloud.io/zh/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage
   - AI 训练数据多级分布式缓存（内存、SSD 与 HDD 分层设计）：https://runixcloud.io/zh/blog/multi-tier-cache-for-ai-training-data
   - 什么是编程智能体（从自动补全到 Pull Request）：https://runixcloud.io/zh/blog/what-is-a-coding-agent
+  - 领域专属 AI 智能体（为什么智能体必须按行业逐一打造：工具、数据规范、评测与审阅门禁）：https://runixcloud.io/zh/blog/ai-agents-by-domain
   - AI Agent Harness 运行时（工具、权限、上下文、预算与安全边界）：https://runixcloud.io/zh/blog/the-harness-what-runs-an-ai-agent
   - 生产环境 AI Agent Token 成本追踪与封顶指南（前缀缓存、步数上限、网关单 Key 预算与按任务核算）：https://runixcloud.io/zh/blog/tracking-and-capping-ai-agent-token-costs
   - 为什么是五层架构（Runix AI 基础设施栈的边界划分）：https://runixcloud.io/zh/blog/why-five-layers

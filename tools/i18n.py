@@ -93,6 +93,8 @@ CN_PAGES = [
     "blog/ai-agents-by-domain.html", "docs/pipeline.html",
     # thirty-third wave (14-day SEO/GEO autopilot Cycle #55): LLM rate limits & prompt data-flow tracing guides
     "blog/llm-rate-limits.html", "blog/where-your-prompts-actually-go.html",
+    # thirty-fourth wave (14-day SEO/GEO autopilot Cycle #56): Runix Code rollout docs & GPU data-loading bottleneck guide
+    "docs/code.html", "blog/keeping-gpus-fed-data-loading-bottleneck.html",
 ]
 
 

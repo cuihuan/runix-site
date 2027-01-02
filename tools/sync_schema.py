@@ -31,7 +31,11 @@ SITE = "https://runixcloud.io"
 
 def text_of(fragment):
     """Visible text of an HTML fragment, whitespace-normalised."""
-    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+    s = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+    s = re.sub(r"\s+([.,;:!?])", r"\1", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    return s
 
 
 def faq_from_section(html, heading):

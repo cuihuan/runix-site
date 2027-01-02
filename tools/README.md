@@ -54,7 +54,7 @@ because a lapsed certificate takes everything down and gives a month of
 warning nobody is watching for.
 | `link_rot.py` | Probes every external source we cite (published pages and drafts) twice and reports any that stop resolving. Wired into `daily_check.sh`: a deploy cannot break a link on another company's site, but time can. |
 
-## Product sub-sites (six Pages projects)
+## Product sub-sites (five Pages projects + AWS Marketplace fs. control plane)
 
 `build_subsites.py <outdir>` rebuilds the product landing pages as standalone
 sites, one Pages project each (`MAP` in that file is the list). `deploy.sh`
@@ -62,7 +62,7 @@ re-deploys them itself when `subsite_drift.sh` finds them behind; by hand:
 
     CLOUDFLARE_API_TOKEN=... tools/deploy_subsites.sh
 
-That builds all six, deploys them with the commit they were built from, and
+That builds the five active Pages subsites, deploys them with the commit they were built from, and
 verifies the domains afterwards.
 `daily_check.sh` compares each subdomain's CSP and cache headers against the
 main site's and tells you when they have drifted, so this is not something you
@@ -74,7 +74,7 @@ have to remember.
 | `runix-comic` | comic.runixcloud.io |
 | `runix-code` | code.runixcloud.io |
 | `runix-data` | data.runixcloud.io |
-| `runix-fs` | fs.runixcloud.io (added 2026-09-29 with the Runix FS launch) |
+| `runix-fs` (retired) | `fs.runixcloud.io` is now the AWS Marketplace control plane on `superkiro-aws` (`/` 302s to `runixcloud.io/fs`; `/health/live` 200), not a Pages project. |
 | `runix-models` | models.runixcloud.io (added 2026-09-30) |
 
 **They also carry `_headers`, so a change to the CSP or cache policy on the main

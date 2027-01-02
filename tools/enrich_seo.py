@@ -198,7 +198,7 @@ def _clean_text(fragment):
     return s
 
 
-def _trim_sentence(text, limit=240):
+def _trim_sentence(text, limit=265):
     text = text.strip()
     if text.endswith(":"):
         prev = text.rfind(". ")
@@ -246,7 +246,7 @@ def extract_doc_steps(doc, url):
             summary = _clean_text(first_p.group(1))
         if not summary:
             summary = _clean_text(chunk)
-        summary = _trim_sentence(summary, limit=240)
+        summary = _trim_sentence(summary, limit=265)
         if name and summary:
             steps.append({
                 "@type": "HowToStep",

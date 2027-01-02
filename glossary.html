@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=97">
+<link rel="stylesheet" href="assets/style.css?v=98">
 <script src="assets/site-config.js?v=19" defer></script>
 <title>Runix Glossary: Gateway, Data and File System Terms | Runix</title>
 <meta name="description" content="32 AI Unix terms: LLM gateway, multi-FS, sandbox isolation, semantic cache, model distillation, data provenance and compliance, with how to verify each.">
@@ -440,7 +440,7 @@
   </div>
 </div>
 <article class="article">
-<div class="glossary-tools">
+<div class="glossary-tools" hidden>
   <label class="visually-hidden" for="glossary-filter">Filter glossary terms</label>
   <input id="glossary-filter" class="glossary-search" type="search" placeholder="Filter 32 terms (e.g. failover, SPDX, FUSE, cache)..." autocomplete="off">
   <p class="glossary-count" id="glossary-count" aria-live="polite">Showing all 32 terms across 6 groups</p>
@@ -521,77 +521,77 @@
   <p>A service that sits between your application and one or more model providers, presenting a single API while handling routing, retries, key custody, quotas and usage accounting.</p>
   <p><strong>How to verify.</strong> Point a client at it and remove a provider key from your application: if the request still works and spend shows up attributed correctly, the gateway is doing its job.</p>
   <p><strong>Common mistake.</strong> Treating it as a proxy. A proxy forwards; a gateway takes responsibility for what happens when an upstream misbehaves.</p>
-  <p class="g-more"><a href="/blog/what-is-an-llm-gateway">What Is an LLM Gateway?</a><a href="/docs/router">Runix Router docs</a><a href="/router">Runix Router</a></p>
+  <ul class="g-more"><li><a href="/blog/what-is-an-llm-gateway">What Is an LLM Gateway?</a></li><li><a href="/docs/router">Runix Router docs</a></li><li><a href="/router">Runix Router</a></li></ul>
 </div>
 <div class="glossary-term" id="llm-router">
   <h3>LLM router</h3>
   <p>The routing layer that decides which model or provider serves a given request by cost, health, capability or explicit policy.</p>
   <p><strong>How to verify.</strong> Send the same request twice under different routing policies and compare which upstream served it in the response metadata.</p>
   <p><strong>Common mistake.</strong> Assuming routing means cheapest. Routing on health matters more the day a provider degrades.</p>
-  <p class="g-more"><a href="/blog/llm-router-vs-llm-gateway">LLM Router vs LLM Gateway</a><a href="/docs/router#model-selection">Model selection docs</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-router-vs-llm-gateway">LLM Router vs LLM Gateway</a></li><li><a href="/docs/router#model-selection">Model selection docs</a></li></ul>
 </div>
 <div class="glossary-term" id="gateway-benchmark">
   <h3>LLM gateway benchmark</h3>
   <p>An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity, price against vendor list, 30-day stability, TTFT and throughput, and prompt caching.</p>
   <p><strong>How to verify.</strong> Run the open-source self-test probe locally with your own key and inspect raw token counts, latency percentiles and model fingerprint diffs against the upstream endpoint.</p>
   <p><strong>Common mistake.</strong> Trusting marketing latency charts or choosing the cheapest relay without checking for model substitution or fake buffered streaming.</p>
-  <p class="g-more"><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway</a><a href="/docs/bench">Runix Bench guide</a><a href="/bench">Runix Bench</a></p>
+  <ul class="g-more"><li><a href="/blog/how-to-benchmark-an-llm-gateway">How to benchmark an LLM gateway</a></li><li><a href="/docs/bench">Runix Bench guide</a></li><li><a href="/bench">Runix Bench</a></li></ul>
 </div>
 <div class="glossary-term" id="failover">
   <h3>Failover</h3>
   <p>Re-issuing a request to a healthy alternative when the first choice errors, rate-limits or times out.</p>
   <p><strong>How to verify.</strong> Block one provider at the network level and confirm requests still complete while observing how the latency distribution shifts.</p>
   <p><strong>Common mistake.</strong> Counting a retry to the same failing provider as failover. If the alternative shares the failure domain, nothing failed over.</p>
-  <p class="g-more"><a href="/blog/model-failover">Designing for Model Failover</a><a href="/docs/router#when-a-provider-fails">Provider failover docs</a></p>
+  <ul class="g-more"><li><a href="/blog/model-failover">Designing for Model Failover</a></li><li><a href="/docs/router#when-a-provider-fails">Provider failover docs</a></li></ul>
 </div>
 <div class="glossary-term" id="retry-budget">
   <h3>Retry budget</h3>
   <p>A cap on the fraction of total traffic allowed to be retries so a widespread failure cannot turn into self-inflicted load amplification.</p>
   <p><strong>How to verify.</strong> Express it as a percentage of window traffic and alert when the retry share approaches the ceiling.</p>
   <p><strong>Common mistake.</strong> Setting per-request retry counts without a global budget: three retries each sounds modest until every request triggers them at once.</p>
-  <p class="g-more"><a href="/blog/llm-retry-budget">Retry Budgets for LLM APIs</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-retry-budget">Retry Budgets for LLM APIs</a></li></ul>
 </div>
 <div class="glossary-term" id="circuit-breaker">
   <h3>Circuit breaker</h3>
   <p>A switch that stops sending traffic to an upstream once its failure rate crosses a threshold, then probes cautiously before restoring it.</p>
   <p><strong>How to verify.</strong> Watch breaker state transitions in logs during a real outage; a breaker that never opens is decorative.</p>
   <p><strong>Common mistake.</strong> Keying the breaker on the provider alone. Providers fail per model far more often than they fail entirely.</p>
-  <p class="g-more"><a href="/blog/model-failover">Designing for Model Failover</a></p>
+  <ul class="g-more"><li><a href="/blog/model-failover">Designing for Model Failover</a></li></ul>
 </div>
 <div class="glossary-term" id="streaming">
   <h3>Streaming (SSE)</h3>
   <p>Delivering a response incrementally as it is generated, usually as server-sent events, so the reader sees output before the model finishes.</p>
   <p><strong>How to verify.</strong> Measure time to first token separately from total time — streaming transforms perceived latency without changing full decode time.</p>
   <p><strong>Common mistake.</strong> Assuming failover still works mid-stream. Once bytes are emitted, clean recovery is a much harder problem.</p>
-  <p class="g-more"><a href="/blog/streaming-llm-failover">Streaming LLM Failover</a><a href="/docs/router#streaming">Streaming in Router docs</a></p>
+  <ul class="g-more"><li><a href="/blog/streaming-llm-failover">Streaming LLM Failover</a></li><li><a href="/docs/router#streaming">Streaming in Router docs</a></li></ul>
 </div>
 <div class="glossary-term" id="ttft">
   <h3>Time to first token (TTFT)</h3>
   <p>The delay between sending a request and receiving the first token of the response.</p>
   <p><strong>How to verify.</strong> Measure at the client on streaming requests over a distribution — a single sample tells you nothing.</p>
   <p><strong>Common mistake.</strong> Reporting an average. Latency distributions are skewed, so quote p50, p95 and p99.</p>
-  <p class="g-more"><a href="/docs/bench#reading-the-five-dimensions">Measuring TTFT in Runix Bench</a></p>
+  <ul class="g-more"><li><a href="/docs/bench#reading-the-five-dimensions">Measuring TTFT in Runix Bench</a></li></ul>
 </div>
 <div class="glossary-term" id="prompt-caching">
   <h3>Prompt caching</h3>
   <p>Reusing provider-side computation for a repeated prompt prefix so shared system instructions or context are not billed at full input rate twice.</p>
   <p><strong>How to verify.</strong> Compare billed cached input tokens against total input tokens for a workload with a stable prefix.</p>
   <p><strong>Common mistake.</strong> Assuming any repetition caches. Caching keys on an exact prefix, so a timestamp near the top silently defeats it.</p>
-  <p class="g-more"><a href="/blog/prompt-caching-explained">Prompt Caching Explained</a><a href="/docs/bench#reading-the-five-dimensions">Prompt cache probes</a></p>
+  <ul class="g-more"><li><a href="/blog/prompt-caching-explained">Prompt Caching Explained</a></li><li><a href="/docs/bench#reading-the-five-dimensions">Prompt cache probes</a></li></ul>
 </div>
 <div class="glossary-term" id="semantic-cache">
   <h3>Semantic cache</h3>
   <p>A gateway-layer cache matching incoming requests by embedding similarity rather than exact byte-for-byte prefix equality.</p>
   <p><strong>How to verify.</strong> Replay a labelled set of real queries with known ground-truth answers and track false-hit rate alongside latency savings.</p>
   <p><strong>Common mistake.</strong> Enabling semantic caching on stateful or personalised workloads without scoping keys by tenant, permissions and prompt version.</p>
-  <p class="g-more"><a href="/router#gateways">Gateway caching architecture</a><a href="/blog/prompt-caching-explained">Prompt Caching Explained</a></p>
+  <ul class="g-more"><li><a href="/router#gateways">Gateway caching architecture</a></li><li><a href="/blog/prompt-caching-explained">Prompt Caching Explained</a></li></ul>
 </div>
 <div class="glossary-term" id="rate-limit">
   <h3>Rate limit (429)</h3>
   <p>A provider's cap on requests or tokens per interval, signalled by an HTTP 429 response.</p>
   <p><strong>How to verify.</strong> Track the ratio of 429s to total requests per provider and per model, not just the raw count.</p>
   <p><strong>Common mistake.</strong> Retrying a 429 immediately without backoff, which burns the next window's allowance before it opens.</p>
-  <p class="g-more"><a href="/blog/llm-rate-limits">Surviving LLM Rate Limits</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-rate-limits">Surviving LLM Rate Limits</a></li></ul>
 </div>
 </section>
 
@@ -602,21 +602,21 @@
   <p>Adapting an open-weight model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain data using SFT, LoRA, QLoRA or DPO, then scoring it against your production baseline.</p>
   <p><strong>How to verify.</strong> Evaluate the tuned checkpoint against your live model on a held-out, source-split test set plus regression tasks you did not tune on.</p>
   <p><strong>Common mistake.</strong> Tuning before checking the base model's commercial licence restrictions, or leaking test records across the train-eval split.</p>
-  <p class="g-more"><a href="/blog/lora-qlora-and-full-fine-tuning">LoRA vs QLoRA vs Full Fine-Tuning</a><a href="/docs/models">Runix Models guide</a><a href="/models">Runix Models</a></p>
+  <ul class="g-more"><li><a href="/blog/lora-qlora-and-full-fine-tuning">LoRA vs QLoRA vs Full Fine-Tuning</a></li><li><a href="/docs/models">Runix Models guide</a></li><li><a href="/models">Runix Models</a></li></ul>
 </div>
 <div class="glossary-term" id="single-tenant-serving">
   <h3>Single-tenant model serving</h3>
   <p>Running a model endpoint on dedicated compute inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing.</p>
   <p><strong>How to verify.</strong> Confirm inference nodes are dedicated under your network boundary with predictable p95 latency and written data-residency terms.</p>
   <p><strong>Common mistake.</strong> Assuming dedicated GPUs automatically beat token APIs at low traffic; single-tenant serving pays off at sustained utilisation or strict isolation.</p>
-  <p class="g-more"><a href="/blog/single-tenant-model-serving-explained">Single-Tenant Model Serving Explained</a><a href="/docs/models#single-tenant-serving">Single-tenant serving docs</a></p>
+  <ul class="g-more"><li><a href="/blog/single-tenant-model-serving-explained">Single-Tenant Model Serving Explained</a></li><li><a href="/docs/models#single-tenant-serving">Single-tenant serving docs</a></li></ul>
 </div>
 <div class="glossary-term" id="model-distillation">
   <h3>Model distillation</h3>
   <p>Training a smaller student model (typically 1B to 14B parameters) to match a frontier teacher on a narrow task, then quantising it for low-latency or on-device serving.</p>
   <p><strong>How to verify.</strong> Compare the distilled student against the teacher on a source-split held-out test set for accuracy, schema adherence and cost per thousand requests.</p>
   <p><strong>Common mistake.</strong> Distilling unverified synthetic outputs without checking teacher licence terms or filtering hallucinations.</p>
-  <p class="g-more"><a href="/blog/edge-small-models-in-production">Edge Small Models in Production</a><a href="/models#tiers">Edge Models in Runix Models</a></p>
+  <ul class="g-more"><li><a href="/blog/edge-small-models-in-production">Edge Small Models in Production</a></li><li><a href="/models#tiers">Edge Models in Runix Models</a></li></ul>
 </div>
 </section>
 
@@ -627,21 +627,21 @@
   <p>Per-record metadata recording where a training sample originated, when it was retrieved, which cleaning stages ran and which SPDX licence identifier governs permitted use.</p>
   <p><strong>How to verify.</strong> Pull ten random records from a delivered dataset and trace each back to its source URL, retrieval timestamp, cleaning stage and SPDX tag.</p>
   <p><strong>Common mistake.</strong> Treating a repository README as licence proof for every file inside instead of detecting licences per file.</p>
-  <p class="g-more"><a href="/blog/training-data-provenance-and-licence">Training Data Provenance</a><a href="/docs/data#provenance-and-licence">Provenance in Runix Data docs</a><a href="/data">Runix Data</a></p>
+  <ul class="g-more"><li><a href="/blog/training-data-provenance-and-licence">Training Data Provenance</a></li><li><a href="/docs/data#provenance-and-licence">Provenance in Runix Data docs</a></li><li><a href="/data">Runix Data</a></li></ul>
 </div>
 <div class="glossary-term" id="deduplication">
   <h3>Deduplication</h3>
   <p>Removing repeated records from a corpus before retrieval or fine-tuning across exact, near-duplicate (MinHash) and semantic similarity tiers.</p>
   <p><strong>How to verify.</strong> Inspect the quality report for drop counts per tier; a pipeline that cannot report what it dropped cannot be audited.</p>
   <p><strong>Common mistake.</strong> Stopping at exact hash matches while leaving near-duplicates that skew retrieval and inflate evaluation scores.</p>
-  <p class="g-more"><a href="/blog/deduplication-exact-near-semantic">Exact, Near and Semantic Deduplication</a><a href="/docs/pipeline#the-six-stages">Six stages in Runix Pipeline</a></p>
+  <ul class="g-more"><li><a href="/blog/deduplication-exact-near-semantic">Exact, Near and Semantic Deduplication</a></li><li><a href="/docs/pipeline#the-six-stages">Six stages in Runix Pipeline</a></li></ul>
 </div>
 <div class="glossary-term" id="pii-masking">
   <h3>PII masking</h3>
   <p>Detecting and redacting personal data before it reaches a model or a stored training corpus.</p>
   <p><strong>How to verify.</strong> Verify the failure mode: on an ambiguous field or detector error, the pipeline must mask or hold back rather than pass through.</p>
   <p><strong>Common mistake.</strong> Optimising only for recall while letting uncertain records fail open into production datasets.</p>
-  <p class="g-more"><a href="/blog/pii-masking-that-fails-closed">Fail-Closed PII Masking</a><a href="/docs/data#verification-and-splits">PII masking in Runix Data</a></p>
+  <ul class="g-more"><li><a href="/blog/pii-masking-that-fails-closed">Fail-Closed PII Masking</a></li><li><a href="/docs/data#verification-and-splits">PII masking in Runix Data</a></li></ul>
 </div>
 </section>
 
@@ -652,42 +652,42 @@
   <p>A file system engineered for AI read patterns — many parallel readers, large datasets and frequent checkpoints — layered over object storage with a distributed cache in front.</p>
   <p><strong>How to verify.</strong> Point an existing data loader at the mount without code changes and compare second-epoch read latency against the first.</p>
   <p><strong>Common mistake.</strong> Assuming every write lands in the bucket synchronously; check whether the mount uses cache mode or async file-system mode.</p>
-  <p class="g-more"><a href="/fs">Runix FS</a><a href="/docs/fs">Runix FS quick start</a></p>
+  <ul class="g-more"><li><a href="/fs">Runix FS</a></li><li><a href="/docs/fs">Runix FS quick start</a></li></ul>
 </div>
 <div class="glossary-term" id="posix-semantics">
   <h3>POSIX semantics</h3>
   <p>Standard local-disk file behaviour expected by existing tools: open, read, write, seek, atomic rename, directory listing and permissions.</p>
   <p><strong>How to verify.</strong> Run an atomic rename and git status against the mount — both depend on semantics plain object storage lacks.</p>
   <p><strong>Common mistake.</strong> Assuming every object-storage mount supports in-place edits or atomic renames needed by coding agents.</p>
-  <p class="g-more"><a href="/docs/fs">Runix FS quick start</a></p>
+  <ul class="g-more"><li><a href="/docs/fs">Runix FS quick start</a></li></ul>
 </div>
 <div class="glossary-term" id="multi-tier-cache">
   <h3>Multi-tier cache</h3>
   <p>A distributed cache spanning memory, SSD and HDD on worker nodes that serves hot data from the fastest tier and falls back to object storage on misses.</p>
   <p><strong>How to verify.</strong> Read a large file twice and verify on the object store's request metrics that the second read never hits the bucket.</p>
   <p><strong>Common mistake.</strong> Sizing the cache for the entire bucket instead of the active working set read repeatedly by jobs.</p>
-  <p class="g-more"><a href="/fs">Runix FS</a><a href="/docs/fs#managing-the-cache">Managing the cache</a></p>
+  <ul class="g-more"><li><a href="/fs">Runix FS</a></li><li><a href="/docs/fs#managing-the-cache">Managing the cache</a></li></ul>
 </div>
 <div class="glossary-term" id="csi-driver">
   <h3>CSI driver</h3>
   <p>The Kubernetes Container Storage Interface plugin that turns a PersistentVolumeClaim into a volume mounted inside a pod.</p>
   <p><strong>How to verify.</strong> Create several hundred claims at once and time binding; provisioning via namespace directories avoids cloud API rate limits.</p>
   <p><strong>Common mistake.</strong> Using cloud block volumes for dense per-pod agent workspaces where node attachment limits run out long before CPU.</p>
-  <p class="g-more"><a href="/docs/fs#kubernetes">Kubernetes CSI in Runix FS</a></p>
+  <ul class="g-more"><li><a href="/docs/fs#kubernetes">Kubernetes CSI in Runix FS</a></li></ul>
 </div>
 <div class="glossary-term" id="kv-cache-offload">
   <h3>KV cache offload</h3>
   <p>Moving an LLM's attention key-value cache out of GPU HBM into host memory or a shared storage tier so a computed prefix can be reused across replicas.</p>
   <p><strong>How to verify.</strong> Send the same long prefix to two different inference replicas and verify the second skips most prefill work.</p>
   <p><strong>Common mistake.</strong> Keeping prefix caches trapped inside single-GPU VRAM where a load balancer's next request misses it.</p>
-  <p class="g-more"><a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">KV Cache Offloading on Object Storage</a></p>
+  <ul class="g-more"><li><a href="/blog/checkpoint-saving-and-kv-cache-offloading-on-object-storage">KV Cache Offloading on Object Storage</a></li></ul>
 </div>
 <div class="glossary-term" id="multi-filesystem-federation">
   <h3>Multi-filesystem federation (Multi-FS)</h3>
   <p>Unifying multiple object stores and file backends — such as AWS S3, GCS, Azure Blob, MinIO and HDFS — under one namespace with per-mount caching and sync policies.</p>
   <p><strong>How to verify.</strong> Mount two buckets from different storage backends under one root path and verify application reads span both unchanged.</p>
   <p><strong>Common mistake.</strong> Copying terabytes across clouds before training starts instead of federating the namespace and caching the working set.</p>
-  <p class="g-more"><a href="/fs#infra-suite">Runix Multi-FS</a><a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">Cache Mode vs File-System Mode</a></p>
+  <ul class="g-more"><li><a href="/fs#infra-suite">Runix Multi-FS</a></li><li><a href="/blog/when-the-bucket-is-the-truth-two-mount-modes">Cache Mode vs File-System Mode</a></li></ul>
 </div>
 </section>
 
@@ -698,21 +698,21 @@
   <p>A composable five-layer architecture for enterprise AI spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works standalone or together.</p>
   <p><strong>How to verify.</strong> Adopt one layer independently (such as Runix Router or Runix FS) and verify it runs cleanly without forcing migration of the rest of your stack.</p>
   <p><strong>Common mistake.</strong> Buying a closed monolith where swapping a model provider, storage bucket or eval harness requires rewriting the platform.</p>
-  <p class="g-more"><a href="/blog/ai-operating-system-architecture">AI Operating System Architecture</a><a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a><a href="/docs/">Runix Docs</a></p>
+  <ul class="g-more"><li><a href="/blog/ai-operating-system-architecture">AI Operating System Architecture</a></li><li><a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a></li><li><a href="/docs/">Runix Docs</a></li></ul>
 </div>
 <div class="glossary-term" id="agent-harness">
   <h3>Agent harness</h3>
   <p>The runtime wrapper around a model enforcing tool permissions, sandbox isolation, context budgets, audit logs and human review gates before changes merge.</p>
   <p><strong>How to verify.</strong> Trigger an out-of-scope tool call or failing test and verify the harness blocks silent writes and surfaces an attributable diff.</p>
   <p><strong>Common mistake.</strong> Treating the model weights as the whole agent; in production, the harness determines safety, reproducibility and cost.</p>
-  <p class="g-more"><a href="/blog/the-harness-what-runs-an-ai-agent">The Harness: What Runs an AI Agent</a><a href="/docs/code">Runix Code rollout guide</a><a href="/code">Runix Code</a></p>
+  <ul class="g-more"><li><a href="/blog/the-harness-what-runs-an-ai-agent">The Harness: What Runs an AI Agent</a></li><li><a href="/docs/code">Runix Code rollout guide</a></li><li><a href="/code">Runix Code</a></li></ul>
 </div>
 <div class="glossary-term" id="sandbox-isolation">
   <h3>Sandbox isolation</h3>
   <p>Running model-generated code or untrusted agent tools inside fast-boot, resource-capped and network-restricted containers isolated from host credentials and production systems.</p>
   <p><strong>How to verify.</strong> Attempt to read host env vars, exceed memory limits or open unauthorised egress from inside a sandbox; every attempt must block and log.</p>
   <p><strong>Common mistake.</strong> Running agent shell commands inside a shared app container with ambient cloud keys, relying on prompts instead of OS isolation.</p>
-  <p class="g-more"><a href="/fs#infra-suite">Runix Sandbox</a><a href="/router#gateways">Sandbox Gateway</a><a href="/blog/verified-coding-tasks-fail-to-pass">Verified Container Tasks</a></p>
+  <ul class="g-more"><li><a href="/fs#infra-suite">Runix Sandbox</a></li><li><a href="/router#gateways">Sandbox Gateway</a></li><li><a href="/blog/verified-coding-tasks-fail-to-pass">Verified Container Tasks</a></li></ul>
 </div>
 </section>
 
@@ -723,42 +723,42 @@
   <p>A credential issued by the gateway rather than the upstream provider, carrying its own spend quota, model allowlist, expiry date and IP allowlist.</p>
   <p><strong>How to verify.</strong> Revoke one virtual key and verify the blast radius is limited to one consumer with zero upstream key rotation.</p>
   <p><strong>Common mistake.</strong> Sharing one raw provider key across teams; the first leak forces an emergency rotation across every service.</p>
-  <p class="g-more"><a href="/blog/llm-api-key-management">LLM Provider Key Management</a><a href="/docs/router#limits-usage-and-cost">Per-key limits docs</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-api-key-management">LLM Provider Key Management</a></li><li><a href="/docs/router#limits-usage-and-cost">Per-key limits docs</a></li></ul>
 </div>
 <div class="glossary-term" id="cost-attribution">
   <h3>Cost attribution</h3>
   <p>Assigning model spend to the exact team, customer or feature that caused it rather than reconciling one undifferentiated provider invoice.</p>
   <p><strong>How to verify.</strong> Issue separate virtual keys per organisational boundary and verify monthly statements split cleanly along those keys.</p>
   <p><strong>Common mistake.</strong> Trying to reconstruct attribution after the fact from ad-hoc logs once finance disputes the bill.</p>
-  <p class="g-more"><a href="/blog/llm-cost-attribution">Per-Team LLM Cost Attribution</a><a href="/docs/router#limits-usage-and-cost">Usage and cost docs</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-cost-attribution">Per-Team LLM Cost Attribution</a></li><li><a href="/docs/router#limits-usage-and-cost">Usage and cost docs</a></li></ul>
 </div>
 <div class="glossary-term" id="observability">
   <h3>Observability (for LLM traffic)</h3>
   <p>Recording operational metadata per request — latency, token breakdown, model, status and request id — without hoarding prompt bodies unnecessarily.</p>
   <p><strong>How to verify.</strong> Take a past production incident and verify whether retained operational metadata alone explains root cause and cost.</p>
   <p><strong>Common mistake.</strong> Logging full prompts and responses by default, creating a retention liability when request ids and token counts were what you needed.</p>
-  <p class="g-more"><a href="/blog/llm-observability">What to Log for LLM Traffic</a><a href="/docs/router#errors-and-request-ids">Errors and request ids</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-observability">What to Log for LLM Traffic</a></li><li><a href="/docs/router#errors-and-request-ids">Errors and request ids</a></li></ul>
 </div>
 <div class="glossary-term" id="blast-radius">
   <h3>Blast radius</h3>
   <p>How much of your production system breaks when a single credential, upstream provider or component fails or leaks.</p>
   <p><strong>How to verify.</strong> Ask what stops working if one API key leaks and must be revoked within five minutes.</p>
   <p><strong>Common mistake.</strong> Measuring blast radius only for infrastructure outages when leaked credentials are the more frequent incident.</p>
-  <p class="g-more"><a href="/blog/llm-api-key-management">Scope, Rotation and Blast Radius</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-api-key-management">Scope, Rotation and Blast Radius</a></li></ul>
 </div>
 <div class="glossary-term" id="data-residency">
   <h3>Data residency</h3>
   <p>Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, datasets and logs across an AI stack.</p>
   <p><strong>How to verify.</strong> Trace every hop — client, gateway, upstream endpoint and log sink — and confirm contractual jurisdiction and retention in writing.</p>
   <p><strong>Common mistake.</strong> Assuming your app region enforces residency when a gateway silently routes inference across borders.</p>
-  <p class="g-more"><a href="/blog/llm-data-residency-and-gateway-guardrails">LLM Data Residency</a><a href="/security">Runix Security</a></p>
+  <ul class="g-more"><li><a href="/blog/llm-data-residency-and-gateway-guardrails">LLM Data Residency</a></li><li><a href="/security">Runix Security</a></li></ul>
 </div>
 <div class="glossary-term" id="fail-closed-guardrail">
   <h3>Fail-closed guardrail</h3>
   <p>A privacy, quota or compliance check that blocks, masks or holds back a request or record whenever verification is uncertain, times out or errors.</p>
   <p><strong>How to verify.</strong> Inject a malformed payload, ambiguous PII field or simulated detector timeout and verify the system rejects or redacts rather than forwarding.</p>
   <p><strong>Common mistake.</strong> Defaulting safety or budget gates to fail open, turning any detector glitch into an undetected breach or runaway bill.</p>
-  <p class="g-more"><a href="/blog/pii-masking-that-fails-closed">Fail-Closed PII Masking</a><a href="/blog/llm-budgets-per-team-and-per-feature">LLM Budgets Per Team</a><a href="/security#data-handling">Security data handling</a></p>
+  <ul class="g-more"><li><a href="/blog/pii-masking-that-fails-closed">Fail-Closed PII Masking</a></li><li><a href="/blog/llm-budgets-per-team-and-per-feature">LLM Budgets Per Team</a></li><li><a href="/security#data-handling">Security data handling</a></li></ul>
 </div>
 </section>
 
@@ -770,11 +770,15 @@
 (function(){
   var inp = document.getElementById('glossary-filter');
   var out = document.getElementById('glossary-count');
+  var tools = document.querySelector('.glossary-tools');
   if (!inp || !out) return;
+  if (tools) tools.hidden = false;
   var terms = Array.prototype.slice.call(document.querySelectorAll('.glossary-term'));
   var groups = Array.prototype.slice.call(document.querySelectorAll('.glossary-group'));
   var total = terms.length;
-  inp.addEventListener('input', function(){
+  var allText = out.textContent;
+  var tpl = out.getAttribute('data-match-tpl') || 'Showing {shown} of {total} terms matching "{q}"';
+  function runFilter(){
     var q = inp.value.trim().toLowerCase();
     var shown = 0;
     terms.forEach(function(el){
@@ -788,8 +792,14 @@
       g.hidden = !any;
     });
     out.textContent = q
-      ? 'Showing ' + shown + ' of ' + total + ' terms matching "' + inp.value.trim() + '"'
-      : 'Showing all ' + total + ' terms across 6 groups';
+      ? tpl.replace('{shown}', shown).replace('{total}', total).replace('{q}', inp.value.trim())
+      : allText;
+  }
+  inp.addEventListener('input', runFilter);
+  document.querySelectorAll('.doc-toc a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (inp.value) { inp.value = ''; runFilter(); }
+    });
   });
 })();
 </script>

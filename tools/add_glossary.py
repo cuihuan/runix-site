@@ -251,7 +251,7 @@ def render_article():
         '</nav>'
     )
     search = (
-        '<div class="glossary-tools">\n'
+        '<div class="glossary-tools" hidden>\n'
         '  <label class="visually-hidden" for="glossary-filter">Filter glossary terms</label>\n'
         f'  <input id="glossary-filter" class="glossary-search" type="search" placeholder="Filter {total} terms (e.g. failover, SPDX, FUSE, cache)..." autocomplete="off">\n'
         f'  <p class="glossary-count" id="glossary-count" aria-live="polite">Showing all {total} terms across 6 groups</p>\n'
@@ -264,8 +264,8 @@ def render_article():
         for term, anchor, definition, verify, mistake, links in terms:
             more = ""
             if links:
-                a_tags = "".join(f'<a href="{href}">{label}</a>' for href, label in links)
-                more = f'\n  <p class="g-more">{a_tags}</p>'
+                li_tags = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
+                more = f'\n  <ul class="g-more">{li_tags}</ul>'
             items.append(
                 f'<div class="glossary-term" id="{anchor}">\n'
                 f'  <h3>{term}</h3>\n'
@@ -293,11 +293,15 @@ def render_article():
 (function(){
   var inp = document.getElementById('glossary-filter');
   var out = document.getElementById('glossary-count');
+  var tools = document.querySelector('.glossary-tools');
   if (!inp || !out) return;
+  if (tools) tools.hidden = false;
   var terms = Array.prototype.slice.call(document.querySelectorAll('.glossary-term'));
   var groups = Array.prototype.slice.call(document.querySelectorAll('.glossary-group'));
   var total = terms.length;
-  inp.addEventListener('input', function(){
+  var allText = out.textContent;
+  var tpl = out.getAttribute('data-match-tpl') || 'Showing {shown} of {total} terms matching "{q}"';
+  function runFilter(){
     var q = inp.value.trim().toLowerCase();
     var shown = 0;
     terms.forEach(function(el){
@@ -311,8 +315,14 @@ def render_article():
       g.hidden = !any;
     });
     out.textContent = q
-      ? 'Showing ' + shown + ' of ' + total + ' terms matching "' + inp.value.trim() + '"'
-      : 'Showing all ' + total + ' terms across 6 groups';
+      ? tpl.replace('{shown}', shown).replace('{total}', total).replace('{q}', inp.value.trim())
+      : allText;
+  }
+  inp.addEventListener('input', runFilter);
+  document.querySelectorAll('.doc-toc a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (inp.value) { inp.value = ''; runFilter(); }
+    });
   });
 })();
 </script>"""

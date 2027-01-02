@@ -103,14 +103,23 @@ FILTER_SCRIPT = """<script>
   var latestSec = document.getElementById('sec-latest');
   var layerSecs = Array.prototype.slice.call(document.querySelectorAll('section[data-layer-sec]'));
   if (!inp || !status || !layerSecs.length) return;
+  var tools = document.querySelector('.blog-tools');
+  if (tools) tools.hidden = false;
   var activeLayer = 'all';
   var total = layerSecs.reduce(function(acc, sec){
     return acc + sec.querySelectorAll('[data-search]').length;
   }, 0);
 
+  function norm(s){
+    return s.toLowerCase().replace(/[^a-z0-9\\u3400-\\u9fff]+/g, ' ').trim();
+  }
+
+  var allText = status.textContent;
+  var matchTpl = status.getAttribute('data-match-tpl') || '';
   function apply(){
-    var q = inp.value.trim().toLowerCase();
-    var filtering = (activeLayer !== 'all') || !!q;
+    var rawQ = inp.value.trim().toLowerCase();
+    var normQ = norm(rawQ);
+    var filtering = (activeLayer !== 'all') || !!rawQ;
     if (latestSec) latestSec.hidden = filtering;
     var shown = 0;
     layerSecs.forEach(function(sec){
@@ -119,7 +128,9 @@ FILTER_SCRIPT = """<script>
       var items = Array.prototype.slice.call(sec.querySelectorAll('[data-search]'));
       var secShown = 0;
       items.forEach(function(el){
-        var hit = layerOk && (!q || el.getAttribute('data-search').indexOf(q) !== -1);
+        var rawText = el.textContent.toLowerCase();
+        var blob = (el.getAttribute('data-search') || '') + ' ' + norm(rawText);
+        var hit = layerOk && (!rawQ || rawText.indexOf(rawQ) !== -1 || (normQ && blob.indexOf(normQ) !== -1));
         el.hidden = !hit;
         if (hit) { secShown++; shown++; }
       });
@@ -130,10 +141,12 @@ FILTER_SCRIPT = """<script>
       sec.hidden = (secShown === 0);
     });
     if (!filtering) {
-      status.textContent = 'Showing all ' + total + ' posts across 6 layers';
-    } else if (q && activeLayer !== 'all') {
+      status.textContent = allText;
+    } else if (matchTpl) {
+      status.textContent = matchTpl.replace('{shown}', shown).replace('{total}', total);
+    } else if (rawQ && activeLayer !== 'all') {
       status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer + ' matching "' + inp.value.trim() + '"';
-    } else if (q) {
+    } else if (rawQ) {
       status.textContent = 'Showing ' + shown + ' of ' + total + ' posts matching "' + inp.value.trim() + '"';
     } else {
       status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer;
@@ -219,7 +232,7 @@ def write_index(posts):
     s = re.sub(r"<!--count-->.*?<!--/count-->", f"<!--count-->{len(posts)} posts<!--/count-->", s, count=1, flags=re.S)
     tools_block = (
         '<!--chips-->'
-        '<div class="blog-tools">'
+        '<div class="blog-tools" hidden>'
         '<label class="visually-hidden" for="blog-filter">Filter engineering posts</label>'
         f'<input id="blog-filter" class="blog-search" type="search" placeholder="Search {len(posts)} posts (e.g. failover, caching, Curvine, LoRA, SPDX)..." autocomplete="off">'
         f'<p class="blog-filter-count" id="blog-filter-count" aria-live="polite">Showing all {len(posts)} posts across 6 layers</p>'
@@ -228,9 +241,10 @@ def write_index(posts):
         "<!--/chips-->"
     )
     s = re.sub(r"<!--chips-->.*?<!--/chips-->", tools_block, s, count=1, flags=re.S)
+    posts_block = "<!--posts-->\n" + "\n\n".join(sections) + "\n" + FILTER_SCRIPT + "\n<!--/posts-->"
     s = re.sub(
         r"<!--posts-->.*?<!--/posts-->",
-        "<!--posts-->\n" + "\n\n".join(sections) + "\n" + FILTER_SCRIPT + "\n<!--/posts-->",
+        lambda _m: posts_block,
         s, count=1, flags=re.S,
     )
     s = write_blog_schema(s, posts)

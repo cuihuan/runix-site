@@ -39,7 +39,7 @@ CURL = '''<div class="term">
 
 PRODUCTS = {
     "router": {
-        "sub": "One OpenAI-compatible API across frontier cloud, self-hosted and edge models — with central key custody, per-key budgets, failover and itemised USD billing.",
+        "sub": "One enterprise LLM gateway with an OpenAI-compatible API across frontier cloud, self-hosted and edge models — with central key custody, per-key budgets, per-account failover and itemised USD billing.",
         "note": 'Evaluation credits on request; no card, nothing to install. Billing is usage-based in USD, <a href="/plans">quoted per workload</a>.',
         "glance": [
             ("Interface", "OpenAI-compatible API (<code>router.runixcloud.io/v1</code>)"),
@@ -100,7 +100,7 @@ PRODUCTS = {
             ("Below &middot; 02 Data", "Runix Data", "Provenance-tracked domain datasets and versioned S3 data lakes feeding training and evaluation.", "/data", "Explore Runix Data"),
             ("The whole stack", "Five layers, eight products", "See how Layer 03 Models connects Data below to the Gateway above.", "/#platform", "See the stack"),
         ],
-        "labels": {"Four model categories": "Tiers", "Compare all four": "Matrix", "From base model": "Capabilities", "Where it sits": "How it works", "Selection criteria": "Criteria", "When a tuned model": "Fit", "Runix Models:": "Governance", "early access works": "How to start"},
+        "labels": {"Four model categories": "Tiers", "Compare all four": "Matrix", "From base model": "Capabilities", "Where it sits": "How it works", "Selection criteria": "Criteria", "When a tuned model": "Fit", "When a dedicated model": "When dedicated fits", "Runix Models:": "Governance", "early access works": "How to start"},
     },
     "data": {
         "glance": [
@@ -120,6 +120,7 @@ PRODUCTS = {
             ("Quality report", "Coverage, exact/near/semantic dedupe counts, extraction confidence and drop reasons per delivery", '<a href="/docs/data">Engagement guide</a>'),
             ("Evaluation split", "Split from training data by source so near-duplicates never leak across splits", "This page"),
             ("Pricing", "Per project or by volume, quoted in writing before work starts", '<a href="/plans">Pricing</a>'),
+            ("Contracting", "Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA and DPA on request", '<a href="/resources">Resources</a>'),
         ],
         "with": [
             ("Above &middot; 03 Models", "Runix Models", "Audited training and evaluation lakes feed self-hosted and domain-tuned models.", "/models", "Explore Runix Models"),
@@ -146,6 +147,7 @@ PRODUCTS = {
             ("Fail-closed masking", "Personal data and secrets masked before training; uncertain detections hold back rather than leak", "This page"),
             ("Quality report", "Coverage, dedupe rates, extraction confidence and drop reasons shipped with every delivery", '<a href="/docs/pipeline">Engagement guide</a>'),
             ("Pricing", "Per project or by volume, quoted in writing before work starts", '<a href="/plans">Pricing</a>'),
+            ("Contracting", "Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA and DPA on request", '<a href="/resources">Resources</a>'),
         ],
         "with": [
             ("Above &middot; 03 Models", "Runix Models", "Model-ready datasets flow straight into fine-tuning and baseline evaluation.", "/models", "Explore Runix Models"),
@@ -157,7 +159,7 @@ PRODUCTS = {
             ("Review a scoped plan", "We define stages, checks, trade-offs and a written quote before any work starts."),
             ("Receive data and quality report", "Delivered batch or continuous in your target format with full drop and dedupe accounting."),
         ],
-        "labels": {"Six stages": "Capabilities"},
+        "labels": {"Six stages": "Capabilities", "Runix Pipeline versus": "Pipeline vs Data"},
     },
     "fs": {
         "glance": [
@@ -183,7 +185,7 @@ PRODUCTS = {
             ("Above &middot; 04 Gateway", "Runix Router", "Router governs Layer 01 Runix Sandbox execution alongside model and agent traffic.", "/router", "Explore Runix Router"),
             ("Below &middot; 00 Compute", "Your own cloud", "GPUs, object storage and Kubernetes stay in your account; Runix FS replaces none of them.", "/#platform", "See the stack"),
         ],
-        "labels": {"Layer 01 infrastructure": "Suite", "Object-storage economics": "Capabilities", "Where it sits": "How it works", "Your code does not change": "Integration", "workloads that stall": "Workloads", "project has measured": "Results", "Open source": "Open source", "early access works": "How to start"},
+        "labels": {"Layer 01 infrastructure": "Suite", "Layer 01 storage": "Storage suite", "Object-storage economics": "Capabilities", "Where it sits": "How it works", "Your code does not change": "Integration", "workloads that stall": "Workloads", "project has measured": "Results", "Open source": "Open source", "early access works": "How to start"},
     },
     "bench": {
         "glance": [
@@ -524,7 +526,10 @@ def number_sections(doc, c):
                 elif "cta-band" in sec:
                     label = "Close"
                 else:
-                    label = "Capabilities" if n == 2 else text.split(",")[0][:24]
+                    short = text.split(",")[0].strip()
+                    if len(short) > 24:
+                        short = short[:24].rsplit(" ", 1)[0].strip() or short[:24]
+                    label = "Capabilities" if n == 2 else short
             head = re.search(r'<div class="section-head[^"]*"[^>]*>\n?', sec)
             ins = head.end()
             sec = sec[:ins] + f'      <p class="sec-no">{n:02d} &middot; {label}</p>\n' + sec[ins:]

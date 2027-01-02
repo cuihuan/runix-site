@@ -33,7 +33,7 @@
 <link rel="alternate" hreflang="x-default" href="https://runixcloud.io/blog/">
 <link rel="icon" href="../assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=97">
+<link rel="stylesheet" href="../assets/style.css?v=98">
 <script src="../assets/site-config.js?v=19" defer></script>
 <script type="application/ld+json">
 {
@@ -660,7 +660,7 @@
     <!--ps:eyebrow--><p class="page-eyebrow">Blog</p><!--/ps:eyebrow-->
     <h1>Engineering notes, by layer of the stack</h1>
     <p>What we learn running AI infrastructure, written for the engineers who run it too. <!--count-->74 posts<!--/count-->, grouped by the layer of the stack each one is about, newest first within each.</p>
-    <!--chips--><div class="blog-tools"><label class="visually-hidden" for="blog-filter">Filter engineering posts</label><input id="blog-filter" class="blog-search" type="search" placeholder="Search 74 posts (e.g. failover, caching, Curvine, LoRA, SPDX)..." autocomplete="off"><p class="blog-filter-count" id="blog-filter-count" aria-live="polite">Showing all 74 posts across 6 layers</p></div><ul class="topic-chips" aria-label="Filter posts by layer"><li><a class="pd-chip is-active" href="#latest" data-filter-layer="all" aria-current="true">All <i>74</i></a></li><li><a class="pd-chip" href="#gateway" data-filter-layer="gateway">Gateway <i>33</i></a></li><li><a class="pd-chip" href="#infrastructure" data-filter-layer="infrastructure">Infrastructure <i>10</i></a></li><li><a class="pd-chip" href="#models" data-filter-layer="models">Models <i>9</i></a></li><li><a class="pd-chip" href="#data" data-filter-layer="data">Data <i>9</i></a></li><li><a class="pd-chip" href="#agents" data-filter-layer="agents">Agents <i>8</i></a></li><li><a class="pd-chip" href="#company" data-filter-layer="company">Company <i>5</i></a></li></ul><!--/chips-->
+    <!--chips--><div class="blog-tools" hidden><label class="visually-hidden" for="blog-filter">Filter engineering posts</label><input id="blog-filter" class="blog-search" type="search" placeholder="Search 74 posts (e.g. failover, caching, Curvine, LoRA, SPDX)..." autocomplete="off"><p class="blog-filter-count" id="blog-filter-count" aria-live="polite">Showing all 74 posts across 6 layers</p></div><ul class="topic-chips" aria-label="Filter posts by layer"><li><a class="pd-chip is-active" href="#latest" data-filter-layer="all" aria-current="true">All <i>74</i></a></li><li><a class="pd-chip" href="#gateway" data-filter-layer="gateway">Gateway <i>33</i></a></li><li><a class="pd-chip" href="#infrastructure" data-filter-layer="infrastructure">Infrastructure <i>10</i></a></li><li><a class="pd-chip" href="#models" data-filter-layer="models">Models <i>9</i></a></li><li><a class="pd-chip" href="#data" data-filter-layer="data">Data <i>9</i></a></li><li><a class="pd-chip" href="#agents" data-filter-layer="agents">Agents <i>8</i></a></li><li><a class="pd-chip" href="#company" data-filter-layer="company">Company <i>5</i></a></li></ul><!--/chips-->
   </div>
 </div>
 
@@ -938,14 +938,23 @@
   var latestSec = document.getElementById('sec-latest');
   var layerSecs = Array.prototype.slice.call(document.querySelectorAll('section[data-layer-sec]'));
   if (!inp || !status || !layerSecs.length) return;
+  var tools = document.querySelector('.blog-tools');
+  if (tools) tools.hidden = false;
   var activeLayer = 'all';
   var total = layerSecs.reduce(function(acc, sec){
     return acc + sec.querySelectorAll('[data-search]').length;
   }, 0);
 
+  function norm(s){
+    return s.toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim();
+  }
+
+  var allText = status.textContent;
+  var matchTpl = status.getAttribute('data-match-tpl') || '';
   function apply(){
-    var q = inp.value.trim().toLowerCase();
-    var filtering = (activeLayer !== 'all') || !!q;
+    var rawQ = inp.value.trim().toLowerCase();
+    var normQ = norm(rawQ);
+    var filtering = (activeLayer !== 'all') || !!rawQ;
     if (latestSec) latestSec.hidden = filtering;
     var shown = 0;
     layerSecs.forEach(function(sec){
@@ -954,7 +963,9 @@
       var items = Array.prototype.slice.call(sec.querySelectorAll('[data-search]'));
       var secShown = 0;
       items.forEach(function(el){
-        var hit = layerOk && (!q || el.getAttribute('data-search').indexOf(q) !== -1);
+        var rawText = el.textContent.toLowerCase();
+        var blob = (el.getAttribute('data-search') || '') + ' ' + norm(rawText);
+        var hit = layerOk && (!rawQ || rawText.indexOf(rawQ) !== -1 || (normQ && blob.indexOf(normQ) !== -1));
         el.hidden = !hit;
         if (hit) { secShown++; shown++; }
       });
@@ -965,10 +976,12 @@
       sec.hidden = (secShown === 0);
     });
     if (!filtering) {
-      status.textContent = 'Showing all ' + total + ' posts across 6 layers';
-    } else if (q && activeLayer !== 'all') {
+      status.textContent = allText;
+    } else if (matchTpl) {
+      status.textContent = matchTpl.replace('{shown}', shown).replace('{total}', total);
+    } else if (rawQ && activeLayer !== 'all') {
       status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer + ' matching "' + inp.value.trim() + '"';
-    } else if (q) {
+    } else if (rawQ) {
       status.textContent = 'Showing ' + shown + ' of ' + total + ' posts matching "' + inp.value.trim() + '"';
     } else {
       status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer;

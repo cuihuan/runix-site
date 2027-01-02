@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=97">
+<link rel="stylesheet" href="assets/style.css?v=98">
 <script src="assets/site-config.js?v=19" defer></script>
 <title>When a Provider Fails: Runix Router Reliability | Runix</title>
 <meta name="description" content="What Runix Router does when a provider fails: OpenAI-style errors with request ids, pass-through streams, per-account failover. No public uptime figure.">
@@ -222,8 +222,10 @@
   </div>
 </div>
 <article class="article">
+<p class="updated">Last updated: January 2, 2027</p>
+
 <div class="notice">
-  <p><strong>At a glance:</strong> Runix does not publish an uncontracted uptime percentage, availability chart, or public status page. Service levels are agreed per account in the order form, every Router response carries <code>X-Runix-Request-Id</code> and standard OpenAI error codes, streams pass through unbuffered with up to a 15-minute gateway wait, and cross-provider failover is configured only in writing per account.</p>
+  <p><strong>At a glance:</strong> Runix does not publish an uncontracted uptime percentage, availability chart, or public status page. Service levels are agreed per account in the order form, every <a href="/router">Runix Router</a> response carries <code>X-Runix-Request-Id</code> and standard OpenAI error codes, streams pass through unbuffered with up to a 15-minute gateway wait, and cross-provider failover is configured only in writing per account. For encryption and data handling, see <a href="/security">Security</a>.</p>
 </div>
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Runix Router failure behavior summary">

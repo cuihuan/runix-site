@@ -1002,6 +1002,9 @@ for page in PAGES:
     visible = " ".join(_html.unescape(re.sub(r"<(script|style)\b.*?</\1>", " ",
                                              doc, flags=re.S | re.I)).split())
     visible = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", visible)).split())
+    visible = re.sub(r"\s+([.,;:!?])", r"\1", visible)
+    visible = re.sub(r"\(\s+", "(", visible)
+    visible = re.sub(r"\s+\)", ")", visible)
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S):
         try:
             data = json.loads(block)
@@ -1013,6 +1016,9 @@ for page in PAGES:
             for label, value in (("question", entry.get("name", "")),
                                  ("answer", entry.get("acceptedAnswer", {}).get("text", ""))):
                 needle = " ".join(_html.unescape(value).split())
+                needle = re.sub(r"\s+([.,;:!?])", r"\1", needle)
+                needle = re.sub(r"\(\s+", "(", needle)
+                needle = re.sub(r"\s+\)", ")", needle)
                 if needle and needle not in visible:
                     fail(page, f"FAQPage {label} is not in the visible copy: “{needle[:70]}”")
 

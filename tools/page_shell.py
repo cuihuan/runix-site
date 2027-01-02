@@ -165,7 +165,7 @@ def bar(page, doc, name, group, ghref, cta, status=None, layer_is_link=True):
     # (a post title can, and a quote inside aria-label breaks the attribute).
     title = "This post" if not layer_is_link else f"{_html.unescape(name)} on this page"
     limit = 14 if group == "Legal" else MAX_LINKS
-    links = "" if page in OWN_TOC else "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in sections(doc)[:limit])
+    links = "" if page in OWN_TOC else "".join(f'<li><a href="#{i}">{_html.escape(t, quote=False)}</a></li>' for i, t in sections(doc)[:limit])
     same_group = _html.unescape(name).strip().lower() == _html.unescape(group).strip().lower()
     if same_group and layer_is_link:
         layer = ""

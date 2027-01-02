@@ -129,7 +129,7 @@ Statuses below are literal and match tools/stack.py.
 
 ## Chinese Edition (/zh/) & Companion Hosts
 
-- **Global Chinese Edition (93 pages)**: https://runixcloud.io/zh/ · Chinese blog hub: https://runixcloud.io/zh/blog/ · Chinese docs hub: https://runixcloud.io/zh/docs/ · Chinese AI index: https://runixcloud.io/zh/llms.txt · Chinese sitemap: https://runixcloud.io/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, 7 core docs including https://runixcloud.io/zh/docs/pipeline and https://runixcloud.io/zh/docs/code, 32-term glossary at https://runixcloud.io/zh/glossary, model catalogue at https://runixcloud.io/zh/router-models, blog hub and 51 flagship engineering articles).
+- **Global Chinese Edition (97 pages)**: https://runixcloud.io/zh/ · Chinese blog hub: https://runixcloud.io/zh/blog/ · Chinese docs hub: https://runixcloud.io/zh/docs/ · Chinese AI index: https://runixcloud.io/zh/llms.txt · Chinese sitemap: https://runixcloud.io/sitemap-zh.xml (bilingual coverage across all five layers, product pages, six domain data specs, five team solution hubs, 8 core docs including https://runixcloud.io/zh/docs/pipeline and https://runixcloud.io/zh/docs/code, 32-term glossary at https://runixcloud.io/zh/glossary, model catalogue at https://runixcloud.io/zh/router-models, blog hub and 53 flagship engineering articles).
 - **Runix Router API & Console**: https://router.runixcloud.io/ (OpenAI-compatible endpoint at `https://router.runixcloud.io/v1`; AI model reference at https://router.runixcloud.io/llms.txt).
 - **Runix Bench Live Leaderboard**: https://benchmark.runixcloud.io/ (scheduled external gateway probes across trust, price, stability, speed and prompt cache).
 - **AI for Science for Programmers (Open Course)**: https://ai4s.runixcloud.io/ (Chinese two-day curriculum, 6 Python labs, 35 checks) · https://ai4s.runixcloud.io/en/ (English overview) · https://ai4s.runixcloud.io/llms.txt (course AI index; CC BY-SA 4.0 / MIT).
@@ -200,13 +200,13 @@ Yes. Prepaid balance or invoice, in USD, with itemised statements; contracting i
 ## Company, Resources, Security & Reliability Questions
 
 ### How do I verify Runix Lab's corporate registration numbers?
-Runix AI Inc is a Wyoming Profit Corporation formed on July 21, 2026 under Company No. 2026-002036618 at 30 N Gould St Ste R, Sheridan, WY 82801, United States. Runix Cloud Limited is a Hong Kong private company limited by shares incorporated on December 11, 2026 under Business Registration Number 81929192 at Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong. The same structured identifiers are published in entity.json .
+Runix AI Inc is a Wyoming Profit Corporation formed on July 21, 2026 under Company No. 2026-002036618 at 30 N Gould St Ste R, Sheridan, WY 82801, United States. Runix Cloud Limited is a Hong Kong private company limited by shares incorporated on December 11, 2026 under Business Registration Number 81929192 at Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong. The same structured identifiers are published in entity.json.
 
 ### What does the 7,187,404 metered API requests figure cover, and is it Hong Kong revenue?
 The 7,187,404 figure counts successful metered API requests recorded by Runix Router across nine consecutive days from November 19 to November 27, 2026 UTC+8, averaging 798,600 per day with a single-day peak of 1,387,292 on November 25, 2026. Because this window precedes Runix Cloud Limited's December 11, 2026 incorporation, it reflects Runix Router platform activity and is not presented as Hong Kong company sales.
 
 ### Does Runix Lab claim SOC 2, ISO 27001 or PCI certifications?
-No. Neither Runix AI Inc nor Runix Cloud Limited claims SOC 2, ISO 27001 or PCI status. The technical controls currently in place, including TLS 1.3 and TLS 1.2 enforcement and hosted third-party card processing, are listed on the Security page .
+No. Neither Runix AI Inc nor Runix Cloud Limited claims SOC 2, ISO 27001 or PCI status. The technical controls currently in place, including TLS 1.3 and TLS 1.2 enforcement and hosted third-party card processing, are listed on the Security page.
 
 ### What additional documents can Runix provide for bank, acquirer or enterprise onboarding?
 Runix provides an MSA, DPA, W-9 or W-8BEN-E, Certificate of Incorporation and written security questionnaire answers on request. Email sales@runixcloud.io with your review checklist and the team replies within one business day.

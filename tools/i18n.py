@@ -95,6 +95,9 @@ CN_PAGES = [
     "blog/llm-rate-limits.html", "blog/where-your-prompts-actually-go.html",
     # thirty-fourth wave (14-day SEO/GEO autopilot Cycle #56): Runix Code rollout docs & GPU data-loading bottleneck guide
     "docs/code.html", "blog/keeping-gpus-fed-data-loading-bottleneck.html",
+    # thirty-fifth wave (20-round overhaul R15): Studios solution, Comic docs & latest architecture/edge posts
+    "for-studios.html", "docs/comic.html",
+    "blog/ai-operating-system-architecture.html", "blog/edge-small-models-in-production.html",
 ]
 
 

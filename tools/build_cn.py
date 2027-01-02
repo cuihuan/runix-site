@@ -59,7 +59,7 @@ BLOCK = {"html", "head", "body", "div", "section", "main", "header", "footer", "
          "p", "h1", "h2", "h3", "h4", "h5", "h6", "figure", "figcaption", "blockquote", "form", "fieldset",
          "details", "summary", "pre", "hr", "title", "button", "label", "select", "option", "legend"}
 TEXT_ATTRS = {"title", "alt", "aria-label", "placeholder"}
-META_TEXT = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt"}
+META_TEXT = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt", "twitter:image:alt"}
 # Strings that are the same in both editions: names, hosts, addresses, ids.
 IDENTITY = re.compile(
     r"^(Runix( Lab| AI Inc| Router| Bench| FS| Models| Data| Pipeline| Code| Comic)?|AI Unix|Curvine|"
@@ -277,6 +277,8 @@ def rewrite_href(href, src_page, prefix=""):
                 return EN + prefix + ("/" if rest == "/" else rest)
             return href
         if href.startswith("/") and not href.startswith("//"):
+            if href == "/llms.txt":
+                return prefix + "/llms.txt"
             if href.startswith(("/assets/", "/favicon", "/feed.xml", "/llms.txt", "/llms-full.txt", prefix + "/")):
                 return href
             if href == prefix:
@@ -413,6 +415,33 @@ def localise(page, src, cat, missing, allow_stale, prefix=""):
         doc = re.sub(r'<a class="nav-lang"[^>]*>[^<]*</a>', lang, doc)
     else:
         doc = re.sub(r'(\s*)(<a class="nav-cta")', r"\1" + lang.replace("\\", "\\\\") + r"\1\2", doc, count=1)
+    # Inject localised client-side filter templates and EN-only badge from catalog (keeps tools/ pure English)
+    if page == "glossary.html" and cat.get("@filter-glossary-match"):
+        tpl = _html.escape(cat["@filter-glossary-match"], quote=True)
+        doc = doc.replace('id="glossary-count"', f'id="glossary-count" data-match-tpl="{tpl}"', 1)
+    if page == "blog/index.html":
+        if cat.get("@filter-blog-match"):
+            tpl = _html.escape(cat["@filter-blog-match"], quote=True)
+            doc = doc.replace('id="blog-filter-count"', f'id="blog-filter-count" data-match-tpl="{tpl}"', 1)
+        en_badge = cat.get("@en-badge", "EN")
+        badge_html = f' <span class="badge-en" translate="no">{_html.escape(en_badge)}</span>'
+        def _mark_en_card_h3(m):
+            full, href = m.group(0), m.group(1)
+            if href not in CN_PATHS and "badge-en" not in full:
+                return full[:-5] + badge_html + "</h3>"
+            return full
+        doc = re.sub(r'<h3><a href="(/blog/[^"]+)">.*?</a></h3>', _mark_en_card_h3, doc, flags=re.S)
+        def _mark_en_row(m):
+            row = m.group(0)
+            hm = re.search(r'href="(/blog/[^"]+)"', row)
+            if hm and hm.group(1) not in CN_PATHS and "badge-en" not in row:
+                row = re.sub(
+                    r'(<a href="[^"]+">.*?</a>)',
+                    r'\1' + badge_html,
+                    row, count=1, flags=re.S,
+                )
+            return row
+        doc = re.sub(r'<li data-layer="[^"]*"[^>]*>.*?</li>', _mark_en_row, doc, flags=re.S)
     return doc
 
 

@@ -26,7 +26,7 @@ import pathlib, sys
 sys.path.insert(0, "tools")
 from html_structure import Checker, OPTIONAL_CLOSE
 bad = 0
-for p in sorted(pathlib.Path(sys.argv[1]).glob("*.html")):
+for p in sorted(pathlib.Path(sys.argv[1]).rglob("*.html")):
     c = Checker()
     c.feed(p.read_text(encoding="utf-8"))
     probs = c.problems + [f"<{t}> never closed (line {l})" for t, l in c.stack if t not in OPTIONAL_CLOSE]

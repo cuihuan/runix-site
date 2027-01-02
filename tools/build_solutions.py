@@ -354,15 +354,11 @@ def hub_schema():
 # ------------------------------------------------------------------- agents
 def agents_main():
     d = AGENTS_HUB
-    links = [("what", "Product design"), ("suite", "Six domain agents"),
-             ("architecture", "Five-layer stack"), ("principles", "Principles"), ("faq", "Questions")]
+    links = [("suite", "Six domain agents"), ("architecture", "Five-layer stack"),
+             ("principles", "Principles"), ("faq", "Questions")]
     num, lname = LAYER_OF["applications"]
-    defs = "\n".join(
-        f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>'
-        for i, (t, x) in enumerate(d["definition"], 1))
     cards = []
     for item in d["suite"]:
-        mail = f'mailto:contact@runixcloud.io?subject={item["subject"]}'
         specs = "".join(f"\n          <li>{E(s)}</li>" for s in item["specs"])
         cards.append(f'''      <div class="adom adom-compact" id="{item["key"]}">
         <div class="card-tier-row"><p class="k">{E(item["domain"])}</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
@@ -370,13 +366,12 @@ def agents_main():
         <p>{L(item["summary"])}</p>
         <ul class="brochure-list">{specs}
         </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="{item["href"]}">{E(item["cta"])}</a>
-          <!--email_off--><a class="btn btn-ghost" href="{mail}">Join waitlist</a><!--/email_off-->
+        <div class="start-links">
+          <a href="{item["href"]}">{E(item["cta"])}&nbsp;&rarr;</a>
+          <a href="/about#contact">Join waitlist&nbsp;&rarr;</a>
         </div>
       </div>''')
     m = d["media"]
-    media_mail = f'mailto:contact@runixcloud.io?subject={m["subject"]}'
     stack_rows = "\n".join(
         f'      <div class="srow">\n        <div class="sp"><span class="sp-layer">Layer {E(no)}</span><strong>{E(layer_name)}</strong></div>\n        <div class="sr">{E(role)}</div>\n      </div>'
         for no, layer_name, role in d["stack_map"])
@@ -396,9 +391,9 @@ def agents_main():
       <p class="sub">{E(d["sub"])}</p>
       <div class="actions">
         <a class="btn btn-primary" href="#suite">Explore the six agents</a>
-        <a class="btn btn-ghost" href="#architecture">How the five layers connect</a>
+        <a class="btn btn-ghost" href="/about#contact">Join a waitlist cohort</a>
       </div>
-      <p class="hero-note">All Layer 05 domain agents are waitlist open — focused on real domain product design without unlaunched subdomain clutter.</p>
+      <p class="hero-note">Every Layer 05 agent builds on the same Gateway, Model, Data and Infrastructure layers underneath.</p>
     </div>
     <div>
       <div class="glance">
@@ -412,52 +407,43 @@ def agents_main():
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section" id="suite">
   <div class="container">
-{head(2, "Product design", "How Layer 05 is designed", "Compact, domain-native product design sitting cleanly on top of the lower four layers.", "what-an-agent-in-this-layer-is")}
-    <div class="fgrid">
-{defs}
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="suite">
-  <div class="container">
-{head(3, "Domain suite", "Six domain agents, waitlist open", "Each agent is designed around one domain's real artefacts, verification rules and review checkpoints.", "the-agents-by-professional-domain")}
+{head(2, "Domain suite", "Six domain agents, waitlist open", "Each agent is designed around one domain's real artefacts, verification rules and human review checkpoints.", "the-agents-by-professional-domain")}
     <div class="next-grid agent-suite">
 {chr(10).join(cards)}
     </div>
-    <div class="notice" id="{m["key"]}" style="margin-top: 24px;">
-      <p><strong>{E(m["name"])} ({E(m["domain"])})</strong>: {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <!--email_off--><a href="{media_mail}">Join waitlist</a><!--/email_off--></p>
+    <div class="notice" id="{m["key"]}">
+      <p><strong>{E(m["name"])} ({E(m["domain"])})</strong>: {L(m["summary"])} <a href="{m["href"]}">{E(m["cta"])}&nbsp;&rarr;</a> &middot; <a href="/about#contact">Join waitlist</a></p>
     </div>
     <div class="bp-callout">
       <span class="os-bp-tag">OS Blueprint &middot; Planned</span>
-      <p><strong>Shared Agent Runtime &amp; Eval Harness:</strong> Planned shared memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
+      <p><strong>Shared Agent Runtime and Eval Harness:</strong> Planned shared memory bus, tool permissions, human approval checkpoints and replayable trajectory evals across all Layer 05 domain agents.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="architecture">
+<section class="section alt" id="architecture">
   <div class="container">
-{head(4, "Architecture", "How every agent sits on the five layers", "Code, Science, Robotics, Industry, Finance and Legal agents all compose the same Gateway, Model, Data and Infrastructure layers underneath.", "how-every-agent-sits-on-the-five-layers")}
+{head(3, "Architecture", "How every agent sits on the five layers", "Code, Science, Robotics, Industry, Finance and Legal agents compose the same Gateway, Model, Data and Infrastructure layers underneath.", "how-every-agent-sits-on-the-five-layers")}
     <div class="stackrole">
 {stack_rows}
     </div>
   </div>
 </section>
 
-<section class="section alt" id="principles">
+<section class="section" id="principles">
   <div class="container">
-{head(5, "Principles", "What every agent here must satisfy", "", "what-every-agent-here-must-satisfy")}
+{head(4, "Principles", "What every agent here must satisfy", "Shared engineering and governance guarantees across every Layer 05 workflow.", "what-every-agent-here-must-satisfy")}
     <div class="grid cols-2">
 {princ}
     </div>
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section alt" id="faq">
   <div class="container">
-{head(6, "Questions", "Common questions", "", "common-questions")}
+{head(5, "Questions", "Common questions", "", "common-questions")}
     <div class="qas">
 {qas(d["faq"])}
     </div>

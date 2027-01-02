@@ -112,10 +112,10 @@
     },
     {
       "@type": "Question",
-      "name": "How do we start?",
+      "name": "How do we join as a design partner?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pipeline is being built with design partners, so we take on a small number of engagements at a time. Send a sample and what you need out of it — become a design partner and you get a scoped plan back."
+        "text": "Send a slice of real source data and your target schema via Contact . We reply within one business day with a concrete scope, including what is not worth automating."
       }
     }
   ]
@@ -254,7 +254,7 @@
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status">In development</span>
     <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Pipeline%20design%20partner">Become a design partner</a><!--/email_off-->
+    <a class="pbar-cta" href="/about#contact">Become a design partner</a>
   </div>
 </nav>
 <!--/pt:bar-->
@@ -266,7 +266,7 @@
 <span class="line">actually use</span></h1>
       <p class="sub">The tooling behind Runix Data: six auditable stages that turn raw, duplicated, half-structured source material into something a model reads without choking, with a quality report at the end.</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20Pipeline%20design%20partner">Become a design partner</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Become a design partner</a>
         <a class="btn btn-ghost" href="/docs/pipeline">How an engagement works</a>
       </div>
       <p class="hero-note">Want the work done for you? That is <a href="/data">Runix Data</a>, the service built on this tooling.</p>
@@ -295,38 +295,40 @@
       <h2>Six stages, each one auditable</h2>
       <p>Every stage produces something you can inspect, so a bad answer downstream can be traced to the record that caused it.</p>
     </div>
-    <div class="steps">
-      <div class="stepc"><div class="n" aria-hidden="true">1</div><h3>Ingest</h3><p>Documents, exports, databases and APIs, with the parsing trade-offs written down rather than hidden in a script.</p></div>
-      <div class="stepc"><div class="n" aria-hidden="true">2</div><h3>Clean &amp; dedupe</h3><p>Format normalisation, noise removal, and deduplication at exact, near and semantic levels — with counts you can check.</p></div>
-      <div class="stepc"><div class="n" aria-hidden="true">3</div><h3>Structure</h3><p>LLM-assisted extraction into a schema you define, validated on the way out so malformed records fail loudly.</p></div>
+    <div class="fgrid">
+      <div class="fcell"><span class="fno" aria-hidden="true">01</span><h3>Ingest</h3><p>Documents, exports, databases and APIs with parsing trade-offs written down rather than buried in ad-hoc scripts.</p></div>
+      <div class="fcell"><span class="fno" aria-hidden="true">02</span><h3>Clean and dedupe</h3><p>Format normalisation, noise removal and exact, near and semantic deduplication with inspectable retention counts.</p></div>
+      <div class="fcell"><span class="fno" aria-hidden="true">03</span><h3>Structure</h3><p>LLM-assisted extraction into your schema, validated on output so malformed records fail loudly.</p></div>
+      <div class="fcell"><span class="fno" aria-hidden="true">04</span><h3>Mask</h3><p>Personal data and credentials masked before any model sees them, failing closed when detection is uncertain.</p></div>
+      <div class="fcell"><span class="fno" aria-hidden="true">05</span><h3>Report</h3><p>Per-delivery quality report detailing coverage, deduplication rates, extraction confidence and drop reasons.</p></div>
+      <div class="fcell"><span class="fno" aria-hidden="true">06</span><h3>Deliver</h3><p>Parquet/JSONL files, databases or feeds — batch or continuous — shaped for your downstream stack.</p></div>
     </div>
-    <div class="steps" style="margin-top:20px;">
-      <div class="stepc"><div class="n" aria-hidden="true">4</div><h3>Mask</h3><p>Personal data identified and masked before it reaches a model or a training set, failing closed when detection is uncertain.</p></div>
-      <div class="stepc"><div class="n" aria-hidden="true">5</div><h3>Report</h3><p>A quality report per delivery: coverage, duplication rates, extraction confidence, and what was dropped and why.</p></div>
-      <div class="stepc"><div class="n" aria-hidden="true">6</div><h3>Deliver</h3><p>Files, a database, or an endpoint — batch or continuous, whichever your downstream actually consumes.</p></div>
-    </div>
-      <div class="callout">
+    <div class="callout">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-      <span><b>Status: in development.</b> Runix Pipeline is the tooling <a href="/data">Runix Data</a> engagements run on, and is being built into a product alongside a small number of design partners. If you want the data work done for you, that is Runix Data; if you want to run these stages on your own data, that is the design-partner conversation. There is more on the approach in <a href="/blog/ai-data-pipelines">how we think about data pipelines</a>.</span>
+      <span><b>Status: in development with design partners.</b> Runix Pipeline powers every <a href="/data">Runix Data</a> engagement today. Read more in <a href="/blog/ai-data-pipelines">how we build AI data pipelines</a>.</span>
     </div>
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="boundary">
   <div class="container">
-    <div class="feature">
-      <div>
-        <h3>Nobody's data is generic</h3>
-        <p>Cleaning pipelines fail on the specifics: the one export with a broken encoding, the near-duplicates that are not duplicates, the field that means two different things in two systems. We scope those with you rather than pretending a wizard handles them.</p>
-        <p style="margin-top:14px;">That is also why it is priced per project or volume rather than per seat — you are buying the judgement calls, not a dashboard.</p>
+    <div class="section-head center">
+      <p class="sec-no">03 &middot; Runix Pipeline versus Ru</p>
+      <h2>Runix Pipeline versus Runix Data</h2>
+      <p>Same six auditable stages — choose managed dataset delivery or partner directly on the pipeline tooling.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <p class="card-layer">Managed delivery</p>
+        <h3>Choose Runix Data</h3>
+        <p>You want clean, provenance-tracked training or evaluation sets delivered for code, science, robotics, finance, legal or security without operating pipeline code yourself.</p>
+        <a class="read-more" href="/data">Explore Runix Data&nbsp;&rarr;</a>
       </div>
-      <div class="facts">
-        <div class="facts-head">What an engagement looks like</div>
-        <div class="frow"><span class="k">Starts with</span><span class="v">A sample of your real data<small>Not a questionnaire</small></span></div>
-        <div class="frow"><span class="k">You get back</span><span class="v">A scoped plan<small>Stages, trade-offs, and what we will not attempt</small></span></div>
-        <div class="frow"><span class="k">Delivery</span><span class="v">Batch or continuous<small>Files, database, or endpoint</small></span></div>
-        <div class="frow"><span class="k">Every delivery</span><span class="v">Ships with a quality report<small>Including what was dropped and why</small></span></div>
-        <div class="frow"><span class="k">Pricing</span><span class="v">Per project or volume<small>Quoted before work starts</small></span></div>
+      <div class="card">
+        <p class="card-layer">Design partners</p>
+        <h3>Choose Runix Pipeline</h3>
+        <p>You want to run the six stages directly over your own source material, custom schemas and continuous ingestion feeds alongside our engineering team.</p>
+        <a class="read-more" href="/about#contact">Apply as a design partner&nbsp;&rarr;</a>
       </div>
     </div>
   </div>
@@ -336,7 +338,7 @@
 <section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Specifications</p>
+      <p class="sec-no">04 &middot; Specifications</p>
       <h2>Technical specifications</h2>
       <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
@@ -361,7 +363,7 @@
 <section class="section alt" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; Works with</p>
+      <p class="sec-no">05 &middot; Works with</p>
       <h2>How it fits in the stack</h2>
       <p>Runix Pipeline works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
@@ -393,7 +395,7 @@
 <section class="section" id="start">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; How to start</p>
+      <p class="sec-no">06 &middot; How to start</p>
       <h2>How to start</h2>
       <p>Direct engineering onboarding for Runix Pipeline, with a reply within one business day.</p>
     </div>
@@ -417,14 +419,14 @@
 
 <section class="section alt" id="faq">
   <div class="container">
-    <div class="section-head center">      <p class="sec-no">06 &middot; Questions</p>
+    <div class="section-head center">      <p class="sec-no">07 &middot; Questions</p>
 <h2>Common questions</h2></div>
     <div class="qas">
       <div class="qa"><h3>How does Runix Pipeline relate to Runix Data?</h3><p>Runix Pipeline is the tooling: the six stages every engagement runs through. <a href="/data">Runix Data</a> is the service built on it, with the domain rules for code, finance, cybersecurity, legal, embodied AI and AI for Science. If you want the work done for you, start with Runix Data; if you want to run the stages yourself, become a design partner.</p></div>
       <div class="qa"><h3>Why an engagement, not a self-serve tool?</h3><p>Because the hard part is never the transform — it is deciding what "clean" means for your data, and that judgement is different every time. We start from a sample of the real thing and come back with a scoped plan, including the parts we think are not worth doing.</p></div>
       <div class="qa"><h3>What happens to the data we send?</h3><p>It is processed to do the work you asked for — not used to train models, not sold. The full statement is in the <a href="/privacy">Privacy Policy</a>, and the operational posture in <a href="/security">Security</a>.</p></div>
       <div class="qa"><h3>How is it priced?</h3><p>Per project or by volume, quoted before any work starts. You see the number and the scope together, so there is nothing to reconcile afterwards.</p></div>
-      <div class="qa"><h3>How do we start?</h3><p>Pipeline is being built with design partners, so we take on a small number of engagements at a time. Send a sample and what you need out of it — <!--email_off--><a href="mailto:sales@runixcloud.io?subject=Runix%20Pipeline%20design%20partner">become a design partner</a><!--/email_off--> and you get a scoped plan back.</p></div>
+      <div class="qa"><h3>How do we join as a design partner?</h3><p>Send a slice of real source data and your target schema via <a href="/about#contact">Contact</a>. We reply within one business day with a concrete scope, including what is not worth automating.</p></div>
     </div>
   </div>
 </section>
@@ -434,7 +436,7 @@
     <div class="cta-band">
       <h2>Have a pile of data and a deadline?</h2>
       <p>Send a sample and what you need out of it. You get a scoped plan back, including the parts we think are not worth doing.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%20Pipeline%20design%20partner">Become a design partner</a><!--/email_off-->
+      <a class="btn btn-grad" href="/about#contact">Become a design partner</a>
     </div>
   </div>
 </section>

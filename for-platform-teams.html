@@ -247,7 +247,7 @@
     <a class="pbar-layer" href="/solutions">Solutions</a>
     <span class="pbar-status">By team</span>
     <ul class="pbar-links"><li><a href="#situation">The situation</a></li><li><a href="#stack">The stack</a></li><li><a href="#start">How it starts</a></li><li><a href="#writing">In writing</a></li><li><a href="#reading">Reading</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%3A%20Platform%20teams">Talk to sales</a><!--/email_off-->
+    <a class="pbar-cta" href="/about#contact">Talk to sales</a>
   </div>
 </nav>
 <section class="split-hero" id="overview">
@@ -258,16 +258,17 @@
 <span class="line">with the controls your team owns</span></h1>
       <p class="sub">For the team that owns the integration between the company's products and the model providers. Runix Router puts one OpenAI-compatible endpoint in front of every provider, with key custody, per-key limits and usage by key beneath it. Where training or inference data lives in object storage, Runix FS gives the GPUs a file system over the bucket.</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%3A%20Platform%20teams">Talk to sales</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Talk to sales</a>
         <a class="btn btn-ghost" href="#stack">See the stack for this team</a>
       </div>
-      <p class="hero-note">One of six <a href="/solutions">solution pages</a>. Statuses are literal: the products named below are in early access or in development, as marked.</p>
+      <p class="hero-note">One of six <a href="/solutions">solution pages</a>. Statuses are literal: the products below are available or early access, as marked.</p>
     </div>
     <div>
       <div class="glance">
         <p class="glance-title">The stack for platform teams</p>
         <dl>
         <div><dt>Runix Router</dt><dd>Unified gateway aggregating models, agents, sandboxes and data flows &middot; available</dd></div>
+        <div><dt>Runix Bench</dt><dd>Open benchmark gateway for LLM trust, price, latency and caching &middot; available</dd></div>
         <div><dt>Runix FS</dt><dd>Cached AI file system, Runix Sandbox and multi-filesystem federation &middot; early access</dd></div>
         </dl>
       </div>
@@ -312,6 +313,10 @@
         <div class="sr">One OpenAI-compatible endpoint in front of every provider, with keys held centrally: each key carries its quota, expiry, allowed models and IP allowlist, changed without a redeploy. Every call is logged with its model, tokens and cost, and billed in USD on one statement.</div>
       </div>
       <div class="srow">
+        <div class="sp"><a href="/bench">Runix Bench</a><span>Layer 04 &middot; Gateway</span><span class="live">Available</span></div>
+        <div class="sr">Open-source MIT external verification: run one local command with your own key to verify model fidelity, list-price accuracy, 30-day uptime, streaming speed and prompt cache hits across any OpenAI-compatible gateway.</div>
+      </div>
+      <div class="srow">
         <div class="sp"><a href="/fs">Runix FS</a><span>Layer 01 &middot; Infrastructure</span><span class="live">Early access</span></div>
         <div class="sr">Where training or inference data lives in S3-compatible object storage, Runix FS mounts the bucket as a file system through FUSE, a Hadoop-compatible client or the Kubernetes CSI driver, with memory, SSD and HDD cache tiers on the workers. It runs in your own cloud account; the bucket keeps its layout and stays independently readable.</div>
       </div>
@@ -324,7 +329,7 @@
     <div class="section-head center">
       <p class="sec-no">04 &middot; Start</p>
       <h2 id="how-it-starts">How it starts</h2>
-      <p>A person on the other end at every step; nothing here is self-serve.</p>
+      <p>Direct engineering onboarding at every step, with a reply within one business day.</p>
     </div>
     <div class="prun">
       <div class="pstep">
@@ -382,13 +387,14 @@
       <li><a href="/blog/juicefs-alluxio-mountpoint-and-runix-fs">JuiceFS, Alluxio, Mountpoint and Runix FS: a file layer for AI data</a></li>
       <li><a href="/blog/why-five-layers">Why five layers: how Runix drew its AI infrastructure stack</a></li>
     </ul>
-    <p class="model-note">Other teams: <ul class="topic-chips">
+    <p class="model-note">Other teams:</p>
+    <ul class="topic-chips">
       <li><a class="pd-chip" href="/for-model-teams">Model teams</a></li>
       <li><a class="pd-chip" href="/for-engineering-orgs">Engineering organisations</a></li>
       <li><a class="pd-chip" href="/for-studios">Studios and creators</a></li>
       <li><a class="pd-chip" href="/for-regulated-industries">Regulated industries</a></li>
       <li><a class="pd-chip" href="/for-research-labs">Research labs</a></li>
-    </ul></p>
+    </ul>
   </div>
 </section>
 
@@ -405,7 +411,7 @@
       </div>
       <div class="qa">
         <h3>What happens when a provider fails?</h3>
-        <p>The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed, and Reliability says what Router does today.</p>
+        <p>The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed, and <a href="/reliability">Reliability</a> says what Router does today.</p>
       </div>
       <div class="qa">
         <h3>Does Runix FS replace our object storage?</h3>
@@ -420,7 +426,7 @@
     <div class="cta-band">
       <h2>Put one endpoint in front of every provider</h2>
       <p>Tell us what you run today and what you are trying to change. We reply within one business day with a concrete plan, and we say which parts we would not do.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%3A%20Platform%20teams">Talk to sales</a><!--/email_off-->
+      <a class="btn btn-grad" href="/about#contact">Talk to sales</a>
     </div>
   </div>
 </section>

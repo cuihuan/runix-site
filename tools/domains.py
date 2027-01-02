@@ -128,7 +128,7 @@ DOMAINS = [
             ("Frameworks not mixed", "US GAAP and IFRS figures are kept apart, and are only combined through a mapping you can inspect.",
              "The separate US GAAP and IFRS XBRL taxonomies."),
             ("Account data masked", "Account and card numbers and personal data are masked before a record reaches a training set. A record that cannot be cleared is held back, not passed through.",
-             "The long-standing convention of showing only the last digits of an account or card number."),
+             "Fail-closed PCI/PII redaction and account-masking conventions."),
         ],
         "spec_rows": [
             ("Filings and taxonomy", "XBRL: US GAAP and IFRS taxonomies; SEC EDGAR", "Accounting frameworks kept separate and combined only through an inspectable mapping table", "Taxonomy-tagged financial facts with framework identifier"),
@@ -163,7 +163,7 @@ DOMAINS = [
     },
     {
         "key": "cybersecurity", "slug": "cybersecurity-data", "name": "Cybersecurity",
-        "title": "Cybersecurity Data for AI Training and Eval — Runix Data",
+        "title": "Cybersecurity Data for AI Training and Evaluation — Runix Data",
         "description": "Advisories, vulnerability records, logs and threat reports for security models: merged across sources, versions normalised, indicators defanged, labels traced.",
         "h1": ("Security data,", "with nothing live inside"),
         "sub": "Advisories, vulnerability records, logs and threat reports for models that triage, detect and explain: merged across sources, affected versions normalised, indicators defanged, and every label traceable to the rule that set it.",
@@ -259,6 +259,8 @@ DOMAINS = [
              "The anonymisation courts apply to the judgments they publish."),
             ("The text's own licence", "Much legislation and many judgments can be reused freely; commercial databases and commentary usually cannot, and stay out unless they are licensed for your use.",
              "The reuse terms published by each source."),
+            ("Evaluation kept clean", "Drafting and review evaluation sets are split from training data by matter and jurisdiction rather than by row, preventing template clauses from leaking across splits.",
+             "Source-level train and evaluation splitting across legal benchmarks."),
         ],
         "spec_rows": [
             ("Document structure", "Akoma Ntoso (OASIS LegalDocML); CUAD clause taxonomy", "Contracts and statutes segmented into clauses keeping headings, numbering and internal cross-references", "Clause-indexed records with parent section and cross-reference links"),
@@ -322,6 +324,8 @@ DOMAINS = [
              "Open datasets that release labelled failures, such as DROID's episodes marked not successful."),
             ("Actions comparable across robots", "Units, coordinate frames and control rates are normalised, so data from different robots and controllers can be trained on together.",
              "The gap Open X-Embodiment documented: its cross-robot data shares a 7-DoF end-effector action normalised per dataset, but leaves coordinate frames unaligned."),
+            ("Evaluation separated by scene", "Training and evaluation episodes are split by recording session, scene or robot instance rather than random frames, measuring genuine policy generalisation.",
+             "Session- and scene-level splits in manipulation and embodied AI benchmarks."),
         ],
         "spec_rows": [
             ("Raw containers", "ROS 2 bags (rosbag2) and MCAP", "Multi-topic sensor recordings read losslessly without re-encoding or dropping message metadata", "Verified container ingest manifest and topic inventory"),
@@ -385,8 +389,8 @@ DOMAINS = [
              "Structural antibody databases such as SAbDab, which record each structure's experimental method and resolution and, where available, a curated binding affinity."),
             ("Patent families deduplicated", "Bio-patent filings, sequence listings and claims are grouped by patent family, tagged with IPC and CPC classifications and cross-referenced to biological accessions, so duplicate regional filings do not skew training or evaluation.",
              "WIPO ST.26 sequence listing standards and Cooperative Patent Classification (CPC) hierarchies."),
-            ("Scope stated", "Our work in this domain is limited to biological and bio-patent data: antibody, protein and biological patent records. Materials, climate and general chemistry data are outside it.",
-             "A stated scope, so what is outside it is clear."),
+            ("Evaluation split by sequence identity", "Training and evaluation sets are clustered by sequence identity and patent family rather than random splits, so homologous sequences do not leak across splits and inflate scores.",
+             "Sequence-identity clustering (MMseqs2 and CD-HIT) standard in protein machine learning benchmarks."),
         ],
         "spec_rows": [
             ("Sequence validation", "FASTA; IUPAC amino-acid and nucleotide alphabets", "Alphabet, sequence length, ambiguous residues and truncations validated rather than merely parsed", "Validated sequence records and malformed-record rejection log"),
@@ -415,7 +419,6 @@ DOMAINS = [
             ("AIRR Community", "https://docs.airr-community.org/en/stable/", "Standards for adaptive immune receptor repertoire data."),
             ("WIPO Standards (ST.26)", "https://www.wipo.int/standards/en/part_03_standards.html", "World Intellectual Property Organization standards, including ST.26 XML sequence listings for patent applications."),
             ("Cooperative Patent Classification (CPC)", "https://www.cooperativepatentclassification.org/home", "Joint EPO and USPTO patent classification scheme used for prior-art and family indexing."),
-            ("AI for Science for Programmers (Runix open course)", "https://ai4s.runixcloud.io/en/", "Free two-day CC BY-SA 4.0 / MIT course by Runix Lab covering antibody numbering, UniProt reconciliation, PDB structures and biological data falsification labs."),
         ],
         "faq": [
             ("Do you work on materials or chemistry data?", "No. Our scope here is biological and bio-patent data: antibody, protein and biological patent records."),

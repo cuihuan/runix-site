@@ -42,7 +42,7 @@ E = lambda s: html.escape(s, quote=False)  # noqa: E731
 # Naming one of these pages in prose means linking it (qa.py enforces it on
 # every non-blog page), and the copy in solutions.py is plain text.
 NAMED = [("the Security page", "/security"), ("the reliability page", "/reliability"),
-         ("the pricing page", "/plans"), ("the access page", "/access"),
+         ("Reliability", "/reliability"), ("the pricing page", "/plans"), ("the access page", "/access"),
          ("the Code plans page", "/code-plans"), ("the FS page", "/fs"),
          ("the open AI for Science course", "https://ai4s.runixcloud.io/en/")]
 
@@ -111,13 +111,28 @@ def close(h2, p, href, label):
 # ---------------------------------------------------------------- solutions
 def solution_main(d):
     name, slug = d["name"], d["slug"]
-    subject = "Runix%3A%20" + name.replace(" ", "%20")
-    mail = f"mailto:sales@runixcloud.io?subject={subject}"
+    cta_label = d.get("cta_label", "Talk to sales")
+    cta_href = SALES
     links = [("situation", "The situation"), ("stack", "The stack"), ("start", "How it starts"),
              ("writing", "In writing"), ("reading", "Reading"), ("faq", "Questions")]
+    stack_keys = [k for k, _ in d["stack"]]
     glance_rows = "\n".join(
         f'        <div><dt>{E(PRODUCTS[k][2])}</dt><dd>{E(PRODUCTS[k][3])} &middot; {PRODUCTS[k][5]}</dd></div>'
         for k, _role in d["stack"])
+    statuses = []
+    for k in stack_keys:
+        st = PRODUCTS[k][5]
+        if st not in statuses:
+            statuses.append(st)
+    st_text = statuses[0] if len(statuses) == 1 else ", ".join(statuses[:-1]) + " or " + statuses[-1]
+    hero_note = (f'One of six <a href="/solutions">solution pages</a>. Statuses are literal: '
+                 f'the products below are {st_text}, as marked.')
+    bench_bit = ' open gateway checks on <a href="/bench">Runix Bench</a>,' if "router" in stack_keys else ""
+    writing_lede = (
+        f'The parts a review asks for, stated once and linked to the page that holds them. '
+        f'Corporate brochures and dual-entity details live on <a href="/resources">Resources</a>,'
+        f'{bench_bit} and definitions in the <a href="/glossary">glossary</a>.'
+    )
     situation = "\n".join(
         f'      <div class="card">\n        <h3>{E(t)}</h3>\n        <p>{L(x)}</p>\n      </div>' for t, x in d["situation"])
     rows = []
@@ -140,7 +155,7 @@ def solution_main(d):
     others = "".join(
         f'\n      <li><a class="pd-chip" href="/{o["slug"]}">{E(o["name"])}</a></li>' for o in SOLUTIONS if o["slug"] != slug)
     return f'''<main id="main" class="has-pbar">
-{bar(E(name), '<a class="pbar-layer" href="/solutions">Solutions</a>', '<span class="pbar-status">By team</span>', links, mail, "Talk to sales")}
+{bar(E(name), '<a class="pbar-layer" href="/solutions">Solutions</a>', '<span class="pbar-status">By team</span>', links, cta_href, cta_label)}
 <section class="split-hero" id="overview">
   <div class="container">
     <div>
@@ -149,10 +164,10 @@ def solution_main(d):
 <span class="line">{E(d["h1"][1])}</span></h1>
       <p class="sub">{E(d["sub"])}</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="{mail}">Talk to sales</a><!--/email_off-->
+        <a class="btn btn-primary" href="{cta_href}">{E(cta_label)}</a>
         <a class="btn btn-ghost" href="#stack">See the stack for this team</a>
       </div>
-      <p class="hero-note">One of six <a href="/solutions">solution pages</a>. Statuses are literal: the products named below are in early access or in development, as marked.</p>
+      <p class="hero-note">{hero_note}</p>
     </div>
     <div>
       <div class="glance">
@@ -185,7 +200,7 @@ def solution_main(d):
 
 <section class="section" id="start">
   <div class="container">
-{head(4, "Start", "How it starts", "A person on the other end at every step; nothing here is self-serve.", "how-it-starts")}
+{head(4, "Start", "How it starts", "Direct engineering onboarding at every step, with a reply within one business day.", "how-it-starts")}
     <div class="prun">
 {steps}
     </div>
@@ -194,7 +209,7 @@ def solution_main(d):
 
 <section class="section alt" id="writing">
   <div class="container">
-{head(5, "In writing", "What is in writing", 'The parts a review asks for, stated once and linked to the page that holds them. Corporate brochures and dual-entity details live on <a href="/resources">Resources</a>, open gateway checks on <a href="/bench">Runix Bench</a>, and definitions in the <a href="/glossary">glossary</a>.', "in-writing")}
+{head(5, "In writing", "What is in writing", writing_lede, "in-writing")}
     <div class="grid cols-3">
 {writing}
     </div>
@@ -207,8 +222,9 @@ def solution_main(d):
     <ul class="refs">
 {reading_html}
     </ul>
-    <p class="model-note">Other teams: <ul class="topic-chips">{others}
-    </ul></p>
+    <p class="model-note">Other teams:</p>
+    <ul class="topic-chips">{others}
+    </ul>
   </div>
 </section>
 
@@ -221,7 +237,7 @@ def solution_main(d):
   </div>
 </section>
 
-{close(d["cta"], "Tell us what you run today and what you are trying to change. We reply within one business day with a concrete plan, and we say which parts we would not do.", mail, "Talk to sales")}
+{close(d["cta"], "Tell us what you run today and what you are trying to change. We reply within one business day with a concrete plan, and we say which parts we would not do.", cta_href, cta_label)}
 </main>'''
 
 
@@ -308,7 +324,7 @@ def hub_main():
     <div class="grid cols-3">
       <div class="card">
         <h3>Statuses are literal</h3>
-        <p>Router is available; FS, Models and Data are in early access; Pipeline, Code and Comic are in development. A solution page that names a product in development says so, and the page describes what is being built.</p>
+        <p>Router and Bench are available; FS, Models and Data are in early access; Code and Comic are waitlist open; Pipeline is in development with design partners. Every page states the exact current stage.</p>
       </div>
       <div class="card">
         <h3>Nothing is invented</h3>
@@ -485,10 +501,11 @@ def roadmap_main():
         for pk in [k for k, v in PRODUCTS.items() if v[4] == key]:
             p = PRODUCTS[pk]
             today, next_ = d["products"][pk]
+            st_desc = d.get("status_override", {}).get(pk, d["status_line"][p[5]])
             rows.append(f'''    <div class="rm-row">
       <div class="rm-head"><a href="{p[1]}">{E(p[2])}</a><span>Layer {num:02d} &middot; {lname}</span>{status_span(pk)}</div>
       <div class="rm-cells">
-        <div class="rm-cell"><span class="rk">Status</span>{E(p[5].capitalize())}: {L(d["status_line"][p[5]])}</div>
+        <div class="rm-cell"><span class="rk">Status</span>{E(p[5].capitalize())}: {L(st_desc)}</div>
         <div class="rm-cell"><span class="rk">Today</span>{L(today)}</div>
         <div class="rm-cell"><span class="rk">Next</span>{L(next_)}</div>
       </div>
@@ -563,13 +580,13 @@ def roadmap_main():
     <div class="grid cols-3">
 {princ}
     </div>
-    <div class="feature" style="margin-top: 48px;">
+    <div class="feature">
       <div>
-        <h3>Early access</h3>
+        <h3>Available and early access</h3>
         <p>{L(d["now"])}</p>
       </div>
       <div>
-        <h3>In development</h3>
+        <h3>Waitlist and design partners</h3>
         <p>{L(d["building"])}</p>
       </div>
     </div>

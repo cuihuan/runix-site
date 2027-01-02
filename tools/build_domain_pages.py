@@ -21,10 +21,20 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from domains import DOMAINS  # noqa: E402
+from stack import PRODUCTS  # noqa: E402
 from stack_build import eyebrow  # noqa: E402
 
 SITE = "https://runixcloud.io"
 SHELL = pathlib.Path("data.html")
+
+DOMAIN_LINKS = {
+    "code": ("/for-model-teams", "For model teams", "/code", "Runix Code"),
+    "finance": ("/for-regulated-industries", "For regulated industries", "/agents#finance", "Runix Finance"),
+    "cybersecurity": ("/for-regulated-industries", "For regulated industries", "/agents#industry", "Layer 05 Agents"),
+    "legal": ("/for-regulated-industries", "For regulated industries", "/agents#legal", "Runix Legal"),
+    "embodied-ai": ("/for-research-labs", "For research labs", "/agents#robotics", "Runix Robotics"),
+    "ai-for-science": ("/for-research-labs", "For research labs", "/agents#science", "Runix Science"),
+}
 
 SHARED_FAQ = [
     ("Do you sell ready-made {name} datasets?",
@@ -49,20 +59,22 @@ def text(s):
 
 
 def main_html(d):
-    name, slug = d["name"], d["slug"]
-    subject = f"Runix%20Data%3A%20{name.replace(' ', '%20')}"
+    name, key = d["name"], d["key"]
+    status_label = PRODUCTS["data"][5].capitalize()
     width = max(len(k) for k, _ in d["panel"]) + 2
     panel = "\n".join(f'<span class="a">{k.ljust(width)}</span>{v}' for k, v in d["panel"])
     kinds = "\n".join(
         f'      <div class="card">\n        <h3>{k}</h3>\n        <p>{t}</p>\n      </div>' for k, t in d["kinds"])
-    rules = "\n".join(
-        f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n'
-        f'        <h3>{title}</h3>\n        <p>{t}</p>\n        <p class="basis"><b>Follows</b> {basis}</p>\n      </div>'
-        for i, (title, t, basis) in enumerate(d["rules"], 1))
-    spec_rows = "\n".join(
-        f'          <tr>\n            <th scope="row">{dim}</th>\n            <td>{std}</td>\n'
-        f'            <td>{chk}</td>\n            <td>{art}</td>\n          </tr>'
-        for dim, std, chk, art in d["spec_rows"])
+    artefacts = [row[3] for row in d.get("spec_rows", [])]
+    rules_list = []
+    for i, (title, t, basis) in enumerate(d["rules"], 1):
+        art = artefacts[i - 1] if i - 1 < len(artefacts) else ""
+        art_html = f' &middot; <b>Artefact:</b> {art}' if art else ""
+        rules_list.append(
+            f'      <div class="fcell">\n        <span class="fno" aria-hidden="true">{i:02d}</span>\n'
+            f'        <h3>{title}</h3>\n        <p>{t}</p>\n        <p class="basis"><b>Follows</b> {basis}{art_html}</p>\n      </div>'
+        )
+    rules = "\n".join(rules_list)
     refs = "\n".join(
         f'      <li><a href="{url}" rel="noopener">{n}</a><span>{what}</span></li>' for n, url, what in d["refs"])
     delivery = "\n".join(
@@ -70,14 +82,20 @@ def main_html(d):
     faqs = [(q, a) for q, a in d["faq"]] + [(q.format(name=name), a) for q, a in SHARED_FAQ]
     qas = "\n".join(
         f'      <div class="qa">\n        <h3>{q}</h3>\n        <p>{a}</p>\n      </div>' for q, a in faqs)
+    sol_href, sol_label, ag_href, ag_label = DOMAIN_LINKS[key]
+    course_note = (
+        ' We also publish our biological data methodology in the open '
+        '<a href="https://ai4s.runixcloud.io/en/" target="_blank" rel="noopener">AI for Science course</a>.'
+        if key == "ai-for-science" else ""
+    )
     return f'''<main id="main" class="has-pbar">
 <nav class="pbar" aria-label="{name} data on this page">
   <div class="container pbar-inner">
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
-    <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">{name}</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject={subject}">Request early access</a><!--/email_off-->
+    <span class="pbar-status pbar-live">{status_label}</span>
+    <ul class="pbar-links"><li><a href="#covers">{name}</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <a class="pbar-cta" href="/about#contact">Send a sample</a>
   </div>
 </nav>
 <section class="split-hero" id="overview">
@@ -88,17 +106,17 @@ def main_html(d):
 <span class="line">{d["h1"][1]}</span></h1>
       <p class="sub">{d["sub"]}</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject={subject}">Request early access</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Send a sample</a>
         <a class="btn btn-ghost" href="/data#domains">All six domains</a>
       </div>
-      <p class="hero-note">Part of <a href="/data">Runix Data</a>. This page sets out the rules we apply in this domain and the public standards they follow.</p>
+      <p class="hero-note">Part of <a href="/data">Runix Data</a>. Rules and public standards applied on every {name} engagement.{course_note}</p>
     </div>
     <div>
       <div class="term">
         <div class="term-bar"><i></i><i></i><i></i><b>{name.lower()}: what each record is checked against</b></div>
 <pre>{panel}</pre>
       </div>
-      <p class="term-cap">A reference card. Each line names a public standard or convention; the rules below say how it is applied.</p>
+      <p class="term-cap">Reference card: public standards and verification checks enforced per record.</p>
     </div>
   </div>
 </section>
@@ -108,7 +126,7 @@ def main_html(d):
     <div class="section-head center">
       <p class="sec-no">02 &middot; Covers</p>
       <h2>The data this covers</h2>
-      <p>Cleaned and structured from what you provide or have the rights to use, or built to a specification agreed in writing.</p>
+      <p>Cleaned and structured from sources you provide or built to a written specification.</p>
     </div>
     <div class="grid cols-2">
 {kinds}
@@ -120,8 +138,8 @@ def main_html(d):
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">03 &middot; Rules</p>
-      <h2>The rules, and where they come from</h2>
-      <p>Each rule follows a public standard or an established practice in the field, named with it, so you can check the reasoning rather than take ours on trust.</p>
+      <h2>Rules, public standards and artefacts</h2>
+      <p>Every rule follows a named public standard and produces an inspectable delivery artefact.</p>
     </div>
     <div class="fgrid">
 {rules}
@@ -129,37 +147,12 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section" id="specs">
+<section class="section" id="refs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; Specifications</p>
-      <h2>Standards and verification matrix</h2>
-      <p>Public formats, validation checks and auditable artefacts produced for every {name} engagement, compiled for engineering and procurement review.</p>
-    </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="{name} data standards and verification matrix">
-      <table class="data-table" aria-label="{name} data standards and verification matrix">
-        <thead>
-          <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Standard / format</th>
-            <th scope="col">Verification check</th>
-            <th scope="col">Delivery artefact</th>
-          </tr>
-        </thead>
-        <tbody>
-{spec_rows}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="refs">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">05 &middot; References</p>
+      <p class="sec-no">04 &middot; References</p>
       <h2>Public references</h2>
-      <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
+      <p>External standards and open archives these rules follow, linked directly so your team can audit them.</p>
     </div>
     <ul class="refs">
 {refs}
@@ -167,12 +160,12 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section" id="delivery">
+<section class="section alt" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Delivery</p>
+      <p class="sec-no">05 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
-      <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
+      <p>Built on <a href="/pipeline">Runix Pipeline</a> and mounted over <a href="/fs">Runix FS</a> for <a href="/models">Runix Models</a>. See the <a href="/docs/data">engagement guide</a>, <a href="{sol_href}">{sol_label}</a>, <a href="{ag_href}">{ag_label}</a> and the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
     <div class="grid cols-3">
 {delivery}
@@ -180,10 +173,10 @@ def main_html(d):
   </div>
 </section>
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Questions</p>
+      <p class="sec-no">06 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
@@ -196,8 +189,8 @@ def main_html(d):
   <div class="container">
     <div class="cta-band">
       <h2>{d["cta"]}</h2>
-      <p>A slice of the real data and what the model has to do with it. We reply within one business day, and the scoped plan that follows includes the parts we think are not worth doing.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject={subject}">Request early access</a><!--/email_off-->
+      <p>Share a slice of real source data and what your model needs to do with it. We reply within one business day with a written scope and quote.</p>
+      <a class="btn btn-grad" href="/about#contact">Send a sample</a>
     </div>
   </div>
 </section>

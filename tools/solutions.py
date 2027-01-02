@@ -36,6 +36,10 @@ SOLUTIONS = [{'key': 'platform-teams',
              'One OpenAI-compatible endpoint in front of every provider, with keys held centrally: each key '
              'carries its quota, expiry, allowed models and IP allowlist, changed without a redeploy. '
               'Every call is logged with its model, tokens and cost, and billed in USD on one statement.'],
+            ['bench',
+             'Open-source MIT external verification: run one local command with your own key to verify model '
+             'fidelity, list-price accuracy, 30-day uptime, streaming speed and prompt cache hits across any '
+             'OpenAI-compatible gateway.'],
             ['fs',
              'Where training or inference data lives in S3-compatible object storage, Runix FS mounts the '
              'bucket as a file system through FUSE, a Hadoop-compatible client or the Kubernetes CSI driver, '
@@ -161,14 +165,14 @@ SOLUTIONS = [{'key': 'platform-teams',
   'slug': 'for-engineering-orgs',
   'name': 'Engineering organisations',
   'title': 'For Engineering Organisations: AI Coding, Reviewed | Runix',
-  'description': 'How engineering organisations adopt AI coding at scale with Runix Code, in development, '
-                 'and Runix Router for model policy, per-key limits and attribution.',
+  'description': 'How engineering organisations govern AI coding today with Runix Router for policy, '
+                 'quotas and attribution, and join waitlist cohorts for Runix Code.',
   'h1': ['AI coding rolled out,', 'not smuggled in'],
   'short_sub': 'Govern model policy, quotas and per-developer cost attribution across engineering teams today, with Runix Code cohorts opening by waitlist.',
-  'sub': 'For organisations adopting AI coding across many developers and many repositories, where a pile of '
-         'personal accounts and no visibility is the current state. Runix Code, waitlist open, is being '
-         'built so every change lands as a reviewable diff, with seats, per-key limits and attribution by '
-         'developer. Runix Router gives the model calls one policy and one bill.',
+  'sub': 'For organisations adopting AI coding across many developers and repositories. Start today with '
+         'Runix Router for one model policy, per-developer quotas and USD billing — and join waitlist '
+         'cohorts for Runix Code, our repository-grounded coding agent where every change lands as a '
+         'reviewable diff.',
   'situation': [['Personal accounts, no visibility',
                  'Developers sign up for assistants on their own, expense them or pay with their own cards, '
                  'and paste code into tools nobody reviewed. The organisation cannot say who uses what, on '
@@ -182,15 +186,14 @@ SOLUTIONS = [{'key': 'platform-teams',
                  'A single shared key means one runaway job empties the budget for everyone, and revoking it '
                  'means a redeploy. Which model serves which repository is decided by whoever wrote the '
                  'config last.']],
-  'stack': [['code',
-             'An AI coding agent being built for teams: grounded in your repository, with multi-file '
-             'implement, refactor and test from one instruction, and every change landing as a reviewable '
-             'diff, never a silent write. Seats, per-key limits and usage attribution by developer are part '
-             'of the product, not an add-on; it is in development, with the waitlist open.'],
-            ['router',
-             "Optional in front of the agent's model calls, and useful on its own: one OpenAI-compatible "
-             'endpoint with per-key quotas, rate limits and allowed models, revocable without a redeploy. '
-             'Usage is billed in USD and itemised, so attribution survives the invoice.']],
+  'stack': [['router',
+             'Available today in front of existing coding editors and agent tools: one OpenAI-compatible '
+             'endpoint with per-developer quotas, rate limits and allowed models, revocable without a '
+             'redeploy. Usage is billed in USD and itemised so attribution survives the invoice.'],
+            ['code',
+             'Repository-grounded AI coding agent for teams: multi-file implementation, refactoring and '
+             'containerised test runs where every edit lands as a reviewable diff under team seats and '
+             'per-developer spend caps. Waitlist open for engineering cohorts.']],
   'path': [['Join the waitlist',
             "Tell us the team size, the repositories and what you want an agent to take off the team's "
             'plate. Cohorts are invited in order, and we reply within one business day with where the '
@@ -211,14 +214,13 @@ SOLUTIONS = [{'key': 'platform-teams',
                'usage-based in USD, itemised, on a prepaid balance or by invoice; Code has team plans, set '
                'out on the Code plans page.'],
               ['Statuses, literally',
-               'Runix Code is in development and not generally available; its page describes what is being '
-               'built, and waitlist cohorts are invited in order. Runix Router is available, with '
-                'service levels agreed in the order form.']],
+               'Runix Router is available today, with service levels agreed in the order form. Runix Code '
+               'is waitlist open, with engineering cohorts invited in order as capabilities roll out.']],
   'reading': ['llm-cost-attribution', 'llm-api-key-management', 'model-deprecation-without-a-redeploy',
               'enterprise-llm-gateways-compared', 'tracking-and-capping-ai-agent-token-costs', 'ai-agents-by-domain'],
-  'faq': [['Can developers use Runix Code today?',
-           'No. It is in development and not generally available; the waitlist is open and cohorts are '
-           'invited in order. The product page describes what is being built, not a shipped product.'],
+  'faq': [['Can developers use Runix Router and Runix Code today?',
+           'Runix Router is available today to govern existing coding tools with per-developer keys and '
+           'budgets. Runix Code is waitlist open, with cohorts invited in order as capabilities roll out.'],
           ['Does the agent commit code on its own?',
            'It is designed so that every change lands as a reviewable diff, never a silent write. Your '
            'review process stays where it is.'],
@@ -231,8 +233,8 @@ SOLUTIONS = [{'key': 'platform-teams',
   'slug': 'for-studios',
   'name': 'Studios and creators',
   'title': 'For Studios: Comic Dramas, Script to Episode | Runix',
-  'description': 'How studios and creators of serialised visual stories use Runix Comic, an AI studio agent '
-                 'in development, from script and storyboard to published episode.',
+  'description': 'How studios and creators of serialised visual stories use Runix Comic, a studio agent '
+                 '(waitlist open), from script and storyboard to published episode.',
   'h1': ['A studio for comic dramas,', 'from script to episode'],
   'short_sub': 'Move from script and character sheets to animated episodes and platform cuts in one workflow, with waitlist cohorts now open.',
   'sub': 'For studios and independent creators making serialised visual stories, comic dramas in particular, '
@@ -277,8 +279,8 @@ SOLUTIONS = [{'key': 'platform-teams',
                'self-serve signup; accounts are set up after a short intake, and we reply within one '
                'business day.'],
               ['Statuses, literally',
-               'Runix Comic is in development and not generally available; its page describes what is being '
-               'built, and the waitlist is open. Runix Router is available, with service levels agreed in the order form.']],
+               'Runix Comic is waitlist open, with studio cohorts onboarding stage by stage from a real '
+               'script. Runix Router is available today, with service levels agreed in the order form.']],
   'reading': ['how-to-make-a-comic-drama-with-ai',
               'comic-drama-vs-webtoon-vs-motion-comic',
               'llm-cost-control',
@@ -290,9 +292,10 @@ SOLUTIONS = [{'key': 'platform-teams',
            'The product is designed to produce vertical short-video cuts and full episodes from one project, '
            'for the platforms you name.'],
           ['When can we use it?',
-           'It is in development and not generally available. Join the waitlist with what you make and where '
-           'it is published; cohorts are invited in order and we reply within one business day.']],
-  'cta': 'Bring a script to the waitlist'},
+           'Runix Comic is waitlist open. Join the waitlist with what you produce and where it is published; '
+           'cohorts are invited in order and we reply within one business day.']],
+  'cta': 'Bring a script to the waitlist',
+  'cta_label': 'Join waitlist'},
  {'key': 'regulated-industries',
   'slug': 'for-regulated-industries',
   'name': 'Regulated industries',
@@ -400,10 +403,9 @@ SOLUTIONS = [{'key': 'platform-teams',
              'memory, SSD and HDD cache tiers on the workers and metadata replicated with Raft. Built on '
              'Curvine, Apache-licensed and a CNCF Sandbox project; it runs in your own cloud account.'],
             ['data',
-             'Domain data with its own rules for AI for Science, where the work is limited to biological '
-             'data, antibody and protein records, and for embodied AI. Every record carries its provenance '
-             'and licence, evaluation is split from training by source, and each delivery comes with a '
-             'quality report.'],
+             'Domain data with its own rules for AI for Science (biological antibody, protein and bio-patent '
+             'corpora) and for embodied AI. Every record carries its provenance and licence, evaluation is '
+             'split from training by source or sequence identity, and each delivery comes with a quality report.'],
             ['models',
              'Supervised fine-tuning, LoRA and QLoRA, and DPO on open-weight families whose licences permit '
              'your use, evaluated on a held-out set against the model you run today. Served dedicated and '
@@ -439,9 +441,10 @@ SOLUTIONS = [{'key': 'platform-teams',
            'readable. In cache mode the bucket is the source of truth and writes pass through; in '
            'file-system mode operations complete in the cluster and then sync to the bucket.'],
           ['Which scientific data do you handle?',
-           'Within AI for Science, biological data: antibody and protein records. Embodied AI is a separate '
-           'domain with its own rules. We publish our biological data methodology in the open AI for Science course on ai4s.runixcloud.io. For anything else, describe the data and we will say plainly whether '
-           'we have the judgement for it.'],
+           'Within AI for Science, biological and bio-patent data: antibody, protein and biological patent '
+           'records. Embodied AI is a separate domain with its own rules. We publish our biological data '
+           'methodology in the open AI for Science course on ai4s.runixcloud.io. For anything else, describe '
+           'the data and we will say plainly whether we have the judgement for it.'],
           ['Can the tuned model run on our own cluster?',
            'Serving is dedicated and single-tenant, in your cloud account or on capacity arranged per '
            'engagement, behind an OpenAI-compatible API. Weights and access are set in the engagement '
@@ -559,8 +562,8 @@ ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
          'Self-serve signup and checkout arrive with general availability; until then accounts are opened by '
           'the team, and keys are created in the console.']],
  'principles': [['Statuses are literal',
-                 'Available, early access and in development mean the same thing on every page of the site, and none of '
-                 'them is aspirational. A product changes status when the thing changes, not when the copy '
+                 'Available, early access, waitlist open and in development mean the same thing on every '
+                 'page of the site. A product changes status when the engineering ships, not when the copy '
                  'does.'],
                 ['No dates are published',
                  'A date on a roadmap page is a promise the engineering has not made yet. The site says what '
@@ -577,10 +580,11 @@ ROADMAP = {'title': 'Runix Roadmap: What Is Live and What Comes Next | Runix',
                                   'shaped directly with admitted teams',
                  'in development': 'built with design partners beneath Runix Data; not sold standalone yet'},
  'ga_lede': 'General availability is a state, not a date. On this site it means these three things exist.',
- 'products': {'bench': ('Available as open source. Eleven endpoints are registered and one is measured live so '
-                       'far; every raw result is public, and the self-test runs against any OpenAI-compatible '
-                       'gateway with your own key.',
-                       'Next: more endpoints and probe regions, as the methodology adds them; nothing is dated.'),
+ 'status_override': {'bench': 'MIT open source and self-serve today with no Runix account required'},
+ 'products': {'bench': ('Available as MIT open source. Public leaderboard tracking official baselines and '
+                       'third-party gateways, committed raw probe runs, and a one-command local self-test '
+                       'for any OpenAI-compatible gateway with your own key.',
+                       'Next: expanded gateway coverage, probe regions and agent benchmark suites; no fixed dates.'),
               'code': ('Waitlist open. Cohorts are invited in order and get access as capabilities land; the '
                        'rollout guide describes seats, policies and the review-gated workflow.',
                        "Each cohort's feedback sets the order of what lands next. Team plans are set out on "

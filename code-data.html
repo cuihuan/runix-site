@@ -414,8 +414,8 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Code</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Code">Request early access</a><!--/email_off-->
+    <ul class="pbar-links"><li><a href="#covers">Code</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <a class="pbar-cta" href="/about#contact">Send a sample</a>
   </div>
 </nav>
 <section class="split-hero" id="overview">
@@ -426,10 +426,10 @@
 <span class="line">verified by running it</span></h1>
       <p class="sub">Repository and task data for code models and coding agents, the focus of Runix Data: licence-checked file by file, deduplicated across forks, scrubbed of secrets, and verified by executing the tests rather than reading them.</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Code">Request early access</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Send a sample</a>
         <a class="btn btn-ghost" href="/data#domains">All six domains</a>
       </div>
-      <p class="hero-note">Part of <a href="/data">Runix Data</a>. This page sets out the rules we apply in this domain and the public standards they follow.</p>
+      <p class="hero-note">Part of <a href="/data">Runix Data</a>. Rules and public standards applied on every Code engagement.</p>
     </div>
     <div>
       <div class="term">
@@ -441,7 +441,7 @@
 <span class="a">tasks       </span>fail-to-pass, pass-to-pass
 <span class="a">evaluation  </span>split by repository, decontaminated</pre>
       </div>
-      <p class="term-cap">A reference card. Each line names a public standard or convention; the rules below say how it is applied.</p>
+      <p class="term-cap">Reference card: public standards and verification checks enforced per record.</p>
     </div>
   </div>
 </section>
@@ -451,7 +451,7 @@
     <div class="section-head center">
       <p class="sec-no">02 &middot; Covers</p>
       <h2>The data this covers</h2>
-      <p>Cleaned and structured from what you provide or have the rights to use, or built to a specification agreed in writing.</p>
+      <p>Cleaned and structured from sources you provide or built to a written specification.</p>
     </div>
     <div class="grid cols-2">
       <div class="card">
@@ -478,116 +478,56 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">03 &middot; Rules</p>
-      <h2>The rules, and where they come from</h2>
-      <p>Each rule follows a public standard or an established practice in the field, named with it, so you can check the reasoning rather than take ours on trust.</p>
+      <h2>Rules, public standards and artefacts</h2>
+      <p>Every rule follows a named public standard and produces an inspectable delivery artefact.</p>
     </div>
     <div class="fgrid">
       <div class="fcell">
         <span class="fno" aria-hidden="true">01</span>
         <h3>Licence first</h3>
         <p>Every file carries a licence identifier detected by scanning the file, not trusted from a README. Files whose licence does not permit your use are left out, and the licence travels with every record that stays.</p>
-        <p class="basis"><b>Follows</b> The SPDX License List for identifiers; scanners such as ScanCode; public code corpora such as The Stack, built from permissively licensed repositories with an opt-out.</p>
+        <p class="basis"><b>Follows</b> The SPDX License List for identifiers; scanners such as ScanCode; public code corpora such as The Stack, built from permissively licensed repositories with an opt-out. &middot; <b>Artefact:</b> Per-record SPDX identifier and commit provenance fields</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">02</span>
         <h3>One copy of each file</h3>
         <p>Forks, vendored dependencies and generated or minified files make up much of raw code. Exact hashing removes copies, and near-duplicate detection catches the files that differ by a header or a whitespace change.</p>
-        <p class="basis"><b>Follows</b> The MinHash near-deduplication used to build large public code corpora.</p>
+        <p class="basis"><b>Follows</b> The MinHash near-deduplication used to build large public code corpora. &middot; <b>Artefact:</b> Deduplication summary and cluster retention counts</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">03</span>
         <h3>No secrets leave</h3>
         <p>API keys, tokens, private keys and passwords are found with pattern and entropy rules and removed or replaced before anything leaves the pipeline.</p>
-        <p class="basis"><b>Follows</b> The rule sets of open-source scanners such as gitleaks and detect-secrets.</p>
+        <p class="basis"><b>Follows</b> The rule sets of open-source scanners such as gitleaks and detect-secrets. &middot; <b>Artefact:</b> Zero-secret gate log with redacted-pattern summary</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">04</span>
         <h3>Run, not read</h3>
         <p>A task counts only if, in a clean container, the reference patch makes its target tests pass, the unpatched repository makes those tests fail, and the rest of the suite still passes. A task whose target tests pass without the patch is dropped.</p>
-        <p class="basis"><b>Follows</b> SWE-bench's execution-based evaluation, with fail-to-pass and pass-to-pass tests.</p>
+        <p class="basis"><b>Follows</b> SWE-bench's execution-based evaluation, with fail-to-pass and pass-to-pass tests. &middot; <b>Artefact:</b> Container execution logs and per-task verification status</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">05</span>
         <h3>Statements that match the tests</h3>
         <p>A task statement describes what the tests actually check, so a model is not graded on behaviour the statement never asked for.</p>
-        <p class="basis"><b>Follows</b> The human review that produced SWE-bench Verified, which screened tasks for underspecified statements and unfair tests.</p>
+        <p class="basis"><b>Follows</b> The human review that produced SWE-bench Verified, which screened tasks for underspecified statements and unfair tests. &middot; <b>Artefact:</b> Decontamination report and source-split manifest</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">06</span>
         <h3>Evaluation kept clean</h3>
         <p>Evaluation tasks are split from training data by repository, not by row, and checked for overlap with public benchmarks.</p>
-        <p class="basis"><b>Follows</b> Standard decontamination practice for code benchmarks.</p>
+        <p class="basis"><b>Follows</b> Standard decontamination practice for code benchmarks. &middot; <b>Artefact:</b> Auditable quality report and immutable dataset manifest</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="specs">
+<section class="section" id="refs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; Specifications</p>
-      <h2>Standards and verification matrix</h2>
-      <p>Public formats, validation checks and auditable artefacts produced for every Code engagement, compiled for engineering and procurement review.</p>
-    </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Code data standards and verification matrix">
-      <table class="data-table" aria-label="Code data standards and verification matrix">
-        <thead>
-          <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Standard / format</th>
-            <th scope="col">Verification check</th>
-            <th scope="col">Delivery artefact</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Licence and provenance</th>
-            <td>SPDX License List; ScanCode Toolkit</td>
-            <td>Licence detected per file rather than inferred from a README; repository, commit hash and file path preserved</td>
-            <td>Per-record SPDX identifier and commit provenance fields</td>
-          </tr>
-          <tr>
-            <th scope="row">Deduplication</th>
-            <td>Exact SHA-256 hashing; MinHash near-dedup</td>
-            <td>Forks, vendored dependencies, generated and minified files removed across repositories</td>
-            <td>Deduplication summary and cluster retention counts</td>
-          </tr>
-          <tr>
-            <th scope="row">Secret scrubbing</th>
-            <td>gitleaks and detect-secrets rule sets</td>
-            <td>API keys, tokens, private keys and high-entropy credentials detected and redacted before delivery</td>
-            <td>Zero-secret gate log with redacted-pattern summary</td>
-          </tr>
-          <tr>
-            <th scope="row">Task execution</th>
-            <td>SWE-bench fail-to-pass and pass-to-pass</td>
-            <td>Run in a clean container: unpatched repo fails target tests, reference patch passes target and regression suite</td>
-            <td>Container execution logs and per-task verification status</td>
-          </tr>
-          <tr>
-            <th scope="row">Evaluation hygiene</th>
-            <td>Repository-level split; benchmark overlap check</td>
-            <td>Training and evaluation sets split by repository rather than row and screened against public benchmarks</td>
-            <td>Decontamination report and source-split manifest</td>
-          </tr>
-          <tr>
-            <th scope="row">Delivery format</th>
-            <td>Versioned Parquet or JSONL over S3 / Runix FS</td>
-            <td>Schema-validated output paired with dropped-record reasons and quality report</td>
-            <td>Auditable quality report and immutable dataset manifest</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="refs">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">05 &middot; References</p>
+      <p class="sec-no">04 &middot; References</p>
       <h2>Public references</h2>
-      <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
+      <p>External standards and open archives these rules follow, linked directly so your team can audit them.</p>
     </div>
     <ul class="refs">
       <li><a href="https://spdx.org/licenses/" rel="noopener">SPDX License List</a><span>Standard short identifiers for licences used in open-source and other shared software and data.</span></li>
@@ -600,12 +540,12 @@
   </div>
 </section>
 
-<section class="section" id="delivery">
+<section class="section alt" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Delivery</p>
+      <p class="sec-no">05 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
-      <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
+      <p>Built on <a href="/pipeline">Runix Pipeline</a> and mounted over <a href="/fs">Runix FS</a> for <a href="/models">Runix Models</a>. See the <a href="/docs/data">engagement guide</a>, <a href="/for-model-teams">For model teams</a>, <a href="/code">Runix Code</a> and the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
     <div class="grid cols-3">
       <div class="card">
@@ -624,10 +564,10 @@
   </div>
 </section>
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Questions</p>
+      <p class="sec-no">06 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
@@ -655,8 +595,8 @@
   <div class="container">
     <div class="cta-band">
       <h2>Send us a sample of your code tasks</h2>
-      <p>A slice of the real data and what the model has to do with it. We reply within one business day, and the scoped plan that follows includes the parts we think are not worth doing.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Code">Request early access</a><!--/email_off-->
+      <p>Share a slice of real source data and what your model needs to do with it. We reply within one business day with a written scope and quote.</p>
+      <a class="btn btn-grad" href="/about#contact">Send a sample</a>
     </div>
   </div>
 </section>

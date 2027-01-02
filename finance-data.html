@@ -418,8 +418,8 @@
     <a class="pbar-name" href="/data">Runix Data</a>
     <a class="pbar-layer" href="/#platform">02 &middot; Data</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#covers">Finance</a></li><li><a href="#rules">Rules</a></li><li><a href="#specs">Specs</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Finance">Request early access</a><!--/email_off-->
+    <ul class="pbar-links"><li><a href="#covers">Finance</a></li><li><a href="#rules">Rules</a></li><li><a href="#refs">References</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+    <a class="pbar-cta" href="/about#contact">Send a sample</a>
   </div>
 </nav>
 <section class="split-hero" id="overview">
@@ -430,10 +430,10 @@
 <span class="line">read the way an analyst reads it</span></h1>
       <p class="sub">Filings, statements, market and transaction records for models that have to get the numbers right: units and periods normalised, restated figures kept apart, entities resolved across identifiers, and account data masked.</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Finance">Request early access</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Send a sample</a>
         <a class="btn btn-ghost" href="/data#domains">All six domains</a>
       </div>
-      <p class="hero-note">Part of <a href="/data">Runix Data</a>. This page sets out the rules we apply in this domain and the public standards they follow.</p>
+      <p class="hero-note">Part of <a href="/data">Runix Data</a>. Rules and public standards applied on every Finance engagement.</p>
     </div>
     <div>
       <div class="term">
@@ -445,7 +445,7 @@
 <span class="a">currency     </span>ISO 4217, with scale and sign
 <span class="a">periods      </span>fiscal period, as filed</pre>
       </div>
-      <p class="term-cap">A reference card. Each line names a public standard or convention; the rules below say how it is applied.</p>
+      <p class="term-cap">Reference card: public standards and verification checks enforced per record.</p>
     </div>
   </div>
 </section>
@@ -455,7 +455,7 @@
     <div class="section-head center">
       <p class="sec-no">02 &middot; Covers</p>
       <h2>The data this covers</h2>
-      <p>Cleaned and structured from what you provide or have the rights to use, or built to a specification agreed in writing.</p>
+      <p>Cleaned and structured from sources you provide or built to a written specification.</p>
     </div>
     <div class="grid cols-2">
       <div class="card">
@@ -482,116 +482,56 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">03 &middot; Rules</p>
-      <h2>The rules, and where they come from</h2>
-      <p>Each rule follows a public standard or an established practice in the field, named with it, so you can check the reasoning rather than take ours on trust.</p>
+      <h2>Rules, public standards and artefacts</h2>
+      <p>Every rule follows a named public standard and produces an inspectable delivery artefact.</p>
     </div>
     <div class="fgrid">
       <div class="fcell">
         <span class="fno" aria-hidden="true">01</span>
         <h3>The same unit before any comparison</h3>
         <p>Scale, currency and sign are normalised before two figures are compared: a value reported in thousands is not a value reported in units, and a cost shown as positive in one filing is negative in another.</p>
-        <p class="basis"><b>Follows</b> Numeric XBRL facts carry a unit and a stated rounding (the decimals attribute); ISO 4217 currency codes.</p>
+        <p class="basis"><b>Follows</b> Numeric XBRL facts carry a unit and a stated rounding (the decimals attribute); ISO 4217 currency codes. &middot; <b>Artefact:</b> Taxonomy-tagged financial facts with framework identifier</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">02</span>
         <h3>Periods as filed</h3>
         <p>Every figure keeps the reporting period it belongs to. Many fiscal years do not end on 31 December, and a balance at a date is not a flow over a quarter.</p>
-        <p class="basis"><b>Follows</b> XBRL's instant and duration contexts.</p>
+        <p class="basis"><b>Follows</b> XBRL's instant and duration contexts. &middot; <b>Artefact:</b> Normalised numeric values paired with as-filed scale and sign</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">03</span>
         <h3>Restatements kept apart</h3>
         <p>A restated figure replaces an earlier one, either in an amended filing or as a revised comparative in a later report. Both are kept, with which supersedes which, so a corrected number is never presented as current.</p>
-        <p class="basis"><b>Follows</b> Amendment forms such as 10-K/A and 10-Q/A in SEC EDGAR, and revised prior-period comparatives in later filings.</p>
+        <p class="basis"><b>Follows</b> Amendment forms such as 10-K/A and 10-Q/A in SEC EDGAR, and revised prior-period comparatives in later filings. &middot; <b>Artefact:</b> Explicit fiscal period start, end and context type per fact</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">04</span>
         <h3>One entity, many identifiers</h3>
         <p>Tickers change, companies rename and merge. Each record is tied to a stable identifier, the LEI where one exists and the SEC's CIK for anyone that files with the SEC.</p>
-        <p class="basis"><b>Follows</b> The Legal Entity Identifier (ISO 17442) maintained through GLEIF; OpenFIGI for instruments.</p>
+        <p class="basis"><b>Follows</b> The Legal Entity Identifier (ISO 17442) maintained through GLEIF; OpenFIGI for instruments. &middot; <b>Artefact:</b> Supersession chain marking current vs restated figures</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">05</span>
         <h3>Frameworks not mixed</h3>
         <p>US GAAP and IFRS figures are kept apart, and are only combined through a mapping you can inspect.</p>
-        <p class="basis"><b>Follows</b> The separate US GAAP and IFRS XBRL taxonomies.</p>
+        <p class="basis"><b>Follows</b> The separate US GAAP and IFRS XBRL taxonomies. &middot; <b>Artefact:</b> Canonical entity and instrument crosswalk per record</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">06</span>
         <h3>Account data masked</h3>
         <p>Account and card numbers and personal data are masked before a record reaches a training set. A record that cannot be cleared is held back, not passed through.</p>
-        <p class="basis"><b>Follows</b> The long-standing convention of showing only the last digits of an account or card number.</p>
+        <p class="basis"><b>Follows</b> Fail-closed PCI/PII redaction and account-masking conventions. &middot; <b>Artefact:</b> Masking audit log, held-back counts and quality report</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="specs">
+<section class="section" id="refs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; Specifications</p>
-      <h2>Standards and verification matrix</h2>
-      <p>Public formats, validation checks and auditable artefacts produced for every Finance engagement, compiled for engineering and procurement review.</p>
-    </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Finance data standards and verification matrix">
-      <table class="data-table" aria-label="Finance data standards and verification matrix">
-        <thead>
-          <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Standard / format</th>
-            <th scope="col">Verification check</th>
-            <th scope="col">Delivery artefact</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Filings and taxonomy</th>
-            <td>XBRL: US GAAP and IFRS taxonomies; SEC EDGAR</td>
-            <td>Accounting frameworks kept separate and combined only through an inspectable mapping table</td>
-            <td>Taxonomy-tagged financial facts with framework identifier</td>
-          </tr>
-          <tr>
-            <th scope="row">Units and currency</th>
-            <td>XBRL decimals attribute; ISO 4217 currency codes</td>
-            <td>Scale, currency and accounting sign normalised before any cross-filing comparison</td>
-            <td>Normalised numeric values paired with as-filed scale and sign</td>
-          </tr>
-          <tr>
-            <th scope="row">Reporting periods</th>
-            <td>XBRL instant and duration contexts</td>
-            <td>Fiscal year-end dates preserved; point-in-time balance items kept separate from period flows</td>
-            <td>Explicit fiscal period start, end and context type per fact</td>
-          </tr>
-          <tr>
-            <th scope="row">Restatement lineage</th>
-            <td>SEC 10-K/A, 10-Q/A and revised comparatives</td>
-            <td>Amended and superseded figures retained and linked to their replacements so stale numbers are not served as current</td>
-            <td>Supersession chain marking current vs restated figures</td>
-          </tr>
-          <tr>
-            <th scope="row">Entity and instrument IDs</th>
-            <td>LEI (ISO 17442), SEC CIK, ISIN (ISO 6166), FIGI, MIC (ISO 10383)</td>
-            <td>Companies, securities and trading venues resolved across renames, mergers and ticker changes</td>
-            <td>Canonical entity and instrument crosswalk per record</td>
-          </tr>
-          <tr>
-            <th scope="row">Account privacy</th>
-            <td>Fail-closed account, card and PII masking</td>
-            <td>Account numbers, payment cards and personal identifiers masked; unverified records held back rather than passed through</td>
-            <td>Masking audit log, held-back counts and quality report</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="refs">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">05 &middot; References</p>
+      <p class="sec-no">04 &middot; References</p>
       <h2>Public references</h2>
-      <p>The standards and open sources these rules are built on. They are other organisations' work, linked so you can read them yourself.</p>
+      <p>External standards and open archives these rules follow, linked directly so your team can audit them.</p>
     </div>
     <ul class="refs">
       <li><a href="https://www.xbrl.org/" rel="noopener">XBRL International</a><span>The not-for-profit consortium behind XBRL, the open standard for tagged business reporting.</span></li>
@@ -604,12 +544,12 @@
   </div>
 </section>
 
-<section class="section" id="delivery">
+<section class="section alt" id="delivery">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Delivery</p>
+      <p class="sec-no">05 &middot; Delivery</p>
       <h2>What every delivery carries</h2>
-      <p>The same in every domain; see the <a href="/data">Runix Data</a> overview, the six-stage <a href="/pipeline">Runix Pipeline</a> tooling, and the <a href="/docs/data">engagement guide</a>. Training sets run on <a href="/fs">Runix FS</a>, tuned models ship through <a href="/models">Runix Models</a>, and key terms are defined in the <a href="/glossary#data-provenance">glossary</a>.</p>
+      <p>Built on <a href="/pipeline">Runix Pipeline</a> and mounted over <a href="/fs">Runix FS</a> for <a href="/models">Runix Models</a>. See the <a href="/docs/data">engagement guide</a>, <a href="/for-regulated-industries">For regulated industries</a>, <a href="/agents#finance">Runix Finance</a> and the <a href="/glossary#data-provenance">glossary</a>.</p>
     </div>
     <div class="grid cols-3">
       <div class="card">
@@ -628,10 +568,10 @@
   </div>
 </section>
 
-<section class="section alt" id="faq">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Questions</p>
+      <p class="sec-no">06 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
@@ -659,8 +599,8 @@
   <div class="container">
     <div class="cta-band">
       <h2>Send us a sample of your financial data</h2>
-      <p>A slice of the real data and what the model has to do with it. We reply within one business day, and the scoped plan that follows includes the parts we think are not worth doing.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%20Data%3A%20Finance">Request early access</a><!--/email_off-->
+      <p>Share a slice of real source data and what your model needs to do with it. We reply within one business day with a written scope and quote.</p>
+      <a class="btn btn-grad" href="/about#contact">Send a sample</a>
     </div>
   </div>
 </section>

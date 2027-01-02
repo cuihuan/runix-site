@@ -237,7 +237,7 @@ OS_MODULES = {
             "tier": "whitelist", "tier_label": "Whitelist",
             "subrow": True,
             "desc": "Six-stage auditable data factory (ingest, exact/near/semantic dedupe, extract, mask, report, deliver) built with design partners.",
-            "meta": "In development · Design partners",
+            "meta": "Design partners · 6-stage factory",
         },
     ],
     "infrastructure": [

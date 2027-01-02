@@ -25,11 +25,11 @@ BASE = "https://runixcloud.io"
 
 # (tag as written in the posts, section id, heading, the layer line, hub link)
 GROUPS = [
-    ("Agents", "agents", "Agents", "Layer 05 &middot; domain agents and the harnesses that run them", "/agents"),
     ("Gateway", "gateway", "Gateway", "Layer 04 &middot; one way in to every model", "/router"),
+    ("Infrastructure", "infrastructure", "Infrastructure", "Layer 01 &middot; storage that keeps GPUs fed", "/fs"),
     ("Models", "models", "Models", "Layer 03 &middot; open-weight models, tuned and served", "/models"),
     ("Data", "data", "Data", "Layer 02 &middot; domain data, cleaned for training and evaluation", "/data"),
-    ("Infrastructure", "infrastructure", "Infrastructure", "Layer 01 &middot; storage that keeps GPUs fed", "/fs"),
+    ("Agents", "agents", "Agents", "Layer 05 &middot; domain agents and the harnesses that run them", "/agents"),
     ("Company", "company", "Company", "Announcements, and why the stack is drawn the way it is", "/about"),
 ]
 TAG_FALLBACK = {"Creators": "Agents", "Announcement": "Company"}
@@ -115,7 +115,7 @@ def write_index(posts):
 
 
 def write_home(posts):
-    """The home page's writing section: one card per layer, three newest posts each."""
+    """The home page's writing section: one card per layer, two newest posts each."""
     home = ROOT / "index.html"
     if not home.exists():
         return
@@ -128,7 +128,7 @@ def write_home(posts):
         items = by.get(tag, [])
         if not items:
             continue
-        lis = "".join(f'\n          <li><a href="/blog/{p["slug"]}">{p["headline"]}</a></li>' for p in items[:3])
+        lis = "".join(f'\n          <li><a href="/blog/{p["slug"]}">{p["headline"]}</a></li>' for p in items[:2])
         cards.append(f"""      <div class="card wcard">
         <p class="card-layer">{line.split(' &middot; ')[0] if ' &middot; ' in line else 'Company'}</p>
         <h3>{heading}</h3>

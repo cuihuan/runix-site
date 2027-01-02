@@ -160,7 +160,7 @@ def build_nav(path, indent):
     top_cls = "nav-menu-top active" if active == "products" else "nav-menu-top"
     lines = [f'{indent}<div class="nav-links">',
              f'{i1}<div class="nav-menu">',
-             f'{i2}<a class="{top_cls}" href="/#products">Products</a>',
+             f'{i2}<a class="{top_cls}" href="/#platform">Products</a>',
              f'{i2}<div class="nav-panel">']
     i4 = i3 + "  "
     for layer, num, lname, _role in LAYERS:

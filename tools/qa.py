@@ -912,33 +912,35 @@ for page, statuses in seen_status.items():
         fail(page, f"card statuses {sorted(statuses)} do not match the "
                    f"canonical set {expected_set}")
 
-# --- the home page's layer bands match tools/stack.py's OS_MODULES ---------
-# Both the top AI OS Master Canvas (#platform) and the detailed architecture
-# bands (#products) must represent all five layers and link to every canonical
-# module in OS_MODULES (no missing layer, no stale/orphaned layer band).
+# --- the home page's AI OS blueprint (#platform) matches tools/stack.py ----
+# The interactive AI OS Master Canvas (#platform) must represent all five
+# layers and link to every canonical module in OS_MODULES with matching tiers
+# (no missing layer, no stale/orphaned module).
 from stack import OS_MODULES as _OS_MODULES  # noqa: E402
 _home = open("index.html").read() if os.path.isfile("index.html") else ""
-_bands = re.findall(r'<div class="lband" id="layer-([a-z]+)">(.*?)(?=<div class="lband"|\n    </div>\n  </div>\n</section>)', _home, re.S)
-if _home and not _bands:
-    fail("index.html", "has no layer bands -- the stack check would silently do nothing")
+_platform_layers = re.findall(
+    r'<div class="os-layer[^"]*" id="layer-([a-z]+)-map" data-layer="\1">(.*?)(?=<div class="os-layer|<div class="os-drawer")',
+    _home, re.S,
+)
+if _home and not _platform_layers:
+    fail("index.html", "has no #platform os-layer rows -- the stack check would silently do nothing")
 _want_layers = [key for key, *_ in _LAYERS]
 _seen = set()
-for _layer, _body in _bands:
+for _layer, _body in _platform_layers:
     _seen.add(_layer)
-    _cards = re.findall(r'<a\s+class="card pcard"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', _body, re.S)
+    _nodes = re.findall(r'<a class="os-node os-t-([a-z]+)" href="([^"]+)"', _body)
     _expected = _OS_MODULES.get(_layer, [])
-    _got_hrefs = [h for h, _ in _cards]
+    _got_hrefs = [h for _, h in _nodes]
     _exp_hrefs = [m["href"] for m in _expected]
     if _got_hrefs != _exp_hrefs:
-        fail("index.html", f"layer band “{_layer}” pcard hrefs {_got_hrefs} do not match OS_MODULES {_exp_hrefs}")
+        fail("index.html", f"#platform layer “{_layer}” node hrefs {_got_hrefs} do not match OS_MODULES {_exp_hrefs}")
     else:
-        for _m, (_h, _cbody) in zip(_expected, _cards):
-            _pill = re.search(r'class="os-pill os-pill-([a-z]+)"', _cbody)
-            if not _pill or _pill.group(1) != _m["tier"]:
-                fail("index.html", f"layer band “{_layer}” card {_h} tier pill does not match OS_MODULES ({_m['tier']})")
+        for _m, (_tier, _h) in zip(_expected, _nodes):
+            if _tier != _m["tier"]:
+                fail("index.html", f"#platform layer “{_layer}” node {_h} tier ({_tier}) does not match OS_MODULES ({_m['tier']})")
 for _layer in _want_layers:
-    if _bands and _layer not in _seen:
-        fail("index.html", f"has no band for the {_layer} layer")
+    if _platform_layers and _layer not in _seen:
+        fail("index.html", f"#platform has no row for the {_layer} layer")
 
 # --- two links with nothing between them ----------------------------------
 # Automated link insertion produced "<a>FAQ</a> <a>Glossary</a>", which reads

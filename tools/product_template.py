@@ -69,7 +69,7 @@ PRODUCTS = {
             ("Contracting", "Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA &amp; DPA on request", '<a href="/about">About</a> and <a href="/resources">Resources</a>'),
         ],
         "with": [
-            ("Above &middot; 05 Agents", "Runix Code and Runix Comic", "Independent domain agents. One that wants a single endpoint for every model can put Router in front of its calls.", "/#layer-applications", "See the agents"),
+            ("Above &middot; 05 Agents", "Layer 05 Domain Agents", "Six peer domain agents (Code, Science, Robotics, Industry, Finance and Legal) plus Runix Comic can route model and sandbox traffic through Router.", "/agents", "Explore domain agents"),
             ("Below &middot; 03 Models", "Runix Models", "A model tuned on your data sits behind Router next to the hosted providers, on dedicated capacity.", "/models", "Explore Runix Models"),
             ("The whole stack", "Five layers, eight products", "How Router fits with data, storage and the agents on top.", "/#platform", "See the stack"),
         ],

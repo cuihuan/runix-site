@@ -213,7 +213,7 @@
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="nav-links">
       <div class="nav-menu">
-        <a class="nav-menu-top" href="/#products">Products</a>
+        <a class="nav-menu-top" href="/#platform">Products</a>
         <div class="nav-panel">
           <div class="nav-layer">
             <p class="nav-layer-name"><span>05</span>Agents</p>
@@ -304,7 +304,7 @@
 <li>Validate every response against the schema. Treat validation failure as a normal, expected event.</li>
 <li>On invalid JSON, retry with the validator's error message appended to the prompt. One or two retries recover the large majority of failures; after that, route the record to a dead-letter queue for inspection rather than looping forever.</li>
 </ol>
-<p>Log the model, prompt version, and token cost per record. Extraction is usually the most expensive stage per document, and routing it through a gateway that handles retries, fallback models, and cost attribution keeps it operable. This is precisely the workload our <a href="/#products">LLM gateway</a> was built for: the same extraction prompt can run against 20+ models through one OpenAI-compatible API, so you can benchmark a cheap model against a strong one on your own data before committing.</p>
+<p>Log the model, prompt version, and token cost per record. Extraction is usually the most expensive stage per document, and routing it through a gateway that handles retries, fallback models, and cost attribution keeps it operable. This is precisely the workload our <a href="/router">LLM gateway</a> was built for: the same extraction prompt can run against 20+ models through one OpenAI-compatible API, so you can benchmark a cheap model against a strong one on your own data before committing.</p>
 
 <h2 id="pii-detection-and-masking">PII detection and masking</h2>
 <p>PII handling must happen inside the pipeline, before data reaches any external system — including the LLM used for extraction, if that model is third-party. Once a name or card number has left your boundary, no downstream deletion fixes it.</p>

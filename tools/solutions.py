@@ -15,6 +15,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How platform teams use Runix Router for key custody, per-key limits and usage by '
                  'key, and Runix FS where training data lives in object storage.',
   'h1': ['One endpoint for every model,', 'with the controls your team owns'],
+  'short_sub': 'Centralise provider keys, per-key budgets and USD billing behind one OpenAI-compatible API, with cached S3 file mounts for GPUs.',
   'sub': "For the team that owns the integration between the company's products and the model providers. "
          'Runix Router puts one OpenAI-compatible endpoint in front of every provider, with key custody, '
          'per-key limits and usage by key beneath it. Where training or inference data lives in object storage, '
@@ -83,6 +84,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How teams that train or tune models use Runix Data for training sets with provenance, '
                  'Runix Models for open-weight tuning, and Runix FS to keep GPUs fed.',
   'h1': ['Data you can audit,', 'a model you can measure'],
+  'short_sub': 'Build provenance-tracked domain datasets, fine-tune open-weight models against your live baseline, and serve them single-tenant.',
   'sub': 'For teams that train or tune models and have to show where the data came from and whether the '
          'result beats what they run today. Runix Data builds training and evaluation sets with provenance '
          'per record. Runix Models fine-tunes open-weight models and serves them single-tenant. Runix FS '
@@ -162,6 +164,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How engineering organisations adopt AI coding at scale with Runix Code, in development, '
                  'and Runix Router for model policy, per-key limits and attribution.',
   'h1': ['AI coding rolled out,', 'not smuggled in'],
+  'short_sub': 'Govern model policy, quotas and per-developer cost attribution across engineering teams today, with Runix Code cohorts opening by waitlist.',
   'sub': 'For organisations adopting AI coding across many developers and many repositories, where a pile of '
          'personal accounts and no visibility is the current state. Runix Code, waitlist open, is being '
          'built so every change lands as a reviewable diff, with seats, per-key limits and attribution by '
@@ -231,6 +234,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How studios and creators of serialised visual stories use Runix Comic, an AI studio agent '
                  'in development, from script and storyboard to published episode.',
   'h1': ['A studio for comic dramas,', 'from script to episode'],
+  'short_sub': 'Move from script and character sheets to animated episodes and platform cuts in one workflow, with waitlist cohorts now open.',
   'sub': 'For studios and independent creators making serialised visual stories, comic dramas in particular, '
          'where the work is the whole production line and not a single picture. Runix Comic, waitlist open, '
          'is being built around pre-production, production and publishing, as an independent agent with its '
@@ -296,6 +300,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How finance, legal and security teams use Runix: written data terms on Router, domain '
                  'rules for finance, legal and security data, and single-tenant serving.',
   'h1': ['Written answers', 'for the review that never ends'],
+  'short_sub': 'Contract under US or Hong Kong entities with zero-training terms, fail-closed PII masking and single-tenant VPC model serving.',
   'sub': 'For finance, legal and security teams that have to answer a reviewer before anything carries '
          'traffic. Runix Router puts the data terms, the contracting entity and the service level in '
          'writing. Runix Data applies domain rules for finance, legal and cybersecurity data. Runix Models '
@@ -372,6 +377,7 @@ SOLUTIONS = [{'key': 'platform-teams',
   'description': 'How AI for Science and embodied AI groups use Runix FS for datasets in buckets, Runix Data '
                  'for antibody, protein and embodied AI data, and Runix Models.',
   'h1': ['Datasets in the bucket,', 'GPUs that stop waiting'],
+  'short_sub': 'Mount S3 buckets as cached POSIX paths for GPUs, curate biological and robotics records with provenance, and tune open-weight models.',
   'sub': 'For AI for Science and embodied AI groups with datasets in object storage and records that need '
          'domain judgement before a model learns from them. Runix FS mounts the bucket as a file system, '
          'cached in front of the GPUs. Runix Data applies its rules for antibody, protein and embodied AI '

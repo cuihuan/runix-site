@@ -247,7 +247,7 @@ def solcard(d):
                     for i, (k, _) in enumerate(d["stack"]))
     return (f'      <a class="solcard" href="/{d["slug"]}" aria-label="Runix for {E(d["name"].lower())}">\n'
             f'        <p class="sk">For {E(d["name"].lower())}</p>\n        <h3>{E(d["h1"][0])} {E(d["h1"][1])}</h3>\n'
-            f'        <p>{E(d["sub"])}</p>\n        <ul class="sol-products">{prods}</ul>\n'
+            f'        <p>{E(d.get("short_sub", d["sub"]))}</p>\n        <ul class="sol-products">{prods}</ul>\n'
             f'        <span class="read-more">Runix for {E(d["name"].lower())}&nbsp;&rarr;</span>\n      </a>')
 
 
@@ -278,7 +278,7 @@ def hub_main():
       <p class="sub">{E(HUB["sub"])}</p>
       <div class="actions">
         <a class="btn btn-primary" href="#teams">Find your team</a>
-        <a class="btn btn-ghost" href="/#products">Browse by product</a>
+        <a class="btn btn-ghost" href="/#platform">Explore the stack</a>
       </div>
       <p class="hero-note">Every product is also sold on its own; a solution page names the ones that usually fit one team. See the <a href="/faq">FAQ</a> for buyer questions or the <a href="/glossary">glossary</a> for stack terms.</p>
     </div>

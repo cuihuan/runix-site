@@ -135,7 +135,7 @@ def main():
     p = pathlib.Path("index.html")
     s = p.read_text(encoding="utf-8")
     o = s
-    if 'id="bench" href="/bench"' not in s:
+    if 'id="bench" href="/bench"' not in s and 'data-os-id="bench"' not in s:
         band = s.index('<div class="lband" id="layer-gateway">')
         end = s.index(ROUTER_CARD_END, band) + len(ROUTER_CARD_END)
         s = s[:end] + BENCH_CARD + s[end:]

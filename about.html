@@ -90,62 +90,6 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who operates Runix Lab and which legal entity do customers contract with?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Runix Lab operates through two independent legal entities: Runix AI Inc, a Wyoming Profit Corporation in the United States incorporated on July 21, 2026 with Company No. 2026-002036618, and Runix Cloud Limited, a Hong Kong private company limited by shares incorporated on December 11, 2026 with Business Registration Number 81929192. Each entity keeps separate contracts, invoicing and accounts, and your order form names the contracting entity."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are Runix AI Inc and Runix Cloud Limited parent and subsidiary?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Runix Cloud Limited is not a subsidiary of Runix AI Inc. Both are independent legal entities operating under the Runix Lab brand, and neither entity's financials or agreements are commingled with the other."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where can I download official Runix Lab company profile PDFs?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Both December 2026 brochures are downloadable directly without a form gate on the Resources page : the 4-page Runix AI Inc US Company Profile PDF and the 8-page Runix Cloud Limited Hong Kong Company Profile PDF ."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Runix Lab claim SOC 2, ISO 27001, PCI status, or a published uptime percentage?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Runix does not hold and does not assert SOC 2, ISO 27001 or PCI status, and does not publish an uncontracted uptime percentage or latency figure. Current technical controls are documented on the Security page , and provider failure behaviour is documented on the reliability page ."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is in the five-layer Runix stack today, and what is still planned?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Runix builds eight products across five layers over the customer's own compute: Runix Router and MIT-licensed Runix Bench in Gateway are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. Runix CDN remains planned, and Runix does not sell GPUs or raw cloud compute."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What metered production scale has Runix Lab published?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Runix Router recorded 7,187,404 successful metered API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8, with a daily average of 798,600 and a single-day peak of 1,387,292 on November 25, 2026. This snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales."
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Brand",
@@ -275,7 +219,7 @@
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">About</a>
     <a class="pbar-layer" href="/about">Company</a>
-    <ul class="pbar-links"><li><a href="#what-runix-is">What Runix is</a></li><li><a href="#the-thesis">The thesis</a></li><li><a href="#how-we-work">How we work</a></li><li><a href="#what-we-publish-openly">What we publish openly</a></li><li><a href="#what-we-do-not-claim">What we do not claim</a></li><li><a href="#common-questions">Common questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#what-runix-is">What Runix is</a></li><li><a href="#the-thesis">The thesis</a></li><li><a href="#how-we-work">How we work</a></li><li><a href="#what-we-publish-openly">What we publish openly</a></li><li><a href="#what-we-do-not-claim">What we do not claim</a></li></ul>
     <a class="pbar-cta" href="#contact">Contact us</a>
   </div>
 </nav>
@@ -285,7 +229,7 @@
   <div class="container">
     <!--ps:eyebrow--><p class="page-eyebrow">Company</p><!--/ps:eyebrow-->
     <h1>An AI-native company, rebuilding AI infrastructure</h1>
-    <p>Our mission is to rebuild the operating system of AI, efficient, stable and enterprise-grade: <a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a>. The name is the mission: Runix, from <strong>R</strong>ebuild and <strong>Unix</strong>. Runix Lab operates through two independent legal entities, Runix AI Inc in the United States and Runix Cloud Limited in Hong Kong, building that system in five layers: storage (FS), data (Data and Pipeline), models (Models), a model gateway (Router) and the open benchmark that measures gateways (Bench), and the agents on top (Code and Comic), each an independent agent for its domain with its own harness.</p>
+    <p>Our mission is to <a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a>: an efficient, stable, enterprise-grade AI operating system in five layers. Runix Lab operates through two independent legal entities — Runix AI Inc (United States) and Runix Cloud Limited (Hong Kong).</p>
   </div>
 </div>
 
@@ -293,70 +237,37 @@
   <div class="container">
     <div class="section-head">      <p class="sec-no">02 &middot; Company</p>
 <h2 id="what-runix-is">What Runix is</h2>
-      <p>The legal entities you can contract with, and what Runix actually operates today.</p></div>
+      <p>The legal entities you contract with, and the literal status of every product today.</p></div>
     <div class="feature">
       <div>
-        <p>Runix Lab operates through two independent legal entities: <strong>Runix AI Inc</strong>,
-        incorporated in Wyoming, United States (Company No. 2026-002036618), and
-        <strong>Runix Cloud Limited</strong>, incorporated in Hong Kong (BRN 81929192). Each
-        entity maintains separate contracts, invoicing and accounts, and your order form specifies
-        which entity you contract with. Both build and operate infrastructure for teams putting AI
-        into production, sold directly with no reseller between you and the engineers who run the
-        service. The longer version of why it exists is <a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a>, and
-        the full architectural breakdown is in <a href="/blog/ai-operating-system-architecture">AI operating system architecture</a>. The
-        <a href="/blog/introducing-runix">original announcement</a> from July 2026 is kept as a record of
-        where the company started: a gateway and managed data pipelines, which became Router, Pipeline and Data.
-        Where each product is today, and what comes next, is on <a href="/roadmap">the roadmap</a>.</p>
-        <p style="margin-top: 12px;">Eight products in five layers, at deliberately different stages. The
-        statuses below are literal, and they are the same statuses used everywhere else on
-        this site; none of them is aspirational.</p>
+        <p>Runix Lab operates through two independent legal entities: <strong>Runix AI Inc</strong> (Wyoming, United States, Company No. 2026-002036618) and <strong>Runix Cloud Limited</strong> (Hong Kong, BRN 81929192). They are not parent and subsidiary; each maintains separate contracts, invoicing and accounts, and your order form names the contracting entity. Read <a href="/blog/rebuild-ai-unix">Rebuild AI Unix</a>, the <a href="/blog/ai-operating-system-architecture">five-layer architecture</a>, the <a href="/blog/introducing-runix">July 2026 announcement</a>, or the <a href="/roadmap">roadmap</a>.</p>
+        <p>Eight products in five layers, each with its literal status:</p>
         <ul class="status-list">
-          <li><strong>Runix Router</strong>: <em>available, with accounts opened by our team.</em>
-            One OpenAI-compatible endpoint across many providers, with central key custody,
-            per-key quotas and allowlists, and a log of every request with its cost.
-            <a href="/router">What Router does</a>.</li>
-          <li><strong>Runix Bench</strong>: <em>available, open source under MIT.</em>
-            The open benchmark for LLM gateways: trust, price against list, 30-day success
-            rate, speed and caching, measured from outside with a public method, with every
-            raw result public and a self-test for any gateway. <a href="/bench">What Bench does</a>.</li>
-          <li><strong>Runix FS</strong>: <em>early access, launched September 2026.</em>
-            A POSIX file system and multi-tier cache over the object storage a team already
-            runs, built on the open-source Curvine project and deployed into the customer's
-            own cloud account. <a href="/fs">What FS does</a>.</li>
-          <li><strong>Runix Models</strong>: <em>early access, by engagement.</em>
-            Fine-tuning and dedicated serving of small and open-weight models, evaluated against
-            the model a team runs today before anything ships. <a href="/models">What Models does</a>.</li>
-          <li><strong>Runix Data</strong>: <em>early access, by engagement.</em>
-            Training and evaluation data in six domains, with code as the focus, delivered with
-            per-record provenance and licence and a quality report. <a href="/data">What Data does</a>.</li>
-          <li><strong>Runix Pipeline</strong>, <em>in development with design partners.</em>
-            The tooling behind Runix Data: ingestion, deduplication, schema-validated extraction,
-            PII masking that fails closed. <a href="/pipeline">The six Pipeline stages</a>.</li>
-          <li><strong>Runix Code</strong>: <em>waitlist open.</em> An AI
-            coding agent for teams, alongside our Science, Robotics, Industry, Finance and Legal domain agents.
-            <a href="/code">Code and its waitlist</a>.</li>
-          <li><strong>Runix Comic</strong>: <em>waitlist open.</em> An
-            end-to-end studio for comic dramas.
-            <a href="/comic">Comic and its waitlist</a>.</li>
+          <li><strong><a href="/router">Runix Router</a></strong> — <em>available</em>. One OpenAI-compatible gateway across frontier and self-hosted models, with central keys, quotas and itemised USD metering.</li>
+          <li><strong><a href="/bench">Runix Bench</a></strong> — <em>available (MIT open source)</em>. External black-box verification of LLM gateway integrity, price, stability, speed and prompt caching.</li>
+          <li><strong><a href="/fs">Runix FS</a></strong> — <em>early access</em>. POSIX file system and multi-tier cache over customer S3-compatible object storage, built on Apache 2.0 Curvine.</li>
+          <li><strong><a href="/models">Runix Models</a></strong> — <em>early access</em>. Four model tiers, domain fine-tuning and isolated single-tenant serving evaluated against your baseline.</li>
+          <li><strong><a href="/data">Runix Data</a></strong> — <em>early access</em>. Training and evaluation corpora in six domains with per-record SPDX provenance and quality reports.</li>
+          <li><strong><a href="/pipeline">Runix Pipeline</a></strong> — <em>in development with design partners</em>. Six-stage auditable data preparation with deduplication and fail-closed PII masking.</li>
+          <li><strong><a href="/code">Runix Code</a> and <a href="/agents">domain agents</a></strong> — <em>waitlist open</em>. Repository-grounded coding agent alongside Science, Robotics, Industry, Finance and Legal agents.</li>
+          <li><strong><a href="/comic">Runix Comic</a></strong> — <em>waitlist open</em>. Studio agent for serialised comic dramas from script to episode.</li>
         </ul>
       </div>
       <div class="facts">
         <div class="facts-head">Company facts</div>
-        <div class="frow"><span class="k">US entity</span><span class="v">Runix AI Inc<small>Wyoming, United States</small></span></div>
+        <div class="frow"><span class="k">US entity</span><span class="v">Runix AI Inc<small>Wyoming Profit Corp · formed July 21, 2026</small></span></div>
         <!--identity-facts-->
         <div class="frow"><span class="k">US registration</span><span class="v">2026-002036618<small>Wyoming, United States</small></span></div>
         <div class="frow"><span class="k">Hong Kong entity</span><span class="v">Runix Cloud Limited<small>Hong Kong &middot; BRN 81929192</small></span></div>
         <div class="frow"><span class="k">Industry</span><span class="v">Software / SaaS — AI infrastructure<small>Software development, cloud computing and AI infrastructure services</small></span></div>
         <!--/identity-facts-->
-        <div class="frow"><span class="k">Contracting</span><span class="v">MSA &amp; DPA on request<small>Reviewed per engagement; an order form overrides the standard Terms</small></span></div>
-        <div class="frow"><span class="k">Billing</span><span class="v">USD · usage-based<small>Itemised statements, invoicing available</small></span></div>
-        <div class="frow"><span class="k">Data handling</span><span class="v">Content is used only to serve you<small>Never to train a model you did not ask for; operational metadata is kept to run billing and support</small></span></div>
-        <div class="frow"><span class="k">Access</span><span class="v">Set up by our team<small>No self-serve signup or checkout: accounts and keys are issued after a short intake</small></span></div>
-        <div class="frow"><span class="k">Support</span><span class="v">Within 1 business day<small>Replies come from the engineers who run the service</small></span></div>
-        <div class="frow"><span class="k">Entity structure</span><span class="v">Two independent legal entities<small>Runix AI Inc (US, formed July 21, 2026) and Runix Cloud Limited (HK, incorporated December 11, 2026); not parent and subsidiary</small></span></div>
-        <div class="frow"><span class="k">Metered scale</span><span class="v">7,187,404 metered API requests<small>Runix Router snapshot (Nov 19&ndash;27, 2026, UTC+8); pre-dates HK incorporation and is not Hong Kong company sales</small></span></div>
-        <div class="frow"><span class="k">Not claimed</span><span class="v">No SOC&nbsp;2, ISO&nbsp;27001 or PCI status<small>No published uptime percentage, latency guarantee, or customer count</small></span></div>
-        <div class="frow"><span class="k">Brochures</span><span class="v"><a href="/resources#brochures">Company Profile PDFs</a><small><a href="/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2" target="_blank" rel="noopener">US (4p)</a> &middot; <a href="/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2" target="_blank" rel="noopener">HK (8p)</a></small></span></div>
+        <div class="frow"><span class="k">Contracting</span><span class="v">MSA and DPA on request<small>Separate contracts per entity; order form overrides standard Terms</small></span></div>
+        <div class="frow"><span class="k">Billing</span><span class="v">USD · usage-based<small>Prepaid balance or invoice with itemised statements</small></span></div>
+        <div class="frow"><span class="k">Data handling</span><span class="v">Never used to train unrelated models<small>Operational metadata retained for billing and support</small></span></div>
+        <div class="frow"><span class="k">Support</span><span class="v">Within 1 business day<small>Direct replies from the engineers running the service</small></span></div>
+        <div class="frow"><span class="k">Metered scale</span><span class="v">7,187,404 metered API requests<small>Runix Router (Nov 19&ndash;27, 2026, UTC+8); pre-dates HK incorporation</small></span></div>
+        <div class="frow"><span class="k">Not claimed</span><span class="v">No SOC&nbsp;2, ISO&nbsp;27001 or PCI status<small>No uncontracted uptime percentage or customer count</small></span></div>
+        <div class="frow"><span class="k">Brochures</span><span class="v"><a href="/resources#brochures">Official Company Profile PDFs</a><small><a href="/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2" target="_blank" rel="noopener">US (4p)</a> &middot; <a href="/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2" target="_blank" rel="noopener">HK (8p)</a></small></span></div>
       </div>
     </div>
   </div>
@@ -419,8 +330,40 @@
         <!--/identity-contact-->
         <div class="row"><span class="k">Investors</span><span><!--email_off--><a href="mailto:contact@runixcloud.io?subject=Investor%20enquiry">contact@runixcloud.io</a><!--/email_off-->, subject &ldquo;Investor enquiry&rdquo;. The same literal statuses, catalogue and terms as this site; what is not published here is discussed in a meeting.</span></div>
         <div class="row"><span class="k">Entities</span><span>Runix AI Inc (Wyoming, USA) &middot; Runix Cloud Limited (Hong Kong, BRN 81929192)</span></div>
-        <div class="row"><span class="k">Location</span><span>Remote-first · United States &amp; Hong Kong</span></div>
+        <div class="row"><span class="k">Location</span><span>Remote-first · United States and Hong Kong</span></div>
         <div class="row"><span class="k">Legal</span><span><a href="/privacy">Privacy</a>&nbsp;·&nbsp;<a href="/terms">Terms</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; In the open</p>
+      <h2 id="what-we-publish-openly">What we publish openly</h2>
+      <p>Four public repositories under Apache 2.0, MIT or CC0. Audit the storage engine or benchmark any OpenAI-compatible gateway yourself — including Runix Router.</p>
+    </div>
+    <div class="pillars two">
+      <div class="pillar">
+        <h3>Runix FS</h3>
+        <p class="lead-line">Public Apache 2.0 fork of CNCF Sandbox Curvine powering our POSIX file system and multi-tier cache over S3-compatible object storage.</p>
+        <p>Build from source and test on your own bucket before deploying with our engineers. <a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Inspect on GitHub</a>.</p>
+      </div>
+      <div class="pillar">
+        <h3>LLM Gateway Bench</h3>
+        <p class="lead-line">MIT black-box benchmark for any OpenAI-compatible gateway: fidelity, price multiple, 30-day stability, TTFT, throughput and prompt caching.</p>
+        <p>Bring your own key and measure whoever you are evaluating — Runix Router included. <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Run the benchmark</a>.</p>
+      </div>
+      <div class="pillar">
+        <h3>Awesome AI Gateway</h3>
+        <p class="lead-line">A CC0 decision tree over 160+ AI gateways with reproducible benchmarks and supply-chain scorecards.</p>
+        <p>No vendor money and no affiliate links. <strong>Runix Router is deliberately omitted</strong> to avoid maintainer conflict of interest. <a href="https://github.com/cuihuan/awesome-ai-gateway" rel="noopener">See the list</a>.</p>
+      </div>
+      <div class="pillar">
+        <h3>modelprobe</h3>
+        <p class="lead-line">A dependency-free Go binary reporting per-model reachability and latency with one deliberately small probe call each.</p>
+        <p>Drop it in CI or a cron so an upstream outage reaches you before it reaches your users. <a href="https://github.com/cuihuan/modelprobe" rel="noopener">Get the prober</a>.</p>
       </div>
     </div>
   </div>
@@ -429,108 +372,39 @@
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; In the open</p>
-      <h2 id="what-we-publish-openly">What we publish openly</h2>
-      <p>Three of the tools we built to run a gateway are open source, under CC0 or MIT. They work against any OpenAI-compatible endpoint, including the ones we compete with.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <h3>Awesome AI Gateway</h3>
-        <p class="lead-line">A decision tree over 160+ AI gateways, with a reproducible cost benchmark and a compliance and supply-chain scorecard behind every entry.</p>
-        <p style="margin-top:10px;">CC0, no vendor money and no affiliate links. <strong>Runix Router is deliberately not listed on it</strong> — a maintainer scoring their own product beside competitors is not a score worth reading.
-        <a href="https://github.com/cuihuan/awesome-ai-gateway" rel="noopener">See the list</a>.</p>
-      </div>
-      <div class="pillar">
-        <h3>LLM Gateway Bench</h3>
-        <p class="lead-line">A black-box benchmark for any gateway or relay: time-to-first-token, throughput, success rate, price multiple, plus fidelity probes for model echo, fake streaming and usage inflation.</p>
-        <p style="margin-top:10px;">Bring your own key and measure whoever you are evaluating — us included.
-        <a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Run the benchmark</a>.</p>
-      </div>
-      <div class="pillar">
-        <h3>modelprobe</h3>
-        <p class="lead-line">A dependency-free Go binary that reports, per model, whether it is up and how fast — one real but deliberately tiny call each.</p>
-        <p style="margin-top:10px;">Drop it in CI or a cron so an outage reaches you before it reaches your users.
-        <a href="https://github.com/cuihuan/modelprobe" rel="noopener">Get the prober</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-head center">
       <p class="sec-no">06 &middot; Not claimed</p>
       <h2 id="what-we-do-not-claim">What we do not claim</h2>
-      <p>A short list, kept deliberately. Every item on it is something we could quietly imply and have chosen not to.</p>
+      <p>A short list kept deliberately: every item below is something we could quietly imply and choose not to.</p>
     </div>
     <div class="pillars">
       <div class="pillar">
         <h3>No badges we have not earned</h3>
         <p class="lead-line">Runix does not hold, and does not assert, SOC&nbsp;2, ISO&nbsp;27001 or PCI status.</p>
-        <p style="margin-top:10px;">If your procurement process requires one of these, say so early
-        and we will tell you plainly where we stand rather than pointing at a roadmap.
-        <a href="/security">What we do document</a>.</p>
+        <p>If your procurement process requires one of these, say so early and we will state plainly where we stand. <a href="/security">What we do document</a>.</p>
       </div>
       <div class="pillar">
         <h3>No published uptime figure</h3>
-        <p class="lead-line">No uptime percentage, no availability chart, no historical graph.</p>
-        <p style="margin-top:10px;">Publishing a number means standing behind it, and the honest
-        version of that commitment comes with a contract, not a marketing page.
-        <a href="/reliability">What Router does when a provider fails</a>.</p>
+        <p class="lead-line">No marketing uptime percentage or uncontracted SLA chart.</p>
+        <p>Publishing a number means standing behind it in a signed order form, not on a marketing page. <a href="/reliability">How Router handles provider failure</a>.</p>
       </div>
       <div class="pillar">
         <h3>No logos, no invented case studies</h3>
-        <p class="lead-line">You will not find a customer wall or a case study on this site.</p>
-        <p style="margin-top:10px;">References will appear here when there are customers we are
-        permitted to name. Until then the space stays empty rather than being filled — we would
-        rather show you the mechanism and let you test it. <a href="/access">How access works</a>.</p>
+        <p class="lead-line">No customer logo wall or unnamed case studies.</p>
+        <p>References appear only when customers permit naming; until then, test the endpoint and inspect the code yourself. <a href="/access">How access works</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="about-faq">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">07 &middot; Questions</p>
-      <h2 id="common-questions">Common questions</h2>
-      <p>Direct answers on Runix Lab's legal entities, official brochures, product stages, and explicit non-claims.</p>
-    </div>
-    <div class="qas">
-      <div class="qa">
-        <h3>Who operates Runix Lab and which legal entity do customers contract with?</h3>
-        <p>Runix Lab operates through two independent legal entities: Runix AI Inc, a Wyoming Profit Corporation in the United States incorporated on July 21, 2026 with Company No. 2026-002036618, and Runix Cloud Limited, a Hong Kong private company limited by shares incorporated on December 11, 2026 with Business Registration Number 81929192. Each entity keeps separate contracts, invoicing and accounts, and your order form names the contracting entity.</p>
-      </div>
-      <div class="qa">
-        <h3>Are Runix AI Inc and Runix Cloud Limited parent and subsidiary?</h3>
-        <p>No. Runix Cloud Limited is not a subsidiary of Runix AI Inc. Both are independent legal entities operating under the Runix Lab brand, and neither entity's financials or agreements are commingled with the other.</p>
-      </div>
-      <div class="qa">
-        <h3>Where can I download official Runix Lab company profile PDFs?</h3>
-        <p>Both December 2026 brochures are downloadable directly without a form gate on <a href="/resources">the Resources page</a>: the 4-page <a href="/assets/brochures/Runix-AI-Inc-Company-Profile.pdf?v=2" target="_blank" rel="noopener">Runix AI Inc US Company Profile PDF</a> and the 8-page <a href="/assets/brochures/Runix-Cloud-Limited-Company-Profile.pdf?v=2" target="_blank" rel="noopener">Runix Cloud Limited Hong Kong Company Profile PDF</a>.</p>
-      </div>
-      <div class="qa">
-        <h3>Does Runix Lab claim SOC&nbsp;2, ISO&nbsp;27001, PCI status, or a published uptime percentage?</h3>
-        <p>No. Runix does not hold and does not assert SOC&nbsp;2, ISO&nbsp;27001 or PCI status, and does not publish an uncontracted uptime percentage or latency figure. Current technical controls are documented on <a href="/security">the Security page</a>, and provider failure behaviour is documented on <a href="/reliability">the reliability page</a>.</p>
-      </div>
-      <div class="qa">
-        <h3>What is in the five-layer Runix stack today, and what is still planned?</h3>
-        <p>Runix builds eight products across five layers over the customer's own compute: Runix Router and MIT-licensed Runix Bench in Gateway are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. Runix CDN remains planned, and Runix does not sell GPUs or raw cloud compute.</p>
-      </div>
-      <div class="qa">
-        <h3>What metered production scale has Runix Lab published?</h3>
-        <p>Runix Router recorded 7,187,404 successful metered API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8, with a daily average of 798,600 and a single-day peak of 1,387,292 on November 25, 2026. This snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top: 0;">
+<section class="section alt section-end">
   <div class="container">
     <div class="cta-band">
-      <h2 id="tell-us-what-you-re-building">Tell us what you're building</h2>
-      <p>Include your use case, expected volume, and timeline — we'll come back with a concrete plan.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:contact@runixcloud.io">Email contact@runixcloud.io</a><!--/email_off-->
+      <h2 id="tell-us-what-you-re-building">Tell us what you are building</h2>
+      <p>Include your use case, expected volume and preferred contracting entity (US or Hong Kong) — we reply within one business day.</p>
+      <div class="cta-actions">
+        <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%20enquiry">Email sales@runixcloud.io</a><!--/email_off-->
+        <a class="btn btn-ghost" href="/resources">View Resources and Brochures</a>
+      </div>
     </div>
   </div>
 </section>

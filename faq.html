@@ -57,7 +57,7 @@
       "name": "How do I get access to the Router?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Access is invite-only: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message."
+        "text": "Accounts are opened by our team: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message."
       }
     },
     {
@@ -289,7 +289,7 @@
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">FAQ</a>
     <a class="pbar-layer" href="/about">Company</a>
-    <ul class="pbar-links"></ul>
+    <ul class="pbar-links"><li><a href="#products-and-access">Products and access</a></li><li><a href="#billing-and-contracts">Billing and contracts</a></li><li><a href="#data-security-and-reliability">Data, security and reliability</a></li></ul>
     
   </div>
 </nav>
@@ -308,44 +308,56 @@
   <ul>
     <li><a href="#which-runix-products-can-i-use-today">Which Runix products can I use today?</a></li>
     <li><a href="#how-do-i-get-access-to-the-router">How do I get access to the Router?</a></li>
+    <li><a href="#how-quickly-do-you-reply">How quickly do you reply?</a></li>
     <li><a href="#how-does-billing-work">How does billing work?</a></li>
     <li><a href="#is-there-a-free-way-to-evaluate-it">Is there a free way to evaluate it?</a></li>
+    <li><a href="#who-am-i-contracting-with">Who am I contracting with?</a></li>
+    <li><a href="#can-we-sign-an-msa-and-a-dpa">Can we sign an MSA and a DPA?</a></li>
     <li><a href="#what-happens-to-our-prompt-and-response-data">What happens to our prompt and response data?</a></li>
     <li><a href="#do-you-train-models-on-the-data-we-send">Do you train models on the data we send?</a></li>
     <li><a href="#do-you-have-soc-2-or-iso-27001">Do you have SOC 2 or ISO 27001?</a></li>
-    <li><a href="#can-we-sign-an-msa-and-a-dpa">Can we sign an MSA and a DPA?</a></li>
     <li><a href="#is-there-a-service-level-agreement">Is there a service level agreement?</a></li>
-    <li><a href="#who-am-i-contracting-with">Who am I contracting with?</a></li>
-    <li><a href="#how-quickly-do-you-reply">How quickly do you reply?</a></li>
     <li><a href="#something-not-covered-here">Something not covered here?</a></li>
   </ul>
 </nav>
-<h2 id="which-runix-products-can-i-use-today">Which Runix products can I use today?</h2>
+
+<div class="faq-group">
+<h2 id="products-and-access">Products and access</h2>
+<h3 id="which-runix-products-can-i-use-today">Which Runix products can I use today?</h3>
 <p><a href="/router">Runix Router</a> is available, with accounts opened by our team, and <a href="/bench">Runix Bench</a> is available as open source under MIT. Runix FS, Runix Data and <a href="/models">Runix Models</a> are in early access, each scoped and set up with our engineers. <a href="/pipeline">Runix Pipeline</a> is being built with design partners. <a href="/agents">Layer 05 domain agents</a> (Runix Code, Science, Robotics, Industry, Finance, Legal and Comic) are waitlist open.</p>
 <p>See product details for <a href="/fs">Runix FS</a>, <a href="/data">Runix Data</a>, <a href="/code">Runix Code</a>, <a href="/comic">Runix Comic</a>, and the full <a href="/roadmap">roadmap</a>.</p>
-<h2 id="how-do-i-get-access-to-the-router">How do I get access to the Router?</h2>
-<p><a href="/access">Access</a> is invite-only: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message.</p>
-<h2 id="how-does-billing-work">How does billing work?</h2>
+<h3 id="how-do-i-get-access-to-the-router">How do I get access to the Router?</h3>
+<p>Accounts are opened by our team: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message. See <a href="/access">how access works</a> for every step.</p>
+<h3 id="how-quickly-do-you-reply">How quickly do you reply?</h3>
+<p>Within one business day, at contact@runixcloud.io.</p>
+</div>
+
+<div class="faq-group">
+<h2 id="billing-and-contracts">Billing and contracts</h2>
+<h3 id="how-does-billing-work">How does billing work?</h3>
 <p><a href="/plans">Usage-based</a> in USD, metered per token or per request depending on the model, with itemised statements. You can draw down a prepaid balance or be invoiced. Router bills every model at its vendor's public list price on <a href="/router-models">the catalogue</a> and quotes everything else per workload, stated in writing before you commit.</p>
-<h2 id="is-there-a-free-way-to-evaluate-it">Is there a free way to evaluate it?</h2>
+<h3 id="is-there-a-free-way-to-evaluate-it">Is there a free way to evaluate it?</h3>
 <p>Yes. Evaluation credits are issued on request, with full router functionality and no card required to start.</p>
-<h2 id="what-happens-to-our-prompt-and-response-data">What happens to our prompt and response data?</h2>
-<p>It is processed to serve your request. It is not used to train models and it is not sold. Operational metadata — usage counts, latency, error codes — is kept to run billing, reliability and support.</p>
-<h2 id="do-you-train-models-on-the-data-we-send">Do you train models on the data we send?</h2>
-<p>Only when that is the job you asked for. Prompts and responses through Runix Router, and data sent to us for Runix Data work, are never used to train models. Runix Models trains the model you commission on the data you give it for that engagement, and nothing else; that use is set out in Section 5 of the Terms of Service and in the statement of work.</p>
-<h2 id="do-you-have-soc-2-or-iso-27001">Do you have SOC 2 or ISO 27001?</h2>
-<p>No. Runix does not claim SOC 2, ISO 27001 or PCI status, and will not display badges it has not earned. The <a href="/security">Security page</a> describes the controls that are actually in place.</p>
-<h2 id="can-we-sign-an-msa-and-a-dpa">Can we sign an MSA and a DPA?</h2>
-<p>Yes, both on request and reviewed per engagement. Where an order form and the standard Terms disagree, the order form takes precedence.</p>
-<h2 id="is-there-a-service-level-agreement">Is there a service level agreement?</h2>
-<p>Per account, in the order form. No uptime figure is published, because a number on a page has no contract behind it; the <a href="/reliability">reliability page</a> describes what Router does when a provider fails.</p>
-<h2 id="who-am-i-contracting-with">Who am I contracting with?</h2>
+<h3 id="who-am-i-contracting-with">Who am I contracting with?</h3>
 <p>Runix operates through two independent legal entities: Runix AI Inc, incorporated in Wyoming, United States (Company No. 2026-002036618), and Runix Cloud Limited, incorporated in Hong Kong (BRN 81929192). Your order form specifies which entity you contract with; contracts, invoices and accounts are kept separate per entity.</p>
 <p>Official brochures and registration records for both entities are published on <a href="/resources">Resources</a> and <a href="/about">About</a>.</p>
-<h2 id="how-quickly-do-you-reply">How quickly do you reply?</h2>
-<p>Within one business day, at contact@runixcloud.io.</p>
-<h2 id="something-not-covered-here">Something not covered here?</h2>
+<h3 id="can-we-sign-an-msa-and-a-dpa">Can we sign an MSA and a DPA?</h3>
+<p>Yes, both on request and reviewed per engagement. Where an order form and the standard Terms disagree, the order form takes precedence.</p>
+</div>
+
+<div class="faq-group">
+<h2 id="data-security-and-reliability">Data, security and reliability</h2>
+<h3 id="what-happens-to-our-prompt-and-response-data">What happens to our prompt and response data?</h3>
+<p>It is processed to serve your request. It is not used to train models and it is not sold. Operational metadata — usage counts, latency, error codes — is kept to run billing, reliability and support.</p>
+<h3 id="do-you-train-models-on-the-data-we-send">Do you train models on the data we send?</h3>
+<p>Only when that is the job you asked for. Prompts and responses through Runix Router, and data sent to us for Runix Data work, are never used to train models. Runix Models trains the model you commission on the data you give it for that engagement, and nothing else; that use is set out in Section 5 of the Terms of Service and in the statement of work.</p>
+<h3 id="do-you-have-soc-2-or-iso-27001">Do you have SOC 2 or ISO 27001?</h3>
+<p>No. Runix does not claim SOC 2, ISO 27001 or PCI status, and will not display badges it has not earned. The <a href="/security">Security page</a> describes the controls that are actually in place.</p>
+<h3 id="is-there-a-service-level-agreement">Is there a service level agreement?</h3>
+<p>Per account, in the order form. No uptime figure is published, because a number on a page has no contract behind it; the <a href="/reliability">reliability page</a> describes what Router does when a provider fails.</p>
+<h3 id="something-not-covered-here">Something not covered here?</h3>
 <p>Ask directly — <!--email_off--><a href="mailto:contact@runixcloud.io">contact@runixcloud.io</a><!--/email_off-->. If it is a question a buyer would reasonably have, it belongs on this page, and we will add it. For technical terms see the <a href="/glossary">glossary</a>, for product guides see <a href="/docs/">Runix Docs</a>, and for official brochures and registration records see <a href="/resources">Resources</a>.</p>
+</div>
 </article>
 </main>
 

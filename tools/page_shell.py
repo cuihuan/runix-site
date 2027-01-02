@@ -33,7 +33,7 @@ SUPPORT = ("mailto:support@runixcloud.io?subject=Runix%20support", "Contact supp
 
 # page -> (name in the bar, group label, group href, (cta href, cta label))
 PAGES = {
-    "plans.html": ("Pricing", "Pricing", "/plans", ("mailto:sales@runixcloud.io?subject=Runix%20pricing", "Talk to sales")),
+    "plans.html": ("Pricing", "Pricing", "/plans", SALES),
     "code-plans.html": ("Code plans", "Pricing", "/plans", SALES),
     "router-models.html": ("Models catalogue", "Runix Router", "/router", ("/about#contact", "Request access")),
     "about.html": ("About", "Company", "/about", ("#contact", "Contact us")),
@@ -57,7 +57,7 @@ PAGES = {
     "thanks.html": ("Payment received", "Payments", "/pay", SUPPORT),
 }
 # Pages with their own contents list carry no section links in the bar.
-OWN_TOC = {"faq.html", "glossary.html"}
+OWN_TOC = set()
 MAX_LINKS = 7
 
 # Labels for numbered section heads, by the heading's text. A heading not
@@ -65,6 +65,7 @@ MAX_LINKS = 7
 LABELS = {
     "How each product is priced": "Products", "Why there is no checkout": "Why", "Common questions": "Questions",
     "One credit, every model": "Credits", "Team plans": "Plans", "How usage stays predictable": "Usage",
+    "Team management and bulk billing": "Team billing",
     "What Runix is": "Company", "How we work": "How we work", "What we publish openly": "In the open",
     "What we do not claim": "Not claimed", "How we work": "How we work", "Open roles": "Roles",
     "None of these quite you?": "Other roles", "All posts": "Posts", "Product guides": "Guides",

@@ -89,7 +89,7 @@
     },
     {
       "@type": "Question",
-      "name": "Invoices & bank transfer?",
+      "name": "Invoices and bank transfer?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Card and online payment are instant; for teams we issue invoices with your company name and tax ID, support net terms, and can credit your pool against a redemption code after an offline transfer."
@@ -260,7 +260,7 @@
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">Code plans</a>
     <a class="pbar-layer" href="/plans">Pricing</a>
-    <ul class="pbar-links"><li><a href="#one-credit-every-model">One credit, every model</a></li><li><a href="#team-plans">Team plans</a></li><li><a href="#how-usage-stays-predictable">How usage stays predictable</a></li><li><a href="#common-questions">Common questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#one-credit-every-model">One credit, every model</a></li><li><a href="#team-plans">Team plans</a></li><li><a href="#how-usage-stays-predictable">How usage stays predictable</a></li><li><a href="#team-management-and-bulk-billing">Team management and bulk billing</a></li><li><a href="#common-questions">Common questions</a></li></ul>
     
   </div>
 </nav>
@@ -273,9 +273,9 @@
 <span class="line">your whole team</span></h1>
     <span class="badge">Runix Code · Waitlist open</span>
     <p>Buy seats. Each seat gets a monthly credit allowance that covers every model and tool at one rate, with 5-hour, weekly and monthly caps that keep spend predictable and stop a runaway agent from burning the month in an afternoon.</p>
-    <div class="actions" style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+    <div class="actions">
       <a class="btn btn-primary" href="#plans">See the plans</a>
-      <!--email_off--><a class="btn btn-ghost" href="mailto:sales@runixcloud.io?subject=Runix%20Code%20plans">Talk to sales</a><!--/email_off-->
+      <a class="btn btn-ghost" href="/about#contact">Talk to sales</a>
     </div>
   </div>
 </div>
@@ -313,7 +313,7 @@
     <div class="section-head center">
       <p class="sec-no">03 &middot; Plans</p>
       <h2 id="team-plans">Team plans</h2>
-      <p>Indicative tiers while the product is in development. Credits pool across your team; joining the waitlist gets you a cohort slot and a quote for your seat count.</p>
+      <p>Indicative tiers for waitlist cohorts. Credits pool across your team; joining the waitlist gets you a cohort slot and a written quote for your seat count.</p>
     </div>
     <div class="plans plans-4">
       <div class="plan">
@@ -323,12 +323,12 @@
         <p class="credits"><b>2,000 credits</b> / seat / mo</p>
         <p class="rate">Base rate · $0.010 / credit</p>
         <ul>
-          <li>Frontier + lighter models</li>
-          <li>5-hour, weekly &amp; monthly caps</li>
+          <li>Frontier and lighter models</li>
+          <li>5-hour, weekly and monthly caps</li>
           <li>Pooled team credits</li>
           <li>Email support</li>
         </ul>
-        <!--email_off--><a class="btn btn-ghost btn-block" href="mailto:contact@runixcloud.io?subject=Runix%20Code%20waitlist">Join the waitlist</a><!--/email_off-->
+        <a class="btn btn-ghost btn-block" href="/about#contact">Join the waitlist</a>
       </div>
       <div class="plan featured">
         <span class="flag">Most teams</span>
@@ -340,11 +340,11 @@
         <ul>
           <li>Frontier models, prompt caching</li>
           <li>Higher 5h / weekly / monthly caps</li>
-          <li>Pooled credits + per-seat visibility</li>
+          <li>Pooled credits and per-seat visibility</li>
           <li>Admin controls, model policy</li>
           <li>Priority support</li>
         </ul>
-        <!--email_off--><a class="btn btn-grad btn-block" href="mailto:contact@runixcloud.io?subject=Runix%20Code%20waitlist">Join the waitlist</a><!--/email_off-->
+        <a class="btn btn-grad btn-block" href="/about#contact">Join the waitlist</a>
       </div>
       <div class="plan">
         <h3>Ultra</h3>
@@ -358,7 +358,7 @@
           <li>Invoices, net terms, tax ID</li>
           <li>SSO / OIDC access</li>
         </ul>
-        <!--email_off--><a class="btn btn-ghost btn-block" href="mailto:contact@runixcloud.io?subject=Runix%20Code%20waitlist">Join the waitlist</a><!--/email_off-->
+        <a class="btn btn-ghost btn-block" href="/about#contact">Join the waitlist</a>
       </div>
       <div class="plan">
         <h3>Enterprise</h3>
@@ -368,14 +368,14 @@
         <p class="rate">Volume rate on annual commit</p>
         <ul>
           <li>Pooled org credits, cost centers</li>
-          <li>Bank transfer &amp; PO / net terms</li>
+          <li>Bank transfer and PO / net terms</li>
           <li>Private deployment options</li>
           <li>Dedicated support</li>
         </ul>
-        <!--email_off--><a class="btn btn-ghost btn-block" href="mailto:sales@runixcloud.io?subject=Runix%20Code%20Enterprise">Talk to sales</a><!--/email_off-->
+        <a class="btn btn-ghost btn-block" href="/about#contact">Talk to sales</a>
       </div>
     </div>
-    <p class="model-note">The more credits a seat carries, the cheaper each one gets — Pro to Ultra is a 40% better rate. Prices are indicative while the product is in development. <a href="/code">About Runix Code</a> · <a href="/docs/code">Rollout guide</a> · <a href="/router">Runix Router</a> · <a href="/security">Security</a> · <a href="/resources">Resources</a> · <a href="/plans">All product pricing</a> · <!--email_off--><a href="mailto:sales@runixcloud.io?subject=Runix%20Code%20pricing">Ask for a quote</a><!--/email_off--></p>
+    <p class="model-note">The more credits a seat carries, the cheaper each one gets — Pro to Ultra is a 40% better rate. Prices are indicative for waitlist cohorts. <a href="/code">About Runix Code</a> · <a href="/docs/code">Rollout guide</a> · <a href="/plans">All product pricing</a>.</p>
   </div>
 </section>
 
@@ -410,25 +410,30 @@
 <!-- For teams -->
 <section class="section alt">
   <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">05 &middot; Team billing</p>
+      <h2 id="team-management-and-bulk-billing">Team management and bulk billing</h2>
+      <p>Recharge one team credit pool, assign seats and enforce per-seat policies centrally.</p>
+    </div>
     <div class="feature">
       <div>
         <h3>Bought in bulk, controlled centrally</h3>
-        <span class="badge">For small teams buying 30–50 seats</span>
-        <p>Recharge one team credit pool, hand out seats, and set the rules once. Everything a small business needs to put an AI coding agent in front of a whole team without losing control of the bill.</p>
+        <span class="badge">For teams buying 30–50 seats</span>
+        <p>Recharge one team credit pool, hand out seats, and set the rules once. Everything a team needs to put an AI coding agent in front of developers without losing control of the bill.</p>
         <ul>
           <li>Pooled credits shared across all seats</li>
           <li>Per-seat caps and model restrictions set by an admin</li>
           <li>Per-seat usage visible — who spent what, on which model</li>
           <li>Low-balance alerts before the pool runs out</li>
-          <li>Pay online, by invoice, or by bank transfer + redemption code</li>
+          <li>Pay online, by invoice, or by bank transfer with redemption code</li>
         </ul>
       </div>
       <div class="facts">
         <div class="facts-head">How billing works</div>
-        <div class="frow"><span class="k">Unit</span><span class="v">Runix Credit<small>One rate across every model &amp; tool</small></span></div>
+        <div class="frow"><span class="k">Unit</span><span class="v">Runix Credit<small>One rate across every model and tool</small></span></div>
         <div class="frow"><span class="k">Overage</span><span class="v">Paused, not billed<small>Caps hold; we add credits when you choose</small></span></div>
-        <div class="frow"><span class="k">Invoices</span><span class="v">Company name &amp; tax ID<small>Net terms, VAT handled</small></span></div>
-        <div class="frow"><span class="k">Offline pay</span><span class="v">Transfer + code<small>Redemption code tops up the pool</small></span></div>
+        <div class="frow"><span class="k">Invoices</span><span class="v">Company name and tax ID<small>Net terms, VAT handled</small></span></div>
+        <div class="frow"><span class="k">Offline pay</span><span class="v">Transfer and code<small>Redemption code tops up the pool</small></span></div>
         <div class="frow"><span class="k">Renewal</span><span class="v">Monthly<small>Reminders before it runs out</small></span></div>
       </div>
     </div>
@@ -438,23 +443,23 @@
 <!-- FAQ -->
 <section class="section">
   <div class="container">
-    <div class="section-head center">      <p class="sec-no">05 &middot; Questions</p>
+    <div class="section-head center">      <p class="sec-no">06 &middot; Questions</p>
 <h2 id="common-questions">Common questions</h2></div>
     <div class="qas">
       <div class="qa"><h3>What is a credit?</h3><p>A fixed unit of usage that covers any model or tool at one published rate. You never reason about tokens or per-model dollar prices — frontier models, lighter models, and search / fetch / data tools all meter in the same credit.</p></div>
       <div class="qa"><h3>What happens at the limit?</h3><p>Usage pauses until the window resets. Each seat runs against a rolling 5-hour cap, a weekly cap and a monthly allowance — so no runaway agent, no surprise bill. Need more? Ask us to add to the pool.</p></div>
-      <div class="qa"><h3>Invoices &amp; bank transfer?</h3><p>Yes. Card and online payment are instant; for teams we issue invoices with your company name and tax ID, support net terms, and can credit your pool against a redemption code after an offline transfer.</p></div>
-      <div class="qa"><h3>How many seats?</h3><p>From a handful up to 30–50 and beyond. Credits pool across the team; an admin sets per-seat caps, restricts models, and sees per-seat usage. <!--email_off--><a href="mailto:sales@runixcloud.io?subject=Runix%20Code%20seats">Tell us your team size.</a><!--/email_off--></p></div>
+      <div class="qa"><h3>Invoices and bank transfer?</h3><p>Yes. Card and online payment are instant; for teams we issue invoices with your company name and tax ID, support net terms, and can credit your pool against a redemption code after an offline transfer.</p></div>
+      <div class="qa"><h3>How many seats?</h3><p>From a handful up to 30–50 and beyond. Credits pool across the team; an admin sets per-seat caps, restricts models, and sees per-seat usage. <a href="/about#contact">Tell us your team size.</a></p></div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section alt section-end">
   <div class="container">
     <div class="cta-band">
       <h2 id="put-a-coding-agent-in-front-of-your-team">Put a coding agent in front of your team</h2>
-      <p>Runix Code is still being built. Tell us your team size and stack and we will put you in the next onboarding cohort — and price the seats before you commit.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:contact@runixcloud.io?subject=Runix%20Code%20waitlist">Join the waitlist</a><!--/email_off-->
+      <p>Runix Code is onboarding in cohorts (waitlist open). Tell us your team size and stack and we will schedule a cohort slot and confirm seat pricing in writing.</p>
+      <a class="btn btn-grad" href="/about#contact">Join the waitlist</a>
     </div>
   </div>
 </section>

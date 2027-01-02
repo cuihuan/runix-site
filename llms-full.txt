@@ -154,7 +154,7 @@ Statuses below are literal and match tools/stack.py.
 Runix Router is available, with accounts opened by our team, and Runix Bench is available as open source under MIT. Runix FS, Runix Data and Runix Models are in early access, each scoped and set up with our engineers. Runix Pipeline is being built with design partners. Layer 05 domain agents (Runix Code, Science, Robotics, Industry, Finance, Legal and Comic) are waitlist open.
 
 ### How do I get access to the Router?
-Access is invite-only: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message.
+Accounts are opened by our team: send a line on what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. Mention custom routing, higher limits, invoicing or a signed agreement in the same message.
 
 ### How does billing work?
 Usage-based in USD, metered per token or per request depending on the model, with itemised statements. You can draw down a prepaid balance or be invoiced. Router bills every model at its vendor's public list price on the catalogue and quotes everything else per workload, stated in writing before you commit.
@@ -199,109 +199,52 @@ Yes. Prepaid balance or invoice, in USD, with itemised statements; contracting i
 
 ## Company, Resources, Security & Reliability Questions
 
-### Who operates Runix Lab and which legal entity do customers contract with?
-Runix Lab operates through two independent legal entities: Runix AI Inc, a Wyoming Profit Corporation in the United States incorporated on July 21, 2026 with Company No. 2026-002036618, and Runix Cloud Limited, a Hong Kong private company limited by shares incorporated on December 11, 2026 with Business Registration Number 81929192. Each entity keeps separate contracts, invoicing and accounts, and your order form names the contracting entity.
-
-### Are Runix AI Inc and Runix Cloud Limited parent and subsidiary?
-No. Runix Cloud Limited is not a subsidiary of Runix AI Inc. Both are independent legal entities operating under the Runix Lab brand, and neither entity's financials or agreements are commingled with the other.
-
-### Where can I download official Runix Lab company profile PDFs?
-Both December 2026 brochures are downloadable directly without a form gate on the Resources page : the 4-page Runix AI Inc US Company Profile PDF and the 8-page Runix Cloud Limited Hong Kong Company Profile PDF .
-
-### Does Runix Lab claim SOC 2, ISO 27001, PCI status, or a published uptime percentage?
-No. Runix does not hold and does not assert SOC 2, ISO 27001 or PCI status, and does not publish an uncontracted uptime percentage or latency figure. Current technical controls are documented on the Security page , and provider failure behaviour is documented on the reliability page .
-
-### What is in the five-layer Runix stack today, and what is still planned?
-Runix builds eight products across five layers over the customer's own compute: Runix Router and MIT-licensed Runix Bench in Gateway are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. Runix CDN remains planned, and Runix does not sell GPUs or raw cloud compute.
-
-### What metered production scale has Runix Lab published?
-Runix Router recorded 7,187,404 successful metered API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8, with a daily average of 798,600 and a single-day peak of 1,387,292 on November 25, 2026. This snapshot reflects Runix Router platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation and is not presented as Hong Kong company sales.
-
-### Where can I download Runix AI Inc and Runix Cloud Limited company profile PDFs?
-Both official December 2026 brochures are hosted directly on this page with no form gate: the 4-page Runix AI Inc US profile and the 8-page Runix Cloud Limited Hong Kong profile .
-
 ### How do I verify Runix Lab's corporate registration numbers?
 Runix AI Inc is a Wyoming Profit Corporation formed on July 21, 2026 under Company No. 2026-002036618 at 30 N Gould St Ste R, Sheridan, WY 82801, United States. Runix Cloud Limited is a Hong Kong private company limited by shares incorporated on December 11, 2026 under Business Registration Number 81929192 at Unit 903, 9/F., Cameron Commercial Centre, 458-468 Hennessy Road, Causeway Bay, Hong Kong. The same structured identifiers are published in entity.json .
 
 ### What does the 7,187,404 metered API requests figure cover, and is it Hong Kong revenue?
 The 7,187,404 figure counts successful metered API requests recorded by Runix Router across nine consecutive days from November 19 to November 27, 2026 UTC+8, averaging 798,600 per day with a single-day peak of 1,387,292 on November 25, 2026. Because this window precedes Runix Cloud Limited's December 11, 2026 incorporation, it reflects Runix Router platform activity and is not presented as Hong Kong company sales.
 
-### Does Runix Lab claim SOC 2, ISO 27001, or PCI certifications?
+### Does Runix Lab claim SOC 2, ISO 27001 or PCI certifications?
 No. Neither Runix AI Inc nor Runix Cloud Limited claims SOC 2, ISO 27001 or PCI status. The technical controls currently in place, including TLS 1.3 and TLS 1.2 enforcement and hosted third-party card processing, are listed on the Security page .
 
-### What additional documents can Runix provide for bank, acquirer, or enterprise onboarding?
+### What additional documents can Runix provide for bank, acquirer or enterprise onboarding?
 Runix provides an MSA, DPA, W-9 or W-8BEN-E, Certificate of Incorporation and written security questionnaire answers on request. Email sales@runixcloud.io with your review checklist and the team replies within one business day.
-
-### Which open-source repositories can reviewers inspect to verify Runix engineering?
-Four public repositories are open for inspection: Runix FS on GitHub under Apache 2.0 built on CNCF Sandbox Curvine, LLM Gateway Bench under MIT powering Runix Bench, Awesome AI Gateway under CC0, and modelprobe in Go.
-
-### Does Runix hold SOC 2, ISO 27001, or PCI certifications?
-No. Runix has not completed formal third-party certifications such as SOC 2 or ISO 27001 and does not assert SOC 2, ISO 27001 or PCI status. Teams with formal procurement reviews can request our MSA, DPA and written security questionnaire answers before starting.
-
-### Does Runix train models on customer prompts or responses?
-No. Prompts and responses sent through Runix Router, and data delivered for Runix Data work, are processed only to serve your request, are never sold and are never used to train models. The only exception is a Runix Models fine-tuning engagement, where the data you provide trains only the model you commissioned under Section 5 of the Terms of Service and your statement of work.
-
-### What metadata does Runix retain, and how is traffic encrypted in transit?
-Separate from prompt and response content, Runix retains operational metadata including request counts, token usage, latency and error codes to operate billing, reliability and support as set out in the Privacy Policy . The website, API and console enforce TLS 1.3 and TLS 1.2 and refuse TLS 1.0 and TLS 1.1.
-
-### Does Runix store full payment card numbers on its servers?
-No. Card payments for agreed plans or top-ups are processed on hosted pages operated by established third-party payment processors, keeping full card numbers out of Runix infrastructure and limiting PCI scope.
-
-### Where does Runix FS run and who controls the storage bucket?
-Runix FS deploys directly inside the customer's own cloud account next to the customer's existing object storage bucket. File paths map one-to-one to object keys, so data in the bucket remains independently readable without Runix FS.
-
-### Which legal entities sign a DPA, and where can reviewers download official company profiles?
-Runix Lab signs separate MSAs and DPAs through Runix AI Inc in Wyoming, United States with Company No. 2026-002036618, or Runix Cloud Limited in Hong Kong with BRN 81929192, specified on your order form. Download the official December 2026 brochures directly: US Company Profile PDF and HK Company Profile PDF , or inspect the Resources page .
-
-### Does Runix publish a public uptime percentage or live status page?
-No. Runix does not publish an uncontracted uptime percentage, historical availability chart or public status feed yet. Service levels are written into each customer's order form, and Runix reports measured workload availability rather than marketing figures.
-
-### What happens when a model provider fails during a streaming response?
-Runix Router passes streams through without buffering or replaying them, so if an upstream provider stops mid-stream your client sees the stop immediately. The gateway waits up to 15 minutes for slow-thinking models so long reasoning requests are not cut off prematurely.
-
-### How does Runix Router format errors and trace failed requests?
-Provider errors retain the OpenAI-compatible HTTP status and JSON error shape so existing SDK retry and fallback logic keeps working. Every response also includes a unique X-Runix-Request-Id header and request id inside error messages for exact request tracing.
-
-### Does Runix Router automatically fail over between different upstream providers?
-Only when configured for your account in writing, explicitly naming the covered models and approved providers. Without a written failover policy, each model maps to one provider so your traffic is never silently routed under different upstream data terms.
-
-### How can teams verify Runix Router reliability and corporate contracting details?
-Compare X-Runix-Request-Id, per-response usage objects and console request logs directly, or run external black-box checks with Runix Bench and modelprobe using your own key. Security controls are on the Security page , and official corporate details plus downloadable US Company Profile PDF and HK Company Profile PDF brochures are on the Resources page .
 
 ## Infrastructure & Gateway Glossary
 
 - **LLM gateway** (https://runixcloud.io/glossary#llm-gateway): A service that sits between your application and one or more model providers, presenting a single API while handling routing, retries, key custody, quotas and usage accounting.
-- **LLM router** (https://runixcloud.io/glossary#llm-router): The part that decides which model or provider serves a given request, by cost, health, capability or explicit policy.
+- **LLM router** (https://runixcloud.io/glossary#llm-router): The routing layer that decides which model or provider serves a given request by cost, health, capability or explicit policy.
+- **LLM gateway benchmark** (https://runixcloud.io/glossary#gateway-benchmark): An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity, price against vendor list, 30-day stability, TTFT and throughput, and prompt caching.
 - **Failover** (https://runixcloud.io/glossary#failover): Re-issuing a request to a healthy alternative when the first choice errors, rate-limits or times out.
-- **Retry budget** (https://runixcloud.io/glossary#retry-budget): A cap on how much of your traffic may be retries, so that a widespread failure cannot turn into self-inflicted load amplification.
+- **Retry budget** (https://runixcloud.io/glossary#retry-budget): A cap on the fraction of total traffic allowed to be retries so a widespread failure cannot turn into self-inflicted load amplification.
 - **Circuit breaker** (https://runixcloud.io/glossary#circuit-breaker): A switch that stops sending traffic to an upstream once its failure rate crosses a threshold, then probes cautiously before restoring it.
-- **Streaming (SSE)** (https://runixcloud.io/glossary#streaming): Delivering a response incrementally as it is generated, usually as server-sent events, so the reader sees output before the model has finished.
+- **Streaming (SSE)** (https://runixcloud.io/glossary#streaming): Delivering a response incrementally as it is generated, usually as server-sent events, so the reader sees output before the model finishes.
 - **Time to first token (TTFT)** (https://runixcloud.io/glossary#ttft): The delay between sending a request and receiving the first token of the response.
-- **Prompt caching** (https://runixcloud.io/glossary#prompt-caching): Reusing the provider-side computation for a repeated prefix of a prompt, so the shared part is not paid for twice.
+- **Prompt caching** (https://runixcloud.io/glossary#prompt-caching): Reusing provider-side computation for a repeated prompt prefix so shared system instructions or context are not billed at full input rate twice.
+- **Semantic cache** (https://runixcloud.io/glossary#semantic-cache): A gateway-layer cache matching incoming requests by embedding similarity rather than exact byte-for-byte prefix equality.
 - **Rate limit (429)** (https://runixcloud.io/glossary#rate-limit): A provider's cap on requests or tokens per interval, signalled by an HTTP 429 response.
-- **Cost attribution** (https://runixcloud.io/glossary#cost-attribution): Assigning model spend to the team, customer or feature that caused it, rather than to one undifferentiated bill.
-- **Virtual key** (https://runixcloud.io/glossary#virtual-key): A credential issued by the gateway rather than the provider, carrying its own quota, model allowlist and rate limits.
-- **Blast radius** (https://runixcloud.io/glossary#blast-radius): How much breaks when one credential, provider or component fails.
-- **Deduplication** (https://runixcloud.io/glossary#deduplication): Removing repeated records from a corpus before it is used for retrieval or fine-tuning — exact, near-duplicate and semantic.
-- **PII masking** (https://runixcloud.io/glossary#pii-masking): Detecting and redacting personal data before it reaches a model or a stored corpus.
-- **Observability (for LLM traffic)** (https://runixcloud.io/glossary#observability): Recording enough about each request — latency, tokens, model, outcome, request id — to answer questions after the fact, without hoarding content you should not keep.
-- **AI file system** (https://runixcloud.io/glossary#ai-file-system): A file system built for how AI workloads read data: many readers, large datasets and frequent checkpoints. It is usually layered over object storage with a cache in front, so data is read through a path instead of fetched object by object.
-- **POSIX semantics** (https://runixcloud.io/glossary#posix-semantics): The file behaviour code written for a local disk expects: open, read, write, seek, atomic rename, directory listing and permissions.
-- **Multi-tier cache** (https://runixcloud.io/glossary#multi-tier-cache): A cache spread over memory, SSD and HDD on the worker nodes, which serves data from the fastest tier that holds it and falls back to the bucket for anything it does not hold.
+- **Open-weight model fine-tuning** (https://runixcloud.io/glossary#open-weight-fine-tuning): Adapting an open-weight model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain data using SFT, LoRA, QLoRA or DPO, then scoring it against your production baseline.
+- **Single-tenant model serving** (https://runixcloud.io/glossary#single-tenant-serving): Running a model endpoint on dedicated compute inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing.
+- **Model distillation** (https://runixcloud.io/glossary#model-distillation): Training a smaller student model (typically 1B to 14B parameters) to match a frontier teacher on a narrow task, then quantising it for low-latency or on-device serving.
+- **Training data provenance (SPDX)** (https://runixcloud.io/glossary#data-provenance): Per-record metadata recording where a training sample originated, when it was retrieved, which cleaning stages ran and which SPDX licence identifier governs permitted use.
+- **Deduplication** (https://runixcloud.io/glossary#deduplication): Removing repeated records from a corpus before retrieval or fine-tuning across exact, near-duplicate (MinHash) and semantic similarity tiers.
+- **PII masking** (https://runixcloud.io/glossary#pii-masking): Detecting and redacting personal data before it reaches a model or a stored training corpus.
+- **AI file system** (https://runixcloud.io/glossary#ai-file-system): A file system engineered for AI read patterns — many parallel readers, large datasets and frequent checkpoints — layered over object storage with a distributed cache in front.
+- **POSIX semantics** (https://runixcloud.io/glossary#posix-semantics): Standard local-disk file behaviour expected by existing tools: open, read, write, seek, atomic rename, directory listing and permissions.
+- **Multi-tier cache** (https://runixcloud.io/glossary#multi-tier-cache): A distributed cache spanning memory, SSD and HDD on worker nodes that serves hot data from the fastest tier and falls back to object storage on misses.
 - **CSI driver** (https://runixcloud.io/glossary#csi-driver): The Kubernetes Container Storage Interface plugin that turns a PersistentVolumeClaim into a volume mounted inside a pod.
-- **KV cache offload** (https://runixcloud.io/glossary#kv-cache-offload): Moving an LLM's attention key-value cache out of GPU memory, into host memory or a shared storage tier, so a prompt prefix computed once can be reused instead of recomputed.
-- **AI operating system (AI Unix)** (https://runixcloud.io/glossary#ai-operating-system): A composable five-layer architecture for enterprise AI infrastructure spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works on its own or together.
-- **LLM gateway benchmark** (https://runixcloud.io/glossary#gateway-benchmark): An independent black-box measurement of an OpenAI-compatible gateway across five dimensions: model integrity and trust, price against vendor public list, 30-day success rate, time to first token and throughput, and prompt caching.
-- **Open-weight model fine-tuning** (https://runixcloud.io/glossary#open-weight-fine-tuning): Adapting an open-weight language model such as DeepSeek, Qwen, Llama, Mistral or Gemma on domain-specific data using SFT, LoRA, QLoRA or DPO, then evaluating it against the production baseline before deployment.
-- **Single-tenant model serving** (https://runixcloud.io/glossary#single-tenant-serving): Running a model endpoint on dedicated compute capacity inside a customer cloud account or isolated cluster, avoiding shared multi-tenant queueing and keeping prompt data inside a defined trust boundary.
-- **Training data provenance (SPDX)** (https://runixcloud.io/glossary#data-provenance): Per-record metadata documenting where a training sample originated, when it was retrieved, what transformations were applied and which SPDX licence identifier governs its permitted use.
-- **Agent harness** (https://runixcloud.io/glossary#agent-harness): The runtime wrapper around a model that enforces tool permissions, sandbox isolation, context budgets, audit logs and human review gates before an autonomous agent's changes commit.
-- **Multi-filesystem federation (Multi-FS)** (https://runixcloud.io/glossary#multi-filesystem-federation): Combining multiple object stores and file backends — such as Amazon S3, Google Cloud Storage, Azure Blob, MinIO and HDFS — under one unified namespace with per-mount caching, sync and lifecycle policies.
-- **Sandbox isolation** (https://runixcloud.io/glossary#sandbox-isolation): Executing model-generated code, scientific scripts or untrusted agent tool calls inside fast-boot, resource-capped and network-restricted containers so a faulty command cannot reach host credentials, sibling tenants or production systems.
-- **Semantic cache** (https://runixcloud.io/glossary#semantic-cache): A gateway-layer cache that matches incoming requests by meaning (embedding similarity) rather than exact byte-for-byte prefix equality, returning a stored response when a new query falls within a configured similarity threshold.
-- **Model distillation** (https://runixcloud.io/glossary#model-distillation): Training a smaller, lower-cost student model (often 1B to 14B parameters) to match a larger teacher model on a narrow task using verified teacher outputs, curated labels or preference pairs, then quantising it for low-latency or on-device serving.
-- **Data residency** (https://runixcloud.io/glossary#data-residency): Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, training corpora and operational logs across an AI stack.
-- **Fail-closed guardrail** (https://runixcloud.io/glossary#fail-closed-guardrail): A privacy, quota or compliance control that blocks, masks or holds back a request or training record whenever a check is uncertain, times out or errors, rather than letting unverified data pass through.
+- **KV cache offload** (https://runixcloud.io/glossary#kv-cache-offload): Moving an LLM's attention key-value cache out of GPU HBM into host memory or a shared storage tier so a computed prefix can be reused across replicas.
+- **Multi-filesystem federation (Multi-FS)** (https://runixcloud.io/glossary#multi-filesystem-federation): Unifying multiple object stores and file backends — such as AWS S3, GCS, Azure Blob, MinIO and HDFS — under one namespace with per-mount caching and sync policies.
+- **AI operating system (AI Unix)** (https://runixcloud.io/glossary#ai-operating-system): A composable five-layer architecture for enterprise AI spanning cached storage, domain data, unified model tiers, a single API gateway and domain agents, where each layer works standalone or together.
+- **Agent harness** (https://runixcloud.io/glossary#agent-harness): The runtime wrapper around a model enforcing tool permissions, sandbox isolation, context budgets, audit logs and human review gates before changes merge.
+- **Sandbox isolation** (https://runixcloud.io/glossary#sandbox-isolation): Running model-generated code or untrusted agent tools inside fast-boot, resource-capped and network-restricted containers isolated from host credentials and production systems.
+- **Virtual key** (https://runixcloud.io/glossary#virtual-key): A credential issued by the gateway rather than the upstream provider, carrying its own spend quota, model allowlist, expiry date and IP allowlist.
+- **Cost attribution** (https://runixcloud.io/glossary#cost-attribution): Assigning model spend to the exact team, customer or feature that caused it rather than reconciling one undifferentiated provider invoice.
+- **Observability (for LLM traffic)** (https://runixcloud.io/glossary#observability): Recording operational metadata per request — latency, token breakdown, model, status and request id — without hoarding prompt bodies unnecessarily.
+- **Blast radius** (https://runixcloud.io/glossary#blast-radius): How much of your production system breaks when a single credential, upstream provider or component fails or leaks.
+- **Data residency** (https://runixcloud.io/glossary#data-residency): Controlling which geographic regions, cloud accounts and legal jurisdictions process and store prompts, responses, datasets and logs across an AI stack.
+- **Fail-closed guardrail** (https://runixcloud.io/glossary#fail-closed-guardrail): A privacy, quota or compliance check that blocks, masks or holds back a request or record whenever verification is uncertain, times out or errors.
 
 ## Engineering Articles (74 published)
 

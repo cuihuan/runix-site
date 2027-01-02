@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/ai-agents-by-domain",
   "inLanguage": "en",
   "articleSection": "Agents",
-  "wordCount": 1229
+  "wordCount": 1185
 }
 </script>
 <script type="application/ld+json">
@@ -112,7 +112,7 @@
       "name": "Which agents does Runix Lab have today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two, both in development: Runix Code for software engineering and Runix Comic for comic dramas. The other domains on the stack are data-layer domains, not agents."
+        "text": "Layer 05 spans six peer domain agents — Runix Code, Science, Robotics, Industry, Finance and Legal — alongside Runix Comic for comic dramas, all waitlist open."
       }
     }
   ]
@@ -260,7 +260,7 @@
     <a class="pbar-name" href="/blog/">Blog</a>
     <span class="pbar-layer">Concepts</span>
     <span class="pbar-status">October 7, 2026</span>
-    <ul class="pbar-links"><li><a href="#what-domain-specific-ai-agents-get-from-the-domain">What domain-specific AI agents get from the domain</a></li><li><a href="#why-a-generic-agent-lacks-all-four">Why a generic agent lacks all four</a></li><li><a href="#agents-for-coding-versus-agents-for-work">Agents for coding versus agents for work</a></li><li><a href="#the-data-layer-s-domain-rules-come-first">The data layer's domain rules come first</a></li><li><a href="#two-agents-today">Two agents today</a></li><li><a href="#questions">Questions this raises</a></li></ul>
+    <ul class="pbar-links"><li><a href="#what-domain-specific-ai-agents-get-from-the-domain">What domain-specific AI agents get from the domain</a></li><li><a href="#why-a-generic-agent-lacks-all-four">Why a generic agent lacks all four</a></li><li><a href="#agents-for-coding-versus-agents-for-work">Agents for coding versus agents for work</a></li><li><a href="#the-data-layer-s-domain-rules-come-first">The data layer's domain rules come first</a></li><li><a href="#agents-on-the-stack">Domain agents on the Runix stack</a></li><li><a href="#questions">Questions this raises</a></li></ul>
     
   </div>
 </nav>
@@ -304,10 +304,9 @@
 <p>An agent reads domain data through its tools, is evaluated on domain data, and is sometimes trained on it. If the data has no rules, the agent inherits the absence. That is why, on the Runix stack, the domain rules live in the data layer and the agents layer sits on top of it.</p>
 <p><a href="/data">Runix Data</a> covers six domains, each with its own rules and the public standards they follow: <a href="/code-data">code</a>, which is the focus, <a href="/finance-data">finance</a>, cybersecurity, <a href="/legal-data">legal</a>, embodied AI and AI for Science. Across all six, every record carries its provenance and licence, personal data is masked before a training set and the masking fails closed, and evaluation data is split from training data by source so that near-duplicates cannot sit on both sides.</p>
 <p>The code domain shows what a domain rule looks like when it is executable: a code task is run in a clean container, the target tests pass with the patch and fail without it, and the rest of the suite still passes. That is the same check a coding agent is held to, applied to the data before the agent exists. A finance or legal agent needs its domain's equivalent of that executable check, and until the data layer has one, the agent has nothing to be grounded in or evaluated against.</p>
-<h2 id="two-agents-today">Two agents today</h2>
-<p>The <a href="/agents">agents layer of the Runix stack</a> is organised by professional domain, and it is short. Two agents exist today, both in development: <a href="/code">Runix Code</a>, for software engineering, and <a href="/comic">Runix Comic</a>, for comic dramas in media and entertainment. Each is designed to run as an independent agent for its domain with its own harness; Runix Router is optional in front of their model calls.</p>
-<p>The other domains named in this post are data-layer domains, not agents. The prerequisite for an agent in any domain is the one described above: its tools, data rules, evaluation and review gate have to exist first.</p>
-<p>That ordering is the point of presenting the layer by domain. An agent is the top of a stack that starts with data rules, and the honest statement of where Runix Lab is today is two agents, both in development, with the layers beneath them further along.</p>
+<h2 id="agents-on-the-stack">Domain agents on the Runix stack</h2>
+<p>The <a href="/agents">agents layer of the Runix stack</a> is organised by professional domain: six peer domain agents — <a href="/code">Runix Code</a> (software engineering), Runix Science, Runix Robotics, Runix Industry, Runix Finance and Runix Legal — alongside <a href="/comic">Runix Comic</a> for serialised comic dramas, all waitlist open. Each runs as an independent agent for its domain with its own harness; Runix Router is optional in front of their model calls.</p>
+<p>Across every domain, the prerequisite is the same: the Layer 02 data rules, domain tools, evaluation suite and human review gate come first, so the agent inherits real boundaries rather than operating as an unconstrained generic shell.</p>
 
 <h2 id="questions">Questions this raises</h2>
 <h3>What is a domain-specific AI agent?</h3>
@@ -315,7 +314,7 @@
 <h3>Why are coding agents ahead of agents for other fields?</h3>
 <p>Software engineering supplies the four things in a usable form: the artefact is text, tests give an executable check, version control gives diffs and rollback, and code review is an existing gate. Most other domains have to build equivalents first.</p>
 <h3>Which agents does Runix Lab have today?</h3>
-<p>Two, both in development: Runix Code for software engineering and Runix Comic for comic dramas. The other domains on the stack are data-layer domains, not agents.</p>
+<p>Layer 05 spans six peer domain agents — Runix Code, Science, Robotics, Industry, Finance and Legal — alongside Runix Comic for comic dramas, all waitlist open.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

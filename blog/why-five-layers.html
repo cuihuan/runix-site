@@ -57,7 +57,7 @@
   "url": "https://runixcloud.io/blog/why-five-layers",
   "inLanguage": "en",
   "articleSection": "Company",
-  "wordCount": 1338
+  "wordCount": 1375
 }
 </script>
 <script type="application/ld+json">
@@ -112,7 +112,7 @@
       "name": "Which layers are available today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Runix Router, Runix Models, Runix Data and Runix FS are in early access; Runix Pipeline, Runix Code and Runix Comic are in development. The statuses are literal."
+        "text": "Runix Router and Runix Bench are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. The statuses are literal."
       }
     }
   ]
@@ -294,14 +294,14 @@
 <li><strong>Pipes: Layer 02, Data.</strong> Runix Pipeline, in development, is six stages, ingest, clean and dedupe, structure, mask, report and deliver, each leaving something you can inspect, which is what a pipe gave you: one stage's output is readable before it becomes the next one's input. <a href="/data">Runix Data</a>, in early access, is the service built on it, with the rules of six domains and code as the focus.</li>
 <li><strong>The kernel: Layer 03, Models.</strong> <a href="/models">Runix Models</a>, in early access, tunes open-weight models on the customer's own data, evaluates them on held-out sets against the model the customer runs today, and serves them single-tenant behind an OpenAI-compatible API: the kernel does the work, and here it is a model you commission rather than rent.</li>
 <li><strong>One call interface: Layer 04, Gateway.</strong> <a href="/router">Runix Router</a>, available today, is one OpenAI-compatible API in front of every provider, with central key custody, per-key quotas, and a log of every request with its cost. The application does not learn which provider answered, as a program does not learn which disk it read.</li>
-<li><strong>Userland: Layer 05, Agents.</strong> <a href="/code">Runix Code</a> and Runix Comic, both in development, are independent agents for one domain each, with their own harnesses; they sit on top and change freely, and Router is optional in front of their model calls.</li>
+<li><strong>Userland: Layer 05, Agents.</strong> Six peer domain agents (Code, Science, Robotics, Industry, Finance and Legal) alongside <a href="/comic">Runix Comic</a>, all waitlist open, each built for one domain with its own harness; Router is optional in front of their model calls.</li>
 </ul>
 
 <h2 id="why-each-layer-must-be-usable-alone">Why each layer must be usable alone</h2>
 
 <p>A Unix tool is useful by itself; the pipe is a bonus. The same rule holds here as a design constraint: a layer that only works when the layers around it are also bought is a bundle, and a bundle hides which part is actually good.</p>
 
-<p>It shows up in three places. Each product has its own interface, written down: a mount or an SDK, a stage with inspectable output, an API, a diff in a repository. Each has its own price, per deployment, engagement, project, token or plan, not a share of a platform fee. And each has its own status, which is why the statuses differ: two of the eight products available, three in early access, three in development, none described as more than it is.</p>
+<p>It shows up in three places. Each product has its own interface, written down: a mount or an SDK, a stage with inspectable output, an API, a diff in a repository. Each has its own price, per deployment, engagement, project, token or plan, not a share of a platform fee. And each has its own status, which is why the statuses differ: two of the eight products available, three in early access, one in development with design partners and two waitlist open, none described as more than it is.</p>
 
 <p>The handoffs are optional by construction. A model tuned by Runix Models can sit behind Router next to hosted providers, or be called directly. Runix Code can route its model calls through Router, or not. Most teams start at one layer, where their problem is.</p>
 
@@ -320,10 +320,10 @@
 <li><strong>Evaluation.</strong> There is no evaluation layer, because evaluation cuts through every layer: Data splits evaluation from training by source, Models measures against the model the customer runs today, and a model change behind Router is only safe if someone watches the signals that move when it does harm.</li>
 <li><strong>Security and compliance.</strong> Key custody, data terms, masking and retention each live inside a layer, but the review that asks about them runs across all five.</li>
 <li><strong>The seams.</strong> The clean lines are where the hard engineering is: a file-system mode that syncs to the bucket asynchronously is eventually consistent, failover changes which model answered, and a stage boundary is only auditable if someone reads what the stage left.</li>
-<li><strong>People and time.</strong> The diagram implies an order; adoption does not follow it. Three of the eight products are in development, and there is no published SLA during early access.</li>
+<li><strong>People and time.</strong> The diagram implies an order; adoption does not follow it. Each product keeps its own literal status, and service levels are written into each customer's order form rather than published as marketing numbers.</li>
 </ul>
 
-<p>Runix Lab is the brand of Runix AI Inc, and the five layers are its answer to what an operating system for enterprise AI should consist of. <a href="/about">The company page</a> lists each product with its literal status and the terms a team would contract under; the layers are a map of the work, drawn to be adopted one at a time.</p>
+<p>Runix Lab operates through Runix AI Inc (United States) and Runix Cloud Limited (Hong Kong), and the five layers are its answer to what an operating system for enterprise AI should consist of. <a href="/about">The company page</a> lists each product with its literal status and the terms a team would contract under; the layers are a map of the work, drawn to be adopted one at a time.</p>
 
 <h2 id="questions">Questions this raises</h2>
 <h3>Do I have to adopt all five layers?</h3>
@@ -331,7 +331,7 @@
 <h3>What sits under Layer 01?</h3>
 <p>Layer 00: the customer's own GPUs, cloud capacity, object storage and Kubernetes. Runix sells none of it; the stack runs on it and replaces none of it.</p>
 <h3>Which layers are available today?</h3>
-<p>Runix Router, Runix Models, Runix Data and Runix FS are in early access; Runix Pipeline, Runix Code and Runix Comic are in development. The statuses are literal.</p>
+<p>Runix Router and Runix Bench are available today; Runix FS, Runix Models and Runix Data are in early access; Runix Pipeline is in development with design partners; and Layer 05 domain agents including Runix Code and Runix Comic are waitlist open. The statuses are literal.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

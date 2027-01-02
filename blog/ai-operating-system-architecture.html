@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/ai-operating-system-architecture",
   "inLanguage": "en",
   "articleSection": "Company",
-  "wordCount": 1694
+  "wordCount": 1696
 }
 </script>
 <script type="application/ld+json">
@@ -117,7 +117,7 @@
       "name": "Which layers of the Runix AI operating system are available today and what is planned?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Runix Router and Runix Bench in Layer 04 are available in open access today. Runix FS, Runix Cache, Runix Payment, Runix Data and Runix Models are in early access. Runix Pipeline, Runix Code, Runix Comic, Runix Sandbox, Runix Multi-FS, Data Gateway, Edge Models and peer domain agents are in development or whitelist cohorts, and Runix CDN is planned roadmap infrastructure."
+        "text": "Runix Router and Runix Bench in Layer 04 are available in open access today. Runix FS, Runix Cache, Runix Payment, Runix Data and Runix Models are in early access. Runix Pipeline is in development with design partners; Layer 05 agents (Code, Comic and peer domain agents), Runix Sandbox, Runix Multi-FS, Data Gateway and Edge Models are waitlist or whitelist cohorts; and Runix CDN is planned roadmap infrastructure."
       }
     }
   ]
@@ -303,7 +303,7 @@
 <tr><th scope="col">Layer</th><th scope="col">Unix primitive</th><th scope="col">Interface contract</th><th scope="col">Runix modules and literal status</th><th scope="col">Seam failure eliminated</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>05 · Agents</strong></td><td>Userland</td><td>Domain harnesses, reviewable diffs and human approval gates</td><td><a href="/code">Runix Code</a> and <a href="/comic">Runix Comic</a> (waitlist open / in development); six peer domain agents on <a href="/agents">Agents</a> (whitelist)</td><td>Unreviewable black-box automation with unbounded tool access</td></tr>
+<tr><td><strong>05 · Agents</strong></td><td>Userland</td><td>Domain harnesses, reviewable diffs and human approval gates</td><td><a href="/code">Runix Code</a> and <a href="/comic">Runix Comic</a> (waitlist open); six peer domain agents on <a href="/agents">Agents</a> (whitelist)</td><td>Unreviewable black-box automation with unbounded tool access</td></tr>
 <tr><td><strong>04 · Gateway</strong></td><td>System call interface</td><td>One OpenAI-compatible API, USD metering and external verification</td><td><a href="/router">Runix Router</a> and <a href="/bench">Runix Bench</a> (available / open access); Sandbox Gateway (early access); Data Gateway (whitelist)</td><td>Scattered provider keys, opaque bills and silent model substitution</td></tr>
 <tr><td><strong>03 · Models</strong></td><td>Kernel</td><td>Four model tiers behind one serving and evaluation contract</td><td>Foundation Models (open via Router); Open-Weight and Domain Models on <a href="/models">Runix Models</a> (early access); Edge Models 1B to 14B (whitelist)</td><td>Single-vendor lock-in and unverified fine-tuning rollouts</td></tr>
 <tr><td><strong>02 · Data</strong></td><td>Pipes</td><td>Six inspectable stages, versioned lakehouse and SPDX lineage</td><td><a href="/data">Runix Data</a> across six domains plus Data Lake (early access); <a href="/pipeline">Runix Pipeline</a> (in development / whitelist)</td><td>Unauditable cleaning scripts, PII leaks and train-eval contamination</td></tr>
@@ -331,7 +331,7 @@
 
 <ul>
 <li><strong>Standard interfaces at every boundary.</strong> POSIX FUSE and Kubernetes CSI in Layer 01, versioned Parquet and JSONL with SPDX manifests in Layer 02, OpenAI-compatible HTTP in Layers 03 and 04, and standard Git diffs in Layer 05 allow any layer to work with third-party neighbours.</li>
-<li><strong>Independent pricing and literal status.</strong> Each layer is scoped and priced on its own terms (usage-billed USD tokens on Router, per-deployment or per-engagement scopes for FS, Data and Models), and products in development or planned status (such as Runix Pipeline, Runix Code, Runix Comic and planned Runix CDN) are never sold as shipped features.</li>
+<li><strong>Independent pricing and literal status.</strong> Each layer is scoped and priced on its own terms (usage-billed USD tokens on Router, per-deployment or per-engagement scopes for FS, Data and Models), and waitlist, design-partner and planned products (such as Runix Pipeline, Layer 05 agents and planned Runix CDN) are never sold as shipped features.</li>
 <li><strong>Any entry point works.</strong> Platform teams often start at Layer 04 with <a href="/router">Runix Router</a> to centralise keys and billing; infrastructure teams start at Layer 01 with <a href="/fs">Runix FS</a> when GPUs wait on object storage; model teams start at Layer 02 or 03 when building domain datasets or single-tenant open-weight deployments.</li>
 <li><strong>Customer-owned Layer 00.</strong> Your cloud accounts, GPU capacity and object buckets remain yours; switching or removing a layer does not require migrating raw data out of a proprietary store.</li>
 </ul>
@@ -352,7 +352,7 @@
 <h3>Does adopting an AI operating system lock a team into buying all five layers?</h3>
 <p>No. Each layer is built and priced to operate independently behind standard interfaces such as POSIX FUSE and Kubernetes CSI, versioned Parquet and JSONL datasets, OpenAI-compatible HTTP APIs and standard Git diffs. Teams commonly start with a single layer where their immediate bottleneck lives.</p>
 <h3>Which layers of the Runix AI operating system are available today and what is planned?</h3>
-<p>Runix Router and Runix Bench in Layer 04 are available in open access today. Runix FS, Runix Cache, Runix Payment, Runix Data and Runix Models are in early access. Runix Pipeline, Runix Code, Runix Comic, Runix Sandbox, Runix Multi-FS, Data Gateway, Edge Models and peer domain agents are in development or whitelist cohorts, and Runix CDN is planned roadmap infrastructure.</p>
+<p>Runix Router and Runix Bench in Layer 04 are available in open access today. Runix FS, Runix Cache, Runix Payment, Runix Data and Runix Models are in early access. Runix Pipeline is in development with design partners; Layer 05 agents (Code, Comic and peer domain agents), Runix Sandbox, Runix Multi-FS, Data Gateway and Edge Models are waitlist or whitelist cohorts; and Runix CDN is planned roadmap infrastructure.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>

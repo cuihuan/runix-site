@@ -307,7 +307,7 @@
 <h2 id="where-a-gateway-fits">Where a gateway fits</h2>
 <p>The harness makes model calls, and a gateway can sit in front of them. <a href="/blog/what-is-an-llm-gateway">An LLM gateway</a> handles key custody, per-key quotas, failover between providers and cost attribution for those calls. It does not execute tools, manage context or see the harness's decisions; it sees requests and responses.</p>
 <p>That makes the gateway optional from the harness's point of view and useful from the organisation's. A team that already holds provider keys centrally and attributes model spend per key can route an agent's calls through the same control plane. That is how <a href="/router">Runix Router</a> is positioned in front of the agents on the Runix stack: optional, with the agent running independently of it.</p>
-<p>Two agents exist on the <a href="/agents">agents layer</a> today, both in development: <a href="/code">Runix Code</a> for software engineering and <a href="/comic">Runix Comic</a> for comic dramas. Each is designed to run as an independent agent for its domain with its own harness, so the questions above, about tools, permissions, budgets and review gates, are answered per agent rather than by a shared runtime.</p>
+<p>The <a href="/agents">agents layer</a> spans six peer domain agents (Code, Science, Robotics, Industry, Finance and Legal) alongside <a href="/comic">Runix Comic</a>, all waitlist open. Each is designed to run as an independent agent for its domain with its own harness, so the questions above, about tools, permissions, budgets and review gates, are answered per agent rather than by a shared runtime.</p>
 
 <h2 id="questions">Questions this raises</h2>
 <h3>What is an agent harness?</h3>

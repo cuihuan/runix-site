@@ -69,6 +69,7 @@ LABELS = {
     "What Runix is": "Company", "How we work": "How we work", "What we publish openly": "In the open",
     "What we do not claim": "Not claimed", "How we work": "How we work", "Open roles": "Roles",
     "None of these quite you?": "Other roles", "All posts": "Posts", "Product guides": "Guides",
+    "Latest engineering notes": "Latest",
     "Background reading": "Reading", "Reliability requirements to check against": "Checklist",
     "Request an account": "Request",
     "The catalogue": "Catalogue", "How a request is priced": "Pricing",

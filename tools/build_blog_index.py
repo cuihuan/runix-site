@@ -6,13 +6,14 @@ Posts live in blog/. Posts waiting for their turn live in scheduled/ and are
 excluded from the deploy, so this script is the single place that decides what
 the site says exists.
 
-2026-10-07: the index groups posts by the layer of the stack they are about,
-read from each post's own <meta property="article:tag"> (tools/tag_posts.py
-tagged the posts written before the tag existed; tools/write_post.py writes it
-for every post since). A flat list of fifty-odd posts was unbrowsable; the
-layers are the site's one map, so the blog uses the same one. The home page's
-writing section is drawn from the same groups, between its <!--writing-->
-markers, so the home page never advertises three posts out of sixty.
+The blog index presents:
+  1. A Latest engineering notes strip (6 newest posts across all layers) so
+     returning readers see fresh work immediately.
+  2. One section per stack layer (Gateway first), showing the 2 newest posts
+     as cards and remaining posts in a compact single-line archive list,
+     cutting vertical scroll while preserving every link in static HTML.
+  3. Progressive client-side keyword search and layer filter chips (100%
+     no-JS compatible).
 
     python3 tools/build_blog_index.py
 """
@@ -60,16 +61,31 @@ def read_posts():
     return posts
 
 
-def card(p):
-    # The "Read post" link goes exactly where the headline above it already
-    # goes; aria-hidden plus tabindex=-1 keeps the affordance visible and drops
-    # the duplicate from the tab order and the screen reader's link list.
-    return (f"""      <div class="card">
-        <div class="post-meta"><span class="cat">{p['cat']}</span><span>{p['date']}</span><span>·</span><span>{p['read']}</span></div>
+def _search_blob(p):
+    raw = f"{p['headline']} {p['desc']} {p['tag']} {p['cat']}"
+    raw = html.unescape(re.sub(r"<[^>]+>", " ", raw)).lower()
+    raw = re.sub(r"[^a-z0-9]+", " ", raw).strip()
+    return raw
+
+
+def card(p, show_layer=False):
+    label = f"{p['tag']} &middot; {p['cat']}" if show_layer else p["cat"]
+    search_blob = _search_blob(p)
+    return (f"""      <div class="card" data-layer="{p['tag'].lower()}" data-search="{search_blob}">
+        <div class="post-meta"><span class="cat">{label}</span><span>{p['date']}</span><span>·</span><span>{p['read']}</span></div>
         <h3><a href="/blog/{p['slug']}">{p['headline']}</a></h3>
         <p class="excerpt">{html.escape(p['desc'], quote=False)}</p>
         <a class="read-more" href="/blog/{p['slug']}" aria-hidden="true" tabindex="-1">Read post&nbsp;→</a>
       </div>""")
+
+
+def compact_row(p):
+    search_blob = _search_blob(p)
+    return (
+        f'      <li data-layer="{p["tag"].lower()}" data-search="{search_blob}">'
+        f'<a href="/blog/{p["slug"]}">{p["headline"]}</a>'
+        f'<span class="blog-compact-meta">{p["cat"]} &middot; {p["date"]} &middot; {p["read"]}</span></li>'
+    )
 
 
 def grouped(posts):
@@ -79,17 +95,113 @@ def grouped(posts):
     return by
 
 
+FILTER_SCRIPT = """<script>
+(function(){
+  var inp = document.getElementById('blog-filter');
+  var status = document.getElementById('blog-filter-count');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.topic-chips a.pd-chip'));
+  var latestSec = document.getElementById('sec-latest');
+  var layerSecs = Array.prototype.slice.call(document.querySelectorAll('section[data-layer-sec]'));
+  if (!inp || !status || !layerSecs.length) return;
+  var activeLayer = 'all';
+  var total = layerSecs.reduce(function(acc, sec){
+    return acc + sec.querySelectorAll('[data-search]').length;
+  }, 0);
+
+  function apply(){
+    var q = inp.value.trim().toLowerCase();
+    var filtering = (activeLayer !== 'all') || !!q;
+    if (latestSec) latestSec.hidden = filtering;
+    var shown = 0;
+    layerSecs.forEach(function(sec){
+      var layer = sec.getAttribute('data-layer-sec');
+      var layerOk = (activeLayer === 'all') || (layer === activeLayer);
+      var items = Array.prototype.slice.call(sec.querySelectorAll('[data-search]'));
+      var secShown = 0;
+      items.forEach(function(el){
+        var hit = layerOk && (!q || el.getAttribute('data-search').indexOf(q) !== -1);
+        el.hidden = !hit;
+        if (hit) { secShown++; shown++; }
+      });
+      var compact = sec.querySelector('.blog-compact');
+      if (compact) compact.hidden = !compact.querySelector('li:not([hidden])');
+      var grid = sec.querySelector('.blog-list');
+      if (grid) grid.hidden = !grid.querySelector('.card:not([hidden])');
+      sec.hidden = (secShown === 0);
+    });
+    if (!filtering) {
+      status.textContent = 'Showing all ' + total + ' posts across 6 layers';
+    } else if (q && activeLayer !== 'all') {
+      status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer + ' matching "' + inp.value.trim() + '"';
+    } else if (q) {
+      status.textContent = 'Showing ' + shown + ' of ' + total + ' posts matching "' + inp.value.trim() + '"';
+    } else {
+      status.textContent = 'Showing ' + shown + ' posts in ' + activeLayer;
+    }
+  }
+
+  inp.addEventListener('input', apply);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(ev){
+      var layer = chip.getAttribute('data-filter-layer');
+      if (!layer) return;
+      ev.preventDefault();
+      activeLayer = (activeLayer === layer && layer !== 'all') ? 'all' : layer;
+      chips.forEach(function(c){
+        var isAct = c.getAttribute('data-filter-layer') === activeLayer;
+        c.classList.toggle('is-active', isAct);
+        if (isAct) c.setAttribute('aria-current', 'true');
+        else c.removeAttribute('aria-current');
+      });
+      apply();
+    });
+  });
+})();
+</script>"""
+
+
 def write_index(posts):
     by = grouped(posts)
-    chips, sections, n = [], [], 1
+    chips = [
+        f'<li><a class="pd-chip is-active" href="#latest" data-filter-layer="all" aria-current="true">All <i>{len(posts)}</i></a></li>'
+    ]
+    sections = []
+
+    # 02 · Latest 6 newest posts across all layers
+    latest = posts[:6]
+    sections.append(f"""<section class="section alt" id="sec-latest">
+  <div class="container">
+    <div class="section-head center">
+      <p class="sec-no">02 &middot; Latest</p>
+      <h2 id="latest">Latest engineering notes</h2>
+      <p>The six newest deep dives across the five-layer Runix stack.</p>
+    </div>
+    <div class="blog-list">
+{chr(10).join(card(p, show_layer=True) for p in latest)}
+    </div>
+  </div>
+</section>""")
+
+    n = 2
     for i, (tag, sid, heading, line, hub) in enumerate(GROUPS):
         items = by.get(tag, [])
         if not items:
             continue
-        chips.append(f'<li><a class="pd-chip" href="#{sid}">{heading} <i>{len(items)}</i></a></li>')
+        chips.append(
+            f'<li><a class="pd-chip" href="#{sid}" data-filter-layer="{tag.lower()}">{heading} <i>{len(items)}</i></a></li>'
+        )
         n += 1
-        alt = " alt" if i % 2 == 0 else ""
-        sections.append(f"""<section class="section{alt}">
+        alt = " alt" if i % 2 == 1 else ""
+        featured = items[:2]
+        archive = items[2:]
+        archive_html = ""
+        if archive:
+            archive_html = (
+                '\n    <ul class="blog-compact">\n'
+                + "\n".join(compact_row(p) for p in archive)
+                + "\n    </ul>"
+            )
+        sections.append(f"""<section class="section{alt}" data-layer-sec="{tag.lower()}">
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">{n:02d} &middot; {heading}</p>
@@ -97,18 +209,30 @@ def write_index(posts):
       <p>{line}. {len(items)} post{'s' if len(items) != 1 else ''}, newest first. <a href="{hub}">{heading} on the stack</a>.</p>
     </div>
     <div class="blog-list">
-{chr(10).join(card(p) for p in items)}
-    </div>
+{chr(10).join(card(p) for p in featured)}
+    </div>{archive_html}
   </div>
 </section>""")
+
     idx = ROOT / "blog/index.html"
     s = idx.read_text()
     s = re.sub(r"<!--count-->.*?<!--/count-->", f"<!--count-->{len(posts)} posts<!--/count-->", s, count=1, flags=re.S)
-    s = re.sub(r"<!--chips-->.*?<!--/chips-->",
-               '<!--chips--><ul class="topic-chips" aria-label="Posts by layer">' + "".join(chips) + "</ul><!--/chips-->",
-               s, count=1, flags=re.S)
-    s = re.sub(r"<!--posts-->.*?<!--/posts-->", "<!--posts-->\n" + "\n\n".join(sections) + "\n<!--/posts-->",
-               s, count=1, flags=re.S)
+    tools_block = (
+        '<!--chips-->'
+        '<div class="blog-tools">'
+        '<label class="visually-hidden" for="blog-filter">Filter engineering posts</label>'
+        f'<input id="blog-filter" class="blog-search" type="search" placeholder="Search {len(posts)} posts (e.g. failover, caching, Curvine, LoRA, SPDX)..." autocomplete="off">'
+        f'<p class="blog-filter-count" id="blog-filter-count" aria-live="polite">Showing all {len(posts)} posts across 6 layers</p>'
+        '</div>'
+        '<ul class="topic-chips" aria-label="Filter posts by layer">' + "".join(chips) + "</ul>"
+        "<!--/chips-->"
+    )
+    s = re.sub(r"<!--chips-->.*?<!--/chips-->", tools_block, s, count=1, flags=re.S)
+    s = re.sub(
+        r"<!--posts-->.*?<!--/posts-->",
+        "<!--posts-->\n" + "\n\n".join(sections) + "\n" + FILTER_SCRIPT + "\n<!--/posts-->",
+        s, count=1, flags=re.S,
+    )
     s = write_blog_schema(s, posts)
     idx.write_text(s)
     write_home(posts)
@@ -165,8 +289,6 @@ def write_sitemap(posts):
         f"<priority>0.6</priority></url>\n" for p in posts)
     anchor = f'  <url><loc>{BASE}/terms</loc>'
     t = t.replace(anchor, block + anchor, 1)
-    # The hub changes with every post, so its lastmod is the newest post's
-    # date; it sat at 2026-07-23 while posts went out through September.
     if posts:
         t = re.sub(rf"(<url><loc>{BASE}/blog/</loc><lastmod>)[^<]*(</lastmod>)",
                    rf"\g<1>{posts[0]['iso']}\g<2>", t, count=1)

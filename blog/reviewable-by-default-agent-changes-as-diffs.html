@@ -54,7 +54,7 @@
   "url": "https://runixcloud.io/blog/reviewable-by-default-agent-changes-as-diffs",
   "inLanguage": "en",
   "articleSection": "Agents",
-  "wordCount": 1230
+  "wordCount": 1228
 }
 </script>
 <script type="application/ld+json">
@@ -308,7 +308,7 @@
 <li>The diff hash, the reviewer, and the decision with its reason.</li>
 </ul>
 <p>Prompts and file contents in the trace fall under the same retention and redaction rules as any model traffic; <a href="/blog/llm-observability">what to log for LLM traffic</a> covers which fields to keep and which to strip. The trace is also what makes a run replayable, which is the only way to debug an agent that produced the wrong change for reasons nobody can see in the diff.</p>
-<p>Runix Code is in development and is designed around this gate: every change lands as a reviewable diff, never a silent write, with team controls for seats, per-key limits and usage attribution by developer. The <a href="/docs/code">rollout guide</a> describes the review gate as the spine of the product rather than a setting, and the <a href="/code">Runix Code page</a> states what is being built and its current status.</p>
+<p>Runix Code (waitlist open) is designed around this gate: every change lands as a reviewable diff, never a silent write, with team controls for seats, per-key limits and usage attribution by developer. The <a href="/docs/code">rollout guide</a> describes the review gate as the spine of the product rather than a setting, and the <a href="/code">Runix Code page</a> states what is being built and its current status.</p>
 
 <h2 id="questions">Questions this raises</h2>
 <h3>Why should an AI agent's changes land as a pull request instead of a direct commit?</h3>

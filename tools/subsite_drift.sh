@@ -11,7 +11,8 @@
 # times, and a single probe right after a deploy reports drift that is really
 # propagation. Two disagreements are drift; one is the edge catching up.
 set -uo pipefail
-HOSTS=${HOSTS:-"comic code data fs models"}
+# fs.runixcloud.io moved to AWS Marketplace control plane (superkiro-aws:8795, / -> 302 runixcloud.io/fs) on 2026-12-31.
+HOSTS=${HOSTS:-"comic code data models"}
 
 probe() {  # host -> "<ref> <bytes>"
   local host=$1 ref bytes
@@ -34,7 +35,7 @@ probe() {  # host -> "<ref> <bytes>"
 # reported agreement. Proved by editing router.html, deploying, and watching it
 # say "all match" while the sub-domain still had the old sentence. The file on
 # disk is the thing that was just deployed, so it cannot be stale.
-declare -a MIRROR=("comic:comic.html" "code:code.html" "data:data.html" "fs:fs.html" "models:models.html")
+declare -a MIRROR=("comic:comic.html" "code:code.html" "data:data.html" "models:models.html")
 
 normalise() {  # stdin: html -> 16 hex chars of <main>'s visible text
   python3 -c '

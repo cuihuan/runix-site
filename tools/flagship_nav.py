@@ -62,15 +62,23 @@ COMPANY = [("/about", "About"), ("/resources", "Resources &amp; Brochures"), ("/
            ("/faq", "FAQ"), ("/glossary", "Glossary"), ("/access", "Access"),
            ("/region", "Regions &amp; Languages"), ("/careers", "Careers"), ("/blog/", "Blog")]
 LEGAL = [("/terms", "Terms of Service"), ("/privacy", "Privacy Policy"), ("/refund", "Refund Policy"),
-         ("/delivery", "Shipping &amp; Delivery"), ("/cancellation", "Cancellation Policy"),
+         ("/delivery", "Shipping and Delivery"), ("/cancellation", "Cancellation Policy"),
          ("/acceptable-use", "Acceptable Use")]
+
+
+def self_href_for(page):
+    if page == "index.html":
+        return "/"
+    if page.endswith("/index.html"):
+        return "/" + page[:-len("index.html")]
+    return "/" + page[:-5]
 
 
 def footer_column(indent, links, page):
     """A footer column from the canonical list, the current page marked active.
     The columns used to be per-page copies, and /access had lost the Glossary
     link nobody else had lost."""
-    self_href = "/" + (page[:-5] if page != "index.html" else "")
+    self_href = self_href_for(page)
     out = []
     for href, name in links:
         cls = ' class="active"' if href == self_href else ""
@@ -227,8 +235,7 @@ def main():
             m = re.search(r'(<p class="footer-heading">Product</p>\n)((?:[ \t]*(?:<a |<span class="footer-sub">)[^\n]*</(?:a|span)>\n)+)', foot)
             if m:
                 ind = re.match(r"[ \t]*", m.group(2)).group(0)
-                act = re.search(r'<a href="([^"]+)" class="active">', m.group(2))
-                col = footer_products(ind, act.group(1) if act else None) + "\n"
+                col = footer_products(ind, self_href_for(rel)) + "\n"
                 foot = foot[:m.start(2)] + col + foot[m.end(2):]
             else:
                 problems.append(f"{rel}: footer has no Product column in the expected shape")

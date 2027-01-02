@@ -258,7 +258,6 @@
 <nav class="pbar pbar-page" aria-label="Payments on this page">
   <div class="container pbar-inner">
     <a class="pbar-name" href="#overview">Payments</a>
-    <a class="pbar-layer" href="/pay">Payments</a>
     <ul class="pbar-links"><li><a href="#monthly-plans">Monthly plans</a></li><li><a href="#one-time-top-up">One-time top-up</a></li><li><a href="#the-plans-side-by-side">The plans, side by side</a></li><li><a href="#before-you-pay">Before you pay</a></li></ul>
     <!--email_off--><a class="pbar-cta" href="mailto:support@runixcloud.io?subject=Runix%20support">Contact support</a><!--/email_off-->
   </div>
@@ -324,7 +323,7 @@
         </div>
     </div>
     <p class="model-note">Billed monthly in <span data-cfg="defaultCurrency">USD</span> by
-      <span data-cfg="legalCompanyName">Runix AI Inc</span>. Checkout is hosted by Stripe: card
+      <span data-cfg="legalCompanyName">Runix AI Inc</span> (enterprise orders contracted with Runix Cloud Limited in Hong Kong are invoiced separately by wire or approved payment link). Checkout is hosted by Stripe: card
       details are entered on their page, never ours. Visa, Mastercard and
       <b>China UnionPay</b> accepted; Stripe may show the amount in your local currency, and the figure
       on the Stripe page is the figure charged. How every Runix Lab product is priced is on the <a href="/plans">pricing page</a>.</p>
@@ -334,7 +333,7 @@
 <section class="section alt" id="topup">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; One-time top-up</p>
+      <p class="sec-no">03 &middot; Top-up</p>
       <h2 id="one-time-top-up">One-time top-up</h2>
       <p>Pay once and keep what you buy: the credits are worth twice the amount charged, at every amount, and nothing renews.</p>
     </div>
@@ -437,8 +436,8 @@
       <p class="topup-foot">One-time payment: no subscription, no renewal.</p>
     </div>
 
-    <p class="model-note">Charged by <span data-cfg="legalCompanyName">Runix AI Inc</span> in
-      <span data-cfg="defaultCurrency">USD</span>. Checkout is hosted by the payment provider: card details are entered on their page, never ours. A top-up is a one-time payment and sets up no
+    <p class="model-note">Online card checkout is charged by <span data-cfg="legalCompanyName">Runix AI Inc</span> in
+      <span data-cfg="defaultCurrency">USD</span> (Hong Kong entity contracts with Runix Cloud Limited settle by invoice/wire or dedicated payment link). Checkout is hosted by the payment provider: card details are entered on their page, never ours. A top-up is a one-time payment and sets up no
       recurring charge; the balance is added to your account by a person, normally within one business
       day. See <a href="/refund">Refunds</a> for how it is handled.</p>
   </div>
@@ -447,7 +446,7 @@
 <section class="section" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">04 &middot; The plans,</p>
+      <p class="sec-no">04 &middot; Comparison</p>
       <h2 id="the-plans-side-by-side">The plans, side by side</h2>
       <p>Every cell is the price on the Stripe checkout for that tier, or arithmetic on it.</p>
     </div>
@@ -471,7 +470,7 @@
 <section class="section alt" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; Before you</p>
+      <p class="sec-no">05 &middot; Questions</p>
       <h2 id="before-you-pay">Before you pay</h2>
       <p>What happens between the payment and the plan or balance going live.</p>
     </div>
@@ -541,7 +540,7 @@
         <a href="/pipeline">Runix Pipeline</a>
         <span class="footer-sub">Infrastructure</span>
         <a href="/fs">Runix FS</a>
-        <a href="/plans" class="active">Pricing</a>
+        <a href="/plans">Pricing</a>
       </div>
       <div>
         <p class="footer-heading">Company</p>
@@ -563,7 +562,7 @@
         <a href="/terms">Terms of Service</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="/refund">Refund Policy</a>
-        <a href="/delivery">Shipping &amp; Delivery</a>
+        <a href="/delivery">Shipping and Delivery</a>
         <a href="/cancellation">Cancellation Policy</a>
         <a href="/acceptable-use">Acceptable Use</a>
       </div>
@@ -808,8 +807,8 @@
             intent_id: d.intent_id,
             client_secret: d.client_secret,
             currency: d.currency,
-            successUrl: window.location.origin + '/thanks',
-            failUrl: window.location.origin + '/plans',
+            successUrl: window.location.origin + '/thanks?kind=topup&via=airwallex',
+            failUrl: window.location.origin + '/pay',
             locale: 'en'
           });
         })

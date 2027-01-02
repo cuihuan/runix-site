@@ -38,7 +38,7 @@ PAGES = {
     "router-models.html": ("Models catalogue", "Runix Router", "/router", ("/about#contact", "Request access")),
     "about.html": ("About", "Company", "/about", ("#contact", "Contact us")),
     "resources.html": ("Resources", "Resources", "/resources", SALES),
-    "region.html": ("Regions &amp; Languages", "Company", "/about", SALES),
+    "region.html": ("Regions and Languages", "Company", "/about", SALES),
     "security.html": ("Security", "Company", "/about", SALES),
     "reliability.html": ("Reliability", "Company", "/about", SALES),
     "access.html": ("Access", "Company", "/about", SALES),
@@ -48,7 +48,7 @@ PAGES = {
     "terms.html": ("Terms of Service", "Legal", "/terms", SUPPORT),
     "privacy.html": ("Privacy Policy", "Legal", "/terms", SUPPORT),
     "refund.html": ("Refund Policy", "Legal", "/terms", SUPPORT),
-    "delivery.html": ("Shipping &amp; Delivery", "Legal", "/terms", SUPPORT),
+    "delivery.html": ("Shipping and Delivery", "Legal", "/terms", SUPPORT),
     "cancellation.html": ("Cancellation Policy", "Legal", "/terms", SUPPORT),
     "acceptable-use.html": ("Acceptable Use", "Legal", "/terms", SUPPORT),
     "docs/index.html": ("Docs", "Docs", "/docs/", SALES),
@@ -78,6 +78,11 @@ LABELS = {
     "Choose your edition": "Editions",
     "How every edition stays aligned": "Alignment",
     "Key company and compliance links": "Links",
+    "The plans, side by side": "Comparison",
+    "Before you pay": "Questions",
+    "Two emails, then you are running": "Next steps",
+    "One-time top-up": "Top-up",
+    "Running a vendor security review?": "Security review",
 }
 
 
@@ -157,9 +162,14 @@ def bar(page, doc, name, group, ghref, cta, status=None, layer_is_link=True):
     # The landmark's name: the bar's own name, which never carries a quote
     # (a post title can, and a quote inside aria-label breaks the attribute).
     title = "This post" if not layer_is_link else f"{_html.unescape(name)} on this page"
-    links = "" if page in OWN_TOC else "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in sections(doc)[:MAX_LINKS])
-    layer = (f'<a class="pbar-layer" href="{ghref}">{group}</a>' if layer_is_link
-             else f'<span class="pbar-layer">{group}</span>')
+    limit = 14 if group == "Legal" else MAX_LINKS
+    links = "" if page in OWN_TOC else "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in sections(doc)[:limit])
+    same_group = _html.unescape(name).strip().lower() == _html.unescape(group).strip().lower()
+    if same_group and layer_is_link:
+        layer = ""
+    else:
+        layer = (f'<a class="pbar-layer" href="{ghref}">{group}</a>' if layer_is_link
+                 else f'<span class="pbar-layer">{group}</span>')
     st = f'\n    <span class="pbar-status">{status}</span>' if status else ""
     href, label = cta
     c = f'<a class="pbar-cta" href="{href}">{label}</a>'
@@ -169,10 +179,10 @@ def bar(page, doc, name, group, ghref, cta, status=None, layer_is_link=True):
         c = ""
     elif href.startswith("mailto:"):
         c = f"<!--email_off-->{c}<!--/email_off-->"
+    layer_line = f"\n    {layer}" if layer else ""
     return (f'<!--ps:bar-->\n<nav class="pbar pbar-page" aria-label="{_html.escape(title, quote=True)}">\n'
             f'  <div class="container pbar-inner">\n'
-            f'    <a class="pbar-name" href="#overview">{name}</a>\n'
-            f'    {layer}{st}\n'
+            f'    <a class="pbar-name" href="#overview">{name}</a>{layer_line}{st}\n'
             f'    <ul class="pbar-links">{links}</ul>\n'
             f'    {c}\n'
             f'  </div>\n</nav>\n<!--/ps:bar-->')

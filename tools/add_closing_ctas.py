@@ -26,12 +26,15 @@ os.chdir(ROOT)
 
 
 def band(heading, body, label, href):
+    link = f'<a class="btn btn-grad" href="{href}">{label}</a>'
+    if href.startswith("mailto:"):
+        link = f"<!--email_off-->{link}<!--/email_off-->"
     return f"""<section class="section">
   <div class="container">
     <div class="cta-band">
       <h2>{heading}</h2>
       <p>{body}</p>
-      <a class="btn btn-grad" href="{href}">{label}</a>
+      {link}
     </div>
   </div>
 </section>
@@ -80,7 +83,7 @@ print(f"  added a closing band to {len(changed)} page(s): {', '.join(changed) or
 # Legal pages deliberately have none; assert that stays true so a later sweep
 # does not stamp a CTA onto the Terms.
 for legal in ("terms.html", "privacy.html", "refund.html", "cancellation.html",
-              "acceptable-use.html"):
+              "acceptable-use.html", "delivery.html"):
     if "cta-band" in pathlib.Path(legal).read_text():
         raise SystemExit(f"  {legal} has a CTA band — legal pages should not")
 print("  legal pages still have none, as intended")

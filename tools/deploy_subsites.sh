@@ -37,7 +37,7 @@ commit=$(git rev-parse HEAD)
 subject=$(git log -1 --format=%s)
 dirty=false
 [ -z "$(git status --porcelain)" ] || dirty=true
-for s in gateway comic code data fs models; do
+for s in gateway comic code data models; do
   echo "==> Deploy runix-$s"
   (cd "$OUT/subsite-$s" && npx --yes wrangler@4 pages deploy . \
     --project-name="runix-$s" --branch=main --commit-hash="$commit" \
@@ -47,7 +47,7 @@ done
 echo "==> Verify"
 sleep 20
 fail=0
-for h in comic code data fs models; do
+for h in comic code data models; do
   hdr=$(curl -sI --max-time 15 "https://$h.runixcloud.io/assets/style.css")
   cache=$(printf '%s' "$hdr" | grep -i '^cache-control' | tr -d '\r')
   csp=$(curl -sI --max-time 15 "https://$h.runixcloud.io/" | grep -ic content-security)
@@ -55,7 +55,7 @@ for h in comic code data fs models; do
   [ "$csp" = "1" ] || fail=1
 done
 # No sub-site may answer on the checkout route; it belongs to the main site.
-for h in comic code data fs models; do
+for h in comic code data models; do
   code=$(curl -s -o /dev/null -w '%{http_code}' -X POST --max-time 15 "https://$h.runixcloud.io/api/airwallex/intent")
   if [ "$code" != "404" ] && [ "$code" != "405" ]; then
     printf '    %-9s POST /api/airwallex/intent -> %s (expected no function here)\n' "$h" "$code"

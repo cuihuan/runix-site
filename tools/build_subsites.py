@@ -17,8 +17,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = "https://runixcloud.io"
+# fs.runixcloud.io moved to AWS Marketplace control plane (superkiro-aws:8795, / -> 302 runixcloud.io/fs) on 2026-12-31.
 MAP = {"gateway": "router.html", "comic": "comic.html",
-       "code": "code.html", "data": "data.html", "fs": "fs.html",
+       "code": "code.html", "data": "data.html",
        "models": "models.html"}
 PAGES = ["pricing", "security", "about", "careers", "router", "fs", "pipeline",
          "code", "comic", "terms", "privacy", "refund", "cancellation",

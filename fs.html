@@ -82,7 +82,7 @@
       "name": "How is Runix FS related to Curvine?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Runix FS is built on Curvine, an open-source distributed file system and cache released under Apache 2.0 and accepted as a Cloud Native Computing Foundation Sandbox project. Runix deploys it into your cloud account and supports it under a contract with a US company."
+        "text": "Runix FS is built on Curvine, an open-source distributed file system and cache under Apache 2.0 and a Cloud Native Computing Foundation Sandbox project. Runix sizes, deploys and supports it in your cloud account under a contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong)."
       }
     },
     {
@@ -90,7 +90,7 @@
       "name": "Where does my data live?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In your own object storage. File paths map one-to-one to object keys, so what is in the bucket keeps its layout and stays readable without Runix FS. In cache mode the bucket is the source of truth and writes go straight to it; in file-system mode, writes complete in Runix FS first and reach the bucket through a background sync."
+        "text": "In your own object storage. File paths map one-to-one to object keys, keeping your bucket layout independently readable without Runix FS. Cache mode writes straight to the bucket; file-system mode commits in Runix FS first and syncs asynchronously."
       }
     },
     {
@@ -98,31 +98,23 @@
       "name": "Do we have to change our code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually not. Applications read and write through a FUSE mount as if it were a local directory, so training scripts keep working as they are. Hadoop-based jobs such as Spark use the Hadoop-compatible client, which takes configuration rather than code changes."
+        "text": "Usually not. Training scripts read and write a FUSE mount like a local directory, and Spark or Flink jobs connect via the Hadoop-compatible client through configuration rather than code rewrites."
       }
     },
     {
       "@type": "Question",
-      "name": "Which storage does it work with?",
+      "name": "Which storage backends are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Amazon S3 and any S3-compatible store such as MinIO, plus Google Cloud Storage, Azure Blob Storage, Alibaba Cloud OSS and HDFS. The cluster runs on Kubernetes, on virtual machines or on bare metal."
+        "text": "Amazon S3, MinIO and S3-compatible object stores, plus Google Cloud Storage, Azure Blob Storage, Alibaba Cloud OSS and HDFS — running on Kubernetes, virtual machines or bare metal."
       }
     },
     {
       "@type": "Question",
-      "name": "How is it priced?",
+      "name": "How is Runix FS priced, and is AWS Marketplace available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "During early access, pricing is quoted per deployment. Tell us how much data you have and what reads it, and we come back with a quote within one business day."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can we buy it through AWS Marketplace?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not yet. A listing is in preparation. Until then you contract directly with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) and are invoiced in USD."
+        "text": "During early access, deployments are quoted in USD per cluster after sizing, under direct contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong). AWS Marketplace procurement is in preparation."
       }
     }
   ]
@@ -283,8 +275,8 @@
     <a class="pbar-name" href="#overview">Runix FS</a>
     <a class="pbar-layer" href="/#platform">01 &middot; Infrastructure</a>
     <span class="pbar-status pbar-live">Early access</span>
-    <ul class="pbar-links"><li><a href="#infra-suite">Suite</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
-    <!--email_off--><a class="pbar-cta" href="mailto:sales@runixcloud.io?subject=Runix%20FS%20early%20access">Request early access</a><!--/email_off-->
+    <ul class="pbar-links"><li><a href="#infra-suite">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <a class="pbar-cta" href="/about#contact">Request early access</a>
   </div>
 </nav>
 <!--/pt:bar-->
@@ -296,7 +288,7 @@
 <span class="line">for object storage</span></h1>
       <p class="sub">Runix FS puts a POSIX file system and a multi-tier distributed cache in front of the S3-compatible storage you already run. Training jobs, inference servers and agents read the same data through a local path, with no copies and no rewritten I/O code.</p>
       <div class="actions">
-        <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20FS%20early%20access">Request early access</a><!--/email_off-->
+        <a class="btn btn-primary" href="/about#contact">Request early access</a>
         <a class="btn btn-ghost" href="/docs/fs">Read the quick start</a>
       </div>
       <p class="hero-note">Built on Curvine, an open-source CNCF Sandbox project under the Apache 2.0 licence. <a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Runix FS source and development</a> · <a href="/blog/introducing-runix-fs">Read the launch post</a>.</p>
@@ -371,52 +363,42 @@ $ ls /mnt/curvine/training-data/imagenet
       <div><dt>2.7&times;</dt><dd>the largest time-to-first-token speed-up in an AWS Machine Learning Blog walkthrough on SageMaker HyperPod</dd></div>
       <div><dt>9.5 GiB/s</dt><dd>sequential read at 32 threads, as published in the project's README</dd></div>
     </dl>
-    <p class="stats-src">Figures published by the Curvine project and by AWS, not Runix service levels. Sources are linked further down this page.</p>
+    <p class="stats-src">Upstream measurements published by <a href="https://github.com/CurvineIO/curvine" rel="noopener">Curvine README</a> (5B files; 9.5 GiB/s sequential read at 32 threads; 60,376 open ops/s), <a href="https://curvineio.github.io/blog/2026/07/07/ai-agent-storage-curvine-eks" rel="noopener">Curvine EKS write-up</a> and <a href="https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/" rel="noopener">AWS Machine Learning Blog</a> — not Runix service levels.</p>
   </div>
 </section>
 
 <section class="section" id="infra-suite">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Suite</p>
-      <h2>Layer 01 infrastructure</h2>
-      <p>Six modular infrastructure building blocks running over the cloud buckets and GPUs you already operate: Runix FS, Cache, Sandbox, Multi-FS, Payment and planned CDN.</p>
+      <p class="sec-no">03 &middot; Layer 01 storage and exe</p>
+      <h2>Layer 01 storage and execution suite</h2>
+      <p>Four storage and execution primitives running over the cloud buckets and GPUs you already own: Runix FS, Cache, Sandbox and Multi-FS.</p>
     </div>
-    <div class="grid cols-3">
+    <div class="grid cols-2">
       <div class="card">
         <div class="card-tier-row"><p class="card-layer">POSIX Storage</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Runix FS</h3>
-        <p>High-performance POSIX file system over S3-compatible object storage (built on Apache 2.0 CNCF Sandbox Curvine). Training jobs, inference servers and agents read buckets as local paths without data copies.</p>
+        <p>POSIX file system over S3-compatible object storage built on Apache 2.0 Curvine. Training jobs, inference servers and agents read buckets as local paths without copying data.</p>
       </div>
       <div class="card">
         <div class="card-tier-row"><p class="card-layer">Tiered Cache</p><em class="os-pill os-pill-early">Early Access</em></div>
         <h3>Runix Cache</h3>
-        <p>Distributed memory, SSD and HDD cache tiers sitting in front of object storage to eliminate GPU data-loading stalls across training epochs and high-concurrency inference.</p>
+        <p>Distributed memory, SSD and HDD cache tiers in front of object storage to eliminate GPU data-loading stalls across epochs and high-concurrency inference.</p>
       </div>
       <div class="card">
         <div class="card-tier-row"><p class="card-layer">Isolated Execution</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Sandbox</h3>
-        <p>Fast-boot, resource-capped and network-restricted execution sandboxes for AI coding test verification, scientific computation and untrusted agent tool calls, dispatched via Layer 04 <a href="/router#gateways">Sandbox Gateway</a>.</p>
+        <p>Fast-boot, resource-capped execution containers for coding test verification, scientific scripts and agent tools, dispatched via Layer 04 <a href="/router#gateways">Sandbox Gateway</a>.</p>
       </div>
       <div class="card">
         <div class="card-tier-row"><p class="card-layer">Multi-Cloud FS</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
         <h3>Runix Multi-FS</h3>
-        <p>Unified global namespace federating multiple S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache, sync and lifecycle management policies.</p>
-      </div>
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Metering and Billing</p><em class="os-pill os-pill-early">Early Access</em></div>
-        <h3>Runix Payment</h3>
-        <p>Usage-based USD metering, per-key spend limits, itemised statements and hosted Stripe or Airwallex checkout powering <a href="/plans">Runix accounts</a>.</p>
-      </div>
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Edge Delivery</p><em class="os-pill os-pill-planned">Planned</em></div>
-        <h3>Runix CDN</h3>
-        <p>Planned regional edge delivery for model weights, large dataset shards and generated media assets close to GPU clusters and end users.</p>
+        <p>Unified global namespace federating S3, GCS, Azure Blob, MinIO and HDFS backends with per-mount cache, sync and lifecycle policies.</p>
       </div>
     </div>
     <div class="bp-callout">
       <span class="os-bp-tag">OS Blueprint &middot; Planned</span>
-      <p><strong>GPU Weight Streaming &amp; Distributed KV-Cache Fabric:</strong> Planned model checkpoint streaming and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to reduce inference cold-start time.</p>
+      <p><strong>GPU Weight Streaming and Distributed KV-Cache Fabric:</strong> Planned checkpoint streaming and multi-node KV-cache offloading over Runix FS memory and NVMe tiers to cut inference cold starts.</p>
     </div>
   </div>
 </section>
@@ -426,38 +408,38 @@ $ ls /mnt/curvine/training-data/imagenet
     <div class="section-head center">
       <p class="sec-no">04 &middot; Capabilities</p>
       <h2>Object-storage economics, local-file semantics</h2>
-      <p>Object storage is where AI data lives because it is cheap and durable. It is also slow to list, slow to open and poor at renames. Runix FS puts a file system and a cache in front of the bucket, and each mount picks how writes reach it: read-heavy data keeps the bucket as the source of truth, write-heavy work completes in Runix FS first and is synchronised to the bucket in the background.</p>
+      <p>Object storage is cheap and durable, yet slow to list, open and rename. Runix FS layers POSIX semantics and distributed caching over your bucket with zero lock-in.</p>
     </div>
     <div class="fgrid">
       <div class="fcell">
         <span class="fno" aria-hidden="true">01</span>
         <h3>POSIX, not a new API</h3>
-        <p>A FUSE mount behaves like a local directory: open, read, write, rename and list. Tools such as git and inotify work against it unmodified.</p>
+        <p>FUSE mounts behave like local directories (open, read, write, rename, list) so training scripts, git and standard Linux tools run unmodified.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">02</span>
-        <h3>A cache in three tiers</h3>
-        <p>Workers hold memory, SSD and HDD tiers and fill the fastest one with room first. Anything not cached is read straight from the bucket, and the cache fills in the background.</p>
+        <h3>Three-tier cache</h3>
+        <p>Workers manage memory, SSD and HDD cache tiers, filling the fastest tier first while serving misses straight from object storage.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">03</span>
-        <h3>One namespace, several ways in</h3>
-        <p>POSIX through FUSE, a Hadoop-compatible client for Spark and Flink, the native <code>cv</code> command line, and SDKs for Java, Python and Rust, all on the same files. <a href="/blog/fuse-csi-or-sdk-mounting-object-storage-for-ml">FUSE, CSI or an SDK: which to use</a>.</p>
+        <h3>One namespace, every client</h3>
+        <p>Access identical files via FUSE, Hadoop-compatible client (Spark/Flink), <code>cv</code> CLI, Kubernetes CSI or Java/Python/Rust SDKs. <a href="/blog/fuse-csi-or-sdk-mounting-object-storage-for-ml">Compare access modes</a>.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">04</span>
-        <h3>Kubernetes-native volumes</h3>
-        <p>A CSI driver provisions ReadWriteMany volumes by creating a directory, not by calling a cloud API, so provisioning keeps up when thousands of pods start at once.</p>
+        <h3>Kubernetes ReadWriteMany CSI</h3>
+        <p>Provisions shared agent and pod volumes as lightweight directories rather than slow cloud block-storage API attachments.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">05</span>
-        <h3>Your bucket stays readable</h3>
-        <p>File paths map one-to-one to object keys. What is in your bucket keeps its original layout and stays readable by anything else, whether or not the cluster is running.</p>
+        <h3>Zero bucket lock-in</h3>
+        <p>File paths map one-to-one to object keys, keeping your bucket layout readable directly by any other tool whether Runix FS is running or not.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">06</span>
-        <h3>Built to stay up</h3>
-        <p>Metadata is replicated across masters with Raft, cached blocks can be replicated across workers, and a built-in web UI and metrics show every component.</p>
+        <h3>Raft-replicated reliability</h3>
+        <p>Metadata replicates across masters via Raft, cached blocks replicate across workers, and built-in metrics expose every component.</p>
       </div>
     </div>
   </div>
@@ -468,7 +450,7 @@ $ ls /mnt/curvine/training-data/imagenet
     <div class="section-head center">
       <p class="sec-no">05 &middot; How it works</p>
       <h2>Where it sits in your stack</h2>
-      <p>Between the workloads that read data and the bucket that keeps it. Metadata goes to the masters; data is served by the workers, which read from the bucket on a miss and write back to it, directly or through a background sync depending on the mount mode.</p>
+      <p>Between GPU workloads and object storage: Raft masters serve metadata while workers cache hot blocks in memory, SSD and HDD.</p>
     </div>
     <figure class="arch">
       <div class="arch-stack">
@@ -489,7 +471,7 @@ $ ls /mnt/curvine/training-data/imagenet
           <div class="arch-cells"><span>Amazon S3</span><span>Google Cloud Storage</span><span>Azure Blob</span><span>MinIO</span><span>HDFS</span></div>
         </div>
       </div>
-      <figcaption>Two mount modes. In cache mode the bucket is the source of truth and writes go straight to it. In file-system mode, the default, every operation completes in Runix FS first and is synchronised to the bucket in the background.</figcaption>
+      <figcaption>Two mount modes: cache mode (bucket is truth, write-through) or file-system mode (local commit with async bucket sync). See Python, Kubernetes CSI and cache CLI examples in the <a href="/docs/fs">Runix FS quick start</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -497,153 +479,50 @@ $ ls /mnt/curvine/training-data/imagenet
 <section class="section alt">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Integration</p>
-      <h2>Your code does not change</h2>
-      <p>Four examples against the same namespace. Every command below is from the Curvine documentation; hosts and bucket names are placeholders.</p>
-    </div>
-    <div class="codegrid">
-      <div class="codecell">
-        <h3>Warm the cache before the job starts</h3>
-        <p>Load a path into the cache ahead of time, and watch the job finish.</p>
-        <div class="term">
-          <div class="term-bar"><i></i><i></i><i></i><b>shell</b></div>
-<pre>$ bin/cv load /training-data/imagenet/train/shard-00001.tar --watch
-$ bin/cv fs ls /training-data/imagenet
-$ bin/cv report</pre>
-        </div>
-      </div>
-      <div class="codecell">
-        <h3>Read it from Python</h3>
-        <p>No SDK: a mounted path is a path.</p>
-        <div class="term">
-          <div class="term-bar"><i></i><i></i><i></i><b>train.py</b></div>
-<pre>from pathlib import Path
-
-root = Path("/mnt/curvine/training-data/imagenet")
-for shard in sorted(root.glob("train/*.tar"))[:2]:
-    print(shard.name, len(shard.read_bytes()))</pre>
-        </div>
-      </div>
-      <div class="codecell">
-        <h3>Give every pod a volume</h3>
-        <p>A StorageClass for the CSI driver; each claim becomes a directory.</p>
-        <div class="term">
-          <div class="term-bar"><i></i><i></i><i></i><b>storage-class.yaml</b></div>
-<pre>apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: curvine-sc
-provisioner: curvine
-volumeBindingMode: Immediate
-allowVolumeExpansion: true
-parameters:
-  master-addrs: "m0:8995,m1:8995,m2:8995"
-  fs-path: "/agents"
-  path-type: "DirectoryOrCreate"</pre>
-        </div>
-      </div>
-      <div class="codecell">
-        <h3>Manage the cache, not the bucket</h3>
-        <p>List the mounts, check the buckets behind them are reachable, and release cache space without deleting anything from the bucket.</p>
-        <div class="term">
-          <div class="term-bar"><i></i><i></i><i></i><b>shell</b></div>
-<pre>$ bin/cv mount
-$ bin/cv mount --check
-$ bin/cv fs free -r /training-data/imagenet</pre>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">07 &middot; Workloads</p>
-      <h2>Built for the workloads that stall on I/O</h2>
-      <p>GPUs are the expensive part of an AI cluster, and they sit idle while data crosses the network one object at a time. These are the places where it shows up first.</p>
+      <p class="sec-no">06 &middot; Workloads</p>
+      <h2>Built for workloads that stall on I/O</h2>
+      <p>GPUs sit idle while small files and checkpoints cross the network one object at a time.</p>
     </div>
     <div class="uses">
       <div class="use">
-        <h3>Model training</h3>
+        <h3>Model training and weight distribution</h3>
         <div>
-          <p>Datasets and checkpoints are cached next to the GPU nodes, so epochs after the first read from the cache instead of the bucket, and checkpoints land on a file system instead of a multipart upload.</p>
+          <p>Cache training shards and model weights once next to GPU nodes so subsequent epochs, checkpoints and replica cold starts read from memory or NVMe instead of re-fetching object storage.</p>
         </div>
       </div>
       <div class="use">
-        <h3>LLM inference</h3>
+        <h3>LLM inference KV cache</h3>
         <div>
-          <p>A shared tier for the KV cache that outlives a single GPU's memory, so a prompt prefix computed on one replica can be reused on another.</p>
-          <p class="evidence">A post on the AWS Machine Learning Blog, written by AWS solutions architects with engineers from OPPO, where Curvine was started, walks through this on SageMaker HyperPod with Curvine as the shared tier and reports up to 2.7&times; faster time to first token at 2,500 tokens. <a href="https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/" rel="noopener">Read the AWS post</a></p>
+          <p>Share prompt KV cache across inference replicas beyond single-GPU memory so repeated prefixes serve directly from the cluster tier.</p>
+          <p class="evidence">AWS solutions architects and Curvine engineers demonstrated up to 2.7&times; faster time to first token at 2,500 tokens on SageMaker HyperPod. <a href="https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/" rel="noopener">Read the AWS post</a></p>
         </div>
       </div>
       <div class="use">
         <h3>AI agent platforms</h3>
         <div>
-          <p>Every agent wants its own writable workspace. Block volumes run into per-node attachment limits long before a node runs out of CPU; a directory on a shared file system does not.</p>
-          <p class="evidence">The Curvine project provisioned 10,000 volumes for 10,000 agent pods on 99 EKS nodes, all bound and running, with a storage cluster of four pods. <a href="https://curvineio.github.io/blog/2026/07/07/ai-agent-storage-curvine-eks" rel="noopener">Read the write-up</a></p>
-        </div>
-      </div>
-      <div class="use">
-        <h3>Model and artifact distribution</h3>
-        <div>
-          <p>Weights and artifacts are pulled once from the bucket and served from the cache to every node that starts a replica, instead of each node downloading the same files.</p>
-        </div>
-      </div>
-      <div class="use">
-        <h3>Analytics on the lake</h3>
-        <div>
-          <p>Spark and Flink read hot tables through the Hadoop-compatible client, with the cache absorbing repeated scans of the same files.</p>
+          <p>Give every agent pod a writable POSIX workspace without hitting cloud block-volume per-node attachment caps.</p>
+          <p class="evidence">Curvine provisioned 10,000 volumes for 10,000 agent pods on 99 EKS nodes using a four-pod storage cluster. <a href="https://curvineio.github.io/blog/2026/07/07/ai-agent-storage-curvine-eks" rel="noopener">Read the write-up</a></p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">08 &middot; Results</p>
-      <h2>What the project has measured</h2>
-      <p>These figures are published in the Curvine project's README. They are not a Runix service level. During early access we measure on your data, your instances and your access pattern.</p>
-    </div>
-    <div class="dsheet" tabindex="0" role="region" aria-label="Published Curvine benchmark figures">
-      <table aria-label="Published Curvine benchmark figures">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Conditions</th></tr></thead>
-        <tbody>
-          <tr class="grp"><th scope="colgroup" colspan="3">Metadata operations</th></tr>
-          <tr><th scope="row">Create</th><td>19,985 ops/s</td><td>Concurrency of 40</td></tr>
-          <tr><th scope="row">Open</th><td>60,376 ops/s</td><td>Concurrency of 40</td></tr>
-          <tr><th scope="row">Rename</th><td>43,009 ops/s</td><td>Concurrency of 40</td></tr>
-          <tr><th scope="row">Delete</th><td>39,013 ops/s</td><td>Concurrency of 40</td></tr>
-          <tr class="grp"><th scope="colgroup" colspan="3">Throughput</th></tr>
-          <tr><th scope="row">Sequential read, 256 KiB blocks</th><td>9.5 GiB/s</td><td>32 threads</td></tr>
-          <tr><th scope="row">Random read, 256 KiB blocks</th><td>7.8 GiB/s</td><td>32 threads</td></tr>
-          <tr class="grp"><th scope="colgroup" colspan="3">Scale</th></tr>
-          <tr><th scope="row">Small files in one cluster</th><td>5 billion</td><td>Stated design capacity</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="src-note">Source: the Curvine <a href="https://github.com/CurvineIO/curvine" rel="noopener">README</a>. The project's separate <a href="https://curvineio.github.io/docs/Benchmark/" rel="noopener">benchmark pages</a> report other runs, with somewhat different results, and describe the test setup.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">09 &middot; Open source</p>
+      <p class="sec-no">07 &middot; Open source</p>
       <h2>Open source, or run with us</h2>
-      <p>The file system is the same. What Runix adds is the part a production team needs around it: someone to size it, deploy it, answer for it, and sign for it.</p>
+      <p>Same Apache 2.0 core. Runix adds sizing, cloud-account deployment, engineering support and US or Hong Kong contracting.</p>
     </div>
     <div class="dsheet plain" tabindex="0" role="region" aria-label="Curvine open source compared with Runix FS">
       <table aria-label="Curvine open source compared with Runix FS">
         <thead><tr><th scope="col"></th><th scope="col">Curvine, open source</th><th scope="col">Runix FS</th></tr></thead>
         <tbody>
           <tr><th scope="row">Licence</th><td>Apache 2.0</td><td>Apache 2.0 core</td></tr>
-          <tr><th scope="row">Where it runs</th><td>Wherever you run it</td><td>Your AWS, Google Cloud or Azure account</td></tr>
-          <tr><th scope="row">Deployment</th><td>Self-managed</td><td>Sized and deployed with our engineers</td></tr>
-          <tr><th scope="row">Support</th><td>Community, on GitHub</td><td>Our team, 1 business day response</td></tr>
-          <tr><th scope="row">Contract</th><td class="no">None</td><td>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong), MSA and DPA on request</td></tr>
+          <tr><th scope="row">Deployment</th><td>Self-managed anywhere</td><td>Sized and deployed with our engineers in your AWS, GCP or Azure account</td></tr>
+          <tr><th scope="row">Support</th><td>Community on GitHub</td><td>Engineering team, 1 business day response</td></tr>
+          <tr><th scope="row">Contract</th><td class="no">None</td><td>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); MSA and DPA on request</td></tr>
           <tr><th scope="row">Price</th><td>Free</td><td>Quoted per deployment in early access</td></tr>
         </tbody>
       </table>
@@ -655,7 +534,7 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 <section class="section alt" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">10 &middot; Specifications</p>
+      <p class="sec-no">08 &middot; Specifications</p>
       <h2>Technical specifications</h2>
       <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
@@ -681,7 +560,7 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 <section class="section" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">11 &middot; Works with</p>
+      <p class="sec-no">09 &middot; Works with</p>
       <h2>How it fits in the stack</h2>
       <p>Runix FS works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
@@ -712,9 +591,9 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 <section class="section alt" id="early-access">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">12 &middot; How to start</p>
+      <p class="sec-no">10 &middot; How to start</p>
       <h2>How early access works</h2>
-      <p>Three steps, each with a person on the other end: Runix FS is not self-serve during early access.</p>
+      <p>Direct engineering sizing and deployment inside your cloud account, with a reply within one business day.</p>
     </div>
     <div class="prun">
       <div class="pstep">
@@ -736,33 +615,29 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
 <section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">13 &middot; Questions</p>
+      <p class="sec-no">11 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
       <div class="qa">
         <h3>How is Runix FS related to Curvine?</h3>
-        <p>Runix FS is built on Curvine, an open-source distributed file system and cache released under Apache 2.0 and accepted as a Cloud Native Computing Foundation Sandbox project. Runix deploys it into your cloud account and supports it under a contract with a US company.</p>
+        <p>Runix FS is built on Curvine, an open-source distributed file system and cache under Apache 2.0 and a Cloud Native Computing Foundation Sandbox project. Runix sizes, deploys and supports it in your cloud account under a contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong).</p>
       </div>
       <div class="qa">
         <h3>Where does my data live?</h3>
-        <p>In your own object storage. File paths map one-to-one to object keys, so what is in the bucket keeps its layout and stays readable without Runix FS. In cache mode the bucket is the source of truth and writes go straight to it; in file-system mode, writes complete in Runix FS first and reach the bucket through a background sync.</p>
+        <p>In your own object storage. File paths map one-to-one to object keys, keeping your bucket layout independently readable without Runix FS. Cache mode writes straight to the bucket; file-system mode commits in Runix FS first and syncs asynchronously.</p>
       </div>
       <div class="qa">
         <h3>Do we have to change our code?</h3>
-        <p>Usually not. Applications read and write through a FUSE mount as if it were a local directory, so training scripts keep working as they are. Hadoop-based jobs such as Spark use the Hadoop-compatible client, which takes configuration rather than code changes.</p>
+        <p>Usually not. Training scripts read and write a FUSE mount like a local directory, and Spark or Flink jobs connect via the Hadoop-compatible client through configuration rather than code rewrites.</p>
       </div>
       <div class="qa">
-        <h3>Which storage does it work with?</h3>
-        <p>Amazon S3 and any S3-compatible store such as MinIO, plus Google Cloud Storage, Azure Blob Storage, Alibaba Cloud OSS and HDFS. The cluster runs on Kubernetes, on virtual machines or on bare metal.</p>
+        <h3>Which storage backends are supported?</h3>
+        <p>Amazon S3, MinIO and S3-compatible object stores, plus Google Cloud Storage, Azure Blob Storage, Alibaba Cloud OSS and HDFS — running on Kubernetes, virtual machines or bare metal.</p>
       </div>
       <div class="qa">
-        <h3>How is it priced?</h3>
-        <p>During early access, pricing is quoted per deployment. Tell us how much data you have and what reads it, and we come back with a quote within one business day.</p>
-      </div>
-      <div class="qa">
-        <h3>Can we buy it through AWS Marketplace?</h3>
-        <p>Not yet. A listing is in preparation. Until then you contract directly with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) and are invoiced in USD.</p>
+        <h3>How is Runix FS priced, and is AWS Marketplace available?</h3>
+        <p>During early access, deployments are quoted in USD per cluster after sizing, under direct contract with Runix AI Inc (US) or Runix Cloud Limited (Hong Kong). AWS Marketplace procurement is in preparation.</p>
       </div>
     </div>
   </div>
@@ -773,7 +648,7 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
     <div class="cta-band">
       <h2>Put a file system in front of your bucket</h2>
       <p>Tell us where your data lives, how big it is and what reads it. We reply within one business day with a deployment plan.</p>
-      <!--email_off--><a class="btn btn-grad" href="mailto:sales@runixcloud.io?subject=Runix%20FS%20early%20access">Request early access</a><!--/email_off-->
+      <a class="btn btn-grad" href="/about#contact">Request early access</a>
     </div>
   </div>
 </section>

@@ -276,13 +276,11 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Stages</dt><dd>Ingest, clean and dedupe, structure, mask, report, deliver</dd></div>
-        <div><dt>Deduplication</dt><dd>Exact, near and semantic</dd></div>
-        <div><dt>Extraction</dt><dd>LLM-assisted, into your schema, validated on the way out</dd></div>
-        <div><dt>Masking</dt><dd>Personal data masked before a model or a training set; fails closed</dd></div>
-        <div><dt>Delivery</dt><dd>Files, a database or an endpoint; batch or continuous</dd></div>
-        <div><dt>Role</dt><dd>The tooling Runix Data engagements run on</dd></div>
-        <div><dt>Pricing</dt><dd>Per project or by volume, quoted first</dd></div>
+        <div><dt>Stages</dt><dd>Ingest, clean and dedupe, extract, mask, report, deliver</dd></div>
+        <div><dt>Deduplication</dt><dd>Exact, near and semantic deduplication with audit counts</dd></div>
+        <div><dt>Extraction</dt><dd>Schema-validated extraction where malformed records fail loudly</dd></div>
+        <div><dt>Masking</dt><dd>Fail-closed PII and credential masking before any model sees data</dd></div>
+        <div><dt>Delivery</dt><dd>Parquet/JSONL files, databases or feeds; batch or continuous</dd></div>
         <div><dt>Status</dt><dd>In development, with design partners</dd></div>
         </dl>
       </div>
@@ -339,20 +337,19 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">03 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Pipeline specifications">
       <table aria-label="Runix Pipeline specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Stages</th><td>Ingest, clean and dedupe, structure, mask, report, deliver: each one leaves something you can inspect</td><td><a href="/docs/pipeline">Engagement guide</a></td></tr>
-          <tr><th scope="row">Deduplication</th><td>Exact, near and semantic, with counts you can check</td><td>This page</td></tr>
-          <tr><th scope="row">Extraction</th><td>LLM-assisted extraction into a schema you define, validated on the way out so malformed records fail loudly</td><td>This page</td></tr>
-          <tr><th scope="row">Masking</th><td>Personal data identified and masked before it reaches a model or a training set; fails closed when detection is uncertain</td><td>This page</td></tr>
-          <tr><th scope="row">Quality report</th><td>One per delivery: coverage, duplication rates, extraction confidence, and what was dropped and why</td><td><a href="/docs/pipeline">Engagement guide</a></td></tr>
-          <tr><th scope="row">Delivery</th><td>Files, a database or an endpoint; batch or continuous</td><td>This page</td></tr>
-          <tr><th scope="row">Pricing</th><td>Per project or by volume, quoted before work starts</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Six stages</th><td>Ingest, clean and dedupe, extract, mask, report and deliver — each leaving inspectable artefacts</td><td><a href="/docs/pipeline">Engagement guide</a></td></tr>
+          <tr><th scope="row">Deduplication</th><td>Exact, near and semantic deduplication with published per-run counts</td><td>This page</td></tr>
+          <tr><th scope="row">Schema validation</th><td>LLM-assisted extraction into your schema, validated on output so bad records fail loudly</td><td>This page</td></tr>
+          <tr><th scope="row">Fail-closed masking</th><td>Personal data and secrets masked before training; uncertain detections hold back rather than leak</td><td>This page</td></tr>
+          <tr><th scope="row">Quality report</th><td>Coverage, dedupe rates, extraction confidence and drop reasons shipped with every delivery</td><td><a href="/docs/pipeline">Engagement guide</a></td></tr>
+          <tr><th scope="row">Pricing</th><td>Per project or by volume, quoted in writing before work starts</td><td><a href="/plans">Pricing</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -365,26 +362,26 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">04 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Pipeline hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Pipeline works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/models" aria-label="Explore Runix Models">
         <p class="card-layer">Above &middot; 03 Models</p>
         <h3>Runix Models</h3>
-        <p>Where model-ready data goes next: a model tuned to your task.</p>
+        <p>Model-ready datasets flow straight into fine-tuning and baseline evaluation.</p>
         <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/data" aria-label="Explore Runix Data">
         <p class="card-layer">Same layer &middot; 02 Data</p>
         <h3>Runix Data</h3>
-        <p>The service built on this tooling, with the rules for six domains on top.</p>
+        <p>The managed service built on Runix Pipeline with rules for six vertical domains.</p>
         <span class="read-more">Explore Runix Data&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/fs" aria-label="Explore Runix FS">
         <p class="card-layer">Below &middot; 01 Infrastructure</p>
         <h3>Runix FS</h3>
-        <p>Where the raw material is read from: one path over your object storage.</p>
+        <p>Reads raw corpora from your existing object storage buckets without copying.</p>
         <span class="read-more">Explore Runix FS&nbsp;&rarr;</span>
       </a>
     </div>
@@ -398,20 +395,20 @@
     <div class="section-head center">
       <p class="sec-no">05 &middot; How to start</p>
       <h2>How to start</h2>
-      <p>Three steps, each with a person on the other end: Runix Pipeline is not self-serve.</p>
+      <p>Direct engineering onboarding for Runix Pipeline, with a reply within one business day.</p>
     </div>
     <div class="prun">
       <div class="pstep">
-        <h3><span class="pstep-n">01</span>Send a sample and what you need</h3>
-        <p>A slice of the real data, not a description of it, and what has to come out. We reply within one business day.</p>
+        <h3><span class="pstep-n">01</span>Send a sample and target schema</h3>
+        <p>Share a slice of real source data and the output schema you need. We reply within one business day.</p>
       </div>
       <div class="pstep">
-        <h3><span class="pstep-n">02</span>Get a scoped plan</h3>
-        <p>Stages, trade-offs and what we will not attempt, with the price, before any work starts.</p>
+        <h3><span class="pstep-n">02</span>Review a scoped plan</h3>
+        <p>We define stages, checks, trade-offs and a written quote before any work starts.</p>
       </div>
       <div class="pstep">
-        <h3><span class="pstep-n">03</span>Receive the data and the report</h3>
-        <p>Batch or continuous, in the form your downstream consumes, with a quality report every time.</p>
+        <h3><span class="pstep-n">03</span>Receive data and quality report</h3>
+        <p>Delivered batch or continuous in your target format with full drop and dedupe accounting.</p>
       </div>
     </div>
   </div>

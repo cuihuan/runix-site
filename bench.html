@@ -296,14 +296,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Measures</dt><dd>Trust and integrity, price against list, 30-day stability, speed, cache</dd></div>
-        <div><dt>Endpoints</dt><dd>Eleven registered, three of them official baselines; one measured live so far, a related party</dd></div>
-        <div><dt>Cadence</dt><dd>Scheduled every six hours, about two runs a day delivered; each run committed</dd></div>
-        <div><dt>Window</dt><dd>Rolling 30 days, with the 7-day figure beside it</dd></div>
-        <div><dt>Self-test</dt><dd>One command with your own key; the key stays on your machine</dd></div>
-        <div><dt>Agent runs</dt><dd>Terminal-Bench on a fixed pair of test routers, run by our team</dd></div>
-        <div><dt>Licence</dt><dd>MIT, with every raw result public</dd></div>
-        <div><dt>Status</dt><dd>Available, open source</dd></div>
+        <div><dt>Measures</dt><dd>Model fidelity, price against list, 30-day stability, speed and cache</dd></div>
+        <div><dt>Scope</dt><dd>Open registry covering official baselines and third-party gateways</dd></div>
+        <div><dt>Self-test</dt><dd>One command with your own API key; keys never leave your machine</dd></div>
+        <div><dt>Cadence</dt><dd>Scheduled probes on rolling 7-day and 30-day windows, raw data committed</dd></div>
+        <div><dt>Licence</dt><dd>MIT open source; every prompt, probe and raw result public</dd></div>
+        <div><dt>Status</dt><dd>Available, free and open source</dd></div>
         </dl>
       </div>
 <!--/pt:glance-->
@@ -453,23 +451,20 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">06 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Bench specifications">
       <table aria-label="Runix Bench specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Dimensions</th><td>Trust and integrity, price, stability, speed, cache; catalogue coverage alongside</td><td><a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">Methodology</a></td></tr>
-          <tr><th scope="row">Ratings</th><td>Channel origin: verified, claimed but unverified, or unverified; nothing without an evidence link is verified</td><td><a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">Methodology</a></td></tr>
-          <tr><th scope="row">Probe</th><td>Public script and prompts; a random request id defeats caching; concurrency at most four</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
-          <tr><th scope="row">Cadence</th><td>Scheduled every six hours, about two runs a day delivered; raw results committed</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
-          <tr><th scope="row">Speed</th><td>Time to first token p50, p95 only with five or more samples; throughput as decode speed after the first token</td><td><a href="/docs/bench">Self-test guide</a></td></tr>
-          <tr><th scope="row">Stability</th><td>Success rate over 30 days; probe-caused 401, 403 and other 4xx excluded, 429 counted</td><td>This page</td></tr>
-          <tr><th scope="row">Agent runs</th><td>Terminal-Bench tasks through Harbor on a fixed pair of test routers; Claude Code for Claude models, Codex for others; A/A and A/B statistics</td><td>This page</td></tr>
-          <tr><th scope="row">Related parties</th><td>Marked on their row and rated by the same rules</td><td>This page</td></tr>
-          <tr><th scope="row">Licence</th><td>MIT</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
-          <tr><th scope="row">Pricing</th><td>Free; managed probing and report hosting on request</td><td><a href="https://benchmark.runixcloud.io/pricing.html" rel="noopener">Bench pricing</a></td></tr>
+          <tr><th scope="row">Five dimensions</th><td>Trust and integrity, price against list, 30-day stability, speed (TTFT and decode) and cache</td><td><a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">Methodology</a></td></tr>
+          <tr><th scope="row">Origin ratings</th><td>Verified, claimed but unverified, or unverified — nothing without a public evidence link is marked verified</td><td><a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">Methodology</a></td></tr>
+          <tr><th scope="row">Probe protocol</th><td>Public script and prompts with random request ids to defeat caching; max concurrency four</td><td><a href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Repository</a></td></tr>
+          <tr><th scope="row">Speed and stability</th><td>TTFT p50/p95 and decode throughput; 30-day success rate excludes probe-caused 4xx and counts 429</td><td><a href="/docs/bench">Self-test guide</a></td></tr>
+          <tr><th scope="row">Agent runs</th><td>Terminal-Bench tasks through Harbor comparing routers on identical coding tasks with A/A and A/B stats</td><td>This page</td></tr>
+          <tr><th scope="row">Conflict disclosure</th><td>Related-party endpoints are explicitly labelled and graded by the same public code</td><td>This page</td></tr>
+          <tr><th scope="row">Licence and pricing</th><td>MIT open source and free to run; managed probing and private report hosting on request</td><td><a href="https://benchmark.runixcloud.io/pricing.html" rel="noopener">Bench pricing</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -482,26 +477,26 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">07 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Bench hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Bench works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
-      <a class="card card-clickable" href="/agents" aria-label="Explore the agents">
+      <a class="card card-clickable" href="/agents" aria-label="Explore domain agents">
         <p class="card-layer">Above &middot; 05 Agents</p>
-        <h3>Runix Code and Runix Comic</h3>
-        <p>Agent runs on Terminal-Bench show what a router changes for an agent working the same tasks.</p>
-        <span class="read-more">Explore the agents&nbsp;&rarr;</span>
+        <h3>Layer 05 Domain Agents</h3>
+        <p>Terminal-Bench agent runs show how gateway latency and fidelity affect real multi-turn agent tasks.</p>
+        <span class="read-more">Explore domain agents&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/router" aria-label="Explore Runix Router">
         <p class="card-layer">Beside &middot; 04 Gateway</p>
         <h3>Runix Router</h3>
-        <p>The gateway the benchmark does not grade. Router is set up by our team and sends every model call through one endpoint.</p>
+        <p>Runix Router is one OpenAI-compatible endpoint across providers, testable with the same open probes.</p>
         <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/models" aria-label="Explore Runix Models">
         <p class="card-layer">Below &middot; 03 Models</p>
         <h3>Runix Models</h3>
-        <p>A tuned model is judged against the model you call today, by the same rule: measured, not claimed.</p>
+        <p>Every fine-tuned model follows the same rule: evaluated against your live baseline before rollout.</p>
         <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
       </a>
     </div>

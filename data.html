@@ -355,7 +355,6 @@
         <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20Data%20early%20access">Request early access</a><!--/email_off-->
         <a class="btn btn-ghost" href="#domains">See the domains</a>
       </div>
-      <!-- example-link --><p class="hero-note"><a href="https://example.runixcloud.io/embodied-data/" rel="noopener">See the embodied-robotics data platform&nbsp;&rarr;</a> On our examples site; the access key comes from the Runix team.</p><!-- /example-link -->
       <p class="hero-note">Built on <a href="/pipeline">Runix Pipeline</a>, the data tooling its engagements run on.</p>
     </div>
     <div>
@@ -363,14 +362,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Architecture</dt><dd>Multi-domain corpora, AI Data Lake, Runix Pipeline &amp; Data Cybersecurity</dd></div>
-        <div><dt>Domains</dt><dd>Code (focus), patents &amp; proteins (Science), robotics, finance, legal, cybersecurity</dd></div>
-        <div><dt>Data lake</dt><dd>Versioned Parquet/JSONL over S3 with SPDX licence &amp; provenance lineage</dd></div>
-        <div><dt>Security</dt><dd>Fail-closed PII masking, secret scrubbing &amp; vulnerability corpora rules</dd></div>
-        <div><dt>Evaluation</dt><dd>Source-level train/eval splits; quantitative quality report per delivery</dd></div>
-        <div><dt>Tooling</dt><dd>Runix Pipeline (six auditable stages)</dd></div>
-        <div><dt>Pricing</dt><dd>Per project or by volume, quoted first</dd></div>
-        <div><dt>Status</dt><dd>Early access, by engagement</dd></div>
+        <div><dt>Domains</dt><dd>Code, Science (patents and proteins), Robotics, Cyber, Finance and Legal</dd></div>
+        <div><dt>Data Lake</dt><dd>Versioned Parquet and JSONL in your S3 or GCS mounted via Runix FS</dd></div>
+        <div><dt>Security</dt><dd>Fail-closed PII masking, secret scrubbing and SPDX licence checks</dd></div>
+        <div><dt>Evaluation</dt><dd>Source-level train/eval splits with a quantitative quality report</dd></div>
+        <div><dt>Pricing</dt><dd>Per project or by volume, quoted before work starts</dd></div>
+        <div><dt>Status</dt><dd>Early access, scoped per engagement</dd></div>
         </dl>
       </div>
 <!--/pt:glance-->
@@ -423,7 +420,7 @@
       <div class="example-note">
         <p class="sec-no">02 &middot; Example</p>
         <p class="example-title">example record</p>
-        <p>An illustrative record. Every accepted record carries its source, its licence, the deduplication decision and the checks it passed; a dropped record carries the reason, and the quality report counts both.</p>
+        <p>Every accepted record carries its source, licence, deduplication decision and checks passed; dropped records carry reasons counted in the quality report.</p>
       </div>
     </div>
   </div>
@@ -656,21 +653,20 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">07 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Data specifications">
       <table aria-label="Runix Data specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Domains &amp; corpora</th><td>Code, patent filings, protein/antibody biology, robotics trajectories, finance, legal and cybersecurity</td><td><a href="/data#domains">The domains</a></td></tr>
-          <tr><th scope="row">AI Data Lake</th><td>Versioned multimodal datasets stored on S3/Runix FS with per-record provenance and licence tags</td><td><a href="/data#lake">Data Lake &amp; Security</a></td></tr>
-          <tr><th scope="row">Data cybersecurity</th><td>Fail-closed PII masking, credential scrubbing and normalised security advisory rules</td><td><a href="/cybersecurity-data">Cybersecurity data</a></td></tr>
-          <tr><th scope="row">Code tasks</th><td>Verified in clean containers: fail-to-pass and pass-to-pass tests with zero regression</td><td><a href="/code-data">Code data</a></td></tr>
-          <tr><th scope="row">Deliverables</th><td>Parquet/JSONL lake tables, databases or Data Gateway feeds; batch or continuous</td><td>This page</td></tr>
-          <tr><th scope="row">Quality report</th><td>Coverage, exact/near/semantic dedupe counts, extraction confidence and drop reasons</td><td><a href="/docs/data">Engagement guide</a></td></tr>
+          <tr><th scope="row">Six domains</th><td>Code, Science (patents and proteins), Robotics, Cybersecurity, Finance and Legal</td><td><a href="/data#domains">The domains</a></td></tr>
+          <tr><th scope="row">AI Data Lake</th><td>Versioned multimodal Parquet and JSONL shards stored in your S3 or GCS via Runix FS</td><td><a href="/docs/data">Engagement guide</a></td></tr>
+          <tr><th scope="row">Data security</th><td>Fail-closed PII masking, credential scrubbing and normalised vulnerability corpora rules</td><td><a href="/cybersecurity-data">Cybersecurity data</a></td></tr>
+          <tr><th scope="row">Code verification</th><td>Container-executed fail-to-pass and pass-to-pass tests with zero regression</td><td><a href="/code-data">Code data</a></td></tr>
+          <tr><th scope="row">Quality report</th><td>Coverage, exact/near/semantic dedupe counts, extraction confidence and drop reasons per delivery</td><td><a href="/docs/data">Engagement guide</a></td></tr>
           <tr><th scope="row">Evaluation split</th><td>Split from training data by source so near-duplicates never leak across splits</td><td>This page</td></tr>
-          <tr><th scope="row">Pricing</th><td>Per project or by volume, quoted before any work starts</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Pricing</th><td>Per project or by volume, quoted in writing before work starts</td><td><a href="/plans">Pricing</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -683,14 +679,14 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">08 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Data hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Data works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/models" aria-label="Explore Runix Models">
         <p class="card-layer">Above &middot; 03 Models</p>
         <h3>Runix Models</h3>
-        <p>Clean training and evaluation lakes feed self-hosted (DeepSeek, Qwen) and edge models.</p>
+        <p>Audited training and evaluation lakes feed self-hosted and domain-tuned models.</p>
         <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/pipeline" aria-label="Explore Runix Pipeline">
@@ -702,7 +698,7 @@
       <a class="card card-clickable" href="/fs" aria-label="Explore Runix FS">
         <p class="card-layer">Below &middot; 01 Infrastructure</p>
         <h3>Runix FS</h3>
-        <p>High-performance cached POSIX FS, sandboxes and Multi-FS over your object storage.</p>
+        <p>Cached POSIX file system mounting your S3 and GCS data lakes directly to GPUs.</p>
         <span class="read-more">Explore Runix FS&nbsp;&rarr;</span>
       </a>
     </div>

@@ -299,7 +299,6 @@
         <!--email_off--><a class="btn btn-primary" href="mailto:sales@runixcloud.io?subject=Runix%20FS%20early%20access">Request early access</a><!--/email_off-->
         <a class="btn btn-ghost" href="/docs/fs">Read the quick start</a>
       </div>
-      <!-- example-link --><p class="hero-note"><a href="https://example.runixcloud.io/fs/" rel="noopener">See the Runix FS walkthrough&nbsp;&rarr;</a> On our examples site; the access key comes from the Runix team.</p><!-- /example-link -->
       <p class="hero-note">Built on Curvine, an open-source CNCF Sandbox project under the Apache 2.0 licence. <a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Runix FS source and development</a> · <a href="/blog/introducing-runix-fs">Read the launch post</a>.</p>
     </div>
     <div>
@@ -307,14 +306,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Infra suite</dt><dd>Runix FS (cached POSIX), Runix Sandbox &amp; Runix Multi-FS federation</dd></div>
-        <div><dt>Interfaces</dt><dd>FUSE, Hadoop-compatible client, Java, Python and Rust SDKs, Kubernetes CSI</dd></div>
-        <div><dt>Storage</dt><dd>S3, GCS, Azure Blob, MinIO &amp; HDFS under one federated Multi-FS namespace</dd></div>
-        <div><dt>Cache</dt><dd>Memory, SSD and HDD distributed cache tiers on workers</dd></div>
-        <div><dt>Sandboxes</dt><dd>Runix Sandbox: isolated fast-boot containers for agent &amp; code execution</dd></div>
-        <div><dt>Metadata</dt><dd>Masters replicated with Raft</dd></div>
-        <div><dt>Built on</dt><dd>Curvine: Apache 2.0, CNCF Sandbox</dd></div>
-        <div><dt>Status</dt><dd>Early access, per deployment</dd></div>
+        <div><dt>Core suite</dt><dd>Runix FS (cached POSIX), Runix Sandbox and Runix Multi-FS</dd></div>
+        <div><dt>Interfaces</dt><dd>FUSE, Hadoop client, Java, Python and Rust SDKs, Kubernetes CSI</dd></div>
+        <div><dt>Backends</dt><dd>Amazon S3, GCS, Azure Blob, MinIO and HDFS under one namespace</dd></div>
+        <div><dt>Cache tiers</dt><dd>Distributed memory, SSD and HDD tiers with Raft metadata</dd></div>
+        <div><dt>Built on</dt><dd>Curvine (Apache 2.0, CNCF Sandbox), deployed in your cloud</dd></div>
+        <div><dt>Status</dt><dd>Early access, sized and deployed per customer</dd></div>
         </dl>
       </div>
 <!--/pt:glance-->
@@ -358,7 +355,7 @@ $ ls /mnt/curvine/training-data/imagenet
       <div class="example-note">
         <p class="sec-no">02 &middot; Example</p>
         <p class="example-title">mount an existing bucket</p>
-        <p>Three commands: attach the bucket to the namespace, expose it as a local directory, and read it as a path. Nothing in the training code changes.</p>
+        <p>Three commands attach an existing S3 bucket, expose it as a local POSIX path and serve training jobs with zero changes to I/O code.</p>
       </div>
     </div>
   </div>
@@ -659,23 +656,20 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">10 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix FS specifications">
       <table aria-label="Runix FS specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Runix FS</th><td>POSIX FUSE, Hadoop client, Java/Python/Rust SDKs and Kubernetes CSI over S3-compatible storage</td><td><a href="/docs/fs">Quick start</a></td></tr>
-          <tr><th scope="row">Runix Sandbox</th><td>Fast-boot isolated execution environments with CPU/RAM/egress caps for coding, science and agent tools</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
-          <tr><th scope="row">Runix Multi-FS</th><td>Unified namespace, cross-bucket/cross-cloud mount federation and cache policy governance</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
-          <tr><th scope="row">Cache tiers</th><td>Memory, SSD and HDD, written to the fastest available tier first</td><td>This page</td></tr>
-          <tr><th scope="row">Metadata</th><td>Masters replicated with Raft</td><td>This page</td></tr>
-          <tr><th scope="row">Mount modes</th><td>Cache mode: bucket as source of truth. File-system mode: local commit with background sync</td><td><a href="/docs/fs">Quick start</a></td></tr>
-          <tr><th scope="row">Source</th><td>Public Runix FS fork of Curvine under Apache 2.0</td><td><a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Source and development</a></td></tr>
-          <tr><th scope="row">Deployment</th><td>Sized and deployed with you in AWS, GCP or Azure; supported under US or HK contract</td><td>This page</td></tr>
-          <tr><th scope="row">Published results</th><td>The Curvine project's own figures, labelled as such; not a Runix service level</td><td><a href="/fs#published-results">Published results</a></td></tr>
-          <tr><th scope="row">Pricing</th><td>Quoted per deployment during early access</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Runix FS</th><td>POSIX FUSE, Hadoop client, Java/Python/Rust SDKs and Kubernetes CSI over S3-compatible object storage</td><td><a href="/docs/fs">Quick start</a></td></tr>
+          <tr><th scope="row">Cache and metadata</th><td>Distributed memory, SSD and HDD cache tiers on workers; Raft-replicated metadata masters</td><td>This page</td></tr>
+          <tr><th scope="row">Mount modes</th><td>Cache mode (bucket as truth, write-through) or file-system mode (local commit with async sync)</td><td><a href="/docs/fs">Quick start</a></td></tr>
+          <tr><th scope="row">Runix Sandbox</th><td>Fast-boot isolated execution containers with CPU, memory and egress caps for agent and code runs</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
+          <tr><th scope="row">Runix Multi-FS</th><td>Unified namespace federating S3, GCS, Azure Blob, MinIO and HDFS with per-mount cache policies</td><td><a href="/fs#infra-suite">Infrastructure suite</a></td></tr>
+          <tr><th scope="row">Open source</th><td>Public Runix FS fork of Apache 2.0 Curvine; published Curvine results labelled clearly as upstream measurements</td><td><a href="https://github.com/Runix-lab/runix-fs" rel="noopener">Source repository</a></td></tr>
+          <tr><th scope="row">Deployment and pricing</th><td>Deployed in your AWS, GCP or Azure account; quoted per deployment under US or Hong Kong contract</td><td><a href="/plans">Pricing</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -688,26 +682,26 @@ $ bin/cv fs free -r /training-data/imagenet</pre>
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">11 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix FS hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix FS works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/data" aria-label="Explore Runix Data">
         <p class="card-layer">Above &middot; 02 Data</p>
         <h3>Runix Data and Runix Pipeline</h3>
-        <p>AI Data Lake datasets, patents and protein corpora are read and written through Runix FS.</p>
+        <p>Domain data lakes, patents and protein corpora mount directly over Runix FS.</p>
         <span class="read-more">Explore Runix Data&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/router" aria-label="Explore Runix Router">
         <p class="card-layer">Above &middot; 04 Gateway</p>
         <h3>Runix Router</h3>
-        <p>Router aggregates Layer 01 Runix Sandbox execution alongside model and agent traffic.</p>
+        <p>Router governs Layer 01 Runix Sandbox execution alongside model and agent traffic.</p>
         <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/#platform" aria-label="See the stack">
-        <p class="card-layer">Below &middot; 00 Compute &amp; energy</p>
+        <p class="card-layer">Below &middot; 00 Compute</p>
         <h3>Your own cloud</h3>
-        <p>GPUs, object storage and Kubernetes in your account. The infra layer runs on them and replaces none.</p>
+        <p>GPUs, object storage and Kubernetes stay in your account; Runix FS replaces none of them.</p>
         <span class="read-more">See the stack&nbsp;&rarr;</span>
       </a>
     </div>

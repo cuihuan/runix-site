@@ -357,15 +357,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Four tiers</dt><dd>Foundation, self-hosted open-weight, domain fine-tuned &amp; edge models</dd></div>
-        <div><dt>Self-hosted</dt><dd>DeepSeek, Qwen, Llama, Mistral, Gemma; licence checked first</dd></div>
-        <div><dt>Edge &amp; small</dt><dd>Quantised 1B&ndash;14B specialists for on-device &amp; low-latency routing</dd></div>
-        <div><dt>Methods</dt><dd>Supervised fine-tuning, LoRA, QLoRA, distillation &amp; DPO</dd></div>
-        <div><dt>Evaluation</dt><dd>Held-out baseline comparison before rollout</dd></div>
-        <div><dt>Serving</dt><dd>Single-tenant VPC or edge runtime; unified behind Runix Router</dd></div>
-        <div><dt>Your data</dt><dd>Trains the model you commission, and nothing else</dd></div>
-        <div><dt>Contracting</dt><dd>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) &middot; MSA &amp; DPA on request</dd></div>
-        <div><dt>Status</dt><dd>Cloud tier open via Router; self-hosted &amp; domain in early access; edge on whitelist</dd></div>
+        <div><dt>Four tiers</dt><dd>Foundation, Open-Weight VPC, Domain Fine-Tuned and Edge (1B&ndash;14B)</dd></div>
+        <div><dt>Open weights</dt><dd>DeepSeek, Qwen, Llama, Mistral and Gemma; licence verified first</dd></div>
+        <div><dt>Tuning</dt><dd>SFT, LoRA, QLoRA, distillation and DPO evaluated against your baseline</dd></div>
+        <div><dt>Serving</dt><dd>Single-tenant VPC or edge runtime behind an OpenAI-compatible API</dd></div>
+        <div><dt>Data use</dt><dd>Your data trains only your commissioned model, never shared models</dd></div>
+        <div><dt>Status</dt><dd>Foundation open via Router; Open-Weight and Domain early access; Edge whitelist</dd></div>
         </dl>
       </div>
 <!--/pt:glance-->
@@ -411,8 +408,8 @@ serving:
       </div>
       <div class="example-note">
         <p class="sec-no">02 &middot; Example</p>
-        <p class="example-title">engagement spec (example)</p>
-        <p>An illustrative spec, not a product API. Every field is agreed per engagement before any training starts: model tier, base family and licence, tuning method, baseline evaluation and deployment target.</p>
+        <p class="example-title">one interface across all four tiers</p>
+        <p>Switch a route from a frontier cloud model to a dedicated VPC open-weight or domain-tuned endpoint by changing only the model id — client code stays unchanged.</p>
       </div>
     </div>
   </div>
@@ -633,23 +630,21 @@ serving:
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">10 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Models specifications">
       <table aria-label="Runix Models specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Foundation tier</th><td>Frontier cloud models accessed uniformly via Layer 04 Runix Router at vendor public list prices</td><td><a href="/router-models">Models catalogue</a></td></tr>
-          <tr><th scope="row">Open-weight tier</th><td>Dedicated single-tenant hosting of DeepSeek, Qwen, Llama, Mistral and Gemma in your VPC or isolated GPUs</td><td><a href="/models#tier-matrix">4-tier matrix</a></td></tr>
-          <tr><th scope="row">Domain tier</th><td>Task-specific SFT, LoRA, QLoRA and DPO fine-tuning on your data or Layer 02 Runix Data</td><td><a href="/models#tier-matrix">4-tier matrix</a></td></tr>
-          <tr><th scope="row">Edge tier</th><td>Compact quantised 1B&ndash;14B models for on-device, robotics and air-gapped low-latency workloads</td><td><a href="/models#tier-matrix">4-tier matrix</a></td></tr>
+          <tr><th scope="row">Four model tiers</th><td>Foundation (cloud via Router), Open-Weight (single-tenant VPC), Domain (fine-tuned) and Edge (1B&ndash;14B quantised)</td><td><a href="/models#tier-matrix">4-tier matrix</a></td></tr>
+          <tr><th scope="row">Base families</th><td>DeepSeek, Qwen, Llama, Mistral and Gemma; licence compatibility checked before training</td><td><a href="/docs/models">Engagement guide</a></td></tr>
           <tr><th scope="row">Tuning methods</th><td>Supervised fine-tuning, LoRA, QLoRA, distillation and preference tuning (DPO)</td><td><a href="/docs/models">Engagement guide</a></td></tr>
-          <tr><th scope="row">Evaluation</th><td>Source-split held-out sets; before-and-after comparison against your live baseline</td><td>This page</td></tr>
-          <tr><th scope="row">Serving &amp; API</th><td>Dedicated single-tenant OpenAI-compatible endpoint behind Runix Router or called directly</td><td><a href="/router">Runix Router</a></td></tr>
-          <tr><th scope="row">Data use</th><td>Customer data trains and evaluates only your commissioned model; never used to train shared models</td><td><a href="/terms">Terms of Service, section 5</a></td></tr>
-          <tr><th scope="row">Contracting</th><td>Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA &amp; DPA on request</td><td><a href="/about">About</a> and <a href="/resources">Resources</a></td></tr>
-          <tr><th scope="row">Pricing</th><td>Cloud tier usage-based at vendor list price; self-hosted, domain and edge quoted per engagement before training</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Evaluation gate</th><td>Source-split held-out sets comparing the tuned model against your live production baseline</td><td>This page</td></tr>
+          <tr><th scope="row">Serving and API</th><td>Dedicated single-tenant OpenAI-compatible endpoint behind Runix Router or called directly</td><td><a href="/router">Runix Router</a></td></tr>
+          <tr><th scope="row">Data and weights</th><td>Customer data trains only your commissioned model; weight ownership and access set in writing before training</td><td><a href="/terms">Terms of Service, section 5</a></td></tr>
+          <tr><th scope="row">Pricing</th><td>Foundation tier billed at vendor list price; VPC, domain and edge quoted per engagement before training</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Contracting</th><td>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong); MSA and DPA on request</td><td><a href="/resources">Resources</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -662,26 +657,26 @@ serving:
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">11 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Models hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Models works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/router" aria-label="Explore Runix Router">
         <p class="card-layer">Above &middot; 04 Gateway</p>
         <h3>Runix Router</h3>
-        <p>Cloud, self-hosted and edge models answer behind one unified OpenAI-compatible gateway.</p>
+        <p>Route cloud, self-hosted VPC and edge models behind one unified OpenAI-compatible gateway.</p>
         <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/data" aria-label="Explore Runix Data">
         <p class="card-layer">Below &middot; 02 Data</p>
         <h3>Runix Data</h3>
-        <p>Multi-domain data lake, patents, protein corpora and security rules feeding training and eval.</p>
+        <p>Provenance-tracked domain datasets and versioned S3 data lakes feeding training and evaluation.</p>
         <span class="read-more">Explore Runix Data&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/#platform" aria-label="See the stack">
         <p class="card-layer">The whole stack</p>
         <h3>Five layers, eight products</h3>
-        <p>How Models connects the Data layer below to the unified Gateway above.</p>
+        <p>See how Layer 03 Models connects Data below to the Gateway above.</p>
         <span class="read-more">See the stack&nbsp;&rarr;</span>
       </a>
     </div>

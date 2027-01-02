@@ -351,7 +351,6 @@
         <a class="btn btn-primary" href="/about#contact">Open an account</a>
         <a class="btn btn-ghost" href="/docs/router">Read the docs</a>
       </div>
-      <!-- example-link --><p class="hero-note"><a href="https://example.runixcloud.io/router/" rel="noopener">See the gateway walkthrough and console&nbsp;&rarr;</a> On our examples site; the access key comes from the Runix team.</p><!-- /example-link -->
       <p class="hero-note">Evaluation credits on request; no card, nothing to install. Billing is usage-based in USD, <a href="/plans">quoted per workload</a>.</p>
     </div>
     <div>
@@ -359,15 +358,12 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>Role</dt><dd>Runix LLM gateway: one control plane for models, agents, sandboxes and data</dd></div>
-        <div><dt>Gateways</dt><dd>Model Gateway, Agent/Sandbox Router, Data Gateway &amp; Runix Bench</dd></div>
-        <div><dt>Interface</dt><dd>OpenAI-compatible API (<a href="https://router.runixcloud.io/"><code>router.runixcloud.io</code></a><code>/v1</code>)</dd></div>
-        <div><dt>Keys &amp; limits</dt><dd>Per key: quota, expiry, allowed models, sandbox &amp; IP allowlist</dd></div>
-        <div><dt>Models</dt><dd>Cloud &amp; self-hosted models; public list prices <a href="/router-models">on the catalogue</a></dd></div>
-        <div><dt>Request log</dt><dd>Model, tokens, cost and request id, per call</dd></div>
+        <div><dt>Interface</dt><dd>OpenAI-compatible API (<code>router.runixcloud.io/v1</code>)</dd></div>
+        <div><dt>Models</dt><dd>Frontier cloud and self-hosted models; <a href="/router-models">public list pricing</a></dd></div>
+        <div><dt>Key controls</dt><dd>Per-key quota, expiry, allowed models and IP allowlist</dd></div>
         <div><dt>Data terms</dt><dd>Content never used for training; fail-closed PII hooks</dd></div>
-        <div><dt>Contracting</dt><dd>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong) &middot; MSA &amp; DPA on request</dd></div>
-        <div><dt>Status</dt><dd>Available; accounts opened by our team</dd></div>
+        <div><dt>Contracting</dt><dd>Runix AI Inc (US) or Runix Cloud Limited (Hong Kong)</dd></div>
+        <div><dt>Status</dt><dd>Available; accounts opened within one business day</dd></div>
         </dl>
       </div>
 <!--/pt:glance-->
@@ -389,7 +385,7 @@
       <div class="example-note">
         <p class="sec-no">02 &middot; Example</p>
         <p class="example-title">one request, any model</p>
-        <p>An OpenAI-compatible request. The model is named by its vendor's own id, and <code>GET /v1/models</code> lists every id a key may call.</p>
+        <p>An OpenAI-compatible request. Name any model by its vendor id, and call <code>GET /v1/models</code> to list every model enabled for your key.</p>
       </div>
     </div>
   </div>
@@ -591,25 +587,22 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">07 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Router specifications">
       <table aria-label="Runix Router specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">API surface</th><td>Chat completions, Responses and model listing, with server-sent events for streaming</td><td><a href="/docs/router">Router quickstart</a></td></tr>
-          <tr><th scope="row">Model selection</th><td>The vendor's own model id; <code>GET /v1/models</code> lists what a key may call</td><td><a href="/docs/router">Router quickstart</a></td></tr>
-          <tr><th scope="row">Models and prices</th><td>Every model on the catalogue at its vendor's public list price; contract rates in writing</td><td><a href="/router-models">Models catalogue</a></td></tr>
-          <tr><th scope="row">Provider failure</th><td>OpenAI-style error with a request id; failover between providers set up per account</td><td><a href="/reliability">Reliability</a></td></tr>
-          <tr><th scope="row">Limits</th><td>Per key: quota, expiry, allowed models and IP allowlist, changed without a redeploy</td><td><a href="/access">Access</a></td></tr>
-          <tr><th scope="row">Errors</th><td>OpenAI-style error envelope, with a request id on every response</td><td><a href="/docs/router">Router quickstart</a></td></tr>
-          <tr><th scope="row">Data handling</th><td>Content processed to serve the request; operational metadata kept for billing and support</td><td><a href="/privacy">Privacy Policy</a> and <a href="/security">Security</a></td></tr>
-          <tr><th scope="row">Transport</th><td>TLS 1.3 and 1.2; 1.0 and 1.1 refused</td><td><a href="/security">Security</a></td></tr>
-          <tr><th scope="row">Service level</th><td>No public uptime figure; service levels agreed per account in the order form</td><td><a href="/reliability">Reliability</a></td></tr>
-          <tr><th scope="row">Billing</th><td>Usage-based in USD, per token or per request by model; prepaid balance or invoice</td><td><a href="/plans">Pricing</a></td></tr>
-          <tr><th scope="row">Verification</th><td>External MIT benchmark probing model fidelity, list-price accuracy, 30-day stability, speed and cache</td><td><a href="/bench">Runix Bench</a></td></tr>
-          <tr><th scope="row">Contracting</th><td>Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA &amp; DPA on request</td><td><a href="/about">About</a> and <a href="/resources">Resources</a></td></tr>
+          <tr><th scope="row">API surface</th><td>Chat Completions, Responses and Models over SSE streaming at <a href="https://router.runixcloud.io/" rel="noopener"><code>router.runixcloud.io/v1</code></a></td><td><a href="/docs/router">Router quickstart</a></td></tr>
+          <tr><th scope="row">Models and prices</th><td>Public vendor list prices published per model; contract volume rates quoted in writing</td><td><a href="/router-models">Models catalogue</a></td></tr>
+          <tr><th scope="row">Key controls</th><td>Per-key spend quota, expiry, allowed models and IP allowlist, updated without a redeploy</td><td><a href="/access">Access</a></td></tr>
+          <tr><th scope="row">Failover and errors</th><td>OpenAI-style error envelope with a request id on every response; provider failover configured per account</td><td><a href="/reliability">Reliability</a></td></tr>
+          <tr><th scope="row">Data handling</th><td>Prompts processed to serve the request and never used for training; operational metadata kept for billing and support</td><td><a href="/privacy">Privacy Policy</a> and <a href="/security">Security</a></td></tr>
+          <tr><th scope="row">Transport</th><td>TLS 1.3 and 1.2 enforced; TLS 1.0 and 1.1 refused</td><td><a href="/security">Security</a></td></tr>
+          <tr><th scope="row">Billing</th><td>Usage-based in USD by token or request; prepaid balance or invoice</td><td><a href="/plans">Pricing</a></td></tr>
+          <tr><th scope="row">Verification</th><td>Open-source MIT benchmark probing model fidelity, list-price accuracy, 30-day uptime and cache</td><td><a href="/bench">Runix Bench</a></td></tr>
+          <tr><th scope="row">Contracting</th><td>Runix AI Inc (Wyoming, US, 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192); MSA and DPA on request</td><td><a href="/resources">Resources</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -622,8 +615,8 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">08 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Router hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Router works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/agents" aria-label="Explore domain agents">
@@ -635,13 +628,13 @@
       <a class="card card-clickable" href="/models" aria-label="Explore Runix Models">
         <p class="card-layer">Below &middot; 03 Models</p>
         <h3>Runix Models</h3>
-        <p>A model tuned on your data sits behind Router next to the hosted providers, on dedicated capacity.</p>
+        <p>Dedicated VPC-hosted open weights and fine-tuned domain models answer behind the same endpoint alongside cloud APIs.</p>
         <span class="read-more">Explore Runix Models&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/#platform" aria-label="See the stack">
         <p class="card-layer">The whole stack</p>
         <h3>Five layers, eight products</h3>
-        <p>How Router fits with data, storage and the agents on top.</p>
+        <p>See how Router connects storage, domain data, models and agents on one AI operating system.</p>
         <span class="read-more">See the stack&nbsp;&rarr;</span>
       </a>
     </div>
@@ -655,20 +648,20 @@
     <div class="section-head center">
       <p class="sec-no">09 &middot; How to start</p>
       <h2>How to start</h2>
-      <p>Three steps, each with a person on the other end: Runix Router is not self-serve.</p>
+      <p>Direct engineering onboarding for Runix Router, with a reply within one business day.</p>
     </div>
     <div class="prun">
       <div class="pstep">
         <h3><span class="pstep-n">01</span>Tell us what you are building</h3>
-        <p>Models, expected volume, latency needs. We reply within one business day and set the account up.</p>
+        <p>Share the models you call, expected volume and contract needs. We reply within one business day.</p>
       </div>
       <div class="pstep">
         <h3><span class="pstep-n">02</span>Evaluate before you pay</h3>
-        <p>Evaluation credits on request, the full product, no card. Integration is a base-URL change.</p>
+        <p>Evaluation credits are issued on request with full functionality and no card. Integration is a base-URL swap.</p>
       </div>
       <div class="pstep">
-        <h3><span class="pstep-n">03</span>Go to production in writing</h3>
-        <p>Rates stated before you commit; MSA and DPA on request; prepaid balance or invoice, in USD.</p>
+        <h3><span class="pstep-n">03</span>Move to production in writing</h3>
+        <p>Rates and service levels agreed before commitment; MSA and DPA available via US or Hong Kong entities.</p>
       </div>
     </div>
   </div>

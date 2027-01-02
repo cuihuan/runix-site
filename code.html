@@ -268,12 +268,11 @@
       <div class="glance">
         <p class="glance-title">At a glance</p>
         <dl>
-        <div><dt>What</dt><dd>An AI coding agent for teams</dd></div>
-        <div><dt>Grounding</dt><dd>Your repository: modules, idioms, the versions you run</dd></div>
-        <div><dt>Changes</dt><dd>Every change lands as a reviewable diff</dd></div>
-        <div><dt>Team controls</dt><dd>Seats, per-key limits, usage attribution by developer</dd></div>
-        <div><dt>Runs as</dt><dd>An independent agent for its domain, with its own harness</dd></div>
-        <div><dt>Plans</dt><dd>Four team plans, on the Code plans page</dd></div>
+        <div><dt>Grounding</dt><dd>Your repository: modules, idioms, dependencies and test suites</dd></div>
+        <div><dt>Review gate</dt><dd>Every edit lands as a reviewable diff, never a silent write</dd></div>
+        <div><dt>Team controls</dt><dd>Seats, per-key limits and cost attribution by developer</dd></div>
+        <div><dt>Runtime</dt><dd>Independent domain harness; Runix Router optional for model calls</dd></div>
+        <div><dt>Plans</dt><dd>Four team plans on <a href="/code-plans">Code plans</a></dd></div>
         <div><dt>Status</dt><dd>Waitlist open, cohort onboarding</dd></div>
         </dl>
       </div>
@@ -353,20 +352,19 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">04 &middot; Specifications</p>
-      <h2>The details a review asks for</h2>
-      <p>One table, the same shape on every product page, kept current with the pages it points to.</p>
+      <h2>Technical specifications</h2>
+      <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
     <div class="dsheet plain specs" tabindex="0" role="region" aria-label="Runix Code specifications">
       <table aria-label="Runix Code specifications">
         <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Where it is documented</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Assistance</th><td>Codebase-aware completion and chat, in the editor and on the command line</td><td><a href="/docs/code">Rollout guide</a></td></tr>
-          <tr><th scope="row">Tasks</th><td>Multi-file implement, refactor and test from one instruction</td><td>This page</td></tr>
-          <tr><th scope="row">Review gates</th><td>Every change lands as a reviewable diff, never a silent write</td><td>This page</td></tr>
-          <tr><th scope="row">Team controls</th><td>Seats, per-key limits, usage attribution by developer</td><td><a href="/docs/code">Rollout guide</a></td></tr>
-          <tr><th scope="row">Runs as</th><td>An independent agent for its domain, with its own harness; Runix Router is optional in front of its model calls</td><td><a href="/router">Runix Router</a></td></tr>
-          <tr><th scope="row">Plans</th><td>Four team plans</td><td><a href="/code-plans">Code plans</a></td></tr>
-          <tr><th scope="row">Availability</th><td>Waitlist open; cohorts invited in order</td><td><a href="/docs/code">Rollout guide</a></td></tr>
+          <tr><th scope="row">Codebase assistance</th><td>Repository-aware completion, multi-file refactor and test execution in editor and CLI</td><td><a href="/docs/code">Rollout guide</a></td></tr>
+          <tr><th scope="row">Reviewable diffs</th><td>Every change lands as an inspectable diff; existing human code-review gates stay intact</td><td>This page</td></tr>
+          <tr><th scope="row">Team controls</th><td>Seat management, per-key spend caps and usage attribution by developer</td><td><a href="/docs/code">Rollout guide</a></td></tr>
+          <tr><th scope="row">Gateway independence</th><td>Runs with its own domain harness; Runix Router is optional in front of its model calls</td><td><a href="/router">Runix Router</a></td></tr>
+          <tr><th scope="row">Team plans</th><td>Four structured team tiers published in advance</td><td><a href="/code-plans">Code plans</a></td></tr>
+          <tr><th scope="row">Availability</th><td>Waitlist open; engineering cohorts invited in order</td><td><a href="/docs/code">Rollout guide</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -379,26 +377,26 @@
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">05 &middot; Works with</p>
-      <h2>The layers on either side</h2>
-      <p>Runix Code hands off to its neighbours in the stack and works on its own. The same block sits on every product page, with the neighbours changed.</p>
+      <h2>How it fits in the stack</h2>
+      <p>Runix Code works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
     <div class="grid cols-3 works">
       <a class="card card-clickable" href="/router" aria-label="Explore Runix Router">
         <p class="card-layer">Below &middot; 04 Gateway</p>
         <h3>Runix Router</h3>
-        <p>Optional in front of an agent's model calls: one endpoint for every model, with keys and quotas beneath it. The agent runs independently of it.</p>
+        <p>Optional in front of model calls for central key custody, per-developer quotas and USD billing.</p>
         <span class="read-more">Explore Runix Router&nbsp;&rarr;</span>
       </a>
-      <a class="card card-clickable" href="/comic" aria-label="Explore Runix Comic">
+      <a class="card card-clickable" href="/agents" aria-label="Explore domain agents">
         <p class="card-layer">Same layer &middot; 05 Agents</p>
-        <h3>Runix Comic</h3>
-        <p>The other agent on the stack: an independent studio agent for comic dramas.</p>
-        <span class="read-more">Explore Runix Comic&nbsp;&rarr;</span>
+        <h3>Layer 05 Domain Agents</h3>
+        <p>Part of the six peer domain agents (Code, Science, Robotics, Industry, Finance and Legal).</p>
+        <span class="read-more">Explore domain agents&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/#platform" aria-label="See the stack">
         <p class="card-layer">The whole stack</p>
         <h3>Five layers, eight products</h3>
-        <p>How the agents sit on the gateway, models, data and storage beneath them.</p>
+        <p>See how Layer 05 agents compose Gateway, Models, Data and Infrastructure beneath them.</p>
         <span class="read-more">See the stack&nbsp;&rarr;</span>
       </a>
     </div>
@@ -412,20 +410,20 @@
     <div class="section-head center">
       <p class="sec-no">06 &middot; How to start</p>
       <h2>How to start</h2>
-      <p>Three steps, each with a person on the other end: Runix Code is not self-serve.</p>
+      <p>Direct engineering onboarding for Runix Code, with a reply within one business day.</p>
     </div>
     <div class="prun">
       <div class="pstep">
         <h3><span class="pstep-n">01</span>Join the waitlist</h3>
-        <p>Tell us the team size and the repositories. Cohorts are invited in order.</p>
+        <p>Share team size, repositories and workflows you want automated. Cohorts are invited in order.</p>
       </div>
       <div class="pstep">
-        <h3><span class="pstep-n">02</span>Set up seats and policies</h3>
-        <p>Seats, per-key limits and review gates configured with you, following the rollout guide.</p>
+        <h3><span class="pstep-n">02</span>Configure seats and policies</h3>
+        <p>Set per-key limits, allowed models and review gates with our team following the rollout guide.</p>
       </div>
       <div class="pstep">
-        <h3><span class="pstep-n">03</span>Roll out under review</h3>
-        <p>Every change lands as a reviewable diff, so the team keeps its review habits from day one.</p>
+        <h3><span class="pstep-n">03</span>Ship under diff review</h3>
+        <p>Roll out repository by repository with every edit landing as a standard reviewable diff.</p>
       </div>
     </div>
   </div>

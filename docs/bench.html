@@ -56,8 +56,8 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-27",
-  "wordCount": 863,
+  "dateModified": "2027-01-02",
+  "wordCount": 878,
   "isPartOf": {
     "@id": "https://runixcloud.io/docs/#collection"
   },
@@ -101,7 +101,7 @@
       "@type": "HowToStep",
       "position": 3,
       "name": "3. Reading the five dimensions",
-      "text": "Measurements that cannot be collected remain explicitly blank rather than being reported as zero. Every figure records the probe region, and runs from different regions are never blended into one average.",
+      "text": "Every Runix Bench report grades a gateway on five independent dimensions — trust, price against vendor list, 30-day stability, streaming speed and prompt caching — keeping each metric separate rather than collapsing them into an opaque.",
       "url": "https://runixcloud.io/docs/bench#reading-the-five-dimensions"
     },
     {
@@ -288,7 +288,7 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Bench <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Bench <span class="doc-crumb-date">Updated January 2, 2027</span></p><!--/ds:crumb-->
     <h1 style="margin-top: 14px;">Runix Bench: self-test guide</h1>
   </div>
 </div>
@@ -364,13 +364,14 @@ npm run compare -- \
 <p>The self-test calls the target endpoint directly from your host, compares the output and timings against the public baseline and the official vendor list price, and writes a self-contained report you can share internally during vendor selection. Your key never leaves your machine and is never written into the report.</p>
 
 <h2 id="reading-the-five-dimensions">3. Reading the five dimensions</h2>
+<p>Every Runix Bench report grades a gateway on five independent dimensions — trust, price against vendor list, 30-day stability, streaming speed and prompt caching — keeping each metric separate rather than collapsing them into an opaque score.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls horizontally">
 <table aria-label="Runix Bench evaluation dimensions and what each checks">
   <thead>
     <tr><th scope="col">Dimension</th><th scope="col">What is measured</th><th scope="col">How to interpret it</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Trust &amp; integrity</th><td>Model self-identification, tool-calling fidelity, multilingual handling, real <a href="/glossary#streaming">SSE streaming</a> vs buffered dumps, and usage token recounting.</td><td>Always read price next to trust. A relay priced far below official list price warrants extra scrutiny on model substitution or channel origin.</td></tr>
+    <tr><th scope="row">Trust and integrity</th><td>Model self-identification, tool-calling fidelity, multilingual handling, real <a href="/glossary#streaming">SSE streaming</a> vs buffered dumps, and usage token recounting.</td><td>Always read price next to trust. A relay priced far below official list price warrants extra scrutiny on model substitution or channel origin.</td></tr>
     <tr><th scope="row">Price against list</th><td>Gateway input and output rates divided by the official vendor list price, alongside cache read/write multipliers.</td><td>Compare against your own baseline from <a href="/blog/how-to-read-an-llm-price-list">how to read an LLM price list</a> and check for hidden multipliers.</td></tr>
     <tr><th scope="row">30-day stability</th><td>Success rate from scheduled runs over a rolling 30-day window, with 7-day figures alongside.</td><td>HTTP 429 rate limits, 5xx errors and timeouts are counted separately; probe-caused 401, 403 and other non-429 4xx errors are excluded and shown apart.</td></tr>
     <tr><th scope="row">Speed</th><td><a href="/glossary#ttft">Time to first token (TTFT)</a> (p50, plus p95 when at least five samples exist) and post-first-token decode throughput.</td><td>Decode throughput excludes first-token wait, so figures read higher than whole-request tools. Fake buffered streaming is flagged explicitly.</td></tr>
@@ -392,15 +393,14 @@ npm run compare -- \
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-  <span>The full metric formulas and exclusion rules are published in <a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">docs/methodology.md</a>. See <a href="/router">Runix Router</a> and the <a href="/router-models">models catalogue</a> for Runix's hosted gateway, read <a href="/blog/verifying-llm-gateway-honesty">Verifying LLM gateway honesty</a> and <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM gateways compared</a> for buyer checks and trade-offs, and check the <a href="/glossary#gateway-benchmark">glossary</a> for benchmark terms.</span>
+  <span>The full metric formulas and exclusion rules are published in <a href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener">docs/methodology.md</a>. See <a href="/router">Runix Router</a> and the <a href="/router-models">models catalogue</a> for Runix's hosted gateway.</span>
 </div>
 
 <nav class="doc-next" aria-labelledby="more-docs">
-  <p id="more-docs" class="toc-title">More documentation</p>
+  <p id="more-docs" class="toc-title">Continue reading</p>
   <ul>
-    <li><a href="/docs/router">Router documentation</a></li>
-    <li><a href="/docs/fs">Runix FS documentation</a></li>
-    <li><a href="/docs/models">Models documentation</a></li>
+    <li><a href="/docs/router">&larr; Previous: Runix Router</a></li>
+    <li><a href="/docs/fs">Next: Runix FS &rarr;</a></li>
     <li><a href="/docs/">All documentation</a></li>
   </ul>
 </nav>

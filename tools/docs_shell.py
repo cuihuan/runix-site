@@ -28,6 +28,7 @@ GUIDES = {
     "pipeline": ("/docs/pipeline", "Engagement guide"),
     "fs": ("/docs/fs", "Quick start"),
 }
+GUIDE_ORDER = ["router", "bench", "fs", "data", "pipeline", "models", "code", "comic"]
 COMPANY = [("/glossary", "Glossary"), ("/faq", "FAQ"), ("/access", "How access works"), ("/resources", "Resources")]
 
 
@@ -102,6 +103,29 @@ def sync_toc(doc):
     )
 
 
+def next_nav(key):
+    """Sequential Previous / Next guide navigation (avoids duplicating the full left sidebar)."""
+    idx = GUIDE_ORDER.index(key)
+    items = []
+    if idx > 0:
+        pk = GUIDE_ORDER[idx - 1]
+        href, _g = GUIDES[pk]
+        items.append(f'    <li><a href="{href}">&larr; Previous: {PRODUCTS[pk][2]}</a></li>')
+    if idx + 1 < len(GUIDE_ORDER):
+        nk = GUIDE_ORDER[idx + 1]
+        href, _g = GUIDES[nk]
+        items.append(f'    <li><a href="{href}">Next: {PRODUCTS[nk][2]} &rarr;</a></li>')
+    items.append('    <li><a href="/docs/">All documentation</a></li>')
+    return (
+        '<nav class="doc-next" aria-labelledby="more-docs">\n'
+        '  <p id="more-docs" class="toc-title">Continue reading</p>\n'
+        '  <ul>\n'
+        + "\n".join(items)
+        + '\n  </ul>\n'
+        '</nav>'
+    )
+
+
 def guide_pages():
     changed = 0
     for key, (href, _g) in GUIDES.items():
@@ -123,6 +147,12 @@ def guide_pages():
         w = doc.index('<div class="doc-wrap">')
         doc = doc[:w] + '<div class="doc-wrap has-side">\n' + sidebar(href) + doc[w + len('<div class="doc-wrap">'):]
         doc = sync_toc(doc)
+        if key in GUIDE_ORDER:
+            nav_html = next_nav(key)
+            if 'class="doc-next"' in doc:
+                doc = re.sub(r'<nav class="doc-next"[^>]*>.*?</nav>', nav_html, doc, count=1, flags=re.S)
+            else:
+                doc = doc.replace("</article>", "\n" + nav_html + "\n</article>", 1)
         doc = re.sub(r"\n{3,}", "\n\n", doc)
         if doc != orig:
             p.write_text(doc, encoding="utf-8")
@@ -138,13 +168,15 @@ def hub():
     a = doc.rfind('<div class="section-head', 0, a)
     b = doc.index('<p class="model-note">', a)
     region = doc[a:b]
-    # the cards, keyed by the product their title links to
+    # the cards, keyed by the product their title links to; sync status text from stack.py
     cards = {}
     for m in re.finditer(r'<div class="card">\n(.*?)\n      </div>', region, re.S):
         card = m.group(0)
         h = re.search(r'<h3><a href="([^"]+)">', card)
         for key, (href, _g) in GUIDES.items():
             if h and h.group(1) == href:
+                status = PRODUCTS[key][5]
+                card = re.sub(r'<span>Status: [^<]+</span>', f'<span>Status: {status}</span>', card, count=1)
                 cards[key] = card
     head = re.search(r'<div class="section-head[^"]*">.*?</div>', region, re.S).group(0)
     rows = []

@@ -104,8 +104,8 @@ Statuses below are literal and match tools/stack.py.
 - [Solutions hub](https://runixcloud.io/solutions) — Six kinds of team, the problem each arrives with, the layers that fit, and how work starts.
 - [Platform teams](https://runixcloud.io/for-platform-teams) — How platform teams use Runix Router for key custody, per-key limits and usage by key, and Runix FS where training data lives in object storage.
 - [Model teams](https://runixcloud.io/for-model-teams) — How teams that train or tune models use Runix Data for training sets with provenance, Runix Models for open-weight tuning, and Runix FS to keep GPUs fed.
-- [Engineering organisations](https://runixcloud.io/for-engineering-orgs) — How engineering organisations adopt AI coding at scale with Runix Code, in development, and Runix Router for model policy, per-key limits and attribution.
-- [Studios and creators](https://runixcloud.io/for-studios) — How studios and creators of serialised visual stories use Runix Comic, an AI studio agent in development, from script and storyboard to published episode.
+- [Engineering organisations](https://runixcloud.io/for-engineering-orgs) — How engineering organisations govern AI coding today with Runix Router for policy, quotas and attribution, and join waitlist cohorts for Runix Code.
+- [Studios and creators](https://runixcloud.io/for-studios) — How studios and creators of serialised visual stories use Runix Comic, a studio agent (waitlist open), from script and storyboard to published episode.
 - [Regulated industries](https://runixcloud.io/for-regulated-industries) — How finance, legal and security teams use Runix: written data terms on Router, domain rules for finance, legal and security data, and single-tenant serving.
 - [Research labs](https://runixcloud.io/for-research-labs) — How AI for Science and embodied AI groups use Runix FS for datasets in buckets, Runix Data for antibody, protein and embodied AI data, and Runix Models.
 

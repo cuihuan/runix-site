@@ -40,7 +40,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Runix Router: Runix LLM gateway quickstart and integration guide",
+  "headline": "Runix Router: integration quickstart",
   "description": "Integrate Runix Router, the Runix LLM gateway, in minutes: base URL, key, model selection, streaming, failover, list-price billing and data handling.",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -54,10 +54,10 @@
     "@id": "https://runixcloud.io/#org"
   },
   "datePublished": "2026-08-02",
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-02",
   "url": "https://runixcloud.io/docs/router",
   "inLanguage": "en",
-  "wordCount": 1330,
+  "wordCount": 1319,
   "isPartOf": {
     "@id": "https://runixcloud.io/docs/#collection"
   },
@@ -302,8 +302,8 @@
 
 <div class="page-hero">
   <div class="container">
-    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Router <span class="doc-crumb-date">Updated December 27, 2026</span></p><!--/ds:crumb-->
-    <h1 style="margin-top: 14px;">Runix Router: Runix LLM gateway quickstart</h1>
+    <!--ds:crumb--><p class="doc-crumb"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> 04 Gateway <span aria-hidden="true">/</span> Runix Router <span class="doc-crumb-date">Updated January 2, 2027</span></p><!--/ds:crumb-->
+    <h1 style="margin-top: 14px;">Runix Router: integration quickstart</h1>
   </div>
 </div>
 
@@ -382,7 +382,7 @@ resp = client.chat.completions.create(
     model="your-model-id",
     messages=[{"role": "user", "content": "Hello"}],
 )</code></pre>
-<p>The same base-URL swap works for any tool that speaks the OpenAI API: LangChain, LlamaIndex, the Vercel AI SDK, or plain HTTP. Replace <code>your-model-id</code> with an id from <code>GET /v1/models</code> or the <a href="/router-models">models catalogue</a>. The Responses API is served at the same base URL, under <code>/v1/responses</code>.</p>
+<p>The same base-URL swap works for any tool that speaks the OpenAI API: LangChain, LlamaIndex, the Vercel AI SDK, or plain HTTP. Replace <code>your-model-id</code> with an id from <code>GET /v1/models</code> or the <a href="/router-models">models catalogue</a>. The Responses API is served at the same base URL, under <code>/v1/responses</code>. Integrating an autonomous AI agent? Point it at <a href="https://router.runixcloud.io/llms.txt">https://router.runixcloud.io/llms.txt</a> — the single machine-readable reference for connection, routing, billing and diagnostics.</p>
 
 <h2 id="model-selection">2. Model selection</h2>
 <p>Every request names its model in the <code>model</code> field, and the Runix LLM gateway routes it as an <a href="/glossary#llm-router">LLM router</a> to the provider or dedicated <a href="/models">Runix Models</a> deployment that serves that model.</p>
@@ -408,13 +408,7 @@ resp = client.chat.completions.create(
 <h2 id="limits-usage-and-cost">5. Limits, usage and cost</h2>
 <ul>
 <li><strong>Per-key limits</strong>: each <a href="/glossary#virtual-key">virtual key</a> can carry a spending quota, an expiry date, a list of allowed models and an IP allowlist, set on the <b>Tokens</b> page of the console and changed without a redeploy. A call outside them is refused before it reaches a provider.</li>
-<li><strong>List-price metering</strong> (requests are metered per token at the upstream
-    vendors' published rates, with input, output, <a href="/glossary#prompt-caching">prompt caching</a> read and cache-write tokens priced
-    separately) the same structure the vendors themselves publish. We audit the rate table
-    against the vendors' own pricing pages; the mechanics of why token bills diverge from
-    price lists, and how to check one by hand, are in
-    <a href="/blog/why-your-llm-bill-doesnt-match-the-price-list">Why your LLM bill doesn't
-    match the price list</a>.</li>
+<li><strong>List-price metering</strong>: requests are metered per token at the upstream vendors' published rates, with input, output, <a href="/glossary#prompt-caching">prompt caching</a> read and cache-write tokens priced separately — the same structure the vendors themselves publish. We audit the rate table against the vendors' own pricing pages; the mechanics of why token bills diverge from price lists, and how to check one by hand, are in <a href="/blog/why-your-llm-bill-doesnt-match-the-price-list">Why your LLM bill doesn't match the price list</a>.</li>
 <li><strong>Usage on every response</strong>: the <code>usage</code> object carries the full
     token breakdown, cached tokens included, so any single request can be reconciled against
     the rate card without asking us. Billing is usage-based in USD with itemised statements;
@@ -458,23 +452,17 @@ failed (section 4) both arrive in this shape.</p>
 <p>If you are evaluating us — or any gateway — <a href="/blog/llm-gateway-security-review">the security review an LLM gateway should survive</a> is the list of questions we think you should ask, including of Runix. For how control-plane guardrails and regional routing fit together, see <a href="/blog/llm-data-residency-and-gateway-guardrails">LLM data residency and gateway guardrails</a>, and for operating trade-offs versus running a proxy in-house, see <a href="/blog/self-hosted-vs-managed-llm-gateway">self-hosted versus managed LLM gateways</a>.</p>
 
 <h2 id="getting-a-key">8. Getting a key</h2>
-<p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> — models, expected volume, latency needs — or email <a href="mailto:sales@runixcloud.io">sales@runixcloud.io</a>, and we reply within one business day and set the account up for you. Evaluation credits are issued on request, so you can test against real traffic before you pay. Once the account exists, keys are created on the <b>Tokens</b> page of the <a href="https://router.runixcloud.io/console">console</a>.</p>
+<p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> — models, expected volume, latency needs — or email <!--email_off--><a href="mailto:sales@runixcloud.io">sales@runixcloud.io</a><!--/email_off-->, and we reply within one business day and set the account up for you. Evaluation credits are issued on request, so you can test against real traffic before you pay. Once the account exists, keys are created on the <b>Tokens</b> page of the <a href="https://router.runixcloud.io/console">console</a>.</p>
 
 <div class="callout" style="margin-top:40px;">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-  <span>Questions this page does not answer? <a href="/about#contact">Ask us directly</a> — a real engineer replies within one business day. To probe any gateway with your own key see <a href="/bench">Runix Bench</a> and the <a href="/docs/bench">Bench self-test guide</a>; for gateway comparisons and cutover playbooks read <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM gateways compared</a>, <a href="/blog/migrating-to-an-llm-gateway-without-downtime">migrating without downtime</a>, and <a href="/blog/where-your-prompts-actually-go">where your prompts actually go</a>, check <a href="/resources">Resources</a> for brochures and contracting details, or look up terms in the <a href="/glossary#llm-gateway">glossary</a>.</span>
+  <span>Questions this page does not answer? <a href="/about#contact">Ask an engineer directly</a> — we reply within one business day. To verify any gateway with your own key see the <a href="/docs/bench">Bench self-test guide</a>, or download brochures and contracting details on <a href="/resources">Resources</a>.</span>
 </div>
 
 <nav class="doc-next" aria-labelledby="more-docs">
-  <p id="more-docs" class="toc-title">More documentation</p>
+  <p id="more-docs" class="toc-title">Continue reading</p>
   <ul>
-    <li><a href="/docs/bench">Bench documentation</a></li>
-    <li><a href="/docs/models">Models documentation</a></li>
-    <li><a href="/docs/data">Data documentation</a></li>
-    <li><a href="/docs/fs">FS documentation</a></li>
-    <li><a href="/docs/pipeline">Pipeline documentation</a></li>
-    <li><a href="/docs/code">Code documentation</a></li>
-    <li><a href="/docs/comic">Comic documentation</a></li>
+    <li><a href="/docs/bench">Next: Runix Bench &rarr;</a></li>
     <li><a href="/docs/">All documentation</a></li>
   </ul>
 </nav>

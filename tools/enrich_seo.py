@@ -29,6 +29,8 @@ from docs_shell import GUIDES  # noqa: E402
 from render_identity import brochure_url  # noqa: E402
 SITE = "https://runixcloud.io"
 LD_RE = re.compile(r'(<script type="application/ld\+json">\n?)(\s*\{.*?\})(\n?</script>)', re.S)
+# Only operational hands-on quickstarts should carry HowTo JSON-LD.
+HOWTO_SLUGS = {"router", "bench", "fs"}
 
 DOC_GUIDE_META = {
     "router": {
@@ -287,7 +289,7 @@ def enrich_doc_guide(path):
     doc = LD_RE.sub(patch_ld, doc)
 
     steps = extract_doc_steps(doc, url)
-    if meta and steps:
+    if slug in HOWTO_SLUGS and meta and steps:
         howto = {
             "@context": "https://schema.org",
             "@type": "HowTo",
@@ -326,6 +328,18 @@ def enrich_doc_guide(path):
                         ins += 1
                     doc = doc[:ins] + howto_block + doc[ins:]
                     break
+    else:
+        def strip_howto(m):
+            try:
+                d = json.loads(m.group(2))
+            except Exception:
+                return m.group(0)
+            if isinstance(d, dict) and d.get("@type") == "HowTo":
+                return ""
+            return m.group(0)
+
+        doc = LD_RE.sub(strip_howto, doc)
+        doc = re.sub(r"\n{2,}(?=<script type=\"application/ld\+json\">)", "\n", doc)
 
     if doc != orig:
         p.write_text(doc, encoding="utf-8")

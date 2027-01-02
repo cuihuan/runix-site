@@ -118,15 +118,15 @@
       "name": "How much of my code has to change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Runix Router speaks the OpenAI API. In most cases you change the base URL and the key; the SDK you already use keeps working, including streaming and tool calls."
+        "text": "Runix Router speaks the OpenAI API. In most cases you swap the base URL to router.runixcloud.io/v1 and replace the key; your SDK, streaming and tool calls keep working unchanged."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the Runix LLM gateway, and how does Runix Router differ from OpenRouter or LiteLLM?",
+      "name": "How does Runix Router differ from OpenRouter or self-hosted proxies like LiteLLM?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Runix Router is the Runix LLM gateway: a managed enterprise control plane at router.runixcloud.io/v1 with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks such as LiteLLM that your team runs and patches, Runix Router is operated for you; unlike consumer aggregators, it pairs enterprise MSA/DPA contracting with open-source external verification via Runix Bench . See Enterprise LLM Gateways Compared ."
+        "text": "Runix Router is a managed enterprise LLM gateway with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks your team must patch and operate, Runix operates the gateway for you and pairs contracting with MIT open-source verification via Runix Bench . See Enterprise LLM Gateways Compared ."
       }
     },
     {
@@ -134,7 +134,7 @@
       "name": "What happens when a provider fails?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed; Reliability says what Router does today."
+        "text": "Errors return in the OpenAI shape with their HTTP status and a request id so client retry logic keeps working. Multi-provider failover is configured per account; Reliability documents exact behaviour."
       }
     },
     {
@@ -142,39 +142,15 @@
       "name": "Is my prompt content used for training?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Content is processed to serve your request, not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support. See Privacy ."
+        "text": "No. Prompts and outputs are processed to serve your request, never used to train models and never sold. Operational metadata (usage counts, latency, error codes) is retained for billing, reliability and support; see Privacy ."
       }
     },
     {
       "@type": "Question",
-      "name": "Can we sign a contract and get invoiced?",
+      "name": "Which legal entity do we contract with, and what scale or compliance claims do you publish?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard Terms . USD billing with itemised statements, prepaid or invoiced."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which legal entity operates the Runix LLM gateway, and where are the official company profiles?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Runix Lab operates internationally through two independent legal entities (not parent and subsidiary): Runix AI Inc (Wyoming, US, Company No. 2026-002036618, formed July 21, 2026) and Runix Cloud Limited (Hong Kong, BRN 81929192, incorporated December 11, 2026). Both December 2026 Company Profile PDFs are downloadable without a form gate on Resources , with contracting workflows detailed in our Dual-Entity Procurement Guide ."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What metered scale has Runix Router published, and what compliance claims does Runix make?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Runix Router recorded 7,187,404 metered successful API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8 (daily average 798,600; single-day peak 1,387,292 on November 25, 2026), reflecting platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation rather than Hong Kong company sales. Runix does not hold and does not assert SOC 2, ISO 27001 or PCI status and does not publish an uncontracted uptime percentage; see Security and Reliability ."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I get access?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Accounts are opened by our team: tell us what you are building and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. The full process is on Access ."
+        "text": "You can contract independently with Runix AI Inc (Wyoming, US, Company No. 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192), with MSA, DPA and USD invoicing on request and Company Profile PDFs on Resources . Runix Router recorded 7,187,404 metered successful requests over nine days (Nov 19–27, 2026, UTC+8; peak 1,387,292/day, predating Hong Kong incorporation). We do not claim SOC 2, ISO 27001 or PCI status and do not publish an uncontracted uptime percentage; see Security and Access ."
       }
     }
   ]
@@ -335,7 +311,7 @@
     <a class="pbar-name" href="#overview">Runix Router</a>
     <a class="pbar-layer" href="/#platform">04 &middot; Gateway</a>
     <span class="pbar-status pbar-live">Available</span>
-    <ul class="pbar-links"><li><a href="#gateways">Gateways</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="/router-models">Models</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="/router-models">Models</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
     <a class="pbar-cta" href="/about#contact">Open an account</a>
   </div>
 </nav>
@@ -346,7 +322,7 @@
       <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span>Layer 04 · Gateway<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Runix Router · Available</span></div>
       <h1><span class="line">One compliant endpoint</span>
 <span class="line">for every model</span></h1>
-      <p class="sub">Runix Router is the Runix LLM gateway for enterprise teams: one OpenAI-compatible API and control plane across cloud foundation models and self-hosted open weights, with central key custody, per-key quotas and allowlists, written data terms, and a log of every request with its cost.</p>
+      <p class="sub">One OpenAI-compatible API across frontier cloud, self-hosted and edge models — with central key custody, per-key budgets, failover and itemised USD billing.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/about#contact">Open an account</a>
         <a class="btn btn-ghost" href="/docs/router">Read the docs</a>
@@ -392,110 +368,58 @@
 </section>
 <!--/pt:example-->
 
-<section class="section" id="gateways">
+<section class="section" id="capabilities">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">03 &middot; Gateways</p>
-      <h2>Unified gateway for models, agents, sandboxes and data</h2>
-      <p>Layer 04 sits at the centre of the stack: Runix Router — the Runix LLM gateway — aggregates models, agent sessions, sandbox execution and data ingestion under one policy and billing surface, verified externally by Runix Bench.</p>
-    </div>
-    <div class="grid cols-2">
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Model Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
-        <h3>Cloud, self-hosted and edge model routing</h3>
-        <p>One OpenAI-compatible API routing across frontier cloud providers (<a href="/router-models">5 list-priced catalogue vendors</a> plus Google Gemini 3 and DeepSeek-V4 via <code>GET /v1/models</code>), dedicated self-hosted weights (DeepSeek, Qwen, Llama) and small edge endpoints with per-key quotas and failover.</p>
-      </div>
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Benchmark Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
-        <h3>External verification via Runix Bench</h3>
-        <p><a href="/bench">Runix Bench</a> probes any OpenAI-compatible gateway from the outside: checking model fidelity, price against vendor list, 30-day stability, streaming speed and prompt cache hits (MIT open source).</p>
-      </div>
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Sandbox Gateway</p><em class="os-pill os-pill-early">Early Access</em></div>
-        <h3>Agent tool loops and isolated sandbox dispatch</h3>
-        <p>Aggregates multi-turn agent tool loops and dispatches code or scientific execution cleanly into Layer 01 <a href="/fs#infra-suite">Runix Sandbox</a> containers with unified token caps, egress policies and per-session logs.</p>
-      </div>
-      <div class="card">
-        <div class="card-tier-row"><p class="card-layer">Data Gateway</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
-        <h3>Policy-checked AI data ingestion</h3>
-        <p>Normalises structured and unstructured ingestion into Layer 02 <a href="/data">Runix Data</a> and AI Data Lake targets with fail-closed PII redaction, licence verification and schema enforcement at the edge.</p>
-      </div>
-    </div>
-    <div class="bp-callout">
-      <span class="os-bp-tag">OS Blueprint &middot; Planned</span>
-      <p><strong>Cross-Provider Semantic Cache &amp; Observability Bus:</strong> Planned prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="container">
-    <div class="section-head center">
-      <p class="sec-no">04 &middot; Capabilities</p>
+      <p class="sec-no">03 &middot; Capabilities</p>
       <h2>Built for the three things that block rollouts</h2>
-      <p>Teams rarely stall on whether a model works. They stall on who holds the keys, what legal can sign, and who can say what the models cost.</p>
+      <p>Teams rarely stall on whether a model works. They stall on who holds the keys, what legal can sign, and who can explain the bill.</p>
     </div>
     <div class="pillars">
       <div class="pillar">
-        <h3>Keys stop leaking out of .env files</h3>
-        <p class="lead-line">Provider credentials live in the gateway, not in a dozen repositories and CI secrets.</p>
+        <h3>Keys stay out of .env files</h3>
+        <p class="lead-line">Provider credentials live in the gateway, not in repositories and CI secrets.</p>
         <ul>
-          <li><b>Central key custody</b> — provider keys are held once, never distributed to app teams</li>
-          <li><b>Scoped access</b> — per-key limits and quotas, revocable without a redeploy</li>
-          <li><b>Request-level trail</b> — who called what, when, with which model and at what cost</li>
-          <li><b>No training on your content</b> — prompts and outputs are processed to serve the request, nothing more</li>
+          <li><b>Central key custody</b> — provider keys stay server-side, never distributed to app teams</li>
+          <li><b>Scoped access</b> — per-key quotas, expiry, model allowlists and IP allowlists, revocable without a redeploy</li>
+          <li><b>Request-level trail</b> — every call logs key, model, tokens, cost and request id</li>
+          <li><b>Zero training on prompts</b> — content is processed to serve the request, never to train models</li>
         </ul>
       </div>
       <div class="pillar">
         <h3>Something procurement can sign</h3>
-        <p class="lead-line">Registered US and Hong Kong entities to contract with, and terms written down before you ask.</p>
+        <p class="lead-line">Registered US and Hong Kong entities to contract with, and terms written down up front.</p>
         <ul>
-          <li><b>US &amp; Hong Kong entities</b> — Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), invoiced in USD</li>
-          <li><b>MSA &amp; DPA on request</b> — reviewed per engagement; an order form overrides the standard Terms</li>
-          <li><b>Data handling in writing</b> — content versus metadata, and how long each is kept</li>
-          <li><b>No invented badges</b> — we state the posture we actually hold, and name what we do not</li>
+          <li><b>US and Hong Kong entities</b> — Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), invoiced in USD</li>
+          <li><b>MSA and DPA on request</b> — reviewed per engagement; an order form overrides the standard Terms</li>
+          <li><b>Data handling in writing</b> — content versus operational metadata, with retention stated plainly</li>
+          <li><b>No invented badges</b> — we publish verified controls and never claim unearned certifications</li>
         </ul>
       </div>
       <div class="pillar">
         <h3>Spend you can see and cap</h3>
-        <p class="lead-line">Every key has a budget, and every call says what it cost.</p>
+        <p class="lead-line">Every key carries a budget, and every call returns its usage.</p>
         <ul>
-          <li><b>Per-key quotas</b> — a spending limit, an expiry date, the models a key may call and the IPs it may call from</li>
-          <li><b>Usage on every response</b> — the token breakdown comes back with the answer, so one call can be checked against the rate card</li>
-          <li><b>One bill</b> — every model at its vendor's public list price, billed in USD by your contracting Runix entity, itemised</li>
-          <li><b>Streaming preserved</b> — token streaming and tool calls pass through intact, not buffered and replayed</li>
+          <li><b>Per-key budgets</b> — hard spend caps, expiry dates and allowed model lists per team or environment</li>
+          <li><b>Usage on every response</b> — token breakdown returned per call so bills reconcile against the rate card</li>
+          <li><b>One USD invoice</b> — public vendor list pricing published per model, prepaid or invoiced</li>
+          <li><b>Streaming intact</b> — SSE streaming and tool calls pass through directly, never buffered</li>
         </ul>
       </div>
     </div>
     <div class="callout">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-      <span>Everything above is what Router does for every account today. Service levels are agreed per account in the order form; ask us for specifics on your workload and we will answer concretely, in writing.</span>
+      <span>Integration is a base-URL and key swap for any OpenAI-compatible SDK. Service levels are agreed per account in the order form; ask us about your workload for concrete terms in writing.</span>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="feature">
-      <div>
-        <h3>A base URL, not a migration</h3>
-        <p>If your code already calls an OpenAI-compatible API, the change is configuration. The SDKs, the streaming, the tool-call shape and the error semantics you already handle stay where they are.</p>
-        <ul>
-          <li>Point the client at Runix and swap the key</li>
-          <li>Name the model by its vendor id; <code>GET /v1/models</code> lists what a key may call</li>
-          <li>Per-key limits and usage tracking apply from the first call</li>
-        </ul>
-      </div>
-          </div>
   </div>
 </section>
 
 <section class="section alt" id="how">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">05 &middot; How it works</p>
+      <p class="sec-no">04 &middot; How it works</p>
       <h2>What happens to one request</h2>
-      <p>Your application holds one base URL and one key. This is everything Router does with a call, in order.</p>
+      <p>Your application holds one base URL and one key. Here is everything Router does on every call.</p>
     </div>
 
     <figure class="diagram">
@@ -552,32 +476,49 @@
       </svg>
 
       <ol class="diagram-steps">
-        <li><b>Your application</b> sends the request to one Runix base URL with its key, in the OpenAI format it already speaks.</li>
-        <li><b>Runix Router checks the key</b>: that it is active and not expired, that the call comes from an allowed IP, that the key may call this model, and that it has quota left. A call that fails a check is refused before it reaches a provider.</li>
-        <li><b>The request is forwarded</b> to the provider that serves the model, and a streamed answer is passed through as it arrives, not buffered.</li>
-        <li><b>The tokens are metered</b> at the model's price, and the response carries its usage, so a single call can be checked against the rate card.</li>
-        <li><b>The call is recorded</b> in the request log with its key, model, tokens, cost and request id, which is what support traces a question with.</li>
+        <li><b>Send</b> an OpenAI-compatible request to one base URL with your scoped key.</li>
+        <li><b>Verify</b> key status, expiry, IP allowlist, allowed models and remaining quota before forwarding.</li>
+        <li><b>Forward</b> to the model provider and pass SSE tokens and tool calls straight through.</li>
+        <li><b>Meter and log</b> tokens, cost and request id so every call reconciles against the rate card.</li>
       </ol>
 
-      <figcaption>Your code holds the same base URL and key whichever model it calls. Changing models is a different string in the request, not a different integration.</figcaption>
+      <figcaption>Changing models is a string change in the request, not a new provider integration.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section" id="identity">
+<section class="section" id="gateways">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">06 &middot; Identity</p>
-      <h2>Runix LLM gateway: entity, scale and verification</h2>
-      <p>Verified corporate, scale and technical facts for engineering and procurement teams evaluating Runix Router (the Runix LLM gateway at <code>router.runixcloud.io</code>).</p>
+      <p class="sec-no">05 &middot; Gateways</p>
+      <h2>Unified gateway across Layer 04</h2>
+      <p>Runix Router anchors Layer 04, extending the same key custody and billing boundary from cloud and self-hosted models to benchmarks, sandboxes and data flows.</p>
     </div>
-    <div class="facts">
-      <div class="facts-head">Runix LLM gateway summary</div>
-      <div class="frow"><span class="k">Product &amp; scope</span><span class="v">Runix Router &mdash; the Runix LLM gateway (Layer 04 of Runix Lab's AI Unix stack)<small>Operated at <a href="https://router.runixcloud.io/"><code>router.runixcloud.io</code></a><code>/v1</code>; unrelated to third-party Runic, RunMux or RunLLM services</small></span></div>
-      <div class="frow"><span class="k">Legal entities</span><span class="v">Runix AI Inc (US) or Runix Cloud Limited (Hong Kong)<small>Two independent operating entities (not parent and subsidiary): Wyoming Company No. 2026-002036618 (formed July 21, 2026) and Hong Kong BRN 81929192 (incorporated December 11, 2026) &middot; <a href="/about">About</a> &middot; <a href="/resources">Company Profile PDFs</a> &middot; <a href="/blog/dual-entity-enterprise-ai-procurement">Procurement Guide</a></small></span></div>
-      <div class="frow"><span class="k">Metered scale</span><span class="v">7,187,404 metered successful API requests<small>Nine consecutive days (Nov 19&ndash;27, 2026, UTC+8; daily average 798,600; peak 1,387,292 on Nov 25, 2026). Reflects Runix Router platform activity prior to Runix Cloud Limited's Dec 11, 2026 incorporation and is not Hong Kong company sales.</small></span></div>
-      <div class="frow"><span class="k">Pricing &amp; proof</span><span class="v">Vendor public list prices + MIT external benchmark<small>Full token rate card on <a href="/router-models">Models Catalogue</a>; external probes via <a href="/bench">Runix Bench</a>; side-by-side analysis in <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM Gateways Compared</a> and <a href="/blog/openrouter-alternatives">OpenRouter Alternatives</a></small></span></div>
-      <div class="frow"><span class="k">Explicit non-claims</span><span class="v">No SOC&nbsp;2, ISO&nbsp;27001 or PCI status claimed<small>No published uncontracted uptime percentage or latency guarantee; card payments offloaded to Stripe or Airwallex; MSA and DPA on request (<a href="/security">Security</a> &middot; <a href="/reliability">Reliability</a>)</small></span></div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Model Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
+        <h3>Cloud, self-hosted and edge routing</h3>
+        <p>One API across <a href="/router-models">catalogued cloud vendors</a>, Google Gemini 3, DeepSeek-V4 and dedicated VPC open-weight models with per-key limits and failover.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Benchmark Gateway</p><em class="os-pill os-pill-open">Open Access</em></div>
+        <h3>External verification via Runix Bench</h3>
+        <p><a href="/bench">Runix Bench</a> probes any OpenAI-compatible gateway from outside for model fidelity, list-price accuracy, 30-day uptime, speed and cache (MIT open source).</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Sandbox Gateway</p><em class="os-pill os-pill-early">Early Access</em></div>
+        <h3>Agent tools and isolated sandboxes</h3>
+        <p>Dispatches multi-turn agent tool loops into isolated Layer 01 <a href="/fs#infra-suite">Runix Sandbox</a> containers under shared token caps and egress policies.</p>
+      </div>
+      <div class="card">
+        <div class="card-tier-row"><p class="card-layer">Data Gateway</p><em class="os-pill os-pill-whitelist">Whitelist</em></div>
+        <h3>Policy-checked data ingestion</h3>
+        <p>Applies fail-closed PII redaction, licence checks and schema routing into Layer 02 <a href="/data">Runix Data</a> and versioned S3 data lakes.</p>
+      </div>
+    </div>
+    <div class="bp-callout">
+      <span class="os-bp-tag">OS Blueprint &middot; Planned</span>
+      <p><strong>Semantic Cache and Observability Bus:</strong> Planned prefix-aware caching, OpenTelemetry request traces and automatic cost-anomaly circuit breakers across models and sandboxes.</p>
     </div>
   </div>
 </section>
@@ -586,7 +527,7 @@
 <section class="section alt" id="specs">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">07 &middot; Specifications</p>
+      <p class="sec-no">06 &middot; Specifications</p>
       <h2>Technical specifications</h2>
       <p>Parameters, operational boundaries and published documentation for engineering and security reviews.</p>
     </div>
@@ -614,7 +555,7 @@
 <section class="section" id="works-with">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">08 &middot; Works with</p>
+      <p class="sec-no">07 &middot; Works with</p>
       <h2>How it fits in the stack</h2>
       <p>Runix Router works on its own or connects directly to neighbouring layers across the Runix AI operating system.</p>
     </div>
@@ -646,7 +587,7 @@
 <section class="section alt" id="start">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">09 &middot; How to start</p>
+      <p class="sec-no">08 &middot; How to start</p>
       <h2>How to start</h2>
       <p>Direct engineering onboarding for Runix Router, with a reply within one business day.</p>
     </div>
@@ -671,18 +612,15 @@
 <section class="section" id="faq">
   <div class="container">
     <div class="section-head center">
-      <p class="sec-no">10 &middot; Questions</p>
+      <p class="sec-no">09 &middot; Questions</p>
       <h2>Common questions</h2>
     </div>
     <div class="qas">
-      <div class="qa"><h3>How much of my code has to change?</h3><p>Runix Router speaks the OpenAI API. In most cases you change the base URL and the key; the SDK you already use keeps working, including streaming and tool calls.</p></div>
-      <div class="qa"><h3>What is the Runix LLM gateway, and how does Runix Router differ from OpenRouter or LiteLLM?</h3><p>Runix Router is the Runix LLM gateway: a managed enterprise control plane at <code>router.runixcloud.io/v1</code> with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks such as LiteLLM that your team runs and patches, Runix Router is operated for you; unlike consumer aggregators, it pairs enterprise MSA/DPA contracting with open-source external verification via <a href="/bench">Runix Bench</a>. See <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM Gateways Compared</a>.</p></div>
-      <div class="qa"><h3>What happens when a provider fails?</h3><p>The error reaches you in the OpenAI shape, with its HTTP status and a request id, so the retry logic in your client keeps working. Failover between providers is set up per account where it is needed; <a href="/reliability">Reliability</a> says what Router does today.</p></div>
-      <div class="qa"><h3>Is my prompt content used for training?</h3><p>No. Content is processed to serve your request, not used to train models and not sold. Operational metadata (usage counts, latency, error codes) is kept to run billing, reliability and support. See <a href="/privacy">Privacy</a>.</p></div>
-      <div class="qa"><h3>Can we sign a contract and get invoiced?</h3><p>Yes. Contracting is available through Runix AI Inc (Wyoming, US) or Runix Cloud Limited (Hong Kong), specified on your order form. MSA and DPA on request; an order form takes precedence over the standard <a href="/terms">Terms</a>. USD billing with itemised statements, prepaid or invoiced.</p></div>
-      <div class="qa"><h3>Which legal entity operates the Runix LLM gateway, and where are the official company profiles?</h3><p>Runix Lab operates internationally through two independent legal entities (not parent and subsidiary): Runix AI Inc (Wyoming, US, Company No. 2026-002036618, formed July 21, 2026) and Runix Cloud Limited (Hong Kong, BRN 81929192, incorporated December 11, 2026). Both December 2026 Company Profile PDFs are downloadable without a form gate on <a href="/resources">Resources</a>, with contracting workflows detailed in our <a href="/blog/dual-entity-enterprise-ai-procurement">Dual-Entity Procurement Guide</a>.</p></div>
-      <div class="qa"><h3>What metered scale has Runix Router published, and what compliance claims does Runix make?</h3><p>Runix Router recorded 7,187,404 metered successful API requests over nine consecutive days from November 19 to November 27, 2026 UTC+8 (daily average 798,600; single-day peak 1,387,292 on November 25, 2026), reflecting platform activity prior to Runix Cloud Limited's December 11, 2026 incorporation rather than Hong Kong company sales. Runix does not hold and does not assert SOC&nbsp;2, ISO&nbsp;27001 or PCI status and does not publish an uncontracted uptime percentage; see <a href="/security">Security</a> and <a href="/reliability">Reliability</a>.</p></div>
-      <div class="qa"><h3>How do I get access?</h3><p>Accounts are opened by our team: <a href="/about#contact">tell us what you are building</a> and your account is set up within one business day; evaluation credits are issued on request, so you can test against real traffic before you pay. The full process is on <a href="/access">Access</a>.</p></div>
+      <div class="qa"><h3>How much of my code has to change?</h3><p>Runix Router speaks the OpenAI API. In most cases you swap the base URL to <code>router.runixcloud.io/v1</code> and replace the key; your SDK, streaming and tool calls keep working unchanged.</p></div>
+      <div class="qa"><h3>How does Runix Router differ from OpenRouter or self-hosted proxies like LiteLLM?</h3><p>Runix Router is a managed enterprise LLM gateway with central key custody, per-key spend caps and IP allowlists, vendor public list-price billing, and written US or Hong Kong contracts. Unlike self-hosted proxy stacks your team must patch and operate, Runix operates the gateway for you and pairs contracting with MIT open-source verification via <a href="/bench">Runix Bench</a>. See <a href="/blog/enterprise-llm-gateways-compared">Enterprise LLM Gateways Compared</a>.</p></div>
+      <div class="qa"><h3>What happens when a provider fails?</h3><p>Errors return in the OpenAI shape with their HTTP status and a request id so client retry logic keeps working. Multi-provider failover is configured per account; <a href="/reliability">Reliability</a> documents exact behaviour.</p></div>
+      <div class="qa"><h3>Is my prompt content used for training?</h3><p>No. Prompts and outputs are processed to serve your request, never used to train models and never sold. Operational metadata (usage counts, latency, error codes) is retained for billing, reliability and support; see <a href="/privacy">Privacy</a>.</p></div>
+      <div class="qa"><h3>Which legal entity do we contract with, and what scale or compliance claims do you publish?</h3><p>You can contract independently with Runix AI Inc (Wyoming, US, Company No. 2026-002036618) or Runix Cloud Limited (Hong Kong, BRN 81929192), with MSA, DPA and USD invoicing on request and Company Profile PDFs on <a href="/resources">Resources</a>. Runix Router recorded 7,187,404 metered successful requests over nine days (Nov 19&ndash;27, 2026, UTC+8; peak 1,387,292/day, predating Hong Kong incorporation). We do not claim SOC&nbsp;2, ISO&nbsp;27001 or PCI status and do not publish an uncontracted uptime percentage; see <a href="/security">Security</a> and <a href="/access">Access</a>.</p></div>
     </div>
   </div>
 </section>

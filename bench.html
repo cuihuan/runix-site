@@ -96,10 +96,10 @@
     },
     {
       "@type": "Question",
-      "name": "Is Runix Router in the table?",
+      "name": "Can I benchmark Runix Router or my current gateway?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not today. The one gateway measured live so far is run by a related party; it is marked as such on its row and rated by the same rules as everyone else, never a tier higher for the relationship."
+        "text": "Yes. Runix Bench tests any OpenAI-compatible endpoint locally with your own key — including Runix Router or any third-party relay. Any related-party endpoint listed on the public table is explicitly marked and graded by the exact same open code."
       }
     },
     {
@@ -273,7 +273,7 @@
     <a class="pbar-name" href="#overview">Runix Bench</a>
     <a class="pbar-layer" href="/#platform">04 &middot; Gateway</a>
     <span class="pbar-status pbar-live">Available</span>
-    <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#early-access">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul class="pbar-links"><li><a href="#capabilities">Capabilities</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#works-with">Works with</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Questions</a></li></ul>
     <a class="pbar-cta" href="https://benchmark.runixcloud.io/">See the live leaderboard</a>
   </div>
 </nav>
@@ -284,7 +284,7 @@
       <div class="prod-eyebrow"><span class="sl-row"><a class="stack-loc" href="/#platform"><span class="sl-mini" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span>Layer 04 · Gateway<span class="visually-hidden">: see the whole stack</span></a></span><span class="badge">Runix Bench · Available</span></div>
       <h1><span class="line">The open benchmark</span>
 <span class="line">for LLM gateways</span></h1>
-      <p class="sub">Runix Bench is an open method and a self-test for any OpenAI-compatible gateway or relay, measured from the outside the way your application sees it: price against the official list price, time to first token and throughput, success rate over 30 days, caching, and behavioural checks on whether the model is the one on the label. The probe and every raw result are public.</p>
+      <p class="sub">An MIT open-source method and local self-test for any OpenAI-compatible gateway — measuring model fidelity, list-price accuracy, 30-day uptime, speed and prompt caching from outside.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://benchmark.runixcloud.io/">See the live leaderboard</a>
         <a class="btn btn-ghost" href="https://github.com/cuihuan/llm-gateway-bench" rel="noopener">Run it on your gateway</a>
@@ -337,38 +337,38 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
     <div class="section-head center">
       <p class="sec-no">03 &middot; Capabilities</p>
       <h2>Five questions, in the order they matter</h2>
-      <p>A team picking a gateway asks whether it can trust it, then whether it is cheap, then whether it stays up. The benchmark answers in that order, and reads a low price next to trust: a gateway far under list price is a warning sign, not a bargain.</p>
+      <p>Low price without model fidelity is a warning sign, not a bargain. Runix Bench measures trust first, then price, stability, speed and cache.</p>
     </div>
     <div class="fgrid">
       <div class="fcell">
         <span class="fno" aria-hidden="true">01</span>
         <h3>Trust and integrity</h3>
-        <p>Is it the real model, and will the operator still be there? Behavioural checks test it from outside: whether the model names itself, handles tool calls and Chinese text, streams for real, and reports usage that matches a recount. Data retention and the legal entity are annotated with links to the source. A diff against the official API in the manner of the K2 Vendor Verifier is the method being built toward; no endpoint has passed one yet.</p>
+        <p>Checks tool calling, real streaming, multilingual fidelity and recounted token usage from outside, paired with linked data-retention and corporate-entity disclosures.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">02</span>
         <h3>Price against list</h3>
-        <p>The gateway's price divided by the official list price, per model and as one index across models. Cache pricing and hidden multipliers are recorded beside it.</p>
+        <p>Compares gateway token rates directly against official vendor list prices per model, flagging cache discrepancies and hidden multipliers.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">03</span>
         <h3>Stability over 30 days</h3>
-        <p>Success rate from scheduled probes, with rate limits, outages and timeouts counted apart. Errors the probe causes itself, such as an unauthorised key, are excluded and shown separately.</p>
+        <p>Tracks rolling 30-day and 7-day success rates from scheduled probes, counting rate limits and outages while separating probe-side 4xx errors.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">04</span>
-        <h3>Speed</h3>
-        <p>Time to first token at p50, and p95 only when a run has at least five samples. Throughput is decode speed, counted after the first token; llmperf and Artificial Analysis divide by the whole request, first token included, so their figures read lower. Fake streaming, a reply buffered and then dumped, is flagged.</p>
+        <h3>Speed and fake streaming</h3>
+        <p>Measures p50/p95 time to first token and post-TTFT decode throughput, flagging buffered replies disguised as streams.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">05</span>
-        <h3>Cache</h3>
-        <p>Whether the second of two identical long prompts reports cached tokens in its usage block, measured rather than taken from the price page.</p>
+        <h3>Prompt cache hits</h3>
+        <p>Sends repeated long prompts and verifies whether cached tokens actually appear in the usage block rather than taking price sheets on faith.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">06</span>
-        <h3>Ratings that need evidence</h3>
-        <p>Channel origin is rated verified, claimed but unverified, or unverified, and nothing without an evidence link is ever marked verified. A related party is never rated a tier higher for the relationship.</p>
+        <h3>Evidence-backed ratings</h3>
+        <p>Channel origin is marked verified only with a public evidence link; related-party gateways are labelled clearly and graded by identical code.</p>
       </div>
     </div>
   </div>
@@ -379,38 +379,23 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
     <div class="section-head center">
       <p class="sec-no">04 &middot; How it works</p>
       <h2>Where it sits, and how it measures</h2>
-      <p>The benchmark stands where your application stands: outside the gateway, calling its public endpoint. It needs no access to anyone's infrastructure and no cooperation from the operator.</p>
+      <p>Black-box probing from outside any gateway — requiring zero operator access and committing every raw run publicly.</p>
     </div>
     <div class="fgrid">
       <div class="fcell">
         <span class="fno" aria-hidden="true">01</span>
-        <h3>A public probe</h3>
-        <p>The probe script and its prompts are in the repository. Each request carries a random id so a gateway cannot serve it from a cache, output is capped, and concurrency stays at four or under so a run never becomes a load test.</p>
+        <h3>Public probe, cache defeated</h3>
+        <p>Every prompt and probe script lives in GitHub. Random request ids prevent cached test responses, and concurrency caps at four so runs stay observational.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">02</span>
-        <h3>Scheduled, then committed</h3>
-        <p>A job scheduled every six hours, which GitHub's scheduler currently delivers about twice a day, probes the endpoints it has keys for and commits each raw result. Leaderboard figures come from a rolling 30-day window; older runs stay in the data and do not move the table.</p>
+        <h3>Rolling windows, committed raw data</h3>
+        <p>Scheduled probes commit raw JSON outputs on every run; leaderboard views compute rolling 7-day and 30-day windows with probe region printed explicitly.</p>
       </div>
       <div class="fcell">
         <span class="fno" aria-hidden="true">03</span>
-        <h3>Agent runs on Terminal-Bench</h3>
-        <p>Beyond single calls, our team runs Terminal-Bench tasks through Harbor on a fixed pair of test routers, Claude Code for Claude models and Codex for the rest, with A/A and A/B statistics. The reports keep verifier scores, cost and integrity checks, and copy no prompts.</p>
-      </div>
-      <div class="fcell">
-        <span class="fno" aria-hidden="true">04</span>
-        <h3>What a figure compares</h3>
-        <p>The price matrix and the self-test compare one tracked model across gateways, each under the name that gateway gives it. The scheduled probe runs a short model list per endpoint, so the leaderboard's speed and success figures describe a gateway, not one model on it.</p>
-      </div>
-      <div class="fcell">
-        <span class="fno" aria-hidden="true">05</span>
-        <h3>Evidence for what is annotated</h3>
-        <p>What a probe cannot measure, a data-retention policy or the legal entity behind a service, is annotated by hand, with a link to the source where one exists and the date it was read. Corrections are taken as pull requests.</p>
-      </div>
-      <div class="fcell">
-        <span class="fno" aria-hidden="true">06</span>
-        <h3>Unknown stays unknown</h3>
-        <p>A measurement that could not be taken is shown as missing, never as zero. The probe region is printed on every figure, and results from different regions are never mixed.</p>
+        <h3>Agent tasks on Terminal-Bench</h3>
+        <p>Beyond single prompts, Harbor runs Terminal-Bench coding tasks with A/A and A/B statistics so teams see how gateway behaviour affects multi-turn agents.</p>
       </div>
     </div>
   </div>
@@ -421,25 +406,25 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
     <div class="section-head center">
       <p class="sec-no">05 &middot; Why open</p>
       <h2>Why a gateway company publishes a gateway benchmark</h2>
-      <p>We sell a gateway, so a benchmark we run could be read as marketing. It is built so that it does not have to be trusted: the method is written down before the numbers, the raw data is public, and anyone can rerun it against the same endpoints with their own key. That is the same rule we hold our own products to.</p>
+      <p>Buyers should verify every gateway — including ours — with public prompts, raw data and a local self-test.</p>
     </div>
     <div class="grid cols-3">
       <a class="card card-clickable" href="https://benchmark.runixcloud.io/" rel="noopener" aria-label="Open the leaderboard">
         <p class="card-layer">Live</p>
         <h3>The leaderboard</h3>
-        <p>Eleven endpoints registered as of 2026-11-27, three of them official direct connections. One, a related party, is measured live so far; the rest wait for keys.</p>
+        <p>Public table tracking official baselines and third-party OpenAI-compatible gateways across rolling 7-day and 30-day windows, with every raw run linked.</p>
         <span class="read-more">Open the leaderboard&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md" rel="noopener" aria-label="Read the methodology">
         <p class="card-layer">Method</p>
         <h3>The methodology</h3>
-        <p>Every metric, how it is collected, what is excluded and why, with the sources each convention follows.</p>
+        <p>Every metric, inclusion rule and statistical convention published before the numbers, with corrections accepted via pull request.</p>
         <span class="read-more">Read the methodology&nbsp;&rarr;</span>
       </a>
       <a class="card card-clickable" href="/blog/how-to-benchmark-an-llm-gateway" aria-label="Read the guide">
         <p class="card-layer">Guide</p>
         <h3>How to benchmark a gateway</h3>
-        <p>The checks to run before a gateway carries production traffic, and the red flags each one catches.</p>
+        <p>The checks to run before putting a gateway in front of production traffic, and the red flags each check catches.</p>
         <span class="read-more">Read the guide&nbsp;&rarr;</span>
       </a>
     </div>
@@ -504,7 +489,7 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
 </section>
 <!--/pt:with-->
 
-<section class="section alt" id="early-access">
+<section class="section alt" id="start">
   <div class="container">
     <div class="section-head center">
       <p class="sec-no">08 &middot; How to start</p>
@@ -548,8 +533,8 @@ $ PROBE_KEY=<span class="g">$YOUR_KEY</span> npm run compare -- \
         <p>No. The self-test runs locally and calls the gateway you point it at directly. The key is read from an environment variable and is not written to the report.</p>
       </div>
       <div class="qa">
-        <h3>Is Runix Router in the table?</h3>
-        <p>Not today. The one gateway measured live so far is run by a related party; it is marked as such on its row and rated by the same rules as everyone else, never a tier higher for the relationship.</p>
+        <h3>Can I benchmark Runix Router or my current gateway?</h3>
+        <p>Yes. Runix Bench tests any OpenAI-compatible endpoint locally with your own key — including Runix Router or any third-party relay. Any related-party endpoint listed on the public table is explicitly marked and graded by the exact same open code.</p>
       </div>
       <div class="qa">
         <h3>How often is the table updated?</h3>

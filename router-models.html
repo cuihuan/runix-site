@@ -47,57 +47,57 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "qwen3-coder-next"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
       "name": "claude-fable-5"
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 2,
       "name": "claude-haiku-4-5"
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 3,
       "name": "claude-opus-5"
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 4,
       "name": "claude-sonnet-5"
     },
     {
       "@type": "ListItem",
-      "position": 6,
-      "name": "minimax-m2.1"
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "name": "minimax-m2.5"
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
+      "position": 5,
       "name": "gpt-5.6-luna"
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 6,
       "name": "gpt-5.6-sol"
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 7,
       "name": "gpt-5.6-terra"
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 8,
+      "name": "qwen3-coder-next"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
       "name": "glm-5"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "minimax-m2.1"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "minimax-m2.5"
     }
   ]
 }
@@ -112,7 +112,7 @@
       "name": "Are these Runix prices or the vendors' prices?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both: Router's list price for each model is the vendor's public price, read from the vendor's own pricing page on the date shown. Contract rates can differ and are quoted in writing."
+        "text": "Both: Router's list price for each model is the vendor's public pay-as-you-go rate, read from the vendor's pricing page on the date shown. Volume contract rates are quoted separately in writing."
       }
     },
     {
@@ -120,31 +120,23 @@
       "name": "What does a model id on Router look like?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The vendor's official id where the vendor publishes one, so an OpenAI-compatible client can send it unchanged. The table shows the id as Router accepts it beside the vendor's own name for the model."
+        "text": "Router uses each vendor's official model id so OpenAI-compatible clients work unchanged. Every row shows the exact id beside the vendor's product name."
       }
     },
     {
       "@type": "Question",
-      "name": "Which models can my account use?",
+      "name": "Which models can my key call, and what if a model is not listed here?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The models on this list, subject to the allowed-models setting on your key, which is agreed at intake and can be changed on request."
+        "text": "Your key can call the allowed models configured at intake (listed live via GET /v1/models), including additional active routes such as Google Gemini 3 and DeepSeek-V4. A model stays in this table only while its vendor publishes a verified public list price."
       }
     },
     {
       "@type": "Question",
-      "name": "What about cached input?",
+      "name": "How is cached input billed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Where a vendor publishes a cached-input price, Router bills cached tokens at that price; the column shows it, and a dash means the vendor does not publish one."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is a model I expected not on the list?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A model stays on the catalogue only while its vendor publishes a list price for it. When a vendor retires a line, the model comes off until it is re-priced, and keys that named it are told before anything changes."
+        "text": "Where a vendor publishes a cached-input read price, Router passes that cached rate through directly. A dash means the vendor does not publish a separate cached-input tier."
       }
     }
   ]
@@ -320,7 +312,7 @@
     <!--ps:eyebrow--><p class="page-eyebrow">Runix Router</p><!--/ps:eyebrow-->
     <h1><span class="line">Every model on Router,</span>
 <span class="line">at its public price</span></h1>
-    <p>The models Runix Router routes to, each at the price its vendor publishes per million tokens. Router's list price is the vendor's public price; contract rates are quoted in writing. Prices as published on September 30, 2026.</p>
+    <p>The models Runix Router routes to, each at the price its vendor publishes per million tokens. Router's list price is the vendor's public price; contract rates are quoted in writing. Prices as published on January 2, 2027.</p>
     <div class="actions">
       <a class="btn btn-primary" href="/about#contact">Request access</a>
       <a class="btn btn-ghost" href="/router">About Runix Router</a>
@@ -339,21 +331,21 @@
       <table aria-label="Model catalogue with public list prices">
         <thead><tr><th scope="col">Model id on Router</th><th scope="col" class="num">Context</th><th scope="col" class="num">Input / 1M</th><th scope="col" class="num">Output / 1M</th><th scope="col" class="num">Cached input / 1M</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>qwen3-coder-next</code><span>Qwen3-Coder-Next</span></th><td class="num">256K</td><td class="num">$0.3</td><td class="num">$1.5</td><td class="num">&mdash;</td><td class="src"><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next" rel="noopener">Alibaba Cloud pricing</a> &middot; Input up to 32K tokens; 32K to 128K bills $0.50 / $2.50, 128K to 256K $0.80 / $4 (international regions).</td></tr>
           <tr><th scope="row"><code>claude-fable-5</code><span>Claude Fable 5</span></th><td class="num">1M</td><td class="num">$10</td><td class="num">$50</td><td class="num">$1</td><td class="src"><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic pricing</a></td></tr>
           <tr><th scope="row"><code>claude-haiku-4-5</code><span>Claude Haiku 4.5</span></th><td class="num">200K</td><td class="num">$1</td><td class="num">$5</td><td class="num">$0.1</td><td class="src"><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic pricing</a></td></tr>
           <tr><th scope="row"><code>claude-opus-5</code><span>Claude Opus 5</span></th><td class="num">1M</td><td class="num">$5</td><td class="num">$25</td><td class="num">$0.5</td><td class="src"><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic pricing</a></td></tr>
           <tr><th scope="row"><code>claude-sonnet-5</code><span>Claude Sonnet 5</span></th><td class="num">1M</td><td class="num">$2</td><td class="num">$10</td><td class="num">$0.2</td><td class="src"><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic pricing</a></td></tr>
+          <tr><th scope="row"><code>gpt-5.6-luna</code><span>GPT-5.6 Luna</span></th><td class="num">1.05M</td><td class="num">$0.2</td><td class="num">$1.2</td><td class="num">$0.02</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
+          <tr><th scope="row"><code>gpt-5.6-sol</code><span>GPT-5.6 Sol</span></th><td class="num">1.05M</td><td class="num">$4</td><td class="num">$20</td><td class="num">$0.4</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
+          <tr><th scope="row"><code>gpt-5.6-terra</code><span>GPT-5.6 Terra</span></th><td class="num">1.05M</td><td class="num">$2</td><td class="num">$12</td><td class="num">$0.2</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
+          <tr><th scope="row"><code>qwen3-coder-next</code><span>Qwen3-Coder-Next</span></th><td class="num">256K</td><td class="num">$0.3</td><td class="num">$1.5</td><td class="num">&mdash;</td><td class="src"><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next" rel="noopener">Alibaba Cloud pricing</a> &middot; Input up to 32K tokens; 32K to 128K bills $0.50 / $2.50, 128K to 256K $0.80 / $4 (international regions).</td></tr>
+          <tr><th scope="row"><code>glm-5</code><span>GLM-5</span></th><td class="num">200K</td><td class="num">$1</td><td class="num">$3.2</td><td class="num">$0.2</td><td class="src"><a href="https://docs.z.ai/guides/overview/pricing" rel="noopener">Z.ai pricing</a></td></tr>
           <tr><th scope="row"><code>minimax-m2.1</code><span>MiniMax-M2.1</span></th><td class="num">200K</td><td class="num">$0.3</td><td class="num">$1.2</td><td class="num">$0.03</td><td class="src"><a href="https://platform.minimax.io/docs/guides/pricing-paygo" rel="noopener">MiniMax pricing</a> &middot; On the vendor's legacy list.</td></tr>
           <tr><th scope="row"><code>minimax-m2.5</code><span>MiniMax-M2.5</span></th><td class="num">200K</td><td class="num">$0.3</td><td class="num">$1.2</td><td class="num">$0.03</td><td class="src"><a href="https://platform.minimax.io/docs/guides/pricing-paygo" rel="noopener">MiniMax pricing</a> &middot; On the vendor's legacy list.</td></tr>
-          <tr><th scope="row"><code>gpt-5.6-luna</code><span>GPT-5.6 Luna</span></th><td class="num">1.05M</td><td class="num">$0.2</td><td class="num">$1.2</td><td class="num">$0.02</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
-          <tr><th scope="row"><code>gpt-5.6-sol</code><span>GPT-5.6 Sol</span></th><td class="num">1.05M</td><td class="num">$4</td><td class="num">$20</td><td class="num">$0.4</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Promotional price through at least November 21, 2026. Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
-          <tr><th scope="row"><code>gpt-5.6-terra</code><span>GPT-5.6 Terra</span></th><td class="num">1.05M</td><td class="num">$2</td><td class="num">$12</td><td class="num">$0.2</td><td class="src"><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a> &middot; Prompts over 272K input tokens bill at 2× input and 1.5× output.</td></tr>
-          <tr><th scope="row"><code>glm-5</code><span>GLM-5</span></th><td class="num">200K</td><td class="num">$1</td><td class="num">$3.2</td><td class="num">$0.2</td><td class="src"><a href="https://docs.z.ai/guides/overview/pricing" rel="noopener">Z.ai pricing</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="src-note">USD per million tokens as published by Alibaba Cloud, Anthropic, MiniMax, OpenAI and Z.ai on September 30, 2026. Vendors change prices without notice; the date is the day these were read, and the catalogue is rebuilt from its data file on every deploy. Additional active Router routes (such as Google Gemini 3 and DeepSeek-V4) appear in <code>GET /v1/models</code> once enabled on your key and are added to this table when vendor list prices are verified. A model whose vendor has withdrawn its public list price is left off until it is re-priced.</p>
+    <p class="src-note">USD per million tokens as published by Anthropic, OpenAI, Alibaba Cloud, Z.ai and MiniMax on January 2, 2027. Vendors change prices without notice; the date is the day these were read, and the catalogue is rebuilt from its data file on every deploy. Additional active Router routes (such as Google Gemini 3 and DeepSeek-V4) appear in <code>GET /v1/models</code> once enabled on your key and are added to this table when vendor list prices are verified. A model whose vendor has withdrawn its public list price is left off until it is re-priced.</p>
   </div>
 </section>
 
@@ -370,8 +362,8 @@
         <p>Router's list price for a model is the number on the vendor's own pricing page, input and output separately, per million tokens. There is no separate rate card to reconcile.</p>
       </div>
       <div class="card">
-        <h3><code>auto</code> is priced at the ceiling</h3>
-        <p>A request that lets Router choose the model is billed at the highest list price among the models it may choose from, so choosing <code>auto</code> never costs more than the most expensive explicit choice.</p>
+        <h3>Explicit model ids, no silent swaps</h3>
+        <p>Every request names its vendor model id (and <code>GET /v1/models</code> returns every id enabled on your key), so billing reconciles line by line with no hidden substitution.</p>
       </div>
       <div class="card">
         <h3>Contract rates in writing</h3>
@@ -390,23 +382,19 @@
     <div class="qas">
       <div class="qa">
         <h3>Are these Runix prices or the vendors' prices?</h3>
-        <p>Both: Router's list price for each model is the vendor's public price, read from the vendor's own pricing page on the date shown. Contract rates can differ and are quoted in writing.</p>
+        <p>Both: Router's list price for each model is the vendor's public pay-as-you-go rate, read from the vendor's pricing page on the date shown. Volume contract rates are quoted separately in writing.</p>
       </div>
       <div class="qa">
         <h3>What does a model id on Router look like?</h3>
-        <p>The vendor's official id where the vendor publishes one, so an OpenAI-compatible client can send it unchanged. The table shows the id as Router accepts it beside the vendor's own name for the model.</p>
+        <p>Router uses each vendor's official model id so OpenAI-compatible clients work unchanged. Every row shows the exact id beside the vendor's product name.</p>
       </div>
       <div class="qa">
-        <h3>Which models can my account use?</h3>
-        <p>The models on this list, subject to the allowed-models setting on your key, which is agreed at intake and can be changed on request.</p>
+        <h3>Which models can my key call, and what if a model is not listed here?</h3>
+        <p>Your key can call the allowed models configured at intake (listed live via GET /v1/models), including additional active routes such as Google Gemini 3 and DeepSeek-V4. A model stays in this table only while its vendor publishes a verified public list price.</p>
       </div>
       <div class="qa">
-        <h3>What about cached input?</h3>
-        <p>Where a vendor publishes a cached-input price, Router bills cached tokens at that price; the column shows it, and a dash means the vendor does not publish one.</p>
-      </div>
-      <div class="qa">
-        <h3>Why is a model I expected not on the list?</h3>
-        <p>A model stays on the catalogue only while its vendor publishes a list price for it. When a vendor retires a line, the model comes off until it is re-priced, and keys that named it are told before anything changes.</p>
+        <h3>How is cached input billed?</h3>
+        <p>Where a vendor publishes a cached-input read price, Router passes that cached rate through directly. A dash means the vendor does not publish a separate cached-input tier.</p>
       </div>
     </div>
   </div>

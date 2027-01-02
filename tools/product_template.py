@@ -583,9 +583,10 @@ def main():
             doc = doc[:a] + '<section class="section' + (' alt' if ' alt' in first.group(0) else '') + '" id="capabilities">' + doc[hero_end + first.end():]
         # generated sections before the start section or the FAQ
         anchor = re.search(r'<section class="section[^"]*" id="early-access">', doc) or \
+            re.search(r'<section class="section[^"]*" id="start">', doc) or \
             re.search(r'<section class="section[^"]*" id="faq">', doc)
         gen = specs_html(c["specs"], name) + "\n\n" + with_html(c["with"], name)
-        if "start" in c and 'id="early-access"' not in doc:
+        if "start" in c and 'id="early-access"' not in doc and 'id="start"' not in doc:
             gen += "\n\n" + start_html(c["start"], name)
         doc = doc[:anchor.start()] + gen + "\n\n" + doc[anchor.start():]
         # product bar, right after <main>

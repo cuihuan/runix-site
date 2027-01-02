@@ -37,16 +37,16 @@ DESC = ("Every model Runix Router routes to, at the vendor's public list price p
 
 FAQ = [
     ("Are these Runix prices or the vendors' prices?",
-     "Both: Router's list price for each model is the vendor's public price, read from the vendor's own pricing page on the date shown. Contract rates can differ and are quoted in writing."),
+     "Both: Router's list price for each model is the vendor's public pay-as-you-go rate, read from the vendor's pricing page on the date shown. Volume contract rates are quoted separately in writing."),
     ("What does a model id on Router look like?",
-     "The vendor's official id where the vendor publishes one, so an OpenAI-compatible client can send it unchanged. The table shows the id as Router accepts it beside the vendor's own name for the model."),
-    ("Which models can my account use?",
-     "The models on this list, subject to the allowed-models setting on your key, which is agreed at intake and can be changed on request."),
-    ("What about cached input?",
-     "Where a vendor publishes a cached-input price, Router bills cached tokens at that price; the column shows it, and a dash means the vendor does not publish one."),
-    ("Why is a model I expected not on the list?",
-     "A model stays on the catalogue only while its vendor publishes a list price for it. When a vendor retires a line, the model comes off until it is re-priced, and keys that named it are told before anything changes."),
+     "Router uses each vendor's official model id so OpenAI-compatible clients work unchanged. Every row shows the exact id beside the vendor's product name."),
+    ("Which models can my key call, and what if a model is not listed here?",
+     "Your key can call the allowed models configured at intake (listed live via GET /v1/models), including additional active routes such as Google Gemini 3 and DeepSeek-V4. A model stays in this table only while its vendor publishes a verified public list price."),
+    ("How is cached input billed?",
+     "Where a vendor publishes a cached-input read price, Router passes that cached rate through directly. A dash means the vendor does not publish a separate cached-input tier."),
 ]
+
+VENDOR_ORDER = {"Anthropic": 0, "OpenAI": 1, "Alibaba Cloud": 2, "Z.ai": 3, "MiniMax": 4}
 
 
 def money(v):
@@ -78,8 +78,8 @@ def join(names):
 
 def main():
     d = json.loads(DATA.read_text(encoding="utf-8"))
-    rows = sorted(d["rows"], key=lambda r: (r["vendor"], r["id"]))
-    vendors = sorted({r["vendor"] for r in rows})
+    rows = sorted(d["rows"], key=lambda r: (VENDOR_ORDER.get(r["vendor"], 99), r["vendor"], r["id"]))
+    vendors = sorted({r["vendor"] for r in rows}, key=lambda v: (VENDOR_ORDER.get(v, 99), v))
     as_of = long_date(d["as_of"])
     src = SHELL.read_text(encoding="utf-8")
 
@@ -140,8 +140,8 @@ def main():
         <p>Router's list price for a model is the number on the vendor's own pricing page, input and output separately, per million tokens. There is no separate rate card to reconcile.</p>
       </div>
       <div class="card">
-        <h3><code>auto</code> is priced at the ceiling</h3>
-        <p>A request that lets Router choose the model is billed at the highest list price among the models it may choose from, so choosing <code>auto</code> never costs more than the most expensive explicit choice.</p>
+        <h3>Explicit model ids, no silent swaps</h3>
+        <p>Every request names its vendor model id (and <code>GET /v1/models</code> returns every id enabled on your key), so billing reconciles line by line with no hidden substitution.</p>
       </div>
       <div class="card">
         <h3>Contract rates in writing</h3>

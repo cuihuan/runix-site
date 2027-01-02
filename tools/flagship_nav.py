@@ -235,7 +235,8 @@ def main():
             m = re.search(r'(<p class="footer-heading">Product</p>\n)((?:[ \t]*(?:<a |<span class="footer-sub">)[^\n]*</(?:a|span)>\n)+)', foot)
             if m:
                 ind = re.match(r"[ \t]*", m.group(2)).group(0)
-                col = footer_products(ind, self_href_for(rel)) + "\n"
+                prod_active = "/router" if rel == "router-models.html" else self_href_for(rel)
+                col = footer_products(ind, prod_active) + "\n"
                 foot = foot[:m.start(2)] + col + foot[m.end(2):]
             else:
                 problems.append(f"{rel}: footer has no Product column in the expected shape")
